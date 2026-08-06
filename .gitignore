@@ -1,0 +1,26 @@
+.DS_Store
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+__pycache__/
+*.pyc
+.venv/
+.env
+
+# Large and generated data
+data/*
+csv/*
+results/*
+figures/*
+
+# Preserve empty directories
+!data/.gitkeep
+!csv/.gitkeep
+!results/.gitkeep
+!figures/.gitkeep
+
+# renv local library and cache
+renv/library/
+renv/staging/
+renv/python/

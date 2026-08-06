@@ -1,0 +1,11 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Loading required package: stats4
+Loading required package: lattice
+Direct equating coefficients 
+Method: mean-mean 
+Link: test1.test2 
+
+Recovered A = 1.210612 
+Recovered B = -0.1424233 
+
+PASS: mirt and equateIRT are working correctly.

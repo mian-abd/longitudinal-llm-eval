@@ -1,0 +1,8 @@
+name: psy
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+prefix: /opt/homebrew/Caskroom/miniforge/base/envs/psy
