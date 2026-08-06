@@ -19,3 +19,23 @@ It does not provide a required `se` field. Standard errors are calculated as:
 or extracted from:
 
     summary(link)$coefficients
+
+## Constant-response items in the simulation grid
+
+In the first 108-replication smoke test, one N=50, mu_shift=1
+replication produced an anchor item with only one observed response
+category. mirt correctly refused to estimate that item.
+
+The grid now separates the item-parameter seed from the response seed.
+For each requested replication:
+
+1. Item difficulties are generated once and remain fixed.
+2. Responses are generated using a deterministic response seed.
+3. If any item is all-zero or all-one, only the responses are regenerated.
+4. The item parameters, sample size, anchor count, and design cell remain fixed.
+5. A maximum of 50 attempts is allowed.
+6. The number of attempts and whether resampling occurred are saved.
+
+Bias and RMSE are therefore calculated from the requested number of
+estimable replications, while the resampling rate remains available as
+an additional finite-sample estimability diagnostic.
