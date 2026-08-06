@@ -1,0 +1,69 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning message:
+package ‘data.table’ was built under R version 4.5.2 
+
+Known targets:
+Form A -> Form B: A = 1 , B = -0.5 
+Form B -> Form A: A = 1 , B = 0.5 
+
+Simulated Form A dimensions: 395 x 40 
+Simulated Form B dimensions: 395 x 40 
+
+Fitting Form A Rasch model...
+Form A elapsed seconds: 0.185 
+
+Fitting Form B Rasch model...
+Form B elapsed seconds: 0.171 
+
+Calculating Form A infit and outfit...
+Calculating Form B infit and outfit...
+
+Form A proportion in broad 0.5-1.5 band: 1 
+Form B proportion in broad 0.5-1.5 band: 1 
+
+Linking results:
+        direction        method A_hat      B_hat A_true B_true  se_A       se_B
+           <char>        <char> <num>      <num>  <num>  <num> <num>      <num>
+1: formA_to_formB Stocking-Lord     1 -0.5183110      1   -0.5     0 0.08102537
+2: formA_to_formB       Haebara     1 -0.5197422      1   -0.5     0 0.08131191
+3: formB_to_formA Stocking-Lord     1  0.5180927      1    0.5     0 0.08109982
+4: formB_to_formA       Haebara     1  0.5166173      1    0.5     0 0.08111862
+   error_A     error_B pass_A_within_2SE pass_B_within_2SE
+     <num>       <num>            <lgcl>            <lgcl>
+1:       0 -0.01831099              TRUE              TRUE
+2:       0 -0.01974219              TRUE              TRUE
+3:       0  0.01809269              TRUE              TRUE
+4:       0  0.01661731              TRUE              TRUE
+
+Detailed Form A -> Form B Stocking-Lord summary:
+Link: formA.formB 
+Method: Stocking-Lord 
+Equating coefficients:
+  Estimate   StdErr
+A  1.00000 0.000000
+B -0.51831 0.081025
+
+First converted Form A parameters:
+$coef
+   Dffclt.A1    Dffclt.A2    Dffclt.A3    Dffclt.A4    Dffclt.A5    Dffclt.A6 
+-2.041576019 -1.939859500 -1.923311337 -1.732500282 -1.568110715 -1.582703938 
+   Dffclt.A7    Dffclt.A8    Dffclt.A9   Dffclt.A10   Dffclt.A11   Dffclt.A12 
+-1.397621624 -1.261071496 -1.076317032 -1.037505645 -0.859114955 -0.821359734 
+  Dffclt.A13   Dffclt.A14   Dffclt.A15   Dffclt.A16   Dffclt.A17   Dffclt.A18 
+-0.696345588 -0.448263628 -0.348958616 -0.746218294  0.004339413  0.336192251 
+  Dffclt.A19   Dffclt.A20    Dffclt.U1    Dffclt.U2    Dffclt.U3    Dffclt.U4 
+ 0.652161589  0.839037874 -1.288037006 -0.485440121 -0.783732947 -0.110659386 
+   Dffclt.U5    Dffclt.U6    Dffclt.U7    Dffclt.U8    Dffclt.U9   Dffclt.U10 
+-0.324069807 -0.596964925 -0.547384351 -1.328795897 -0.783732947 -1.342468910 
+  Dffclt.U11   Dffclt.U12   Dffclt.U13   Dffclt.U14   Dffclt.U15   Dffclt.U16 
+-1.701940474 -1.510366138  0.281526890 -2.184545405 -1.274534176  0.056069791 
+  Dffclt.U17   Dffclt.U18   Dffclt.U19   Dffclt.U20 
+-0.960551483  0.887854580 -1.063353226 -0.871731438 
+
+$person.par
+NULL
+
+
+Absolute Stocking-Lord vs Haebara difference for A->B B: 0.001431 
+
+PASS: Simulation Insurance recovered the known transformations.
