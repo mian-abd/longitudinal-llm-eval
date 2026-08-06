@@ -24,3 +24,10 @@ figures/*
 renv/library/
 renv/staging/
 renv/python/
+
+# Selected small simulation artifacts preserved in Git
+!results/simulation_grid_full_summary.csv
+!results/simulation_grid_full_failures.csv
+!results/simulation_grid_full_qualified_cells.txt
+!results/figure4_stocking_lord_mu05.csv
+!figures/fig4_rmse_B.png

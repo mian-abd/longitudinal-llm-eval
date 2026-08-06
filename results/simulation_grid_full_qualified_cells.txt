@@ -1,0 +1,1 @@
+No Stocking-Lord cell with mu_shift = 0.5 achieved RMSE(B) below 0.05
