@@ -1,0 +1,21 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning message:
+package ‘data.table’ was built under R version 4.5.2 
+
+Loading benchmark: mmlu 
+CSV path: csv/mmlu.csv 
+Original dimensions: 395 models x 14042 items
+Observed response values: 0, 1 
+Constant items removed: 7 
+Retained dimensions: 395 models x 14035 items
+
+Starting Rasch fit with SE = FALSE...
+Warning message:
+M-step optimizer converged immediately. Estimates are either at the ML or
+                     starting values are causing issues and should be adjusted.  
+Converged: TRUE 
+Elapsed seconds: 13.984 
+Saved model: results/mmlu_rasch.rds 
+Saved model size: 165.37 MB
+
+PASS: MMLU Rasch timing and cached model were saved.

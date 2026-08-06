@@ -1,0 +1,18 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning message:
+package ‘data.table’ was built under R version 4.5.2 
+
+Loading benchmark: arc 
+CSV path: csv/arc.csv 
+Original dimensions: 395 models x 1172 items
+Observed response values: 0, 1 
+Constant items removed: 79 
+Retained dimensions: 395 models x 1093 items
+
+Starting Rasch fit with SE = FALSE...
+Converged: TRUE 
+Elapsed seconds: 6.434 
+Saved model: results/arc_rasch.rds 
+Saved model size: 19.87 MB
+
+PASS: ARC Rasch timing and cached model were saved.
