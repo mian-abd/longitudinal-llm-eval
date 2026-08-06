@@ -1,0 +1,46 @@
+Loading: /Users/abd/Documents/longitudinal-llm-eval/data/tinyBenchmarks/tutorials/data/lb.pickle
+Number of models: 395
+Number of MMLU subject keys: 57
+
+Processing arc...
+Actual shape:   (395, 1172)
+Expected shape: (395, 1172)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/arc.csv
+
+Processing hellaswag...
+Actual shape:   (395, 10042)
+Expected shape: (395, 10042)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/hellaswag.csv
+
+Processing winogrande...
+Actual shape:   (395, 1267)
+Expected shape: (395, 1267)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/winogrande.csv
+
+Processing gsm8k...
+Actual shape:   (395, 1319)
+Expected shape: (395, 1319)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/gsm8k.csv
+
+Processing truthfulqa...
+Actual shape:   (395, 817)
+Expected shape: (395, 817)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/truthfulqa.csv
+
+Processing mmlu...
+Actual shape:   (395, 14042)
+Expected shape: (395, 14042)
+Saved: /Users/abd/Documents/longitudinal-llm-eval/csv/mmlu.csv
+
+Final benchmark shape report:
+ benchmark  models  items                                                          file
+       arc     395   1172        /Users/abd/Documents/longitudinal-llm-eval/csv/arc.csv
+ hellaswag     395  10042  /Users/abd/Documents/longitudinal-llm-eval/csv/hellaswag.csv
+winogrande     395   1267 /Users/abd/Documents/longitudinal-llm-eval/csv/winogrande.csv
+     gsm8k     395   1319      /Users/abd/Documents/longitudinal-llm-eval/csv/gsm8k.csv
+truthfulqa     395    817 /Users/abd/Documents/longitudinal-llm-eval/csv/truthfulqa.csv
+      mmlu     395  14042       /Users/abd/Documents/longitudinal-llm-eval/csv/mmlu.csv
+
+Total items: 28659
+
+PASS: all six benchmark matrices have the expected shapes.
