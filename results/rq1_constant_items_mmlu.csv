@@ -1,0 +1,8 @@
+matrix_label,item,n_correct,n_models,reason,subject
+mmlu_high_school_geography,mmlu_3612,395,395,Every model answered correctly,high_school_geography
+mmlu_high_school_government_and_politics,mmlu_3748,395,395,Every model answered correctly,high_school_government_and_politics
+mmlu_marketing,mmlu_7222,395,395,Every model answered correctly,marketing
+mmlu_nutrition,mmlu_9457,395,395,Every model answered correctly,nutrition
+mmlu_professional_law,mmlu_11104,0,395,No model answered correctly,professional_law
+mmlu_professional_law,mmlu_11156,0,395,No model answered correctly,professional_law
+mmlu_virology,mmlu_13813,0,395,No model answered correctly,virology

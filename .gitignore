@@ -45,3 +45,17 @@ renv/python/
 !results/simulation_grid_threshold_qualified_cells.txt
 !results/threshold_sqrt2N_comparison.csv
 !figures/fig4b_threshold_rmse_B.png
+
+# RQ1 outputs: item fit, screening records, and fit-validity audit.
+# These are the evidence behind Table 1, so they are versioned even though
+# they are regenerable. Cached model objects stay ignored.
+!results/rq1_itemfit_*.csv
+!results/rq1_constant_items_*.csv
+!results/rq1_extreme_models_*.csv
+!results/rq1_fit_summary.csv
+!results/rq1_fit_validity.csv
+!results/rq1_mmlu_pooled_feasibility.csv
+!results/rq1_saturation.csv
+!results/rq1_misfit_table.csv
+!results/rq1_misfit_by_mmlu_subject.csv
+!figures/rq1_fit_scatter.png

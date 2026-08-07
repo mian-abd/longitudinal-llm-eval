@@ -1,0 +1,21 @@
+Warning message:
+package ‘data.table’ was built under R version 4.5.2 
+
+Loading the pooled MMLU matrix...
+Pooled matrix: 395 models x 14035 items
+
+start 1.0 -> variance 1.0000 | iterations 1 | mirt reports converged = TRUE | logLik NaN | 42.9s
+start 3.0 -> variance 3.0000 | iterations 1 | mirt reports converged = TRUE | logLik NaN | 51.1s
+
+----------------------------------------------------------
+VERDICT: NOT ESTIMABLE: parameters remained at their starting values 
+----------------------------------------------------------
+
+The pooled MMLU model cannot be estimated with marginal maximum 
+likelihood at this item count. Note that mirt reported convergence 
+in both attempts, so a pipeline that trusted the convergence flag 
+would have carried these starting values forward as if they were 
+estimates. The per-subject design is therefore not merely preferable 
+on substantive grounds; it is the only one that can be computed.
+
+PASS: pooled MMLU feasibility test completed.

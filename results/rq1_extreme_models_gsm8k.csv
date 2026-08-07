@@ -1,0 +1,12 @@
+matrix_label,model,score,n_items,pattern
+gsm8k,open-llm-leaderboard/details_OpenBuddy__openbuddy-mixtral-7bx8-v16.3-32k,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_luffycodes__vicuna-class-shishya-ac-hal-13b-ep3,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_haoranxu__ALMA-13B,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_webbigdata__ALMA-7B-Ja-V2,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_luffycodes__llama-shishya-7b-ep3-v1,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_DopeorNope__LaOT,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_PocketDoc__Dans-RetroRodeo-13b,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_hyunseoki__ko-ref-llama2-13b,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_TFLai__Airboros2.1-Platypus2-13B-QLora-0.80-epoch,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_chargoddard__MelangeC-70b,0,1306,All incorrect
+gsm8k,open-llm-leaderboard/details_Sao10K__Mythical-Destroyer-V2-L2-13B,0,1306,All incorrect

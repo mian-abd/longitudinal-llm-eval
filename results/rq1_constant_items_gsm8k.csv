@@ -1,0 +1,14 @@
+matrix_label,item,n_correct,n_models,reason
+gsm8k,gsm8k_43,0,395,No model answered correctly
+gsm8k,gsm8k_103,0,395,No model answered correctly
+gsm8k,gsm8k_173,0,395,No model answered correctly
+gsm8k,gsm8k_224,0,395,No model answered correctly
+gsm8k,gsm8k_252,0,395,No model answered correctly
+gsm8k,gsm8k_391,0,395,No model answered correctly
+gsm8k,gsm8k_531,0,395,No model answered correctly
+gsm8k,gsm8k_683,0,395,No model answered correctly
+gsm8k,gsm8k_750,0,395,No model answered correctly
+gsm8k,gsm8k_833,0,395,No model answered correctly
+gsm8k,gsm8k_896,0,395,No model answered correctly
+gsm8k,gsm8k_1177,0,395,No model answered correctly
+gsm8k,gsm8k_1213,0,395,No model answered correctly

@@ -1,0 +1,37 @@
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘digest’ was built under R version 4.5.2 
+
+================================================
+Benchmark: HELLASWAG 
+================================================
+  Models: 395 | items: 10042 -> 8692 after removing 1350 constant
+  Matrix exceeds 2000 items; calibrating in 9 random blocks
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 8.56 seconds; cached to results/fits/hellaswag_block01_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 17.15 seconds; cached to results/fits/hellaswag_block02_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 5.42 seconds; cached to results/fits/hellaswag_block03_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 18.46 seconds; cached to results/fits/hellaswag_block04_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 11.07 seconds; cached to results/fits/hellaswag_block05_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 7.47 seconds; cached to results/fits/hellaswag_block06_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 10.55 seconds; cached to results/fits/hellaswag_block07_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 7 seconds; cached to results/fits/hellaswag_block08_rasch.rds 
+  Cache miss_absent - fitting Rasch model...
+  Fit converged in 9.43 seconds; cached to results/fits/hellaswag_block09_rasch.rds 
+  Flagged broad: 5155 (59.3%) | strict: 7169 (82.5%) 
+There were 19 warnings (use warnings() to see them)
+
+================================================
+Matrices fit: 1 
+Total elapsed minutes: 1.99 
+Total extreme-score models detected (all retained): 0 
+Total constant items removed: 1350 
+
+PASS: RQ1 fits and item-fit audits completed.

@@ -90,3 +90,61 @@ difficulties toward the middle.
 Policy: detect, report to CSV, retain. If any are present, additionally run a
 retained-versus-removed sensitivity analysis and report the difference rather
 than silently choosing one. See `notes/research_plan.md` section 4.1.
+
+## itemfit person-estimation method: EAP fails, MAP adopted
+
+`itemfit()` needs an ability estimate per model to form residuals. mirt's
+default is EAP. On HellaSwag (8,692 retained items) EAP returns NaN for every
+item:
+
+    Unable to compute normalization constant for EAP estimates;
+    consider using MAP estimates instead. Returning NaNs
+
+The cause is numerical underflow, not a modelling problem. A model's
+likelihood is a product of 8,692 response probabilities, which is far below
+the smallest representable double, so the normalising integral evaluates to
+zero. The shorter matrices are unaffected: the largest MMLU subject is 1,534
+items and computes normally.
+
+This failure is dangerous because it is quiet. The returned object keeps its
+expected column names and row count, and the all-NaN values silently satisfy
+the band comparisons, so HellaSwag initially reported a 100 percent flag rate
+that looked superficially like a finding. `R/fit_rq1.R` now asserts that the
+returned statistics are finite and non-constant, and stops otherwise.
+
+Four methods were compared on all six matrices:
+
+| Method | HellaSwag | Median infit (ARC) | Time at 8,692 items |
+|---|---|---|---|
+| EAP | all NaN | not computable | 2.7s |
+| MAP | finite | 0.982 | 35.1s |
+| WLE | finite | 0.980 | 466.0s |
+| ML  | finite | 0.980 | 36.9s |
+
+MAP, WLE, and ML agree to three decimal places on median mean-squares
+everywhere. WLE is roughly thirteen times slower than MAP at HellaSwag's size,
+which is prohibitive inside the null-calibration bootstrap. MAP is adopted for
+all benchmarks, and the identical method is used for observed data and for the
+null so that any estimator-specific behaviour cancels between them.
+
+MAP's prior also keeps estimates finite for extreme response patterns by
+construction, which matters here because extreme-score models are deliberately
+retained. Two of 395 ARC person estimates reported convergence warnings under
+MAP; these are recorded rather than resolved by dropping the models.
+
+## Conventional fit bands are miscalibrated for this data
+
+Generating data from each fitted Rasch model, where misfit is zero by
+construction, and running the identical pipeline still flags 26.8 percent of
+ARC items and 21.5 percent of TruthfulQA items under the strict band. Almost
+all of that comes from outfit (26.2 and 21.0 percent); infit alone contributes
+3.3 and 2.4 percent.
+
+Outfit weights every residual equally, so its sampling variance grows as items
+move off target, and these benchmarks are extremely off target: fitted ARC
+difficulties span roughly ±15 logits. The 0.8 to 1.2 band assumes the targeting
+typical of educational testing and does not transfer.
+
+Raw band rates are therefore reported for comparability but are not the
+headline. The primary quantity is the null-calibrated rate from
+`R/rq1_null_calibration.R`. See `notes/research_plan.md` sections 3.1 to 3.3.

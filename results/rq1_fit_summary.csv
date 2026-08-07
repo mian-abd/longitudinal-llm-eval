@@ -1,0 +1,2 @@
+matrix_label,n_models,n_items_original,n_items_retained,n_constant_removed,n_extreme_models,n_blocks,cache_status,fit_seconds,itemfit_seconds
+hellaswag,395,10042,8692,1350,0,9,blocked (9),,118.65

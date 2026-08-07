@@ -1,0 +1,419 @@
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘digest’ was built under R version 4.5.2 
+
+================================================
+Benchmark: ARC 
+================================================
+  Models: 395 | items: 1172 -> 1093 after removing 79 constant
+  Cache hit; loading results/fits/arc_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 343 (31.4%) | strict: 724 (66.2%) 
+
+================================================
+Benchmark: GSM8K 
+================================================
+  Models: 395 | items: 1319 -> 1306 after removing 13 constant
+  Extreme-score models detected: 11 (retained by policy)
+  Cache hit; loading results/fits/gsm8k_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 453 (34.7%) | strict: 1059 (81.1%) 
+
+================================================
+Benchmark: WINOGRANDE 
+================================================
+  Models: 395 | items: 1267 -> 1205 after removing 62 constant
+  Cache hit; loading results/fits/winogrande_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 217 (18.0%) | strict: 570 (47.3%) 
+
+================================================
+Benchmark: TRUTHFULQA 
+================================================
+  Models: 395 | items: 817 -> 745 after removing 72 constant
+  Cache hit; loading results/fits/truthfulqa_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 186 (25.0%) | strict: 499 (67.0%) 
+
+================================================
+Benchmark: HELLASWAG 
+================================================
+  Models: 395 | items: 10042 -> 8692 after removing 1350 constant
+  Cache hit; loading results/fits/hellaswag_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 5916 (68.1%) | strict: 7609 (87.5%) 
+Warning messages:
+1: In sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) : NaNs produced
+2: In sqrt(colSums(pf$C - pf$W^2, na.rm = TRUE)/colSums(pf$W, na.rm = TRUE)^2) :
+  NaNs produced
+3: The following factor score estimates failed to converge successfully:
+    65,78,92,104,128,193 
+4: In sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) : NaNs produced
+5: In sqrt(colSums(pf$C - pf$W^2, na.rm = TRUE)/colSums(pf$W, na.rm = TRUE)^2) :
+  NaNs produced
+6: In sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) : NaNs produced
+7: In sqrt(colSums(pf$C - pf$W^2, na.rm = TRUE)/colSums(pf$W, na.rm = TRUE)^2) :
+  NaNs produced
+
+================================================
+Benchmark: MMLU (per subject, 57 fits)
+================================================
+Subjects to fit: 57 
+
+[ 1 / 57 ] abstract_algebra 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_abstract_algebra_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 0 (0.0%) | strict: 0 (0.0%) 
+
+[ 2 / 57 ] anatomy 
+  Models: 395 | items: 135 -> 135 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_anatomy_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 31 (23.0%) | strict: 87 (64.4%) 
+
+[ 3 / 57 ] astronomy 
+  Models: 395 | items: 152 -> 152 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_astronomy_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 44 (28.9%) | strict: 120 (78.9%) 
+
+[ 4 / 57 ] business_ethics 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_business_ethics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 18 (18.0%) | strict: 61 (61.0%) 
+
+[ 5 / 57 ] clinical_knowledge 
+  Models: 395 | items: 265 -> 265 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_clinical_knowledge_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 79 (29.8%) | strict: 191 (72.1%) 
+
+[ 6 / 57 ] college_biology 
+  Models: 395 | items: 144 -> 144 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_biology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 51 (35.4%) | strict: 112 (77.8%) 
+
+[ 7 / 57 ] college_chemistry 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_chemistry_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 3 (3.0%) | strict: 28 (28.0%) 
+
+[ 8 / 57 ] college_computer_science 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_computer_science_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 7 (7.0%) | strict: 34 (34.0%) 
+
+[ 9 / 57 ] college_mathematics 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_mathematics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 0 (0.0%) | strict: 0 (0.0%) 
+
+[ 10 / 57 ] college_medicine 
+  Models: 395 | items: 173 -> 173 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_medicine_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 44 (25.4%) | strict: 130 (75.1%) 
+
+[ 11 / 57 ] college_physics 
+  Models: 395 | items: 102 -> 102 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_college_physics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 5 (4.9%) | strict: 37 (36.3%) 
+
+[ 12 / 57 ] computer_security 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_computer_security_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 34 (34.0%) | strict: 72 (72.0%) 
+
+[ 13 / 57 ] conceptual_physics 
+  Models: 395 | items: 235 -> 235 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_conceptual_physics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 39 (16.6%) | strict: 147 (62.6%) 
+
+[ 14 / 57 ] econometrics 
+  Models: 395 | items: 114 -> 114 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_econometrics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 15 (13.2%) | strict: 67 (58.8%) 
+
+[ 15 / 57 ] electrical_engineering 
+  Models: 395 | items: 145 -> 145 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_electrical_engineering_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 11 (7.6%) | strict: 70 (48.3%) 
+
+[ 16 / 57 ] elementary_mathematics 
+  Models: 395 | items: 378 -> 378 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_elementary_mathematics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 16 (4.2%) | strict: 127 (33.6%) 
+
+[ 17 / 57 ] formal_logic 
+  Models: 395 | items: 126 -> 126 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_formal_logic_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 3 (2.4%) | strict: 39 (31.0%) 
+
+[ 18 / 57 ] global_facts 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_global_facts_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 0 (0.0%) | strict: 5 (5.0%) 
+
+[ 19 / 57 ] high_school_biology 
+  Models: 395 | items: 310 -> 310 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_biology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 106 (34.2%) | strict: 243 (78.4%) 
+
+[ 20 / 57 ] high_school_chemistry 
+  Models: 395 | items: 203 -> 203 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_chemistry_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 18 (8.9%) | strict: 89 (43.8%) 
+
+[ 21 / 57 ] high_school_computer_science 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_computer_science_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 35 (35.0%) | strict: 77 (77.0%) 
+
+[ 22 / 57 ] high_school_european_history 
+  Models: 395 | items: 165 -> 165 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_european_history_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 96 (58.2%) | strict: 136 (82.4%) 
+
+[ 23 / 57 ] high_school_geography 
+  Models: 395 | items: 198 -> 197 after removing 1 constant
+  Cache hit; loading results/fits/mmlu_high_school_geography_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 90 (45.7%) | strict: 167 (84.8%) 
+
+[ 24 / 57 ] high_school_government_and_politics 
+  Models: 395 | items: 193 -> 192 after removing 1 constant
+  Cache hit; loading results/fits/mmlu_high_school_government_and_politics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 105 (54.7%) | strict: 165 (85.9%) 
+
+[ 25 / 57 ] high_school_macroeconomics 
+  Models: 395 | items: 390 -> 390 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_macroeconomics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 100 (25.6%) | strict: 280 (71.8%) 
+
+[ 26 / 57 ] high_school_mathematics 
+  Models: 395 | items: 270 -> 270 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_mathematics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 0 (0.0%) | strict: 4 (1.5%) 
+
+[ 27 / 57 ] high_school_microeconomics 
+  Models: 395 | items: 238 -> 238 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_microeconomics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 57 (23.9%) | strict: 167 (70.2%) 
+
+[ 28 / 57 ] high_school_physics 
+  Models: 395 | items: 151 -> 151 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_physics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 0 (0.0%) | strict: 4 (2.6%) 
+
+[ 29 / 57 ] high_school_psychology 
+  Models: 395 | items: 545 -> 545 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_psychology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 290 (53.2%) | strict: 470 (86.2%) 
+
+[ 30 / 57 ] high_school_statistics 
+  Models: 395 | items: 216 -> 216 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_statistics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 13 (6.0%) | strict: 95 (44.0%) 
+
+[ 31 / 57 ] high_school_us_history 
+  Models: 395 | items: 204 -> 204 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_us_history_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 108 (52.9%) | strict: 172 (84.3%) 
+
+[ 32 / 57 ] high_school_world_history 
+  Models: 395 | items: 237 -> 237 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_high_school_world_history_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 123 (51.9%) | strict: 190 (80.2%) 
+
+[ 33 / 57 ] human_aging 
+  Models: 395 | items: 223 -> 223 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_human_aging_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 61 (27.4%) | strict: 158 (70.9%) 
+
+[ 34 / 57 ] human_sexuality 
+  Models: 395 | items: 131 -> 131 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_human_sexuality_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 41 (31.3%) | strict: 98 (74.8%) 
+
+[ 35 / 57 ] international_law 
+  Models: 395 | items: 121 -> 121 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_international_law_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 38 (31.4%) | strict: 83 (68.6%) 
+
+[ 36 / 57 ] jurisprudence 
+  Models: 395 | items: 108 -> 108 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_jurisprudence_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 40 (37.0%) | strict: 84 (77.8%) 
+
+[ 37 / 57 ] logical_fallacies 
+  Models: 395 | items: 163 -> 163 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_logical_fallacies_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 76 (46.6%) | strict: 130 (79.8%) 
+
+[ 38 / 57 ] machine_learning 
+  Models: 395 | items: 112 -> 112 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_machine_learning_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 4 (3.6%) | strict: 37 (33.0%) 
+
+[ 39 / 57 ] management 
+  Models: 395 | items: 103 -> 103 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_management_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 47 (45.6%) | strict: 84 (81.6%) 
+
+[ 40 / 57 ] marketing 
+  Models: 395 | items: 234 -> 233 after removing 1 constant
+  Cache hit; loading results/fits/mmlu_marketing_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 116 (49.8%) | strict: 188 (80.7%) 
+
+[ 41 / 57 ] medical_genetics 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_medical_genetics_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 29 (29.0%) | strict: 74 (74.0%) 
+
+[ 42 / 57 ] miscellaneous 
+  Models: 395 | items: 783 -> 783 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_miscellaneous_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 423 (54.0%) | strict: 646 (82.5%) 
+
+[ 43 / 57 ] moral_disputes 
+  Models: 395 | items: 346 -> 346 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_moral_disputes_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 127 (36.7%) | strict: 251 (72.5%) 
+
+[ 44 / 57 ] moral_scenarios 
+  Models: 395 | items: 895 -> 895 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_moral_scenarios_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 221 (24.7%) | strict: 529 (59.1%) 
+
+[ 45 / 57 ] nutrition 
+  Models: 395 | items: 306 -> 305 after removing 1 constant
+  Cache hit; loading results/fits/mmlu_nutrition_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 76 (24.9%) | strict: 218 (71.5%) 
+
+[ 46 / 57 ] philosophy 
+  Models: 395 | items: 311 -> 311 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_philosophy_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 98 (31.5%) | strict: 228 (73.3%) 
+
+[ 47 / 57 ] prehistory 
+  Models: 395 | items: 324 -> 324 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_prehistory_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 111 (34.3%) | strict: 254 (78.4%) 
+
+[ 48 / 57 ] professional_accounting 
+  Models: 395 | items: 282 -> 282 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_professional_accounting_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 28 (9.9%) | strict: 120 (42.6%) 
+
+[ 49 / 57 ] professional_law 
+  Models: 395 | items: 1534 -> 1532 after removing 2 constant
+  Cache hit; loading results/fits/mmlu_professional_law_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 816 (53.3%) | strict: 1091 (71.2%) 
+
+[ 50 / 57 ] professional_medicine 
+  Models: 395 | items: 272 -> 272 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_professional_medicine_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 47 (17.3%) | strict: 180 (66.2%) 
+
+[ 51 / 57 ] professional_psychology 
+  Models: 395 | items: 612 -> 612 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_professional_psychology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 174 (28.4%) | strict: 428 (69.9%) 
+
+[ 52 / 57 ] public_relations 
+  Models: 395 | items: 110 -> 110 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_public_relations_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 30 (27.3%) | strict: 69 (62.7%) 
+
+[ 53 / 57 ] security_studies 
+  Models: 395 | items: 245 -> 245 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_security_studies_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 89 (36.3%) | strict: 196 (80.0%) 
+
+[ 54 / 57 ] sociology 
+  Models: 395 | items: 201 -> 201 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_sociology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 81 (40.3%) | strict: 166 (82.6%) 
+
+[ 55 / 57 ] us_foreign_policy 
+  Models: 395 | items: 100 -> 100 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_us_foreign_policy_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 43 (43.0%) | strict: 83 (83.0%) 
+
+[ 56 / 57 ] virology 
+  Models: 395 | items: 166 -> 165 after removing 1 constant
+  Cache hit; loading results/fits/mmlu_virology_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 52 (31.5%) | strict: 107 (64.8%) 
+
+[ 57 / 57 ] world_religions 
+  Models: 395 | items: 171 -> 171 after removing 0 constant
+  Cache hit; loading results/fits/mmlu_world_religions_rasch.rds 
+  Computing infit and outfit...
+  Flagged broad: 90 (52.6%) | strict: 140 (81.9%) 
+
+Stacked MMLU item-fit rows: 14035 across 57 subjects
+Warning messages:
+1: The following factor score estimates failed to converge successfully:
+    7,11,14,17,18,20,24,26,27,34,39,42,47,50,55,63,72,77,79,82,91,120,121,127,134,147,153,162,174,175,181,182,186,194,197,201,203,205,218,228,230,240,242,244,245,246,252,259,266,267,268,271,274,277,288,292,302,305,306,308,312,329,335,343,347,348,350,352,358,364,366,367,380,390,391,393 
+2: In sqrt(colSums((pf$C/pf$W^2)/N^2, na.rm = TRUE) - 1/N) : NaNs produced
+3: In sqrt(colSums(pf$C - pf$W^2, na.rm = TRUE)/colSums(pf$W, na.rm = TRUE)^2) :
+  NaNs produced
+
+================================================
+Matrices fit: 62 
+Total elapsed minutes: 2.55 
+Total extreme-score models detected (all retained): 11 
+Total constant items removed: 1583 
+
+PASS: RQ1 fits and item-fit audits completed.

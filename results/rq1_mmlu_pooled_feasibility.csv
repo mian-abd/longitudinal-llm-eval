@@ -1,0 +1,3 @@
+n_models,n_items,starting_variance,final_variance,iterations,reported_converged,log_likelihood,elapsed_seconds,verdict
+395,14035,1,1,1,TRUE,,42.905800819397,NOT ESTIMABLE: parameters remained at their starting values
+395,14035,3,3,1,TRUE,,51.1424798965454,NOT ESTIMABLE: parameters remained at their starting values

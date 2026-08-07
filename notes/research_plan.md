@@ -99,6 +99,91 @@ expects (often redundancy or local dependence). These are different phenomena
 with different implications for anchor selection and are reported separately,
 never pooled into a single "misfit" count without also giving the split.
 
+### 3.1 Raw band rates are not interpretable on their own
+
+*Added 2026-08-06, after measurement rather than in anticipation.*
+
+The conventional bands were calibrated for educational tests whose items are
+reasonably targeted to the people taking them. LLM benchmark data violate that
+premise badly: a pool of 395 models spans a very wide ability range, and a
+large share of items are answered correctly by nearly every model or nearly
+none. Fitted item difficulties for ARC span roughly ±15 logits. The outfit
+mean-square weights every residual equally, so its sampling variance grows
+without bound as items move off target; the infit mean-square weights by
+information and does not.
+
+This was quantified directly, by generating data **from each fitted Rasch
+model** — where misfit is zero by construction — and running the identical
+pipeline:
+
+| Reference rate under a correctly specified model | ARC | TruthfulQA |
+|---|---|---|
+| Strict band, infit **or** outfit | 26.8% | 21.5% |
+| Strict band, outfit only | 26.2% | 21.0% |
+| Strict band, infit only | 3.3% | 2.4% |
+| Broad band, infit or outfit | 6.4% | 5.1% |
+
+A raw strict-band rate of 67% therefore cannot be read as "67% of items
+misfit." Roughly a quarter of that is the false-positive rate of the procedure
+itself. Infit is close to nominal; outfit is not.
+
+**Binding consequence.** Every reported misfit rate is accompanied by the
+reference rate obtained from data generated from the fitted model, and the
+primary quantity is the **null-calibrated rate**: the proportion of items whose
+observed statistic falls outside its own null 95% interval, estimated per item
+by parametric bootstrap. Raw band rates are still reported, for comparability
+with published work, but never as the headline. Under the null the calibrated
+rate is 5% by construction, so any excess is interpretable as misfit.
+
+**Stated limitation.** The generating parameters are estimated from the
+observed data, so if the model is misspecified the reference distribution is
+contaminated by the same misspecification. This is the standard limitation of
+a parametric bootstrap goodness-of-fit check; it makes the test conservative,
+and it is reported rather than omitted.
+
+### 3.2 Person-estimation method
+
+Item fit requires an ability estimate per model. mirt's default (EAP) **cannot
+be computed** on the longest benchmarks: with 8,692 HellaSwag items the
+person likelihood is a product of 8,692 probabilities, which underflows to
+zero, so the normalising integral is zero and every statistic returns NaN.
+Note that this failure is silent in the sense that the output retains its
+expected column names, so a check for column presence does not catch it; the
+analysis scripts therefore assert that the returned statistics are finite and
+non-constant.
+
+MAP, WLE, and ML were compared on all six matrices. All three stay finite
+everywhere and agree to three decimal places on median mean-squares. WLE is
+about thirteen times slower than MAP at HellaSwag's size, which is prohibitive
+inside a bootstrap. **MAP is used throughout**, and the same method is used for
+the observed data and the null, so any estimator-specific behaviour cancels
+between them.
+
+### 3.3 Item saturation is reported as a result
+
+A large fraction of items in these benchmarks carry almost no measurement
+information for the current model pool — they are answered correctly (or
+incorrectly) by essentially every model. This is reported as a finding in its
+own right, not merely as a caveat, because it bears directly on whether a
+benchmark can still discriminate among current models:
+
+| Benchmark | Items with near-zero discrimination |
+|---|---|
+| HellaSwag | 5,425 of 10,042 (54.0%) |
+| ARC | 311 of 1,172 (26.5%) |
+| Winogrande | 326 of 1,267 (25.7%) |
+| TruthfulQA | 181 of 817 (22.2%) |
+| GSM8K | 59 of 1,319 (4.5%) |
+
+"Near-zero discrimination" means constant (removed before fitting) or answered
+correctly by more than 98% or fewer than 2% of models.
+
+**Policy.** Perfectly constant items must be removed because they are not
+estimable. Near-extreme items are **retained** in the primary analysis, so
+that reported rates describe the benchmark as it actually exists rather than a
+filtered version of it. A sensitivity analysis with them removed is reported
+alongside.
+
 ---
 
 ## 4. Estimation policies
@@ -126,8 +211,80 @@ capable model may legitimately score 100 percent on an easy 100-item subject.
 
 A single unidimensional Rasch fit across all 57 MMLU subjects assumes one
 latent trait spans abstract algebra through world religions. That assumption is
-not defensible. The **primary** MMLU analysis is therefore 57 per-subject fits.
-The whole-matrix fit is retained and reported as a **sensitivity row only**.
+not defensible, so the **primary** MMLU analysis is 57 per-subject fits.
+
+The intended sensitivity analysis — fit the pooled matrix anyway and report
+what the indefensible assumption produces — **cannot be run**. See §4.5.
+
+### 4.5 There is an upper limit on estimable test length, and it fails silently
+
+*Added 2026-08-06, discovered during execution.*
+
+Marginal maximum likelihood integrates over the person distribution, and each
+person's contribution to the likelihood is a product of one probability per
+item. Past a few thousand items that product underflows to zero in double
+precision. The likelihood becomes uncomputable, the M-step cannot determine a
+direction, and estimation halts after a single iteration with every parameter
+still at its starting value.
+
+**The failure is silent.** mirt reports `converged = TRUE`, and the returned
+object has the correct dimensions and plausible-looking item parameters. The
+diagnostic is to start from two different variances: a model that genuinely
+converged reaches the same solution from both, while one that never moved
+returns whatever it was given.
+
+Observed on this data:
+
+| Matrix | Items | Outcome |
+|---|---|---|
+| MMLU subjects (largest: professional law) | ≤ 1,532 | estimates normally |
+| ARC, GSM8K, Winogrande, TruthfulQA | 745–1,306 | estimates normally |
+| HellaSwag block (test) | ≤ 4,000 | estimates normally |
+| HellaSwag | 8,692 | **not estimable** |
+| MMLU pooled | 14,035 | **not estimable** |
+
+This is a property of the problem, not of one implementation: TAM fails on the
+same matrices with a variance-estimation error (including under its own
+suggested remedy), and mirt's MHRM estimator exhausts 24 GB of memory.
+
+**Consequences.**
+
+1. Every fitted model is checked for an iteration count above one, and the
+   analysis stops rather than proceeding on starting values.
+2. Matrices above 2,000 items are calibrated in random blocks of about 1,000
+   items (§4.6).
+3. The pooled MMLU sensitivity is reported as "not estimable" rather than as a
+   number. This is a stronger argument for the per-subject design than a
+   numerical comparison would have been: pooling is not merely less defensible
+   substantively, it is not computable.
+4. The result is worth reporting on its own account. Published work fitting
+   unidimensional IRT models to whole benchmarks of this length is exposed to
+   the same silent failure, and a convergence flag does not detect it.
+
+### 4.6 Blocked calibration for over-long matrices
+
+Matrices above the threshold are split into random blocks of about 1,000 items
+and calibrated separately. Assignment is random rather than positional so no
+block inherits a systematic difficulty ordering from the source file, and it is
+seeded so the partition is reproducible.
+
+The same 395 models answer every block, so blocks share a person population by
+construction; only the latent scale is re-identified per block, and item fit
+statistics are computed from standardised residuals within a calibration.
+
+Validated two ways:
+
+| Check | Result |
+|---|---|
+| ARC, whole-matrix vs blocked (where both are possible) | 92.9% identical strict flag decisions; aggregate rate 66.2% vs 67.2% |
+| HellaSwag, two independent random block assignments | 94.5% identical decisions; aggregate rate 82.3% vs 83.8% |
+
+Aggregate rates — the quantity Table 1 reports — are stable to about one
+percentage point. Per-item agreement is 93–95%. Both validations are reported
+alongside the HellaSwag result rather than assumed.
+
+**Null calibration uses the same partition**, so observed and reference
+statistics come from identical procedures.
 
 ### 4.3 MMLU aggregation is reported both ways
 
