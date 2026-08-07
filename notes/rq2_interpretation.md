@@ -58,25 +58,47 @@ count, and somewhat below their best single metric. Both are well above chance.
 This comparison is threshold-free and therefore unaffected by the band
 miscalibration that distorts the flag rates below.
 
-### Threshold performance, where our method does badly
+### Threshold performance, before and after null calibration
 
-| Method | Flagged | Precision | Recall | Specificity |
+The conventional bands are unusable here, and null calibration fixes them.
+
+| Method | Flagged of 997 | Precision | Recall | F1 |
 |---|---|---|---|---|
-| Ours, strict band | 793 of 997 | 0.097 | 0.875 | 0.212 |
-| Ours, broad band | 322 | 0.143 | 0.523 | 0.696 |
-| Theirs, majority vote | 304 | 0.224 | 0.773 | 0.740 |
-| Theirs, OR vote | 356 | 0.197 | 0.795 | 0.685 |
+| Ours, raw strict band | 793 | 0.097 | 0.875 | 0.175 |
+| Ours, raw broad band | 322 | 0.143 | 0.523 | 0.224 |
+| Ours, null-calibrated, either direction | 314 | 0.146 | 0.523 | 0.229 |
+| **Ours, null-calibrated, noisy direction** | **156** | **0.263** | 0.466 | **0.336** |
+| Theirs, majority vote | 304 | 0.224 | 0.773 | **0.347** |
+| Theirs, OR vote | 356 | 0.197 | 0.795 | 0.315 |
 
-Our strict band flags **79.5% of all items**, so its recall of 0.875 is close
-to meaningless: a detector that flags four items in five will catch most of
-anything. Precision of 0.097 is barely above the 8.8% base rate.
+*(Base rate: flagging everything gives precision 0.088.)*
 
-The problem is the threshold, not the statistic. The same underlying score
-ranks items nearly as well as theirs; the conventional band simply does not
-locate a useful cut-point at 90 models. RQ1 established that these bands carry
-a 20 to 27 percent false-positive rate at 395 models, and with 90 the
-situation is worse. **The RQ2 fits are not null-calibrated**, and the flag
-rates should not be quoted without that caveat.
+The raw strict band flags **79.5% of all items**, so its recall of 0.875 is
+close to meaningless — a detector that flags four items in five catches most
+of anything — and its precision of 0.097 is barely above the base rate.
+
+Two corrections together fix this. Referring each item to its own null
+distribution rather than a fixed band cuts the flag set from 793 to 314, and
+restricting to the noisy direction cuts it to 156. Precision rises from 0.097
+to **0.263**, which is *higher* than their majority vote at 0.224, and F1 rises
+from 0.175 to 0.336, essentially level with their 0.347.
+
+So the two methods are close competitors once ours is calibrated: **ours is
+more precise, theirs has better recall, and their F1 is marginally ahead.**
+Their tetrachoric ranking still leads on AUROC at 0.834 against 0.771.
+
+Neither correction is cosmetic. Without null calibration the fit audit is not
+usable as a detector at these sample sizes at all; with it, a single Rasch
+statistic is competitive with three purpose-built correlation metrics.
+
+Calibrated rates for the four datasets:
+
+| Dataset | Raw strict | Calibrated | Calibrated, noisy only |
+|---|---|---|---|
+| GSM8K | 79.5% | 31.5% | 15.6% |
+| MMLU-math | 30.3% | 36.9% | 15.9% |
+| MedQA | 74.9% | 59.4% | 46.7% |
+| OpenBookQA | 89.8% | 53.8% | 21.2% |
 
 Their thresholds are better behaved for a different reason: their vote
 thresholds a Gaussian-ranked score at −0.5, which flags 30.9 percent by
@@ -161,28 +183,38 @@ texts. This is a further reason the analysis cannot support precision.
 
 **Supportable.**
 
-- A single directional Rasch fit statistic identifies independently labelled
-  problematic items at AUROC 0.771, comparable to the combined vote of three
-  correlation-based metrics (0.775) and below the best single one (0.834).
-- The two approaches rank items similarly (Spearman 0.74 to 0.92), so they are
-  measuring substantially the same property rather than complementary ones.
-- Misfit direction is essential for defect detection: only the noisy direction
-  is informative, and a two-sided score costs about 0.12 AUROC.
+- Once null-calibrated and restricted to the noisy direction, a single Rasch
+  fit statistic reaches precision 0.263 against independent expert labels,
+  above the 0.224 of a three-metric purpose-built detector, with F1 essentially
+  level (0.336 against 0.347). On ranking the detector remains ahead (AUROC
+  0.834 against 0.771).
+- Both corrections are necessary, not cosmetic. The raw band gives precision
+  0.097, barely above the 0.088 base rate; the method is unusable as a
+  detector without them.
+- Misfit direction is essential: only the noisy direction carries information
+  about defects, and a two-sided score costs about 0.12 AUROC and more than
+  half the precision.
+- The two approaches rank items similarly (Spearman 0.74 to 0.92), so they
+  measure substantially the same property rather than complementary ones.
 - Conventional mean-square bands do not locate a usable cut-point at these
-  sample sizes, even when the underlying statistic ranks well.
+  sample sizes even when the underlying statistic ranks well, which
+  generalises the RQ1 finding to N = 40 to 91.
 
 **Not supportable.**
 
-- Any claim that the fit audit is a better bug detector. On the one dataset
-  with adequate independent labels it is modestly worse.
-- Any claim from the flag rates without null calibration, which the RQ2 fits
-  do not yet have.
+- Any claim of superiority over Fantastic Bugs. Precision favours the fit
+  audit, recall and AUROC favour their detector, and F1 is a tie on one
+  dataset with 88 positives. That is a competitive result, not a win.
+- Any claim from raw band rates, which overstate the flag set roughly
+  fivefold at these sample sizes.
 - Any use of MMLU-math for precision or recall, with three positives.
+- Any general claim about defect detection from one benchmark. GSM8K is the
+  only dataset here with adequate independent labels.
 
-**Consequence for the paper.** The fit audit's role is anchor selection for
-equating, not defect detection, and RQ2 should say so plainly. What RQ2
-establishes is narrower than originally hoped but still worth stating: the
-audit finds the same problematic items a purpose-built detector finds, at
-comparable ranking accuracy, while the conventional thresholds for acting on
-it are unusable without calibration. The honest framing is corroboration of
-the statistic, not a claim of superiority over Fantastic Bugs.
+**Consequence for the paper.** The originally anticipated framing —
+complementary detectors measuring different things — is not what the data
+show; they agree substantially. The defensible claim is stronger than the
+fallback and narrower than a win: a general-purpose measurement diagnostic,
+properly calibrated, performs comparably to a detector built specifically for
+this task. That corroborates the fit statistic as an anchor-selection tool,
+which is its role here, without asserting it is the better bug detector.

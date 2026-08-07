@@ -1,0 +1,54 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘digest’ was built under R version 4.5.2 
+3: package ‘future’ was built under R version 4.5.2 
+4: package ‘future.apply’ was built under R version 4.5.2 
+
+Replications: 200 | workers: 8 
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+- The project is out-of-sync -- use `renv::status()` for details.
+
+================================================
+GSM 
+================================================
+raw strict 79.5% | calibrated 31.5% | calibrated-noisy 15.6% | combined-noisy 15.6% | 2.8 min
+
+================================================
+MMLUMATH 
+================================================
+raw strict 30.3% | calibrated 36.9% | calibrated-noisy 15.9% | combined-noisy 11.8% | 0.5 min
+
+================================================
+MEDQA 
+================================================
+raw strict 74.9% | calibrated 59.4% | calibrated-noisy 46.7% | combined-noisy 46.0% | 2.6 min
+
+================================================
+OPENBOOKQA 
+================================================
+raw strict 89.8% | calibrated 53.8% | calibrated-noisy 21.2% | combined-noisy 21.2% | 3.2 min
+There were 16 warnings (use warnings() to see them)
+
+================ RQ2 NULL CALIBRATION ================
+
+      dataset n_items pct_raw_strict pct_calibrated pct_calibrated_noisy
+       <char>   <num>          <num>          <num>                <num>
+1:        gsm     997           79.5           31.5                 15.6
+2:   mmlumath     271           30.3           36.9                 15.9
+3:      medqa     998           74.9           59.4                 46.7
+4: openbookqa     500           89.8           53.8                 21.2
+   pct_combined pct_combined_noisy
+          <num>              <num>
+1:         31.5               15.6
+2:         25.5               11.8
+3:         57.7               46.0
+4:         53.8               21.2
+
+PASS: RQ2 null calibration completed.
