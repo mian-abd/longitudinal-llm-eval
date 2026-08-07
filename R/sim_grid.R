@@ -29,9 +29,9 @@ run_mode <- if (
   )
 }
 
-if (!run_mode %in% c("smoke", "full")) {
+if (!run_mode %in% c("smoke", "full", "threshold")) {
   stop(
-    "Run mode must be either 'smoke' or 'full'."
+    "Run mode must be 'smoke', 'full', or 'threshold'."
   )
 }
 
@@ -496,27 +496,50 @@ safe_run_one <- function(
 # 4. CREATE THE GRID
 # ------------------------------------------------------------
 
-simulation_grid <- CJ(
-  n_anchor = c(
-    5L,
-    10L,
-    20L,
-    40L
-  ),
-  N_models = c(
-    50L,
-    100L,
-    395L
-  ),
-  mu_shift = c(
-    0.0,
-    0.5,
-    1.0
-  ),
-  repetition = seq_len(
-    n_repetitions
+simulation_grid <- if (
+  run_mode == "threshold"
+) {
+  CJ(
+    n_anchor = c(
+      5L,
+      10L,
+      20L,
+      40L
+    ),
+    N_models = c(
+      600L,
+      800L,
+      1000L,
+      1600L
+    ),
+    mu_shift = 0.5,
+    repetition = seq_len(
+      n_repetitions
+    )
   )
-)
+} else {
+  CJ(
+    n_anchor = c(
+      5L,
+      10L,
+      20L,
+      40L
+    ),
+    N_models = c(
+      50L,
+      100L,
+      395L
+    ),
+    mu_shift = c(
+      0.0,
+      0.5,
+      1.0
+    ),
+    repetition = seq_len(
+      n_repetitions
+    )
+  )
+}
 
 simulation_grid[
   ,
@@ -896,13 +919,12 @@ figure_object <- ggplot(
   ) +
   theme_minimal()
 
-figure_path <- if (
-  run_mode == "full"
-) {
-  "figures/fig4_rmse_B.png"
-} else {
-  "figures/fig4_rmse_B_smoke.png"
-}
+figure_path <- switch(
+  run_mode,
+  smoke = "figures/fig4_rmse_B_smoke.png",
+  full = "figures/fig4_rmse_B.png",
+  threshold = "figures/fig4b_threshold_rmse_B.png"
+)
 
 ggsave(
   filename = figure_path,

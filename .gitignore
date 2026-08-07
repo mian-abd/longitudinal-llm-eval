@@ -25,9 +25,23 @@ renv/library/
 renv/staging/
 renv/python/
 
-# Selected small simulation artifacts preserved in Git
+# Selected small simulation artifacts preserved in Git.
+#
+# results/* and figures/* are ignored wholesale because response matrices,
+# fitted models, and raw replication files are large and regenerable. Small
+# summary artifacts that a reader needs in order to check a claim are
+# re-included individually below.
+
+# Full grid (395 models and below)
 !results/simulation_grid_full_summary.csv
 !results/simulation_grid_full_failures.csv
 !results/simulation_grid_full_qualified_cells.txt
 !results/figure4_stocking_lord_mu05.csv
 !figures/fig4_rmse_B.png
+
+# Threshold extension (600 to 1600 models)
+!results/simulation_grid_threshold_summary.csv
+!results/simulation_grid_threshold_failures.csv
+!results/simulation_grid_threshold_qualified_cells.txt
+!results/threshold_sqrt2N_comparison.csv
+!figures/fig4b_threshold_rmse_B.png
