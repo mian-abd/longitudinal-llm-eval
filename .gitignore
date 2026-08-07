@@ -71,3 +71,6 @@ renv/python/
 !results/rq1_dependence_summary.csv
 !results/rq1_misfit_table_ci.csv
 !results/model_families.csv
+
+# RQ2 acquisition record (matrices themselves stay ignored under csv/)
+!results/rq2_curated_counts.csv

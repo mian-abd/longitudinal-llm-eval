@@ -165,9 +165,36 @@ cat(
   "items\n"
 )
 
-model_correlation <- cor(
-  t(pooled_matrix)
+# Correlate DEVIATIONS from each item's mean, not the raw responses.
+#
+# Two arbitrary models correlate strongly on raw responses for a reason that
+# has nothing to do with their being related: both get the easy items right
+# and the hard items wrong, so the shared item-difficulty pattern dominates.
+# Correlating raw vectors here gives a mean pairwise correlation near 0.5 and
+# an implied effective sample size of about two models out of 395, which is an
+# artifact of item difficulty rather than a measurement of model dependence.
+#
+# Subtracting each item's mean removes that common structure and leaves the
+# model-specific component: whether two models succeed and fail on the SAME
+# items relative to what every model does. That is the dependence that
+# actually threatens the independence assumption.
+item_means <- colMeans(
+  pooled_matrix
 )
+
+centred_matrix <- sweep(
+  pooled_matrix,
+  2,
+  item_means,
+  FUN = "-"
+)
+
+model_correlation <- cor(
+  t(centred_matrix)
+)
+
+rm(centred_matrix)
+invisible(gc())
 
 off_diagonal <- model_correlation[
   lower.tri(
@@ -183,26 +210,57 @@ n_models <- nrow(
   pooled_matrix
 )
 
-# Design effect for the mean of N equicorrelated observations. This is the
-# factor by which the variance is inflated relative to independence, so the
-# effective sample size is N divided by it.
-design_effect <- 1 + (n_models - 1) * mean_correlation
-
-effective_n <- n_models / design_effect
+# NOTE ON WHAT IS NOT COMPUTED HERE.
+#
+# The textbook design effect for a correlated mean, 1 + (N - 1) * rho, does
+# not apply to these residuals. Removing each item's mean forces the residuals
+# to sum to zero across models, which drives the AVERAGE pairwise correlation
+# to approximately -1/(N - 1) as a matter of arithmetic rather than of
+# substance. Feeding that average into the formula returns an effective sample
+# size larger than the actual one, which is meaningless.
+#
+# The dependence here is not uniform, it is CLUSTERED: almost every pair is
+# uncorrelated once item difficulty is removed, while a small number of pairs
+# are near-identical. The appropriate summary is therefore the number of
+# distinct clusters, and the appropriate inference is the cluster bootstrap
+# below, which needs no equicorrelation assumption at all.
 
 cat(
   sprintf(
-    "Mean pairwise response correlation: %.4f\n",
-    mean_correlation
+    "Mean item-centred pairwise correlation: %.4f (median %.4f)\n",
+    mean_correlation,
+    median(
+      off_diagonal
+    )
   )
 )
 
 cat(
   sprintf(
-    "Design effect: %.2f | effective sample size: %.1f of %d models\n",
-    design_effect,
-    effective_n,
-    n_models
+    "99th percentile: %.3f | maximum: %.3f\n",
+    quantile(
+      off_diagonal,
+      0.99,
+      names = FALSE
+    ),
+    max(
+      off_diagonal
+    )
+  )
+)
+
+n_near_duplicate_pairs <- sum(
+  off_diagonal > (1 - CLUSTER_CUT_HEIGHT)
+)
+
+cat(
+  sprintf(
+    "Near-duplicate pairs (r > %.2f): %d of %d\n",
+    1 - CLUSTER_CUT_HEIGHT,
+    n_near_duplicate_pairs,
+    length(
+      off_diagonal
+    )
   )
 )
 
@@ -218,16 +276,37 @@ response_cluster <- cutree(
   h = CLUSTER_CUT_HEIGHT
 )
 
+cluster_sizes <- table(
+  response_cluster
+)
+
+n_clusters <- length(
+  cluster_sizes
+)
+
 cat(
-  "Response-similarity clusters at height",
-  CLUSTER_CUT_HEIGHT,
-  ":",
-  length(
-    unique(
-      response_cluster
+  sprintf(
+    "Clusters: %d for %d models | models in a cluster of size > 1: %d\n",
+    n_clusters,
+    n_models,
+    sum(
+      cluster_sizes[
+        as.character(
+          response_cluster
+        )
+      ] > 1
     )
-  ),
-  "\n"
+  )
+)
+
+cat(
+  sprintf(
+    "Largest cluster: %d models | effective sample size: %d\n",
+    max(
+      cluster_sizes
+    ),
+    n_clusters
+  )
 )
 
 # Name-parsed families, for comparison and interpretability.
@@ -282,12 +361,28 @@ fwrite(
 dependence_summary <- data.table(
   n_models = n_models,
   mean_pairwise_correlation = mean_correlation,
-  design_effect = design_effect,
-  effective_n = effective_n,
-  n_response_clusters = length(
-    unique(
-      response_cluster
-    )
+  median_pairwise_correlation = median(
+    off_diagonal
+  ),
+  p99_pairwise_correlation = quantile(
+    off_diagonal,
+    0.99,
+    names = FALSE
+  ),
+  max_pairwise_correlation = max(
+    off_diagonal
+  ),
+  n_near_duplicate_pairs = n_near_duplicate_pairs,
+  n_response_clusters = n_clusters,
+  largest_cluster = max(
+    cluster_sizes
+  ),
+  n_models_in_multi_clusters = sum(
+    cluster_sizes[
+      as.character(
+        response_cluster
+      )
+    ] > 1
   ),
   n_name_families = length(
     unique(

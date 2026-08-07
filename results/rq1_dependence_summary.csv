@@ -1,0 +1,2 @@
+n_models,mean_pairwise_correlation,median_pairwise_correlation,p99_pairwise_correlation,max_pairwise_correlation,n_near_duplicate_pairs,n_response_clusters,largest_cluster,n_models_in_multi_clusters,n_name_families,cluster_cut_height
+395,-0.00211761992023635,-0.0144433616293796,0.463174816010526,1,40,381,8,20,16,0.15
