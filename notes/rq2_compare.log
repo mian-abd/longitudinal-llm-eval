@@ -1,0 +1,65 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning message:
+package ‘data.table’ was built under R version 4.5.2 
+gsm          items joined:   997
+mmlumath     items joined:   271
+medqa        items joined:   998
+openbookqa   items joined:   500
+
+
+################ ANALYSIS C: INDEPENDENT GROUND TRUTH ################
+Platinum labels are independent of the Fantastic Bugs selection pipeline,
+so both classes are defined and both methods can be scored on equal terms.
+
+--- GSM: 997 items, 88 labelled problematic (8.8%) ---
+  ours (strict band)       flagged  793 | precision 0.097 | recall 0.875 | specificity 0.212
+  ours (broad band)        flagged  322 | precision 0.143 | recall 0.523 | specificity 0.696
+  theirs (majority vote)   flagged  304 | precision 0.224 | recall 0.773 | specificity 0.740
+  theirs (OR vote)         flagged  356 | precision 0.197 | recall 0.795 | specificity 0.685
+  AUROC  ours outfit 0.771 | ours infit 0.761 | ours two-sided 0.650
+         theirs tetrachoric 0.834 | theirs vote count 0.775   [0.5 = chance]
+
+--- MMLUMATH: 271 items, 3 labelled problematic (1.1%) ---
+  Fewer than 10 positives; precision and recall are not estimated.
+  ours (strict band)       flagged   82 | precision 0.024 | recall 0.667 | specificity 0.701
+  ours (broad band)        flagged   10 | precision 0.000 | recall 0.000 | specificity 0.963
+  theirs (majority vote)   flagged   83 | precision 0.036 | recall 1.000 | specificity 0.701
+  theirs (OR vote)         flagged   87 | precision 0.034 | recall 1.000 | specificity 0.687
+  AUROC  ours outfit 0.842 | ours infit 0.913 | ours two-sided 0.815
+         theirs tetrachoric 0.842 | theirs vote count 0.858   [0.5 = chance]
+
+
+################ ANALYSIS A: METHOD AGREEMENT ################
+No truth claim. Their vote flags about 30.9 percent by construction, so
+only WHICH items are flagged is informative, never the rate.
+
+gsm          Spearman 0.777 | overlap@10/25/50/100 = 0.50/0.36/0.40/0.61
+mmlumath     Spearman 0.922 | overlap@10/25/50/100 = 0.70/0.76/0.84/0.90
+medqa        Spearman 0.749 | overlap@10/25/50/100 = 0.00/0.08/0.36/0.61
+openbookqa   Spearman 0.743 | overlap@10/25/50/100 = 0.40/0.64/0.76/0.70
+
+Confusion measures (strict band against majority vote):
+      dataset pct_ours pct_theirs  both ours_only theirs_only jaccard  kappa
+       <char>    <num>      <num> <int>     <int>       <int>   <num>  <num>
+1:        gsm     79.5       30.5   251       542          53   0.297  0.030
+2:   mmlumath     30.3       30.6    36        46          47   0.279  0.190
+3:      medqa     74.9       30.8   293       455          14   0.385  0.212
+4: openbookqa     89.8       30.6   137       312          16   0.295 -0.002
+
+
+################ ANALYSIS B: CURATED REVIEWED SET ################
+SELECTION-BIASED. These items were chosen by their pipeline before expert
+review, so items outside the set are UNREVIEWED, not confirmed sound.
+Recall is reported; precision is not, because the negative class is
+undefined.
+
+gsm          curated  16 | our strict recall 0.938 | their majority recall 0.938 | our overall rate 0.795
+mmlumath     curated   9 | our strict recall 0.444 | their majority recall 0.556 | our overall rate 0.303
+medqa        curated  49 | our strict recall 1.000 | their majority recall 1.000 | our overall rate 0.749
+openbookqa   curated  50 | our strict recall 0.980 | their majority recall 1.000 | our overall rate 0.898
+
+Compare each recall against the method's own overall flag rate: a recall
+no higher than the base rate means the curated items are not being found
+preferentially.
+
+PASS: RQ2 comparison completed.

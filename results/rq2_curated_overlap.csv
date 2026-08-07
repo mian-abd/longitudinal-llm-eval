@@ -1,0 +1,5 @@
+dataset,n_items,n_curated,our_recall_strict,our_recall_broad,their_recall_majority,our_flag_rate_overall
+gsm,997,16,0.9375,0.9375,0.9375,0.795386158475426
+mmlumath,271,9,0.444444444444444,0,0.555555555555556,0.302583025830258
+medqa,998,49,1,1,1,0.749498997995992
+openbookqa,500,50,0.98,0.96,1,0.898

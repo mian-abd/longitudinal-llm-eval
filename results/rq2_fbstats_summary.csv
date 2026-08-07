@@ -1,0 +1,5 @@
+dataset,n_items_original,n_items_scored,n_models_used,n_flagged_majority,pct_flagged_majority,n_flagged_or,pct_flagged_or
+gsm,997,997,90,304,30.49,356,35.71
+mmlumath,271,271,79,83,30.63,87,32.1
+medqa,998,998,91,307,30.76,323,32.36
+openbookqa,500,500,91,153,30.6,170,34.0
