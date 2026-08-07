@@ -157,6 +157,18 @@ for benchmark_name, source_keys in benchmark_keys.items():
         for key in source_keys
     ]
 
+    # Record how many items each source key contributes, in the exact
+    # order the blocks are stacked.
+    #
+    # This is captured here, at the point of generation, rather than
+    # reconstructed later from the finished matrix. The code that builds
+    # the concatenation is the only code that knows the mapping for
+    # certain, so provenance is emitted alongside the data it describes.
+    source_block_sizes = [
+        source_array.shape[0]
+        for source_array in source_arrays
+    ]
+
     response_matrix = np.vstack(
         source_arrays
     ).T
@@ -237,6 +249,116 @@ for benchmark_name, source_keys in benchmark_keys.items():
     )
 
     print(f"Saved: {output_path}")
+
+    # --------------------------------------------------------
+    # 6b. EMIT THE MMLU SUBJECT MAP
+    # --------------------------------------------------------
+
+    # MMLU is a concatenation of 57 subject blocks, but the exported
+    # column names carry only a running index. A Rasch model fit to the
+    # pooled matrix would assume a single latent trait spanning abstract
+    # algebra through world religions, which is not defensible, so the
+    # per-subject fits are the primary analysis and they need to know
+    # which columns belong to which subject.
+
+    if benchmark_name == "mmlu":
+        subject_names = [
+            source_key
+            .removeprefix("harness_hendrycksTest_")
+            .removesuffix("_5")
+            for source_key in source_keys
+        ]
+
+        subject_map = pd.DataFrame(
+            {
+                "column_name": item_names,
+                "subject": np.repeat(
+                    subject_names,
+                    source_block_sizes,
+                ),
+                "subject_position": np.concatenate(
+                    [
+                        np.arange(
+                            1,
+                            block_size + 1,
+                        )
+                        for block_size in source_block_sizes
+                    ]
+                ),
+                "global_position": np.arange(
+                    1,
+                    len(item_names) + 1,
+                ),
+            }
+        )
+
+        # Validate the map against the matrix it describes.
+        if len(subject_map) != response_matrix.shape[1]:
+            raise ValueError(
+                f"Subject map has {len(subject_map)} rows but the MMLU "
+                f"matrix has {response_matrix.shape[1]} columns."
+            )
+
+        if subject_map["subject"].nunique() != 57:
+            raise ValueError(
+                "Subject map does not contain exactly 57 subjects: "
+                f"{subject_map['subject'].nunique()}"
+            )
+
+        # Every subject must occupy one contiguous run of columns.
+        # If a subject's positions were interleaved, slicing a subject
+        # out of the matrix by its range would silently mix subjects.
+        block_boundaries = subject_map.groupby(
+            "subject",
+            sort=False,
+        )["global_position"].agg(["min", "max", "count"])
+
+        noncontiguous = block_boundaries[
+            (block_boundaries["max"] - block_boundaries["min"] + 1)
+            != block_boundaries["count"]
+        ]
+
+        if len(noncontiguous) > 0:
+            raise ValueError(
+                f"These subjects are not contiguous:\n{noncontiguous}"
+            )
+
+        # The number of subject changes when reading the columns in
+        # order must be exactly 56 for 57 contiguous blocks.
+        subject_changes = int(
+            (
+                subject_map["subject"].values[1:]
+                != subject_map["subject"].values[:-1]
+            ).sum()
+        )
+
+        if subject_changes != 56:
+            raise ValueError(
+                f"Expected 56 subject transitions, found {subject_changes}."
+            )
+
+        subject_map_path = (
+            CSV_DIRECTORY
+            / "mmlu_subject_map.csv"
+        )
+
+        subject_map.to_csv(
+            subject_map_path,
+            index=False,
+        )
+
+        print(f"Saved: {subject_map_path}")
+        print(f"Subjects mapped: {subject_map['subject'].nunique()}")
+        print(
+            "Smallest subject: "
+            f"{block_boundaries['count'].idxmin()} "
+            f"({block_boundaries['count'].min()} items)"
+        )
+        print(
+            "Largest subject:  "
+            f"{block_boundaries['count'].idxmax()} "
+            f"({block_boundaries['count'].max()} items)"
+        )
 
 
 # ------------------------------------------------------------
