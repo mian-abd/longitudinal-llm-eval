@@ -1,0 +1,122 @@
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘digest’ was built under R version 4.5.2 
+3: package ‘future’ was built under R version 4.5.2 
+4: package ‘future.apply’ was built under R version 4.5.2 
+
+Person-estimation method: MAP 
+Replications per matrix: 200 
+Parallel workers: 8 
+
+================================================
+Null calibration: ARC 
+================================================
+Items calibrated: 1093 | successful replications: 200 
+Raw strict-band rate: 66.2% | null-calibrated rate: 76.0% 
+Elapsed minutes: 4.57 
+
+================================================
+Null calibration: GSM8K 
+================================================
+Items calibrated: 1306 | successful replications: 200 
+Raw strict-band rate: 81.1% | null-calibrated rate: 61.1% 
+Elapsed minutes: 9.21 
+
+================================================
+Null calibration: WINOGRANDE 
+================================================
+Items calibrated: 1205 | successful replications: 200 
+Raw strict-band rate: 47.3% | null-calibrated rate: 83.6% 
+Elapsed minutes: 8.5 
+
+================================================
+Null calibration: TRUTHFULQA 
+================================================
+Items calibrated: 745 | successful replications: 200 
+Raw strict-band rate: 67.0% | null-calibrated rate: 64.4% 
+Elapsed minutes: 1.98 
+
+================================================
+Null calibration: HELLASWAG 
+================================================
+Calibrating 9 blocks separately
+  block 1 of 9 done
+  block 2 of 9 done
+  block 3 of 9 done
+  block 4 of 9 done
+  block 5 of 9 done
+  block 6 of 9 done
+  block 7 of 9 done
+  block 8 of 9 done
+  block 9 of 9 done
+Items calibrated: 8692 | successful replications: 200 
+Raw strict-band rate: 82.5% | null-calibrated rate: 75.5% 
+Elapsed minutes: 69.52 
+There were 22 warnings (use warnings() to see them)
+
+================================================
+Null calibration: MMLU (per subject)
+================================================
+[ 1/57] abstract_algebra                       raw   0.0%  null-calibrated  65.0%
+[ 2/57] anatomy                                raw  64.4%  null-calibrated  88.9%
+[ 3/57] astronomy                              raw  78.9%  null-calibrated  86.2%
+[ 4/57] business_ethics                        raw  61.0%  null-calibrated  83.0%
+[ 5/57] clinical_knowledge                     raw  72.1%  null-calibrated  85.7%
+[ 6/57] college_biology                        raw  77.8%  null-calibrated  84.0%
+[ 7/57] college_chemistry                      raw  28.0%  null-calibrated  73.0%
+[ 8/57] college_computer_science               raw  34.0%  null-calibrated  82.0%
+[ 9/57] college_mathematics                    raw   0.0%  null-calibrated  58.0%
+[10/57] college_medicine                       raw  75.1%  null-calibrated  84.4%
+[11/57] college_physics                        raw  36.3%  null-calibrated  86.3%
+[12/57] computer_security                      raw  72.0%  null-calibrated  85.0%
+[13/57] conceptual_physics                     raw  62.6%  null-calibrated  83.4%
+[14/57] econometrics                           raw  58.8%  null-calibrated  81.6%
+[15/57] electrical_engineering                 raw  48.3%  null-calibrated  80.7%
+[16/57] elementary_mathematics                 raw  33.6%  null-calibrated  77.8%
+[17/57] formal_logic                           raw  31.0%  null-calibrated  75.4%
+[18/57] global_facts                           raw   5.0%  null-calibrated  78.0%
+[19/57] high_school_biology                    raw  78.4%  null-calibrated  85.2%
+[20/57] high_school_chemistry                  raw  43.8%  null-calibrated  81.8%
+[21/57] high_school_computer_science           raw  77.0%  null-calibrated  81.0%
+[22/57] high_school_european_history           raw  82.4%  null-calibrated  92.1%
+[23/57] high_school_geography                  raw  84.8%  null-calibrated  82.2%
+[24/57] high_school_government_and_politics    raw  85.9%  null-calibrated  76.0%
+[25/57] high_school_macroeconomics             raw  71.8%  null-calibrated  86.7%
+[26/57] high_school_mathematics                raw   1.5%  null-calibrated  65.2%
+[27/57] high_school_microeconomics             raw  70.2%  null-calibrated  86.1%
+[28/57] high_school_physics                    raw   2.6%  null-calibrated  71.5%
+[29/57] high_school_psychology                 raw  86.2%  null-calibrated  87.0%
+[30/57] high_school_statistics                 raw  44.0%  null-calibrated  78.2%
+[31/57] high_school_us_history                 raw  84.3%  null-calibrated  87.3%
+[32/57] high_school_world_history              raw  80.2%  null-calibrated  87.3%
+[33/57] human_aging                            raw  70.9%  null-calibrated  84.3%
+[34/57] human_sexuality                        raw  74.8%  null-calibrated  79.4%
+[35/57] international_law                      raw  68.6%  null-calibrated  85.1%
+[36/57] jurisprudence                          raw  77.8%  null-calibrated  88.9%
+[37/57] logical_fallacies                      raw  79.8%  null-calibrated  89.6%
+[38/57] machine_learning                       raw  33.0%  null-calibrated  78.6%
+[39/57] management                             raw  81.6%  null-calibrated  85.4%
+[40/57] marketing                              raw  80.7%  null-calibrated  82.4%
+[41/57] medical_genetics                       raw  74.0%  null-calibrated  84.0%
+[42/57] miscellaneous                          raw  82.5%  null-calibrated  83.7%
+[43/57] moral_disputes                         raw  72.5%  null-calibrated  84.7%
+[44/57] moral_scenarios                        raw  59.1%  null-calibrated  90.8%
+[45/57] nutrition                              raw  71.5%  null-calibrated  86.2%
+[46/57] philosophy                             raw  73.3%  null-calibrated  82.6%
+[47/57] prehistory                             raw  78.4%  null-calibrated  80.9%
+[48/57] professional_accounting                raw  42.6%  null-calibrated  81.9%
+[49/57] professional_law                       raw  71.2%  null-calibrated  97.7%
+[50/57] professional_medicine                  raw  66.2%  null-calibrated  87.9%
+[51/57] professional_psychology                raw  69.9%  null-calibrated  87.7%
+[52/57] public_relations                       raw  62.7%  null-calibrated  88.2%
+[53/57] security_studies                       raw  80.0%  null-calibrated  89.4%
+[54/57] sociology                              raw  82.6%  null-calibrated  82.6%
+[55/57] us_foreign_policy                      raw  83.0%  null-calibrated  79.0%
+[56/57] virology                               raw  64.8%  null-calibrated  86.1%
+[57/57] world_religions                        raw  81.9%  null-calibrated  83.0%
+
+MMLU items calibrated: 14035 across 57 subjects
+
+Total elapsed minutes: 394.9 
+
+PASS: null calibration completed.

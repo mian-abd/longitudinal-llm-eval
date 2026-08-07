@@ -59,3 +59,15 @@ renv/python/
 !results/rq1_misfit_table.csv
 !results/rq1_misfit_by_mmlu_subject.csv
 !figures/rq1_fit_scatter.png
+
+# RQ1 analysis outputs: null calibration, dimensionality, dependence.
+# The null-calibration files are the per-item reference distributions behind
+# Table 1's headline metric and cost roughly seven hours of compute to
+# regenerate, so they are versioned despite their size.
+!results/rq1_nullcal_*.csv
+!results/rq1_q3_summary.csv
+!results/rq1_dimensionality.csv
+!results/rq1_model_dependence.csv
+!results/rq1_dependence_summary.csv
+!results/rq1_misfit_table_ci.csv
+!results/model_families.csv

@@ -1,0 +1,71 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘ggplot2’ was built under R version 4.5.2 
+
+Computing item saturation from the response matrices...
+
+Item saturation:
+    benchmark n_items_original n_constant n_near_extreme pct_nondiscriminating
+       <char>            <int>      <int>          <int>                 <num>
+1:        arc             1172         79            232                  26.5
+2:      gsm8k             1319         13             46                   4.5
+3: winogrande             1267         62            264                  25.7
+4: truthfulqa              817         72            109                  22.2
+5:  hellaswag            10042       1350           4075                  54.0
+6:       mmlu            14042          7            564                   4.1
+   median_p
+      <num>
+1:    0.742
+2:    0.271
+3:    0.881
+4:    0.527
+5:    0.972
+6:    0.603
+
+Items loaded: 27076 
+
+Pooled MMLU sensitivity: NOT ESTIMABLE: parameters remained at their starting values
+
+================ TABLE 1: RQ1 MISFIT ================
+
+Key: <benchmark>
+    benchmark              aggregation   band items raw_broad raw_strict
+       <char>                   <char> <char> <int>     <num>      <num>
+1:        arc               single fit strict  1093      31.4       66.2
+2:      gsm8k               single fit  broad  1306      34.7       81.1
+3:  hellaswag               single fit strict  8692      59.3       82.5
+4:       mmlu    item-weighted (micro) strict 14035      32.1       65.7
+5:       mmlu subject-weighted (macro) strict 14035      27.2       61.7
+6: truthfulqa               single fit strict   745      25.0       67.0
+7: winogrande               single fit strict  1205      18.0       47.3
+   calibrated combined
+        <num>    <num>
+1:       76.0     58.4
+2:       61.1     29.0
+3:       75.5     66.6
+4:       85.1     62.3
+5:       82.7     58.4
+6:       64.4     52.2
+7:       83.6     44.1
+
+raw_*     = outside the conventional band (has a 20-27% false-positive rate here)
+calibrated = outside the item's own null 95% interval (5% under the null)
+combined   = both of the above, evaluated at the primary band - the headline quantity
+
+Points clipped for display: 210 of 27076 (0.8%)
+
+Saved figure: figures/rq1_fit_scatter.png 
+
+Benchmarks over the 40% raw primary-band review threshold: 6 of 7 rows
+Key: <benchmark>
+    benchmark              aggregation primary_band primary_raw_rate calibrated
+       <char>                   <char>       <char>            <num>      <num>
+1:        arc               single fit       strict             66.2       76.0
+2:  hellaswag               single fit       strict             82.5       75.5
+3:       mmlu    item-weighted (micro)       strict             65.7       85.1
+4:       mmlu subject-weighted (macro)       strict             61.7       82.7
+5: truthfulqa               single fit       strict             67.0       64.4
+6: winogrande               single fit       strict             47.3       83.6
+
+PASS: RQ1 misfit table and figure written.

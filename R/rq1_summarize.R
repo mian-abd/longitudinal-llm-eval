@@ -59,6 +59,15 @@ PRIMARY_BAND <- c(
   mmlu = "strict"
 )
 
+# Minimum null replications required before an item's 95% reference interval
+# is trusted. An item that is constant in most replications generated from the
+# fitted model is one the model itself says carries almost no information at
+# this sample size; its quantiles would be estimated from a handful of values.
+# Such items are reported as not calibratable rather than given an unreliable
+# flag. Between zero and five percent of items fall here, concentrated in the
+# benchmarks with the most extreme item difficulties.
+MIN_NULL_REPLICATIONS <- 50L
+
 RESPONSE_FORMAT <- c(
   arc = "multiple choice",
   gsm8k = "free-response numeric",
@@ -294,9 +303,24 @@ load_benchmark_items <- function(
       calibrated_path
     )
 
+    # Withdraw calibrated flags for items whose reference distribution rests
+    # on too few replications to estimate a 95% interval.
+    items[
+      is.na(n_null) | n_null < MIN_NULL_REPLICATIONS,
+      `:=`(
+        flag_null_infit = NA,
+        flag_null_outfit = NA,
+        flag_null_either = NA,
+        z_null_infit = NA_real_,
+        z_null_outfit = NA_real_
+      )
+    ]
+
     items[
       ,
-      has_null := TRUE
+      has_null := !is.na(
+        flag_null_either
+      )
     ]
 
     return(items)
@@ -362,6 +386,14 @@ summarise_items <- function(
   data.table(
     n_items_fitted = nrow(
       items
+    ),
+    n_calibratable = sum(
+      items$has_null,
+      na.rm = TRUE
+    ),
+    pct_not_calibratable = 100 * mean(
+      !items$has_null,
+      na.rm = TRUE
     ),
     pct_raw_broad = 100 * mean(
       items$flag_broad
@@ -501,10 +533,18 @@ mmlu_macro <- mmlu_per_subject[
   )
 ]
 
+# Counts are totals across subjects; only the RATES are averaged with equal
+# weight per subject. Averaging a count would report the mean subject size,
+# which is not a quantity anyone wants in this row.
 mmlu_macro[
   ,
-  n_items_fitted := sum(
-    mmlu_per_subject$n_items_fitted
+  `:=`(
+    n_items_fitted = sum(
+      mmlu_per_subject$n_items_fitted
+    ),
+    n_calibratable = sum(
+      mmlu_per_subject$n_calibratable
+    )
   )
 ]
 
@@ -587,6 +627,8 @@ column_order <- c(
   "n_items_original",
   "n_constant",
   "n_items_fitted",
+  "n_calibratable",
+  "pct_not_calibratable",
   "n_near_extreme",
   "pct_nondiscriminating",
   "pct_raw_broad",
@@ -697,20 +739,52 @@ figure_items[
   )
 ]
 
-# A few extreme outfit values would otherwise compress the whole plot.
-outfit_ceiling <- quantile(
-  figure_items$outfit,
-  0.995,
-  na.rm = TRUE
-)
-
+# A handful of extreme values would otherwise compress every panel: MMLU
+# subjects where models sit near chance produce infit values above 50. Both
+# axes are clipped at each benchmark's own upper quantile so that the bulk of
+# the distribution, and the bands it is being compared against, stay legible.
+# Clipping is display only; nothing in the table is affected.
 figure_items[
   ,
-  outfit_plot := pmin(
-    outfit,
-    outfit_ceiling
+  `:=`(
+    infit_plot = pmin(
+      infit,
+      quantile(
+        infit,
+        0.995,
+        na.rm = TRUE
+      )
+    ),
+    outfit_plot = pmin(
+      outfit,
+      quantile(
+        outfit,
+        0.995,
+        na.rm = TRUE
+      )
+    )
+  ),
+  by = benchmark
+]
+
+n_clipped <- figure_items[
+  ,
+  sum(
+    infit_plot < infit | outfit_plot < outfit,
+    na.rm = TRUE
   )
 ]
+
+cat(
+  "\nPoints clipped for display:",
+  n_clipped,
+  "of",
+  nrow(figure_items),
+  sprintf(
+    "(%.1f%%)\n",
+    100 * n_clipped / nrow(figure_items)
+  )
+)
 
 benchmark_labels <- c(
   arc = "ARC",
@@ -732,7 +806,7 @@ figure_items[
 fit_scatter <- ggplot(
   figure_items,
   aes(
-    x = infit,
+    x = infit_plot,
     y = outfit_plot
   )
 ) +
@@ -773,8 +847,8 @@ fit_scatter <- ggplot(
     scales = "free"
   ) +
   labs(
-    x = "Infit mean-square",
-    y = "Outfit mean-square (upper tail clipped for display)",
+    x = "Infit mean-square (upper 0.5% clipped for display)",
+    y = "Outfit mean-square (upper 0.5% clipped for display)",
     colour = NULL,
     title = "Rasch item fit across six LLM benchmarks",
     subtitle = paste(
