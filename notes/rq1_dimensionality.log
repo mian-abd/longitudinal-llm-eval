@@ -1,0 +1,1764 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Warning messages:
+1: package ‘data.table’ was built under R version 4.5.2 
+2: package ‘psych’ was built under R version 4.5.2 
+
+================================================
+ARC - 1 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  31 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  30 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  35 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  33 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  32 
+  arc                                    items  1093 | mean Q3 -0.000 | centred >0.2  3.69% | eigen ratio  2.24 | components 30-35
+
+================================================
+GSM8K - 1 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  12 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  gsm8k                                  items  1306 | mean Q3 -0.000 | centred >0.2  2.07% | eigen ratio 13.33 | components 12-17
+
+================================================
+WINOGRANDE - 1 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  37 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  38 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  38 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  39 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  36 
+  winogrande                             items  1205 | mean Q3  0.001 | centred >0.2  4.90% | eigen ratio  2.35 | components 36-39
+
+================================================
+TRUTHFULQA - 1 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  29 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  30 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  29 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  31 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  30 
+  truthfulqa                             items   745 | mean Q3 -0.000 | centred >0.2  3.85% | eigen ratio  1.68 | components 29-31
+
+================================================
+HELLASWAG - 9 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block01                      items   966 | mean Q3  0.012 | centred >0.2  8.25% | eigen ratio  4.75 | components 18-20
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block02                      items   966 | mean Q3  0.019 | centred >0.2  8.21% | eigen ratio  4.89 | components 19-20
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  hellaswag_block03                      items   966 | mean Q3  0.007 | centred >0.2  8.95% | eigen ratio  4.84 | components 18-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block04                      items   966 | mean Q3  0.023 | centred >0.2  8.28% | eigen ratio  5.36 | components 17-19
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block05                      items   966 | mean Q3  0.010 | centred >0.2  8.87% | eigen ratio  5.42 | components 19-20
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  hellaswag_block06                      items   966 | mean Q3  0.007 | centred >0.2  8.44% | eigen ratio  5.14 | components 19-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block07                      items   966 | mean Q3  0.002 | centred >0.2 10.08% | eigen ratio  5.51 | components 17-20
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  hellaswag_block08                      items   965 | mean Q3  0.015 | centred >0.2  9.00% | eigen ratio  5.55 | components 18-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+  hellaswag_block09                      items   965 | mean Q3  0.011 | centred >0.2  8.77% | eigen ratio  5.14 | components 18-19
+
+================================================
+MMLU - 57 fitted matrix/matrices
+================================================
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_abstract_algebra                  items   100 | mean Q3 -0.000 | centred >0.2 12.95% | eigen ratio  1.65 | components 13-13
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+  mmlu_anatomy                           items   135 | mean Q3 -0.002 | centred >0.2  7.62% | eigen ratio  2.30 | components 18-18
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  16 
+  mmlu_astronomy                         items   152 | mean Q3 -0.002 | centred >0.2  7.65% | eigen ratio  3.64 | components 16-16
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_business_ethics                   items   100 | mean Q3 -0.004 | centred >0.2 10.55% | eigen ratio  1.94 | components 13-13
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+  mmlu_clinical_knowledge                items   265 | mean Q3  0.000 | centred >0.2  7.21% | eigen ratio  3.33 | components 23-23
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  15 
+  mmlu_college_biology                   items   144 | mean Q3 -0.002 | centred >0.2  6.89% | eigen ratio  3.89 | components 15-15
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_college_chemistry                 items   100 | mean Q3 -0.006 | centred >0.2  7.13% | eigen ratio  2.23 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_college_computer_science          items   100 | mean Q3 -0.006 | centred >0.2  8.81% | eigen ratio  1.54 | components 13-13
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  mmlu_college_mathematics               items   100 | mean Q3 -0.003 | centred >0.2  9.62% | eigen ratio  1.35 | components 14-14
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  mmlu_college_medicine                  items   173 | mean Q3 -0.003 | centred >0.2  6.72% | eigen ratio  3.24 | components 19-19
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_college_physics                   items   102 | mean Q3 -0.005 | centred >0.2  7.32% | eigen ratio  1.64 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  15 
+  mmlu_computer_security                 items   100 | mean Q3  0.000 | centred >0.2  7.31% | eigen ratio  3.19 | components 15-15
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+  mmlu_conceptual_physics                items   235 | mean Q3 -0.003 | centred >0.2  8.41% | eigen ratio  2.10 | components 20-20
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  15 
+  mmlu_econometrics                      items   114 | mean Q3 -0.006 | centred >0.2  8.18% | eigen ratio  2.29 | components 15-15
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  mmlu_electrical_engineering            items   145 | mean Q3 -0.003 | centred >0.2  8.04% | eigen ratio  2.02 | components 19-19
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+  mmlu_elementary_mathematics            items   378 | mean Q3 -0.002 | centred >0.2  8.44% | eigen ratio  1.56 | components 20-22
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_formal_logic                      items   126 | mean Q3 -0.006 | centred >0.2  6.95% | eigen ratio  1.88 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  mmlu_global_facts                      items   100 | mean Q3 -0.005 | centred >0.2 11.92% | eigen ratio  1.91 | components 14-14
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  20 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_high_school_biology               items   310 | mean Q3  0.000 | centred >0.2  6.11% | eigen ratio  3.89 | components 20-22
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_high_school_chemistry             items   203 | mean Q3 -0.003 | centred >0.2  6.67% | eigen ratio  1.98 | components 21-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_high_school_computer_science      items   100 | mean Q3 -0.003 | centred >0.2  6.91% | eigen ratio  3.14 | components 13-13
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  mmlu_high_school_european_history      items   165 | mean Q3  0.002 | centred >0.2  7.88% | eigen ratio  4.40 | components 14-14
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+  mmlu_high_school_geography             items   197 | mean Q3  0.001 | centred >0.2  6.61% | eigen ratio  4.50 | components 18-18
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+  mmlu_high_school_government_and_politics items   192 | mean Q3  0.002 | centred >0.2  7.10% | eigen ratio  5.76 | components 18-18
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+  mmlu_high_school_macroeconomics        items   390 | mean Q3 -0.000 | centred >0.2  7.07% | eigen ratio  2.57 | components 23-24
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+  mmlu_high_school_mathematics           items   270 | mean Q3 -0.002 | centred >0.2 10.10% | eigen ratio  1.18 | components 22-22
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_high_school_microeconomics        items   238 | mean Q3 -0.001 | centred >0.2  6.71% | eigen ratio  3.13 | components 21-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  mmlu_high_school_physics               items   151 | mean Q3 -0.004 | centred >0.2  7.90% | eigen ratio  1.57 | components 19-19
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+  mmlu_high_school_psychology            items   545 | mean Q3  0.004 | centred >0.2  6.35% | eigen ratio  4.61 | components 21-23
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_high_school_statistics            items   216 | mean Q3 -0.003 | centred >0.2  8.28% | eigen ratio  2.07 | components 21-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_high_school_us_history            items   204 | mean Q3  0.001 | centred >0.2  6.12% | eigen ratio  5.55 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_high_school_world_history         items   237 | mean Q3  0.004 | centred >0.2  7.95% | eigen ratio  5.34 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+  mmlu_human_aging                       items   223 | mean Q3 -0.001 | centred >0.2  6.29% | eigen ratio  3.61 | components 25-25
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_human_sexuality                   items   131 | mean Q3 -0.003 | centred >0.2  6.14% | eigen ratio  3.21 | components 17-17
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  15 
+  mmlu_international_law                 items   121 | mean Q3  0.001 | centred >0.2  7.70% | eigen ratio  3.57 | components 15-15
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  15 
+  mmlu_jurisprudence                     items   108 | mean Q3 -0.005 | centred >0.2  5.42% | eigen ratio  4.15 | components 15-15
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  16 
+  mmlu_logical_fallacies                 items   163 | mean Q3  0.001 | centred >0.2  7.57% | eigen ratio  4.17 | components 16-16
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_machine_learning                  items   112 | mean Q3 -0.006 | centred >0.2  9.89% | eigen ratio  1.46 | components 13-13
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  mmlu_management                        items   103 | mean Q3  0.001 | centred >0.2  7.65% | eigen ratio  5.13 | components 14-14
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_marketing                         items   233 | mean Q3  0.006 | centred >0.2  7.53% | eigen ratio  5.15 | components 21-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  13 
+  mmlu_medical_genetics                  items   100 | mean Q3 -0.002 | centred >0.2  8.59% | eigen ratio  3.02 | components 13-13
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  26 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  26 
+  mmlu_miscellaneous                     items   783 | mean Q3  0.005 | centred >0.2  6.71% | eigen ratio  5.18 | components 24-26
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+  mmlu_moral_disputes                    items   346 | mean Q3 -0.000 | centred >0.2  6.53% | eigen ratio  3.43 | components 23-25
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  11 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  10 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  10 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  10 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  11 
+  mmlu_moral_scenarios                   items   895 | mean Q3 -0.000 | centred >0.2 20.05% | eigen ratio  1.36 | components 10-11
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+  mmlu_nutrition                         items   305 | mean Q3  0.000 | centred >0.2  7.14% | eigen ratio  3.04 | components 25-25
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+  mmlu_philosophy                        items   311 | mean Q3  0.002 | centred >0.2  7.63% | eigen ratio  3.31 | components 23-24
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+  mmlu_prehistory                        items   324 | mean Q3  0.001 | centred >0.2  6.24% | eigen ratio  3.42 | components 24-25
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  26 
+  mmlu_professional_accounting           items   282 | mean Q3 -0.002 | centred >0.2  7.32% | eigen ratio  1.84 | components 26-26
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  27 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  26 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  26 
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  25 
+  mmlu_professional_law                  items  1532 | mean Q3  0.008 | centred >0.2 10.74% | eigen ratio  1.63 | components 25-27
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  19 
+  mmlu_professional_medicine             items   272 | mean Q3 -0.002 | centred >0.2 10.94% | eigen ratio  1.81 | components 19-19
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  22 
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  23 
+  mmlu_professional_psychology           items   612 | mean Q3  0.000 | centred >0.2  6.39% | eigen ratio  3.07 | components 22-23
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_public_relations                  items   110 | mean Q3  0.000 | centred >0.2  7.76% | eigen ratio  3.30 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  21 
+  mmlu_security_studies                  items   245 | mean Q3 -0.000 | centred >0.2  7.68% | eigen ratio  4.08 | components 21-21
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  17 
+  mmlu_sociology                         items   201 | mean Q3 -0.000 | centred >0.2  6.59% | eigen ratio  3.98 | components 17-17
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  14 
+  mmlu_us_foreign_policy                 items   100 | mean Q3  0.000 | centred >0.2  6.77% | eigen ratio  4.79 | components 14-14
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  24 
+  mmlu_virology                          items   165 | mean Q3 -0.003 | centred >0.2  6.53% | eigen ratio  2.60 | components 24-24
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+In smc, smcs < 0 were set to .0
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined.
+Chi square is based upon observed residuals.
+The determinant of the smoothed correlation was zero.
+This means the objective function is not defined for the null model either.
+The Chi square is thus based upon observed correlations.
+Parallel analysis suggests that the number of factors =  NA  and the number of components =  18 
+  mmlu_world_religions                   items   171 | mean Q3  0.005 | centred >0.2  8.08% | eigen ratio  4.61 | components 18-18
+
+Saved results/rq1_q3_summary.csv ( 70 matrices )
+Saved results/rq1_dimensionality.csv ( 70 matrices )
+
+Subsample stability of the suggested component count:
+  matrices large enough to assess stability: 25 of 70 
+  of those, stable across all subsamples: 1 
+  (matrices at or below the subsample size yield only one possible
+    subsample, so their stability is not assessable rather than perfect)
+
+PASS: dimensionality diagnostics completed.
