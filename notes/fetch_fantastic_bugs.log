@@ -1,0 +1,43 @@
+Repository: stair-lab/fantastic-bugs
+Resolved revision: f352dfc90388ed0e67309dd7898bb411469db387
+
+Downloading the response matrices, model metadata, and curated items.
+Deliberately excluded: raw/long.pkl (~40 GB), raw/library.tar.gz.
+
+Fetching 23 files:   0%|          | 0/23 [00:00<?, ?it/s]Fetching 23 files:   4%|▍         | 1/23 [00:01<00:36,  1.66s/it]Fetching 23 files:  17%|█▋        | 4/23 [00:01<00:07,  2.71it/s]Fetching 23 files:  26%|██▌       | 6/23 [00:02<00:04,  4.03it/s]Fetching 23 files:  39%|███▉      | 9/23 [00:02<00:02,  5.46it/s]Fetching 23 files:  43%|████▎     | 10/23 [00:03<00:04,  2.86it/s]Fetching 23 files:  52%|█████▏    | 12/23 [00:09<00:13,  1.21s/it]Fetching 23 files:  57%|█████▋    | 13/23 [00:09<00:10,  1.00s/it]Fetching 23 files:  61%|██████    | 14/23 [00:10<00:09,  1.00s/it]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 23 files:  65%|██████▌   | 15/23 [00:10<00:06,  1.18it/s]Fetching 23 files:  70%|██████▉   | 16/23 [00:11<00:06,  1.16it/s]Fetching 23 files:  74%|███████▍  | 17/23 [00:12<00:05,  1.19it/s]Fetching 23 files:  78%|███████▊  | 18/23 [00:12<00:03,  1.33it/s]Fetching 23 files:  83%|████████▎ | 19/23 [00:13<00:02,  1.54it/s]Fetching 23 files:  87%|████████▋ | 20/23 [00:14<00:02,  1.38it/s]Fetching 23 files:  96%|█████████▌| 22/23 [00:14<00:00,  2.21it/s]Fetching 23 files: 100%|██████████| 23/23 [00:14<00:00,  2.73it/s]Fetching 23 files: 100%|██████████| 23/23 [00:14<00:00,  1.59it/s]
+Files downloaded: 23
+Total size: 368.6 MB
+
+Curated parquet splits: 9
+  airbench-00000-of-00001.parquet                          47.3 KB
+  gsm-00000-of-00001.parquet                               14.4 KB
+  med_qa-00000-of-00001.parquet                            41.3 KB
+  mmlu_5subject-00000-of-00001.parquet                     18.9 KB
+  mmlu_clinical_knowledge-00000-of-00001.parquet           13.2 KB
+  mmlu_math-00000-of-00001.parquet                          5.7 KB
+  mmlu_professional_medicine-00000-of-00001.parquet        40.5 KB
+  openbookqa-00000-of-00001.parquet                         9.5 KB
+  thaiexam-00000-of-00001.parquet                          40.5 KB
+
+Response matrices: 13
+  air-bench_air-bench_2024_results.pkl                      6.5 MB
+  classic_bbq_results.pkl                                  47.0 MB
+  classic_boolq_results.pkl                                48.6 MB
+  classic_wikifact_results.pkl                             49.8 MB
+  lite_commonsense_results.pkl                             47.0 MB
+  lite_gsm_results_enhanced.pkl                             1.6 MB
+  lite_legalbench_results.pkl                              48.2 MB
+  lite_med_qa_results.pkl                                  47.4 MB
+  lite_mmlu_results.pkl                                    47.5 MB
+  mmlu_mmlu_clinical_knowledge_results.pkl                 11.6 MB
+  mmlu_mmlu_results_enhanced.pkl                            0.3 MB
+  mmlu_mmluprofessional_medicine_results.pkl               11.6 MB
+  thaiexam_thai_exam_results.pkl                            1.1 MB
+
+PASS: only the required files were downloaded and all are present.
+
+Record this in notes/data_provenance.md:
+  dataset revision: f352dfc90388ed0e67309dd7898bb411469db387
+  local path:       data/fantastic-bugs-hf/
+  total size:       368.6 MB

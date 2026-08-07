@@ -99,19 +99,63 @@ before thresholding, so the operation is a no-op for them.
 
 ## 2. Fantastic Bugs (RQ2 comparison target)
 
-*Entries added when the data is acquired. Placeholders below name the fields
-that must be filled; do not run RQ2 analyses until they are.*
+Acquired 2026-08-07.
 
 | Field | Value |
 |---|---|
 | Analysis code | `https://github.com/sangttruong/fantastic-bugs` |
 | Local path | `data/fantastic-bugs/` (gitignored) |
-| Pinned commit | *(to record at acquisition)* |
+| **Pinned commit** | `cf7f9a822ba18bf670802685021d470df53832df` |
+| Commit date | 2026-01-21 |
+| Commit subject | Add unit tests and consolidate HF datasets |
 | Dataset | HuggingFace `stair-lab/fantastic-bugs` (dataset repo) |
-| Dataset revision | *(to record at acquisition)* |
+| **Dataset revision** | `f352dfc90388ed0e67309dd7898bb411469db387` |
 | Local path | `data/fantastic-bugs-hf/` (gitignored) |
+| Downloaded size | 368.6 MB across 23 files |
 | License | MIT |
 | Paper | Truong et al., NeurIPS 2025, arXiv:2511.16842 |
+
+Verify:
+
+```bash
+git -C data/fantastic-bugs rev-parse HEAD
+md5 data/fantastic-bugs/src/config.py data/fantastic-bugs/src/analyze.py data/fantastic-bugs/src/metrics.py
+```
+
+**Contents verified.** All 13 non-synthetic response matrices load with the
+shapes documented in the authors' `src/config.py`, all non-missing values are
+binary, and the nine curated splits contain exactly 404 expert-reviewed items.
+
+**Missing responses.** Three matrices are not fully observed: `boolq` (1.24%
+of cells), `legalbench` (0.53%), and `wikifact` (0.14%). Missingness is
+preserved as NA rather than coerced, because Rasch estimation handles it
+natively and coercing it to an integer type silently corrupts the data.
+
+**Independent expert labels.** Only two matrices carry `platinum_label`:
+`gsm` with 88 problematic items of 997, and `mmlumath` with 3 of 271. The
+MMLU-math count is too small to support precision or recall estimates, so the
+independent-ground-truth analysis rests on GSM8K.
+
+**Text-join repair.** The curated parquet files store question text with
+UTF-8 bytes decoded through the MacRoman code page, so a degree sign appears
+as `¬∞` and a right single quote as `‚Äô`. Joining on the text as stored
+matches only 373 of the 404 curated items, losing 28 of MedQA's 49. Re-encoding
+as MacRoman and decoding as UTF-8 restores the original text and brings the
+join to **404 of 404**. The repair is applied in
+`python/prep_fantastic_bugs.py` and the coverage is asserted rather than
+assumed.
+
+### Source-code checksums
+
+The authors' metric implementations are executed directly, so the three
+imported modules are checksummed at acquisition. Any change means the metrics
+being reproduced are not the ones reviewed, and analysis stops for re-review.
+
+| File | MD5 at acquisition |
+|---|---|
+| `src/config.py` | `d4db5e39d9337dcea6ad6d71c7ce21e1` |
+| `src/analyze.py` | `0430281b729427af9f23feda636e1f7b` |
+| `src/metrics.py` | `30708bd8efec3ac1d09dea9f2aab981b` |
 
 **Selective download is required.** The dataset contains `raw/long.pkl` at
 approximately 40 GB and `raw/library.tar.gz` at approximately 172 MB, neither of
@@ -153,3 +197,4 @@ Append a row whenever checksums are re-verified or a source is re-acquired.
 | Date | Source | Result |
 |---|---|---|
 | 2026-08-06 | tinyBenchmarks repo + `lb.pickle` + six derived CSVs | Recorded (initial) |
+| 2026-08-07 | Fantastic Bugs repo commit, dataset revision, and the three executed modules | Recorded (initial); 13 shapes and 404 curated items verified |

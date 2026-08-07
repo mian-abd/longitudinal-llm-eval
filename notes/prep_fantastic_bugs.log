@@ -1,0 +1,22 @@
+gsm             90 x   997 | missing  0.00% | dup texts    0 | platinum yes | curated  16 matched  16
+mmlumath        79 x   271 | missing  0.00% | dup texts    6 | platinum yes | curated   8 matched   8
+airbench        41 x  5693 | missing  0.00% | dup texts    1 | platinum  no | curated  50 matched  50
+thaiexam        40 x   560 | missing  0.00% | dup texts    4 | platinum  no | curated  50 matched  50
+medqa           91 x   998 | missing  0.00% | dup texts    0 | platinum  no | curated  49 matched  49
+legalbench      91 x  1997 | missing  0.53% | dup texts    0 | platinum  no | curated   0 matched   0
+wikifact        67 x  5512 | missing  0.14% | dup texts    1 | platinum  no | curated   0 matched   0
+openbookqa      91 x   500 | missing  0.00% | dup texts    2 | platinum  no | curated  50 matched  50
+boolq           67 x  3316 | missing  1.24% | dup texts    0 | platinum  no | curated   0 matched   0
+bbq             42 x  1000 | missing  0.00% | dup texts    1 | platinum  no | curated   0 matched   0
+mmluclinical    79 x   252 | missing  0.00% | dup texts    1 | platinum  no | curated  50 matched  50
+mmlumedicine    79 x   261 | missing  0.00% | dup texts    0 | platinum  no | curated  57 matched  57
+mmlu5subject    91 x   565 | missing  0.00% | dup texts    1 | platinum  no | curated  74 matched  74
+
+Datasets exported: 13
+Total curated reviewed items: 404
+
+Datasets carrying independent expert labels:
+  gsm              88 problematic of 997
+  mmlumath          3 problematic of 271
+
+PASS: all matrices exported with persistent identifiers.
