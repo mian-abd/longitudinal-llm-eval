@@ -74,3 +74,12 @@ renv/python/
 
 # RQ2 acquisition record (matrices themselves stay ignored under csv/)
 !results/rq2_curated_counts.csv
+
+# RQ2 analysis outputs
+!results/rq2_itemfit_*.csv
+!results/rq2_constant_items_*.csv
+!results/rq2_fbstats_*.csv
+!results/rq2_fit_summary.csv
+!results/rq2_platinum.csv
+!results/rq2_agreement.csv
+!results/rq2_curated_overlap.csv
