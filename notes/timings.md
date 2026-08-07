@@ -20,3 +20,11 @@
 - Elapsed time: 13.984 seconds
 - Saved model: `results/mmlu_rasch.rds`
 - Saved model size: 165.37 MB
+
+---
+
+**Path note (2026-08-06).** Both cached models above were subsequently moved
+from `results/` to `results/fits/` to match the repository naming convention,
+and `R/benchmark_timings.R` now writes there directly. The paths recorded in
+the timing entries above are the paths used at the time of the runs and are
+left unedited as historical record.

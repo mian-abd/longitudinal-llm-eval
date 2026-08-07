@@ -52,6 +52,15 @@ dir.create(
 )
 
 dir.create(
+  file.path(
+    "results",
+    "fits"
+  ),
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+dir.create(
   "notes",
   recursive = TRUE,
   showWarnings = FALSE
@@ -298,6 +307,7 @@ cat(
 
 model_path <- file.path(
   "results",
+  "fits",
   paste0(
     benchmark_name,
     "_rasch.rds"
