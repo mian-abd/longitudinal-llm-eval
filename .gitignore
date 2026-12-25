@@ -101,6 +101,9 @@ renv/python/
 !results/mmlu_pro_option_positions.csv
 !results/anchor_shift*.csv
 !results/link_*.csv
+!results/prompt_test*.csv
+!results/rq2_uncertainty.csv
+!results/design_second_pair.csv
 !figures/anchor_shift*.png
 !figures/link_*.png
 !results/mmlu_pro_versions.csv

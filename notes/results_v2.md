@@ -44,6 +44,23 @@ questions reused in MMLU-Pro: 388 unchanged (U), 4,798 with 10 options instead o
   the extra difficulty drops from 1.24 to 0.16 (0.09 to 0.26). The added options, not the
   reshuffling or the prompt, account for about 87% of it. They attract 42% of all picks.
 
+**Is it the prompt instead?** The two leaderboards used different prompts, so we ran three
+small models (Qwen2-1.5B, Qwen1.5-1.8B, stablelm-3b-4e1t) ourselves with both prompts on
+388 unchanged and 1,500 changed questions (*exploratory*, rule set beforehand, log D-022).
+
+| Average of three models, logits | Estimate | 95% interval |
+|---|---|---|
+| Going to 10 options, MMLU prompt throughout | 0.92 | 0.81 to 1.02 |
+| Going to 10 options, MMLU-Pro prompt throughout | 0.98 | 0.88 to 1.10 |
+| Prompt change alone, unchanged questions | −0.03 | −0.15 to 0.09 |
+| Prompt change alone, 10-option questions | 0.06 | −0.03 to 0.14 |
+| Bias in our control (last minus the one before) | 0.09 | −0.07 to 0.23 |
+
+The options do it, not the prompt. The bias is under the 0.25 limit set in advance, so the
+main result stands. One model, stablelm, shows a bias of 0.29, and it is close to guessing on
+10-option questions. These figures use plain accuracy, so they are not directly comparable
+with 1.24.
+
 ![Accuracy on the same questions](../figures/anchor_shift_accuracy.png)
 
 ## Q2 and Q3. How wrong is the link, and what fixes it?
@@ -78,8 +95,12 @@ drawn. When families are resampled too (*exploratory*), rerunning 10 models give
 questions understate newer models a little, reruns overstate them.
 
 **A leftover bias in the unchanged questions.** On random splits, where the groups are
-alike, M5 is still off by −0.17 (−0.23 to −0.10) while M8 averages 0.01. The likely reason
-is that the two leaderboards used different prompts. Reruns absorb that; anchors cannot.
+alike, M5 is still off by −0.17 (−0.23 to −0.10) while M8 averages 0.01. Unchanged questions
+were slightly harder on the second leaderboard, mostly for Mistral 7B descendants (0.19
+logits, against 0.03 to 0.08 for the other families with at least 8 models). Without that
+family the M5 error is −0.02. Something in how the tests were run may differ for those
+models; our prompt test did not include any, so the cause is open. Reruns absorb such
+differences; anchors cannot.
 
 ## Checks
 
@@ -117,7 +138,8 @@ This rule comes from one pair of benchmarks.
 - The unchanged questions are few (388) and not random: 8 are maths, none are from
   business or chemistry.
 - The two tests used different prompts. We subtract its effect using unchanged questions,
-  which assumes 10-option questions react to the prompt in the same way (log Q-003).
+  which assumes 10-option questions react to the prompt in the same way. That held in three
+  small models (log R-035); no larger model was tested.
 - Models are related. 47 of 134 descend from Mistral 7B, and there are 19 families, so
   intervals are rough. For several estimates they are not centred on the estimate.
 - Answers were picked by option likelihood, without step-by-step reasoning. Mostly open

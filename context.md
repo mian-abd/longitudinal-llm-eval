@@ -25,20 +25,22 @@ against the truth, which we know because every model took both.
 - Using only unchanged questions, or rerunning 10 older models, comes within about 1.2 to
   2.4 points. Neither meets our 0.10-logit standard on both splits, and we cannot say
   which is better.
+- It is the options, not the prompt: three small models run by us with one fixed prompt lose
+  0.92 to 0.98 logits when the options go from 4 to 10.
 - Exploratory: counting only the original four options removes about 87% of the shift.
 
 **Data.** 6,482 MMLU questions reused in MMLU-Pro (388 unchanged, 4,798 with 10 options,
 1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
 From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
 
-**Where we are.** Phases 0 to 4 and 6 are done, except adding uncertainty to RQ2 and
-chat-template models. Next: a direct test of the prompt difference, a second benchmark
-pair, then the write-up.
+**Where we are.** Phases 0 to 4 and 6 are done, except chat-template models. Next: a second
+benchmark pair (GSM8K to GSM-Symbolic, 100 shared problems, a few dollars of model runs),
+then the write-up.
 
 **Main risks**
 1. The two tests used different prompts: MMLU gave examples from the question's own
-   subject, MMLU-Pro gave the same five maths examples to everyone. Only the unchanged
-   questions separate this from the effect of changed options.
+   subject, MMLU-Pro gave the same five maths examples to everyone. This made little
+   difference in three small models; larger ones were not tested.
 2. The unchanged questions are not a random sample.
 3. One pair of benchmarks so far. The rule may not hold for other kinds of change.
 4. Someone may publish this first; recheck before writing.

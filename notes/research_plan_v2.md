@@ -8,7 +8,7 @@
 > summary is in [`../context.md`](../context.md).
 
 Status: criteria frozen and Phases 3, 4 and 6 run on 2026-12-25. Results are in
-[`results_v2.md`](results_v2.md). Open: Phase 5 (a second pair), task 1.4 and the write-up.
+[`results_v2.md`](results_v2.md). Open: Phase 5 (a second pair) and the write-up.
 
 ---
 
@@ -259,7 +259,7 @@ Match questions, count models, check weights, size the pilot.
 - 1.3 **Done.** Score links against the gap between the sampled models as well as the
   population gap. The claim that more than 20 anchors adds nothing was wrong. The
   August grid also had a random-number fault, now fixed and rerun (log X-004).
-- 1.4 RQ2: the outfit direction was chosen on the same 88 labelled items it was
+- 1.4 **Done 2026-12-25** (log R-037). RQ2: the outfit direction was chosen on the same 88 labelled items it was
   scored on. Add intervals and say so.
 - *Done when:* checks pass and corrected notes replace the affected claims.
 
@@ -305,6 +305,7 @@ precision match, chat-template models, alternative splits.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-25 | Task 1.4 closed; prompt test added; precision of the Phase 5 pair estimated | Log R-035 to R-038 |
 | 2026-12-25 | Phases 3, 4 and 6 closed; G5 passed; G7 rechecked | Log R-026 to R-034 |
 | 2026-12-25 | Pilot done; 179 models; G4 passed; C0 proposed | Log R-022 to R-025, D-018 |
 | 2026-12-25 | MMLU-Pro pinned to its June 2024 release; counts rebuilt; 194 models; G3 not met as written; group K dropped | Archived runs checked question by question (log R-016 to R-021) |

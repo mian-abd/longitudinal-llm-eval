@@ -151,7 +151,7 @@ against the gap between the *sampled* models found error falling from 0.079 with
 anchors to 0.026 with 40, at 395 models. Plan task 1.3 settles this in R. Until then the
 claim in the README should not be quoted.
 
-**Q-002. Are the RQ2 comparisons too favourable to our method?** `open`
+**Q-002. Are the RQ2 comparisons too favourable to our method?** `closed by R-037`
 The outfit direction was chosen on the same 88 labelled questions used to score it, and
 no intervals were given. Plan task 1.4.
 
@@ -374,7 +374,7 @@ the second. The comparison of O with U was already the main test. It is now the 
 route to a claim about changed options. A link built on the archives as released is still
 a fair test of what a leaderboard reader faces.
 
-**Q-003. Does the prompt change affect 4-option and 10-option questions equally?** `open`
+**Q-003. Does the prompt change affect 4-option and 10-option questions equally?** `closed by R-035`
 Subtracting U from O assumes it does. The archives cannot check this. A small direct test
 could: run a few small models on the same questions under both prompts.
 
@@ -485,7 +485,7 @@ splits. A guessing floor in the model does not help enough (−0.96; RMSE 0.73).
 The frozen rule for M8 varies only which old models are drawn. Resampling families as well
 (`R/link_robustness.R rerun`) gives 0.08 (−0.02 to 0.38) for 10 models, as wide as the
 interval for unchanged questions. On random splits unchanged questions are off by −0.17
-(−0.23 to −0.10) and reruns by 0.01. The prompt difference (R-020) is the likely reason.
+(−0.23 to −0.10) and reruns by 0.01. The prompt difference (R-020) was the first guess; see R-036.
 
 **R-032. The added options account for most of the shift.** `done, exploratory`
 `python/map_original_options.py` finds the original four options among the ten, and
@@ -549,12 +549,44 @@ dropped D-011 to D-020 and A-003 to A-009. The first public version had the gap.
 rebuilt by replaying every recorded edit and checked against 49 headings and the last 60
 lines printed before the loss. No decision or result changed.
 
+**R-035. The control group does its job in three small models (closes Q-003).** `done, exploratory`
+`python/prompt_test.py`, `R/prompt_test.R`. Average bias 0.09 logits (−0.07 to 0.23), under the
+0.25 limit set in D-022. By model: −0.02, −0.01 and 0.29 (stablelm-3b, at 11 to 14% on
+10-option questions, close to guessing). With the prompt held fixed, going to 10 options
+costs 0.92 (MMLU prompt) or 0.98 logits (MMLU-Pro prompt). Our runs match the archives:
+same pick on 95 to 99.5% of MMLU and 92 to 95.5% of MMLU-Pro questions, accuracy within
+0.8 points.
+
+**R-036. The leftover shift in unchanged questions is mostly a Mistral 7B matter.** `done, exploratory`
+Average logit drop on U: 0.19 for the 47 Mistral 7B models, 0.03 to 0.08 for the other
+families with at least 8 models. This fits M5 improving from −0.14 to −0.02 without that
+family. No Mistral model was in the prompt test, so the cause is unknown.
+
+**R-037. Error ranges for RQ2 (task 1.4, closes Q-002).** `done`
+`R/rq2_uncertainty.R`; needed one 1.7 MB file, not 0.5 GB. August's figures reproduce.
+Their ranking is better than ours beyond chance (AUROC +0.064, 0.028 to 0.101). Our higher
+precision is not established (+0.039, −0.008 to 0.087) and F1 is a tie. Choosing the
+direction on the same labels added under 0.01 AUROC. `notes/rq2_interpretation.md` corrected.
+
+**X-011. Faults in the prompt test, fixed before the final runs.** `done`
+- bfloat16 on this Mac strays from full precision; only 91.5% of picks matched. float16 does
+  better (96.7% in the same trial) and is used.
+- The run used 28 GB of memory. Batches are now capped and the cache is freed. Repeating
+  1,168 answers gave the same pick every time.
+
+**R-038. The second pair could detect a moderate error, not a small one.** `done, design only`
+GSM8K and GSM-Symbolic share only 100 problems. `R/design_second_pair.R`: with 40 models and
+5 renamed copies per problem the link error is known to about ±0.10 (one standard
+deviation), so an error of 0.3 would show and one of 0.1 would not. It needs 24,000 answers.
+At OpenRouter's public prices on 2026-12-25 the 40 cheapest non-reasoning models would cost
+about 2 dollars, at 250 output tokens per answer. Strong models get nearly everything right
+on GSM8K, so weaker ones must be favoured.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Q-003: run a few small models under both prompts | Downloading small models to this Mac |
-| Phase 5: a second pair (GSM8K to GSM-Symbolic) | Running models; downloads and compute time |
-| Task 1.4, Q-002: uncertainty for RQ2 | Downloading the August data again, about 0.5 GB |
-| Commit and push | The project owner's go-ahead |
+| Phase 5: run the second pair | The owner's decision, an API key set up by the owner, a spending limit |
 | Paper draft (Phase 7) | Decision on whether Phase 5 comes first |
+| Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
+| Send the results to collaborators | The owner |

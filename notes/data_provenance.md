@@ -222,3 +222,13 @@ Files live in `data/` (gitignored).
 
 The viewer API does not take a revision, so the pinned value is the latest one
 listed on the same day. GSM-Symbolic's license forbids sharing modified copies.
+
+Models run on this Mac for the prompt test (log R-035), downloaded 2026-12-25 to
+`data/models/` (gitignored): `Qwen/Qwen2-1.5B` (Apache 2.0), `Qwen/Qwen1.5-1.8B` (Tongyi
+Qianwen Research licence), `stabilityai/stablelm-3b-4e1t` (CC BY-SA 4.0). Run with PyTorch 2.8.0 and
+Transformers 4.57.6 in float16, in a separate environment (`.venv-lm`).
+Revisions, in that order: `8a16abf2848eda07cc5253dec660bf1ce007ad7a`,
+`7846de7ed421727b318d6605a0bfab659da2c067`, `fa4a6a92fca83c3b4223a3c9bf792887090ebfba`.
+
+RQ2 labels: `raw/lite_gsm_results_enhanced.pkl` from the same pinned revision as in section 2,
+MD5 `e8eacad3d8e2fef0073570dc9333ace6`.
