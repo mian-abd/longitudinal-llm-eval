@@ -1,0 +1,17 @@
+measure,method,estimate,low,high
+AUROC,"Ours: outfit, high side",0.7706,0.7166,0.8218
+AUROC,"Ours: infit, high side",0.7613,0.7059,0.815
+AUROC,"Ours: outfit, both sides",0.6375,0.5658,0.7091
+AUROC,"Ours: infit, both sides",0.65,0.5841,0.7133
+AUROC,Theirs: tetrachoric,0.8345,0.7806,0.8842
+AUROC,Theirs: vote count,0.7751,0.726,0.8232
+Precision,"Ours: calibrated, noisy side",0.2628,0.1959,0.331
+Precision,"Ours: calibrated, either side",0.1465,0.1088,0.1869
+Precision,Theirs: majority vote,0.2237,0.1753,0.2717
+F1,"Ours: calibrated, noisy side",0.3361,0.2596,0.4066
+F1,"Ours: calibrated, either side",0.2289,0.1734,0.2836
+F1,Theirs: majority vote,0.3469,0.2835,0.4064
+AUROC,"Difference, theirs (tetrachoric) minus ours (outfit)",0.0639,0.0276,0.1005
+Precision,"Difference, ours (noisy side) minus theirs (vote)",0.0391,-0.0079,0.0874
+F1,"Difference, theirs (vote) minus ours (noisy side)",0.0109,-0.0503,0.0751
+AUROC,"Ours, option chosen on other questions",0.7627,0.6888,0.8333

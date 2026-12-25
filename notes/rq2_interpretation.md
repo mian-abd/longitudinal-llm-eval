@@ -6,6 +6,20 @@
 Three analyses with different epistemic status, reported separately and never
 merged. Produced by `R/rq2_compare.R`.
 
+> **Added 2026-12-25: error ranges (GSM8K, `R/rq2_uncertainty.R`).** 95% intervals from
+> resampling questions. They ignore uncertainty from having only 90 models.
+>
+> | | Estimate | 95% interval |
+> |---|---|---|
+> | AUROC, theirs (tetrachoric) minus ours (outfit) | 0.064 | 0.028 to 0.101 |
+> | Precision, ours (noisy side) minus theirs (vote) | 0.039 | −0.008 to 0.087 |
+> | F1, theirs (vote) minus ours (noisy side) | 0.011 | −0.050 to 0.075 |
+> | Our AUROC when the scoring direction is chosen on other questions | 0.763 | 0.689 to 0.833 |
+>
+> What changes: **their ranking is better**, beyond chance. **Our higher precision is not
+> established**, and F1 is a tie. Choosing the direction on the same labels inflated our AUROC
+> by under 0.01. Where the text below says ours is more precise, read it with this table.
+
 ---
 
 ## 1. The finding that reframed this analysis
@@ -83,8 +97,9 @@ restricting to the noisy direction cuts it to 156. Precision rises from 0.097
 to **0.263**, which is *higher* than their majority vote at 0.224, and F1 rises
 from 0.175 to 0.336, essentially level with their 0.347.
 
-So the two methods are close competitors once ours is calibrated: **ours is
-more precise, theirs has better recall, and their F1 is marginally ahead.**
+So the two methods are close competitors once ours is calibrated: **ours has
+higher precision in this sample (not established, see the table at the top), theirs has
+better recall, and their F1 is about the same.**
 Their tetrachoric ranking still leads on AUROC at 0.834 against 0.771.
 
 Neither correction is cosmetic. Without null calibration the fit audit is not
@@ -184,9 +199,9 @@ texts. This is a further reason the analysis cannot support precision.
 **Supportable.**
 
 - Once null-calibrated and restricted to the noisy direction, a single Rasch
-  fit statistic reaches precision 0.263 against independent expert labels,
-  above the 0.224 of a three-metric purpose-built detector, with F1 essentially
-  level (0.336 against 0.347). On ranking the detector remains ahead (AUROC
+  fit statistic reaches precision 0.263 against independent expert labels, against
+  0.224 for a three-metric purpose-built detector (difference within chance), with F1
+  essentially level (0.336 against 0.347). On ranking the detector remains ahead (AUROC
   0.834 against 0.771).
 - Both corrections are necessary, not cosmetic. The raw band gives precision
   0.097, barely above the 0.088 base rate; the method is unusable as a
