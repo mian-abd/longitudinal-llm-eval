@@ -160,6 +160,295 @@ no intervals were given. Plan task 1.4.
 **A-002. Wrote plan v2, this log and `context.md`.** `done`
 `notes/research_plan.md` is kept as written, with one line added to its revision table.
 
+### Next, waiting on a decision
+
+| | Needs |
+|---|---|
+| Install R 4.5.1 and restore packages (task 1.1) | Go-ahead to install software |
+| Accept the MMLU-Pro archive terms (task 2.1) | Account holder, in person |
+| Get pilot results for 40 models, about 14 GB (task 2.2) | Go-ahead, after the terms |
+| Freeze criteria in plan section 7 (task 3.1) | Review of the proposed values |
+
+### R setup
+
+**D-011. Install R 4.5.1 from CRAN's official installer, not through `rig`.** `active`
+Homebrew no longer lists the `rig` cask named in the README. The installer gives the same
+R build. A conda R was rejected because it does not match the ready-made CRAN packages.
+
+**A-003. Downloaded and verified the installer.** `done`
+`R-4.5.1-arm64.pkg`, 101 MB, from `cran.r-project.org`. Signed by R's macOS maintainer
+and accepted by Apple's checks. SHA-256
+`38a0035f72e12711748107075b842e01639f4aef027f045a492d83ab1a66d690`.
+The install itself needs an administrator password, so the account holder runs it.
+
+**R-010. No compiler should be needed for the packages.** `done`
+Of the 85 packages in `renv.lock`, 78 exist ready-made at the exact locked version in
+the 2026-08-06 package snapshot. The other 7 (MASS, Matrix, class, cluster, lattice,
+mgcv, nlme) are bundled with R; whether the bundled versions match is checked after
+the install.
+
+---
+
+## 2026-12-25: R working, August simulation corrected
+
+**A-004. R 4.5.1 installed and all locked packages restored.** `done`
+The account holder ran the installer. The 7 bundled packages match `renv.lock` exactly;
+the rest came ready-made from the 2026-08-06 snapshot. `R/verify_equateirt.R` passes:
+A = 1.210612, B = −0.1424233, the same as in August.
+*Open detail:* `R/rq1_dimensionality.R` uses the package `psych`, which was never added
+to `renv.lock`. It has to be added before that script is rerun.
+
+**X-004. The August simulation reused random numbers, which made links look too
+accurate.** `done`
+*How it was found:* a new script gave an error of 0.107 with 5 anchors and 395 models
+where August had 0.084. Running both versions 1,500 times gave 0.104 against 0.088, far
+beyond chance.
+*Cause:* `simdata()` in mirt 1.46.1 draws responses without moving R's random number
+state forward. The August scripts called it twice in a row, so the second group's
+abilities reused the numbers behind the first group's answers. In a direct test the first
+group's error on its first two items correlated 0.39 and 0.38 with the second group's
+average ability. With other numbers drawn in between, the correlation vanished.
+*Source check:* the version 1.46.1 code has no call that syncs the state. The author has
+fixed it in the development version. The latest release (1.49,
+checked in its source) does not include the fix.
+*Fix:* a separate seed for the second group in `R/sim_grid.R` and `R/sim_insurance.R`.
+The August grid code then gives 0.107 over 1,500 runs.
+*Not affected:* the RQ1 and RQ2 null calibrations. They set a new seed before each single
+`simdata()` call. No real-data result used the faulty path.
+
+**A-005. Reran both August grids, 7,200 and 3,200 runs, no failures.** `done`
+Error relative to the sampling limit, averaged over model counts:
+
+| Anchors | August | Corrected |
+|---|---|---|
+| 5 | 1.21 | 1.45 |
+| 10 | 1.10 | 1.29 |
+| 20 | 1.03 | 1.17 |
+| 40 | 1.00 | 1.07 |
+
+An error below 0.05 now needs more than 1,000 models; August said 800 to 1,000. Old
+numbers remain in the Git history. Corrected in the README, the threshold note and its
+script; the Figure 4 note is marked as superseded.
+
+**R-011. "More than 20 anchors adds nothing" is wrong (closes Q-001).** `done`
+Script `R/anchor_count_targets.R`, which does not use `simdata()`. Against the gap
+between the models actually compared, error keeps falling:
+
+| Anchors, 395 models | Error against population shift | Error against the sampled models |
+|---|---|---|
+| 5 | 0.107 | 0.082 |
+| 10 | 0.084 | 0.048 |
+| 20 | 0.082 | 0.043 |
+| 40 | 0.076 | 0.026 |
+| 80 | 0.076 | 0.021 |
+
+There were two separate problems: the random-number fault, and scoring against the
+population shift, which hides the gain behind the luck of which models were drawn.
+
+**D-012. Score links against the models actually compared.** `active`
+This is the target for all version 2 work. A benchmark comparison is about specific
+models. The population target is reported only where it is the real question.
+
+**D-013. Reseed before every `simdata()` call, and stay on mirt 1.46.1.** `active`
+Changing the package version would mean rechecking every August result. New scripts
+generate responses directly where they can.
+
+**X-005. The Python design sketch stopped some fits too early.** `done`
+R and Python differed by about 0.01 logits in one setting. The Python fit had a limit of
+60 steps. With full convergence the two agree on all 12 comparisons. The headline is
+unchanged: about 0.31 of a 0.5 logit gap is hidden, and screening does not help.
+
+**R-012. The design simulation holds up in R (gate G6 passed).** `done`
+Script `R/design_changed_anchor_sim.R`, separate code and random draws.
+
+**X-006. Wrong value written to the README and caught.** `done`
+The single-run check was first entered as B = −0.500, which is the true value. The
+estimate is −0.538 with a standard error of 0.082.
+
+### Two-model test of the archives
+
+**A-006. Archive terms accepted by the account holder.** `done`
+One acceptance covers all 4,500 result pages: they share one gated collection. Checked by
+opening a second model's page.
+
+**A-007. Wrote `python/fetch_v1_mmlu.py` and ran it on two models.** `done`
+Mistral-7B-v0.3 and Meta-Llama-3-8B, both with confirmed identical weights. Raw files are
+deleted after reading; what is kept is about 0.4 MB per run in `data/runs/` (not in Git).
+Tools are in `.venv/` (not in Git): huggingface_hub 1.8.0, pyarrow 21.0.0, numpy 2.0.2.
+
+**R-013. MMLU results reproduce the published scores (half of gate G4).** `done`
+
+| Model | Our score | Published | Unmatched questions |
+|---|---|---|---|
+| Mistral-7B-v0.3 | 63.463 | 63.463 | 0 |
+| Meta-Llama-3-8B | 66.495 | 66.495 | 0 |
+
+**X-007. The first archive stores questions in a shuffled order.** `done`
+The first version of the script assumed dataset order, and its text check failed on nearly
+every question. Questions are now matched by full text within subject. Without that check
+the results would have been scrambled while the total score still looked right.
+
+**D-014. Choose the run that reproduces the published score, not the latest.** `active`
+Llama has three complete runs. The latest scores 66.705, which matches the float16 entry;
+the bfloat16 entry we use is 66.495. Precision would otherwise change without notice.
+
+**R-014. Rerunning the same model changes few answers.** `done`
+Across Llama's three runs, correct or incorrect differs on 1.8% to 2.7% of questions, and
+the chosen option on 2.8% to 4.1%. This is the noise floor for one model: shifts between
+versions must be judged against it. One model only so far.
+
+**R-015. Archived prompts have five examples and compare the four option letters.** `done`
+Seen directly in the files for both models. Each prompt opens with a line naming the
+subject. Whether the MMLU-Pro prompt has a similar line is still to be checked (R-005).
+*Later:* it does not; see R-020.
+
+**A-008. Archive sign-in done; wrote `python/fetch_v2_mmlu_pro.py`.** `done`
+The account holder signed this Mac in with a read-only token. The script reads one
+model's MMLU-Pro run, checks every record, keeps scores only, and deletes the raw file.
+
+**R-016. MMLU-Pro results reproduce the published scores (gate G4 passed on two models).** `done`
+
+| Model | Our score | Published | Problems in 12,032 records |
+|---|---|---|---|
+| Mistral-7B-v0.3 | 29.530 | 29.530 | 0 |
+| Meta-Llama-3-8B | 32.098 | 32.098 | 0 |
+
+**X-008. We had matched against the wrong release of MMLU-Pro.** `done`
+The first extraction reproduced the score but failed the question check: 651 questions
+differed in text or options from our copy, and 205 in the answer letter. Our copy was
+today's release; the leaderboard ran in 2024. The score alone would not have shown this.
+
+**R-017. MMLU-Pro was edited repeatedly under one name.** `done`
+Script `python/check_mmlu_pro_versions.py`, output `results/mmlu_pro_versions.csv`. The
+leaderboard stored a hash of every question, prompt and answer but not the release.
+Recomputing that hash for each public release identifies the one each run used. The
+chosen runs span six releases, from 11 June to 27 November 2024. 38 questions were
+edited in that window, 27 of them from MMLU. Far more were edited after the last run
+used here, starting with 171 in April 2025.
+*Why it matters:* this is the problem the project studies, inside a single "version".
+It is worth a short section in the paper.
+
+**D-015. Pin the 11 June 2024 release (`241199e1`) and drop the 38 questions edited while
+the leaderboard ran.** `active`
+Every remaining question had the same text, options and answer for every model. 20 clean
+questions had their answer changed by the authors later. They stay in, are flagged
+`answer_fixed`, and are removed in a sensitivity check.
+
+**R-018. Question map rebuilt; matching improved (replaces the counts in R-002 to R-004).** `done`
+
+| | Before | Now |
+|---|---|---|
+| Exact matches of 6,810 | 6,766 | 6,808 |
+| Clean questions | 6,740 | 6,755 |
+| Four to ten options (group O) | 4,990 | 5,004 |
+| Unchanged (group U) | 415 | 417 |
+| Other changes (group P) | 1,335 | 1,334 |
+| Used twice | 265 | 273 |
+
+Group K (answer changed) had 42 questions and now has 1. Nearly all were later corrections
+by the MMLU-Pro authors, not differences from MMLU at the time. The group is dropped.
+
+**R-019. 194 models remain (replaces 198).** `superseded by R-022`
+Output `results/shared_models_runs.csv`, using rows where `chat_template` is False. 195 of the 198 have a full run that reproduces
+the published score. gpt2 has none that matches; Mixtral-8x22B-v0.1 and
+speechless-codellama-34b-v2.0 have no full run. Rhea-72b-v0.5 is removed because its
+matching run used a chat template although the public table says otherwise. Of the 194:
+84 organisations, 141 with the same precision on both tests, 138 above 15% on MMLU-Pro.
+
+**R-020. The two tests were not run the same way (corrects R-005; gate G3 not met as written).** `done`
+
+| | MMLU, first leaderboard | MMLU-Pro, second leaderboard |
+|---|---|---|
+| Scoring | Most likely option letter | Same |
+| Number of examples | 5 | 5 |
+| Opening line naming the subject | Yes | No |
+| Which examples | From the question's own subject, 4 options | The same 5 maths questions for every subject, 10 options |
+
+So a philosophy question that did not change at all was still asked after five maths
+problems the second time. One of the five examples also had a typo changed in July 2024.
+
+**D-016. Keep the pair, but treat the control group as essential.** `active`
+The raw shift in changed questions now mixes two things: the options changed, and the
+test was given differently. Group U was given both ways without changing, so it measures
+the second. The comparison of O with U was already the main test. It is now the only
+route to a claim about changed options. A link built on the archives as released is still
+a fair test of what a leaderboard reader faces.
+
+**Q-003. Does the prompt change affect 4-option and 10-option questions equally?** `open`
+Subtracting U from O assumes it does. The archives cannot check this. A small direct test
+could: run a few small models on the same questions under both prompts.
+
+**R-021. About one MMLU-Pro answer in ten is a tie.** `done`
+Scores were stored at low precision, so the top option was shared on 1,158 (Mistral) and
+1,275 (Llama) of 12,032 questions, against 891 and 105 of 14,042 on MMLU. The leaderboard
+takes the first tied option, which favours A. Ties are flagged in our tables, and results
+will be repeated without them.
+
+### Pilot on 40 models
+
+**A-009. Pilot started with the project owner's go-ahead.** `done`
+About 13 GB read, 33 MB kept. Scripts `python/choose_pilot_models.py`,
+`python/fetch_models.py`, `python/pilot_quality.py`.
+
+**D-017. Pilot models chosen by a seeded rule fixed before seeing any question-level data.** `active`
+Eight equal bands of MMLU score, five models from each in seeded order, at most two per
+organisation and four per architecture-and-size group. List in `results/pilot_models.csv`.
+
+**X-009. The first archive has at least three file layouts.** `done`
+Some 2023 runs keep results in a flat column, and one stores numbers as text. Read as
+text, one model showed 7,275 false mismatches. The checks stopped it. The reader handles
+all three, and also records examples per prompt and tokens cut. All MMLU tables were made
+again with the final script.
+
+**R-022. 179 models have a complete, matching run on both tests (replaces 194).** `done`
+`python/check_mmlu_runs.py` checked the MMLU side for all 194: 8 have no complete run, 2
+have no archive, and 5 have a run that misses the published score (by 0.02 to 0.57
+points). All 15 are dropped. Two were in the pilot (StableBeluga2, K2). The same seeded
+order replaced them with SOLAR-10.7B and Mixolar-4x7b. Of the 179: 81 organisations, 130
+with the same precision on both tests.
+
+**R-023. All 40 models reproduce the published scores on both tests (gate G4 passed).** `done`
+The largest gap is 0.001 points. No question, option or answer mismatches in 40 x 26,074
+records. Every option score is present and finite.
+
+**R-024. Nine of the 40 only guess on MMLU-Pro.** `done`
+Pure guessing would score 11.1% there. Nine models are not clearly above it (z below 3).
+All nine score under 31 on MMLU. Several mostly repeat one letter: nucleus-22B picks A on
+97% of MMLU-Pro questions. Such models look alike because they share a habit, not a
+skill: nucleus-22B and Qwen1.5-0.5B (84% A) agree on 95% of questions. In a Rasch model
+they would make questions look easy or hard according to where the answer sits.
+
+**D-018. Main analysis uses models scoring at least 35 on MMLU.** `active, adopted in D-019`
+That keeps 134 of 179 models from 63 organisations, and none of them is at guessing level
+on MMLU-Pro. The cut uses the MMLU score only, so it does not select on the outcome. It
+was chosen after seeing total scores but no question-level comparison. The full set and a
+cut at 40 (127 models) become sensitivity checks.
+
+**R-025. Smaller quality issues.** `done`
+- Ties are uneven: median 3.5% of MMLU-Pro answers, but 45% for gemma-7b and about 30%
+  for three others. R-021 generalised from two models that were above the median.
+- 12 of the 40 used different numeric precision on the two tests.
+- 11 of the 40 had some MMLU prompts cut to fit, up to 19% for gpt2, about 3% for the rest.
+  The second archive does not record cuts. From text length, only gpt2 should be affected.
+- Some pilot models are close relatives: Mixtral_7Bx2 and Calme-4x7B give the same result
+  on 93% of MMLU questions. This supports resampling by model family (C4).
+- 1,152 MMLU-Pro and 43 MMLU questions were answered correctly by no pilot model. They
+  cannot be placed on a scale from this sample.
+
+### Main analysis
+
+**D-019. Criteria frozen.** `active`
+The project owner said to carry the plan through without pausing. The criteria were frozen
+as recommended, including the MMLU cut at 35 (D-018) and the 0.10 threshold. Everything is
+written out in `notes/analysis_rules.md`, with estimators, splits and what would count
+for or against each hypothesis. No question-level comparison had been run at that point.
+
+**D-020. Models grouped into 34 families, 19 in the main set.** `active`
+`python/assign_families.py`, `results/model_families_v2.csv`. Based on each model's
+configuration and declared base, not only its name, with 32 named exceptions and reasons.
+Different sizes of one generation count as one family, which widens intervals. Mistral 7B
+descendants are 47 of the 134, so results are also reported without them.
+
 **A-010. Wrote and tested the linking code.** `done`
 `R/linking_functions.R`, `R/link_methods.R`, tests in `R/test_linking_functions.R`. All pass:
 difficulties within 0.007 of mirt, links identical to equateIRT, and simulated data with
@@ -236,6 +525,29 @@ Papers under review elsewhere cannot be seen.
 Do not link through changed questions. Link through unchanged ones if there are a few
 hundred and the prompt is the same. Otherwise rerun at least 10 older models from several
 families. It rests on one pair and is stated that way.
+
+**A-011. Work committed and pushed; three small models approved for the prompt test.** `done`
+The project owner approved the push, the model downloads (Qwen2-1.5B, Qwen1.5-1.8B,
+stablelm-3b-4e1t, 12.4 GB) and the August RQ2 data.
+
+**D-022. Design of the prompt test for Q-003, written before running it.** `active, exploratory`
+`python/prompt_test.py`. Each model answers all 388 U questions and 1,500 random O
+questions under both prompts (MMLU's: subject line and five same-subject examples;
+MMLU-Pro's: five fixed maths examples). O questions are asked in both their 4-option and
+10-option forms. First check: the two combinations that the leaderboards also ran must
+agree with the archived answers.
+- *Measure:* how much harder each form gets when the prompt changes, in logits of accuracy.
+  Bias = (10-option O) minus (U).
+- *Rule:* if the three-model average bias is under 0.25 in size (a fifth of the 1.24 result),
+  subtracting U is good enough. Otherwise Q1 is restated with the correction.
+- Also reported: 10-option against 4-option form under one and the same prompt, which needs
+  no control group.
+
+**X-012. Part of this log was dropped by a faulty edit, then restored.** `done`
+An edit replaced everything after the first "Next" heading instead of the last, which
+dropped D-011 to D-020 and A-003 to A-009. The first public version had the gap. It was
+rebuilt by replaying every recorded edit and checked against 49 headings and the last 60
+lines printed before the loss. No decision or result changed.
 
 ### Next
 
