@@ -1,0 +1,51 @@
+# Context
+
+*One page. Details: [`log.md`](log.md) (everything done) and
+[`notes/research_plan_v2.md`](notes/research_plan_v2.md) (the plan).*
+Last updated: 2026-12-25.
+
+**Question.** When a benchmark is revised and keeps some old questions but changes
+them, can those questions still put the two versions on one scale? How wrong is the
+result, and what fixes it?
+
+**Why it matters.** Versions get compared as if their scores meant the same thing. If
+the questions meant to connect them have shifted, the comparison is wrong and nobody
+can tell.
+
+**How we test it.** Take models that ran both MMLU and MMLU-Pro. Pretend half took only
+the old test and half only the new one, link them through the kept questions, then check
+against the truth, which we know because every model took both.
+
+**What we found** (134 models, one benchmark pair; full version in
+[`notes/results_v2.md`](notes/results_v2.md))
+- Going from 4 to 10 options makes a question 1.24 logits harder than leaving it alone.
+- Linking through all kept questions makes newer models look 14.7 MMLU points worse than
+  they are. The true gap favours them, so even the direction is wrong.
+- Dropping outliers, fit audits and a guessing correction do not fix it.
+- Using only unchanged questions, or rerunning 10 older models, comes within about 1.2 to
+  2.4 points. Neither meets our 0.10-logit standard on both splits, and we cannot say
+  which is better.
+- Exploratory: counting only the original four options removes about 87% of the shift.
+
+**Data.** 6,482 MMLU questions reused in MMLU-Pro (388 unchanged, 4,798 with 10 options,
+1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
+From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
+
+**Where we are.** Phases 0 to 4 and 6 are done, except adding uncertainty to RQ2 and
+chat-template models. Next: a direct test of the prompt difference, a second benchmark
+pair, then the write-up.
+
+**Main risks**
+1. The two tests used different prompts: MMLU gave examples from the question's own
+   subject, MMLU-Pro gave the same five maths examples to everyone. Only the unchanged
+   questions separate this from the effect of changed options.
+2. The unchanged questions are not a random sample.
+3. One pair of benchmarks so far. The rule may not hold for other kinds of change.
+4. Someone may publish this first; recheck before writing.
+5. "Why not just rerun the models?" So rerunning is one of the methods we compare.
+
+**Do not claim:** first to equate or link LLM benchmarks; that MMLU and MMLU-Pro are
+"equated"; that more than 20 anchors adds nothing (tested, wrong).
+
+**Rules.** Log every decision. Reseed before every `simdata()` call (bug in mirt 1.46.1). Freeze criteria before opening the main comparison. R for
+results, Python for data. Use only the pinned MMLU-Pro release; today's differs. Never share question text.

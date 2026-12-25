@@ -10,6 +10,13 @@ items are trustworthy enough to serve as anchors, and (2) uses those anchors to
 estimate a scale transformation placing two benchmark versions on a common
 latent ability scale.
 
+> **Current status (2026-12-25).** The project now asks whether questions that were
+> *changed* in a benchmark revision can still link the two versions. Start with
+> [`context.md`](context.md), then [`notes/research_plan_v2.md`](notes/research_plan_v2.md)
+> and [`log.md`](log.md). Results for MMLU to MMLU-Pro are in
+> [`notes/results_v2.md`](notes/results_v2.md). The rest of this page describes the August 2026 work.
+> Its simulation results were corrected on 2026-12-25 (`log.md`, X-004).
+
 The pipeline has two stages:
 
 1. **Fit audit.** Fit a Rasch (1PL) model per benchmark and compute infit and
@@ -60,7 +67,9 @@ equating.
 
 ### R
 
-R 4.5.1 for Apple Silicon, installed via [rig](https://github.com/r-lib/rig) so
+R 4.5.1 for Apple Silicon. Either run the signed installer from
+<https://cran.r-project.org/bin/macosx/big-sur-arm64/base/R-4.5.1-arm64.pkg>,
+or use [rig](https://github.com/r-lib/rig) so
 that the genuine CRAN `R.framework` arm64 build is used and CRAN binary
 packages remain ABI-compatible:
 
@@ -191,17 +200,18 @@ caffeinate -i Rscript R/sim_grid.R full 2>&1 | tee notes/sim_grid_full.log
 | Check | Expected | Observed |
 |---|---|---|
 | equateIRT tutorial, mean-mean test1→test2 | A = 1.21061, B = −0.14242 | A = 1.210612, B = −0.1424233 |
-| Simulated single-cell recovery (shift 0.5) | B ≈ −0.5 within 2 SE | Stocking–Lord B = −0.518 |
-| Stocking–Lord vs Haebara agreement | close | Δ = 0.0014 logits |
+| Simulated single-cell recovery (shift 0.5) | B ≈ −0.5 within 2 SE | Stocking–Lord B = −0.538 (SE 0.082) |
+| Stocking–Lord vs Haebara agreement | close | Δ = 0.0004 logits |
 | Simulation grid | no failed replications | 7,200 replications, 0 failures |
 | tinyBenchmarks extraction | 28,659 items total | all six shapes matched |
 
 **Precision finding.** RMSE of the equating constant B tracks `sqrt(2/N)`, the
 sampling limit for the difference between two independently drawn ability
-distributions. Roughly 20 anchor items are enough to reach that limit; below
-10 anchors a multiplicative penalty appears; more than 20 buys nothing
-measurable. Model count, not anchor count, is the binding constraint. See
-`notes/threshold_interpretation.md`.
+distributions, plus a penalty that shrinks with more anchors: about 45, 29, 17
+and 7 percent at 5, 10, 20 and 40 anchors. Against the gap between the specific
+models being compared, error has no such floor and keeps falling as anchors are
+added. This corrects an earlier statement that more than 20 anchors buys nothing.
+See `notes/threshold_interpretation.md` and `results/anchor_count_targets.csv`.
 
 ---
 
