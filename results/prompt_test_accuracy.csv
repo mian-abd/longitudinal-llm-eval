@@ -1,0 +1,7 @@
+model,group,mmlu4,pro4,mmlu10,pro10
+Qwen/Qwen1.5-1.8B,O,30.7,30.5,14.5,14.3
+Qwen/Qwen1.5-1.8B,U,29.1,28.6,,
+Qwen/Qwen2-1.5B,O,39.5,39.1,19.5,20.3
+Qwen/Qwen2-1.5B,U,37.1,37.9,,
+stabilityai/stablelm-3b-4e1t,O,26,27.2,13.7,11.4
+stabilityai/stablelm-3b-4e1t,U,27.1,28.6,,

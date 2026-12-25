@@ -1,0 +1,33 @@
+model,quantity,estimate,low,high
+Qwen/Qwen1.5-1.8B,"Prompt change, unchanged questions (U)",0.025,-0.191,0.236
+Qwen/Qwen1.5-1.8B,"Prompt change, O in 4-option form",0.009,-0.088,0.106
+Qwen/Qwen1.5-1.8B,"Prompt change, O in 10-option form",0.011,-0.127,0.152
+Qwen/Qwen1.5-1.8B,Bias: 10-option O minus U (decision rule),-0.014,-0.272,0.243
+Qwen/Qwen1.5-1.8B,"10-option minus 4-option form of O, same questions and models",0.001,-0.161,0.171
+Qwen/Qwen1.5-1.8B,"Going to 10 options, MMLU prompt",0.964,0.794,1.136
+Qwen/Qwen1.5-1.8B,"Going to 10 options, MMLU-Pro prompt",0.966,0.807,1.142
+Qwen/Qwen1.5-1.8B,"Leaderboard comparison: O minus U, both changes at once",0.95,0.691,1.244
+Qwen/Qwen2-1.5B,"Prompt change, unchanged questions (U)",-0.033,-0.186,0.123
+Qwen/Qwen2-1.5B,"Prompt change, O in 4-option form",0.017,-0.068,0.098
+Qwen/Qwen2-1.5B,"Prompt change, O in 10-option form",-0.054,-0.186,0.075
+Qwen/Qwen2-1.5B,Bias: 10-option O minus U (decision rule),-0.021,-0.225,0.184
+Qwen/Qwen2-1.5B,"10-option minus 4-option form of O, same questions and models",-0.071,-0.227,0.082
+Qwen/Qwen2-1.5B,"Going to 10 options, MMLU prompt",0.992,0.849,1.147
+Qwen/Qwen2-1.5B,"Going to 10 options, MMLU-Pro prompt",0.921,0.773,1.072
+Qwen/Qwen2-1.5B,"Leaderboard comparison: O minus U, both changes at once",0.971,0.763,1.18
+stabilityai/stablelm-3b-4e1t,"Prompt change, unchanged questions (U)",-0.077,-0.308,0.156
+stabilityai/stablelm-3b-4e1t,"Prompt change, O in 4-option form",-0.061,-0.194,0.067
+stabilityai/stablelm-3b-4e1t,"Prompt change, O in 10-option form",0.213,0.048,0.368
+stabilityai/stablelm-3b-4e1t,Bias: 10-option O minus U (decision rule),0.29,0.005,0.573
+stabilityai/stablelm-3b-4e1t,"10-option minus 4-option form of O, same questions and models",0.274,0.069,0.478
+stabilityai/stablelm-3b-4e1t,"Going to 10 options, MMLU prompt",0.792,0.629,0.961
+stabilityai/stablelm-3b-4e1t,"Going to 10 options, MMLU-Pro prompt",1.066,0.883,1.249
+stabilityai/stablelm-3b-4e1t,"Leaderboard comparison: O minus U, both changes at once",1.082,0.776,1.376
+mean,"Prompt change, unchanged questions (U)",-0.028,-0.149,0.092
+mean,"Prompt change, O in 4-option form",-0.012,-0.077,0.054
+mean,"Prompt change, O in 10-option form",0.056,-0.026,0.137
+mean,Bias: 10-option O minus U (decision rule),0.085,-0.065,0.23
+mean,"10-option minus 4-option form of O, same questions and models",0.068,-0.037,0.174
+mean,"Going to 10 options, MMLU prompt",0.916,0.811,1.024
+mean,"Going to 10 options, MMLU-Pro prompt",0.984,0.875,1.101
+mean,"Leaderboard comparison: O minus U, both changes at once",1.001,0.838,1.174
