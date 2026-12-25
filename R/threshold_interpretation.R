@@ -288,10 +288,9 @@ interpretation_lines <- c(
   "```",
   "",
   paste(
-    "At 800 models, only the 40-anchor cell crossed the target. At 1000",
-    "models, 10, 20, and 40 anchors crossed it. At 1600 models, every tested",
-    "anchor count crossed it, including 5. No cell at 600 models or fewer",
-    "crossed it at any anchor count."
+    "Only 1600 models with 10 or more anchors crossed the target. No cell at",
+    "1000 models or fewer crossed it at any anchor count, although 1000",
+    "models with 40 anchors came within simulation error of it."
   ),
   "",
   paste(
@@ -316,19 +315,15 @@ interpretation_lines <- c(
   "",
   paste(
     "The observed RMSE is well described as a multiplicative penalty applied",
-    "to the sampling limit. Five anchors carry roughly a 20 percent penalty.",
-    "Ten anchors carry roughly 8 percent. Twenty and forty anchors are",
-    "statistically indistinguishable from the limit itself: the Monte Carlo",
-    "standard error on these ratios is about 0.05, and their deviations from",
-    "1 are smaller than that."
+    "to the sampling limit. Averaged over model counts, five anchors carry",
+    "roughly a 45 percent penalty, ten 29, twenty 17 and forty 7. The penalty shrinks steadily with more anchors and",
+    "does not stop at twenty."
   ),
   "",
   paste(
-    "This also explains an apparent oddity in the original full-grid note,",
-    "which reported that the anchor effect was 'not strictly monotonic'.",
-    "At 20 and 40 anchors the estimator has already reached the sampling",
-    "floor, so the remaining variation between those cells is Monte Carlo",
-    "noise rather than a real ordering."
+    "These figures replace those of August 2026, which were 20, 8, 3 and 0",
+    "percent. That run reused random numbers between the two groups and made",
+    "links look more accurate than they are (log.md, X-004)."
   ),
   "",
   "## Design guidance",
@@ -339,13 +334,14 @@ interpretation_lines <- c(
     "small model pool."
   ),
   paste(
-    "2. Roughly 20 anchors are sufficient to reach the sampling floor in this",
-    "design. Beyond 20, additional anchors bought no measurable precision.",
-    "Below 10, a real multiplicative penalty appears."
+    "2. More anchors keep helping. Against this population target the gain",
+    "flattens because sampling of models dominates. Against the gap between",
+    "the specific models compared, which is the usual question, there is no",
+    "such floor: see results/anchor_count_targets.csv."
   ),
   paste(
-    "3. Reaching RMSE(B) below 0.05 required roughly 800 to 1000 models at",
-    "adequate anchor counts. The original 0.05 target was unattainable at",
+    "3. Reaching RMSE(B) below 0.05 required more than 1000 models. The",
+    "original 0.05 target was unattainable at",
     "395 models by construction, not because of an implementation problem."
   ),
   "",

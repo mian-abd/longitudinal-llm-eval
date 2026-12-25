@@ -175,6 +175,14 @@ run_one <- function(
     sigma = matrix(1)
   )
 
+  # simdata() in mirt 1.46.1 draws responses without advancing R's random
+  # number state, so a second call would reuse the first call's random numbers
+  # and correlate the two groups. Group B therefore gets its own seed.
+  # See log.md, X-004.
+  set.seed(
+    response_seed + 1000000000L
+  )
+
   data_B <- simdata(
     a = slopes_B,
     d = intercepts_B,

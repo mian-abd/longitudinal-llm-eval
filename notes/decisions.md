@@ -42,6 +42,11 @@ an additional finite-sample estimability diagnostic.
 
 ## Benign MMLU convergence warning
 
+> **Superseded.** This entry reads the warning as harmless. Later the same day
+> the pooled fit was found not to have moved from its starting values, so its
+> estimates are not usable. See `notes/research_plan.md` section 4.5 and
+> `log.md` entry D-010. The text below is kept as a record.
+
 The whole-matrix MMLU Rasch fit emits:
 
     M-step optimizer converged immediately. Estimates are either at the ML or

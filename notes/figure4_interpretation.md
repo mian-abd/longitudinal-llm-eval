@@ -1,5 +1,13 @@
 # Figure 4 Interpretation
 
+> **Superseded 2026-12-25.** The run behind this note reused random numbers
+> between the two groups, which understated error at low anchor counts
+> (`log.md`, X-004). Corrected numbers are in
+> `results/simulation_grid_full_summary.csv` and the figure has been redrawn. At
+> 0.5 logits and 395 models the corrected RMSE is 0.108, 0.095, 0.083 and 0.076
+> for 5, 10, 20 and 40 anchors. It is still true that no cell reached 0.05. The
+> text below is kept as a record.
+
 ## Experiment completion
 
 - Requested replications: 7,200

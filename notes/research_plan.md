@@ -530,3 +530,4 @@ pressure.
 | 2026-08-06 | Extreme-score model policy changed from "remove" to "detect, retain, sensitivity-check" | Marginal ML does not require removing extreme persons; removal would truncate the ability distribution and bias item calibration |
 | 2026-08-06 | RQ2 split into three explicitly separated analyses | The curated 404 is selection-biased and cannot serve as a complete label set; conflating it with independent Platinum labels would overstate validation |
 | 2026-08-06 | Equating precision target reframed | The 0.05 logit RMSE target is unattainable at 395 models by construction; precision is bounded below by the sampling limit, so the target is a design guideline, not a pass/fail criterion |
+| 2026-12-24 | Sections 1 and 9 superseded by `research_plan_v2.md`; sections 2 to 8 stay in force | Prior work moved on and the main benchmark pair was confirmed feasible |
