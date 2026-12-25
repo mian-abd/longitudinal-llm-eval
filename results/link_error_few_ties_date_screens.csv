@@ -1,0 +1,4 @@
+screen,error_size_minus_random,low,high
+M2 drop outliers,-0.1393,-0.3924,0.1242
+"M3 fit audit, broad",-0.0617,-0.2982,0.3405
+"M3 fit audit, strict",-0.2034,-0.5912,0.5891

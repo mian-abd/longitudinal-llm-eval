@@ -1,0 +1,7 @@
+method,anchors,stretch,error,true_gap,change,prior_sd
+M1 all kept questions,6012,0.8881,-1.111,0.6902,5.724e-05,0.25
+M5 unchanged questions only,370,0.8917,-0.279,0.6902,5.724e-05,0.25
+Exploratory: 10-option questions only,4425,0.9054,-1.3,0.6902,5.724e-05,0.25
+M1 all kept questions,6012,0.9517,-1.177,0.6997,0.002197,0.5
+M5 unchanged questions only,370,0.9594,-0.2882,0.6997,0.002197,0.5
+Exploratory: 10-option questions only,4425,0.9678,-1.376,0.6997,0.002197,0.5

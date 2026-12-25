@@ -1,0 +1,127 @@
+# Results: Linking MMLU to MMLU-Pro Through Kept Questions
+
+2026-12-25. Rules were frozen first in [`analysis_rules.md`](analysis_rules.md). Anything
+marked *exploratory* is not in those rules. Errors are in logits; for a question half the
+models get right, 0.10 logits is 2.5 percentage points.
+
+## Answer
+
+**Questions that were changed cannot carry the link.** Going from 4 to 10 options makes a
+question about 1.24 logits harder than leaving it alone. If all kept questions are used as
+anchors, the newer models look 1.06 logits (14.7 MMLU points) worse than they are. The true
+gap is 0.57 logits in their favour, so the link gets the direction wrong.
+
+**Screening the anchors does not fix it.** A screen looks for questions
+that moved differently from the rest. Here the typical question moved: 82% of the
+10-option questions got harder, by 1.4 logits on average. The screen keeps that shift and
+drops the exceptions.
+
+**What comes close:** using only unchanged questions, or rerunning about 10 older models on
+the new version. Both land within about 1.2 to 2.4 MMLU points. Neither meets our 0.10
+standard on both splits, and we cannot say which of the two is better.
+
+![Error of each method](../figures/link_error_methods.png)
+
+## Data
+
+134 models (19 families) that scored at least 35 on MMLU and took both tests. 6,482 MMLU
+questions reused in MMLU-Pro: 388 unchanged (U), 4,798 with 10 options instead of 4 (O),
+1,296 changed in other ways (P). Every model reproduces its published score on both tests.
+
+## Q1. How much do kept questions move?
+
+| Extra difficulty compared with unchanged questions | Logits | 95% interval |
+|---|---|---|
+| **4 to 10 options (main test)** | **1.24** | 1.16 to 1.39 |
+| Other changes | 0.59 | 0.49 to 0.70 |
+
+- H1 is supported. Eighteen checks give 1.05 to 1.34; the lowest and highest are single
+  subjects. Adding a guessing floor to the model lowers it to 0.78, so guessing explains
+  only part.
+- H2 is not supported. The shift falls by 0.09 per logit of ability, but the interval
+  (−0.20 to 0.01) just includes zero.
+- *Exploratory:* counting only the original four options, from the stored option scores,
+  the extra difficulty drops from 1.24 to 0.16 (0.09 to 0.26). The added options, not the
+  reshuffling or the prompt, account for about 87% of it. They attract 42% of all picks.
+
+![Accuracy on the same questions](../figures/anchor_shift_accuracy.png)
+
+## Q2 and Q3. How wrong is the link, and what fixes it?
+
+Date split: 67 older and 67 newer models, one division. Family split: typical size (RMSE)
+over 100 divisions of whole families.
+
+| Method | Date: error | 95% interval | MMLU points | Family: RMSE | Works (C2)? |
+|---|---|---|---|---|---|
+| M0 Raw score | −2.25 | −2.79 to −2.01 | −31.3 | 2.52 | No |
+| M1 All kept questions | −1.06 | −1.34 to −0.74 | −14.7 | 1.15 | No |
+| M2 Drop outliers | −0.93 | −1.17 to −0.58 | −12.9 | 1.19 | No |
+| M3 Fit audit, 0.5 to 1.5 | −0.93 | −1.30 to −0.66 | −13.0 | 1.01 | No |
+| M3 Fit audit, 0.8 to 1.2 | −0.87 | −1.14 to −0.68 | −12.0 | 0.87 | No |
+| M6 Correct for guessing | −0.96 | −2.23 to −0.24 | −6.5 | 0.73 | No |
+| M5 Unchanged questions only | −0.14 | −0.31 to 0.11 | −2.0 | 0.18 | No |
+| M8 Rerun 3 / 5 / 10 models, typical size | 0.13 / 0.10 / 0.09 | see below | 1.7 / 1.3 / 1.2 | 0.16 / 0.14 / 0.12 | k = 10 on date only |
+| M7 Straight line, 10 models, typical size | 0.24 | | 2.1 | 0.22 | No |
+| *M9 Original options only (exploratory)* | −0.26 | −0.42 to −0.09 | −3.6 | 0.30 | No |
+
+| Rule | Outcome |
+|---|---|
+| **C1, H3** | Supported. M1 is far beyond −0.10 and its interval is below zero |
+| **C2** | No method passes on both splits. Rerunning 10 models passes on date (0.09) and just misses on family (0.12) |
+| **C3** | The fit audit beats random removal on both splits, by 0.13 to 0.27. On the date split the interval for that advantage includes zero. Dropping outliers beats it on date only |
+| **H4** | Supported. Both screens fail C2 by a wide margin |
+| **H5** | Supported. Rerunning 10 models has under a seventh of the error of any screen on both splits |
+
+**Reruns or unchanged questions?** The table's rerun figures vary only which old models are
+drawn. When families are resampled too (*exploratory*), rerunning 10 models gives 0.08
+(−0.02 to 0.38), an interval as wide as M5's. The two err in opposite directions: unchanged
+questions understate newer models a little, reruns overstate them.
+
+**A leftover bias in the unchanged questions.** On random splits, where the groups are
+alike, M5 is still off by −0.17 (−0.23 to −0.10) while M8 averages 0.01. The likely reason
+is that the two leaderboards used different prompts. Reruns absorb that; anchors cannot.
+
+## Checks
+
+| Check (date split) | M1 | M5 | M8, 10 models (RMSE) |
+|---|---|---|---|
+| Main | −1.06 | −0.14 | 0.09 |
+| All 179 models | −1.11 | −0.22 | 0.20 |
+| MMLU at least 40 | −1.06 | −0.14 | 0.09 |
+| Same precision on both tests | −1.13 | −0.21 | 0.10 |
+| Few tied answers | −1.10 | −0.16 | 0.11 |
+| Without Mistral 7B | −0.90 | −0.02 | 0.12 |
+| Without questions corrected later | −1.06 | −0.14 | 0.09 |
+| MMLU-derived questions only | −1.07 | −0.14 | 0.16 |
+| *One model per family, 19 models (exploratory)* | −0.81 | −0.12 | 0.17 (5 models) |
+| *Questions may differ in sharpness, 2PL (exploratory; units differ slightly)* | −1.11 to −1.18 | −0.28 to −0.29 | |
+
+An independent Python version, written from the per-model files without the R code, gives
+the same true gap (0.571), M1 with simple means (−1.05) and reruns of all older models (0.08).
+
+## Working rule
+
+1. **Do not link through changed questions**, screened or not.
+2. **If the revision keeps a few hundred questions truly unchanged**, and both versions are
+   run with the same prompt, link through those. Expect an error near 2 MMLU points here.
+3. **Otherwise rerun at least 10 older models on the new version**, from several families.
+   Expect 1 to 2 points.
+4. Do either before claiming progress smaller than that. For benchmark makers: keep a
+   block of questions word for word, options included.
+
+This rule comes from one pair of benchmarks.
+
+## Limits
+
+- One revision, one kind of main change. Q4 is untested.
+- The unchanged questions are few (388) and not random: 8 are maths, none are from
+  business or chemistry.
+- The two tests used different prompts. We subtract its effect using unchanged questions,
+  which assumes 10-option questions react to the prompt in the same way (log Q-003).
+- Models are related. 47 of 134 descend from Mistral 7B, and there are 19 families, so
+  intervals are rough. For several estimates they are not centred on the estimate.
+- Answers were picked by option likelihood, without step-by-step reasoning. Mostly open
+  models from before mid-2024; nothing here covers current closed models.
+- The original-options result assumes the added options do not change the order of the
+  others.
+- The 0.10 standard was our choice.

@@ -1,0 +1,20 @@
+check,models,estimate,low,high
+all 179 models,179,1.2473,1.21,1.415
+MMLU at least 40,127,1.2386,1.1559,1.4093
+same precision on both tests,103,1.2533,1.1524,1.4577
+models with at most 10% ties,107,1.2478,1.1434,1.4658
+without Mistral 7B family,87,1.1811,1.147,1.3368
+without questions corrected later,134,1.2339,1.1608,1.3792
+calibrated on MMLU-derived questions only,134,1.2607,1.1914,1.4105
+3 difficulty bands,134,1.2523,1.1865,1.409
+10 difficulty bands,134,1.2119,1.1514,1.3699
+subject: biology,134,1.3444,1.1431,1.6813
+subject: economics,134,1.193,1.1151,1.3925
+subject: health,134,1.0476,0.9507,1.2632
+subject: history,134,1.2979,1.1924,1.6046
+subject: law,134,1.1185,0.9535,1.4072
+subject: other,134,1.1994,1.0585,1.3733
+subject: philosophy,134,1.273,1.1665,1.4271
+strata weighted by U,134,1.2371,,
+strata weighted by O,134,1.3109,,
+guessing floor in the model,134,0.7812,,

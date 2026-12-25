@@ -1,0 +1,2 @@
+method,anchors,error,points,flips,change,rmse,rmse_points,true_gap,low,high,points_low,points_high,resamples,worst_change
+M6 guessing floor,4371,-0.9574,-6.4723,,1e-04,0.9574,6.4723,0.5715,-2.2311,-0.235,-15.908,-1.5857,1000,0.0187

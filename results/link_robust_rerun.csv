@@ -1,0 +1,5 @@
+method,centre,low,high,resamples
+M8 rerun 3 models,0.0834,-0.1282,0.4271,1000
+M8 rerun 5 models,0.0834,-0.0524,0.3708,1000
+M8 rerun 10 models,0.0834,-0.0167,0.3798,1000
+All 67 older models rerun,0.0834,0.0332,0.336,1000

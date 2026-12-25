@@ -1,0 +1,13 @@
+models_per_group,anchors,method,bias,mc_se,rmse,reps,python_bias,python_se,z_difference
+20,4_to_10_options,all_anchors,-0.314,0.007,0.319,60,-0.314,0.006,-0.033
+20,4_to_10_options,rerun_10_models,0.066,0.012,0.112,60,0.065,0.012,0.042
+20,4_to_10_options,screened_anchors,-0.325,0.009,0.333,60,-0.312,0.01,-0.919
+20,unchanged,all_anchors,-0.005,0.006,0.043,60,0.006,0.005,-1.448
+20,unchanged,rerun_10_models,-0.02,0.009,0.071,60,-0.011,0.009,-0.687
+20,unchanged,screened_anchors,-0.018,0.007,0.053,60,-0.005,0.009,-1.135
+190,4_to_10_options,all_anchors,-0.305,0.002,0.306,60,-0.309,0.002,1.261
+190,4_to_10_options,rerun_10_models,0.053,0.01,0.093,60,0.054,0.01,-0.074
+190,4_to_10_options,screened_anchors,-0.303,0.003,0.304,60,-0.31,0.003,1.544
+190,unchanged,all_anchors,0,0.002,0.018,60,0,0.002,0.044
+190,unchanged,rerun_10_models,-0.007,0.008,0.064,60,-0.009,0.007,0.175
+190,unchanged,screened_anchors,-0.011,0.003,0.027,60,-0.015,0.003,0.987
