@@ -198,3 +198,27 @@ Append a row whenever checksums are re-verified or a source is re-acquired.
 |---|---|---|
 | 2026-08-06 | tinyBenchmarks repo + `lb.pickle` + six derived CSVs | Recorded (initial) |
 | 2026-08-07 | Fantastic Bugs repo commit, dataset revision, and the three executed modules | Recorded (initial); 13 shapes and 404 curated items verified |
+
+---
+
+## Version 2 inputs (added 2026-12-24)
+
+Read page by page through the Hugging Face dataset viewer API with
+`python/fetch_hf_rows.py`, not as original files. Checksums are of the saved
+JSON-lines files, so they verify our copy and will not match the source files.
+Files live in `data/` (gitignored).
+
+| Local file | Source, config/split | Revision at time of reading | Rows | MD5 | License |
+|---|---|---|---|---|---|
+| `items/mmlu_test.jsonl` | `cais/mmlu`, all/test | `c30699e8356da336a370243923dbaf21066bb9fe` | 14,042 | `d288d0bf29c0d71788b78e466857f4da` | MIT |
+| `items/mmlu_validation.jsonl` | `cais/mmlu`, all/validation | same | 1,531 | `30d359d06eaf150ec31e2a0eed145548` | MIT |
+| `items/mmlu_dev.jsonl` | `cais/mmlu`, all/dev | same | 285 | `e84d757b8027d37050080e86b7a1fa43` | MIT |
+| `items/mmlu_pro_test.jsonl` | `TIGER-Lab/MMLU-Pro`, default/test | `b189ec765aa7ed75c8acfea42df31fdae71f97be` | 12,032 | `97fc316a7c4520c5c7b9e02b8c83a72f` | MIT |
+| `items/mmlu_pro_versions/241199e1/` (**used for matching**; the row above is a later release, kept only for reference) | `TIGER-Lab/MMLU-Pro`, test and validation | `241199e1d7a6b280ed13e61c11a40841cbb58c89` (2024-06-11) | 12,032 | SHA-256 of test file `2bd1ae25ec6c21d94ccc6d29be57cd489c4983e376f12531a968f61f666d8e5c` | MIT |
+| `items/gsm8k_test.jsonl` | `openai/gsm8k`, main/test | `740312add88f781978c0658806c59bc2815b9866` | 1,319 | `ec9f1421db867935a9d3561f5531a6a5` | MIT |
+| `items/gsm_symbolic_main.jsonl` | `apple/GSM-Symbolic`, main/test | `93b5b3758d9d9841ffe81d6cd2ae2b030685b078` | 5,000 | `ab354ebd6712a5051bfdeae6f81e4690` | CC BY-NC-ND 4.0 |
+| `meta/ollb_v1_contents.jsonl` | `open-llm-leaderboard-old/contents` | `791ca1c841030008c6c266562c2b88c9b7196550` | 7,260 | `8e963226712a9489f462a677a8a8b94a` | none listed |
+| `meta/ollb_v2_contents.jsonl` | `open-llm-leaderboard/contents` | `9c09a7cae43334062a82cb164f2ef255013dafa2` | 4,576 | `6ce50a182710944c9d6ccaf1a26210c9` | none listed |
+
+The viewer API does not take a revision, so the pinned value is the latest one
+listed on the same day. GSM-Symbolic's license forbids sharing modified copies.

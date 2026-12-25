@@ -6,6 +6,7 @@
 __pycache__/
 *.pyc
 .venv/
+.venv-lm/
 .env
 
 # Large and generated data
@@ -84,3 +85,26 @@ renv/python/
 !results/rq2_agreement.csv
 !results/rq2_curated_overlap.csv
 !results/rq2_nullcal_*.csv
+
+# Version 2: feasibility outputs for the MMLU -> MMLU-Pro pair (IDs and counts
+# only, no question text)
+!results/mmlu_pro_item_map.csv
+!results/mmlu_pro_match_summary.csv
+!results/shared_models_mmlu_pro.csv
+!results/shared_models_weights.csv
+!results/shared_models_runs.csv
+!results/shared_models_mmlu_runs.csv
+!results/pilot_models.csv
+!results/pilot_quality.csv
+!results/model_families_v2.csv
+!results/mmlu_pro_groups.csv
+!results/mmlu_pro_option_positions.csv
+!results/anchor_shift*.csv
+!results/link_*.csv
+!figures/anchor_shift*.png
+!figures/link_*.png
+!results/mmlu_pro_versions.csv
+!results/mmlu_pro_question_changes.csv
+!results/explore_changed_anchor_sim.csv
+!results/anchor_count_targets.csv
+!results/design_changed_anchor_sim.csv

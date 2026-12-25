@@ -1,0 +1,180 @@
+model,family,evidence,reason,hub_date,mmlu,main_set
+01-ai/Yi-1.5-34B,yi,configuration,Yi vocabulary,2024-05-11,77.996,True
+01-ai/Yi-1.5-34B-32K,yi,configuration,Yi vocabulary,2024-05-15,78.153,True
+01-ai/Yi-1.5-6B,yi,configuration,Yi vocabulary,2024-05-11,64.727,True
+01-ai/Yi-1.5-9B,yi,configuration,Yi vocabulary,2024-05-11,70.735,True
+01-ai/Yi-1.5-9B-32K,yi,configuration,Yi vocabulary,2024-05-15,70.972,True
+01-ai/Yi-9B,yi,configuration,Yi vocabulary,2024-03-01,70.063,True
+152334H/miqu-1-70b-sf,llama-2,exception,Llama-2 70B layout; leaked Mistral model built on Llama-2,2024-01-30,75.492,True
+4season/final_model_test_v2,internlm-2,exception,"InternLM2 vocabulary (92,544)",2024-05-20,67.859,True
+abacusai/bigstral-12b-32k,mistral-7b,configuration,Mistral 7B layout,2024-03-06,59.075,True
+abacusai/bigyi-15b,yi,configuration,Yi vocabulary,2024-03-06,64.616,True
+abacusai/Smaug-72B-v0.1,qwen-1,exception,"declared base MoMo-72B, a Qwen-72B fine-tune; Qwen vocabulary",2024-02-02,77.155,True
+AbacusResearch/Jallabi-34B,yi,configuration,Yi vocabulary,2024-03-01,76.399,True
+AI-Sweden-Models/gpt-sw3-40b,gpt-sw3,name,name matches gpt-sw3,2023-02-22,34.971,False
+ai4bharat/Airavata,llama-2,exception,fine-tune of OpenHathi; configuration not public,2024-01-13,43.902,True
+allenai/OLMo-1B-hf,olmo,name,name matches olmo,2024-04-12,26.307,False
+allenai/OLMo-7B-hf,olmo,name,name matches olmo,2024-04-12,28.132,False
+allknowingroger/limyClown-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-03-23,64.414,True
+allknowingroger/LimyQstar-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-03-23,65.252,True
+allknowingroger/Meme-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-22,62.009,True
+allknowingroger/MultiCalm-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-19,64.225,True
+allknowingroger/MultiverseEx26-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-03-30,64.357,True
+allknowingroger/Neuralcoven-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-17,65.659,True
+allknowingroger/Neuralmultiverse-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-17,64.389,True
+allknowingroger/NeuralWestSeverus-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-16,65.013,True
+allknowingroger/ROGERphi-7B-slerp,mistral-7b,exception,"Mistral layout and size, not Phi",2024-03-20,64.145,True
+allknowingroger/Strangecoven-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-16,65.794,True
+allknowingroger/WestlakeMaziyar-7B-slerp,mistral-7b,layout,Mistral 7B layout and size; configuration not public,2024-05-16,65.017,True
+automerger/YamshadowExperiment28-7B,mistral-7b,configuration,Mistral 7B layout,2024-03-18,64.376,True
+BEE-spoke-data/Meta-Llama-3-8Bee,llama-3,configuration,Llama-3 vocabulary,2024-04-28,66.013,True
+BEE-spoke-data/smol_llama-220M-GQA,smol-llama,name,name matches smol_llama,2023-12-22,25.85,False
+BEE-spoke-data/smol_llama-220M-openhermes,smol-llama,name,name matches smol_llama,2023-12-30,26.174,False
+bigcode/starcoder2-15b,starcoder-2,name,name matches starcoder,2024-02-20,51.346,True
+bigcode/starcoder2-3b,starcoder-2,name,name matches starcoder,2023-11-29,38.649,True
+bigcode/starcoder2-7b,starcoder-2,name,name matches starcoder,2024-02-20,41.213,True
+bigscience/bloom-1b1,bloom,name,name matches bloom,2022-05-19,26.702,False
+bigscience/bloom-560m,bloom,name,name matches bloom,2022-05-19,24.215,False
+bigscience/bloom-7b1,bloom,name,name matches bloom,2022-05-19,26.246,False
+CausalLM/34b-beta,yi,configuration,Yi vocabulary,2024-02-06,85.602,True
+Changgil/K2S3-v0.1,mistral-7b,exception,Mistral layout with 64 layers; exact base unclear,2024-04-29,59.304,True
+cloudyu/Mixtral_11Bx2_MoE_19B,solar,exception,two SOLAR 10.7B experts,2023-12-31,66.308,True
+cloudyu/Mixtral_34Bx2_MoE_60B,yi,exception,two Yi-34B experts,2024-01-05,77.341,True
+cloudyu/Mixtral_7Bx2_MoE,mistral-7b,configuration,Mistral 7B layout,2023-12-22,64.983,True
+Corianas/Quokka_2.7b,cerebras-gpt,exception,configuration names Cerebras-GPT,2023-03-30,24.803,False
+databricks/dolly-v2-12b,pythia,name,name matches pythia|dolly,2023-04-11,25.917,False
+databricks/dolly-v2-7b,pythia,name,name matches pythia|dolly,2023-04-13,25.184,False
+Deci/DeciLM-7B,decilm,name,name matches decilm,2023-12-10,59.763,True
+deepseek-ai/deepseek-moe-16b-base,deepseek,name,name matches deepseek,2024-01-08,46.306,True
+dzakwan/dzakwan-MoE-4x7b-Beta,mistral-7b,exception,four 7B Mistral experts; configuration not public,2024-05-26,64.888,True
+EleutherAI/gpt-j-6b,gpt-j,name,name matches gpt-j,2022-03-02,26.784,False
+EleutherAI/gpt-neo-1.3B,gpt-neo,name,name matches gpt-neo-,2022-03-02,24.822,False
+EleutherAI/gpt-neo-125m,gpt-neo,name,name matches gpt-neo-,2022-03-02,25.97,False
+EleutherAI/gpt-neo-2.7B,gpt-neo,name,name matches gpt-neo-,2022-03-02,26.454,False
+EleutherAI/gpt-neox-20b,gpt-neox,name,name matches neox,2022-04-07,25.003,False
+EleutherAI/pythia-1.4b,pythia,name,name matches pythia|dolly,2023-02-09,25.802,False
+EleutherAI/pythia-12b,pythia,name,name matches pythia|dolly,2023-02-28,26.756,False
+EleutherAI/pythia-160m,pythia,name,name matches pythia|dolly,2023-02-08,24.951,False
+EleutherAI/pythia-410m,pythia,name,name matches pythia|dolly,2023-02-13,27.246,False
+Eric111/CatunaMayo,mistral-7b,configuration,Mistral 7B layout,2024-02-15,65.21,True
+Eric111/CatunaMayo-DPO,mistral-7b,configuration,Mistral 7B layout,2024-02-21,65.242,True
+facebook/opt-1.3b,opt,name,name matches opt-\d,2022-05-11,24.963,False
+fblgit/UNA-TheBeagle-7b-v1,mistral-7b,configuration,Mistral 7B layout,2024-01-09,63.479,True
+fhai50032/RolePlayLake-7B,mistral-7b,configuration,Mistral 7B layout,2024-01-29,64.553,True
+flammenai/Mahou-1.2a-llama3-8B,llama-3,configuration,Llama-3 vocabulary,2024-05-25,68.515,True
+flammenai/Mahou-1.2a-mistral-7B,mistral-7b,configuration,Mistral 7B layout,2024-05-18,64.734,True
+freewheelin/free-evo-qwen72b-v0.8-re,qwen-1,exception,name and Qwen vocabulary,2024-05-02,78.0,True
+google/gemma-2b,gemma,name,name matches gemma,2024-02-08,41.679,True
+google/gemma-7b,gemma,name,name matches gemma,2024-02-08,64.56,True
+google/recurrentgemma-2b,gemma,name,name matches gemma,2024-04-06,34.382,False
+h2oai/h2o-danube-1.8b-chat,danube,exception,"trained from scratch, Mistral code only",2024-01-25,33.406,False
+huggyllama/llama-13b,llama-1,exception,original LLaMA,2023-04-03,47.611,True
+huggyllama/llama-65b,llama-1,exception,original LLaMA,2023-04-04,63.931,True
+huggyllama/llama-7b,llama-1,exception,original LLaMA,2023-04-03,35.693,True
+ibivibiv/multimaster-7b-v6,mistral-7b,configuration,Mistral 7B layout,2024-02-24,64.736,True
+ibm/merlinite-7b,mistral-7b,configuration,Mistral 7B layout,2024-03-02,64.906,True
+IDEA-CCNL/Ziya-LLaMA-13B-v1,llama-1,exception,extended LLaMA-13B,2023-05-16,27.038,False
+Intel/neural-chat-7b-v3,mistral-7b,configuration,Mistral 7B layout,2023-10-25,62.261,True
+Intel/neural-chat-7b-v3-1,mistral-7b,configuration,Mistral 7B layout,2023-11-14,62.374,True
+Intel/neural-chat-7b-v3-2,mistral-7b,configuration,Mistral 7B layout,2023-11-21,63.55,True
+Intel/neural-chat-7b-v3-3,mistral-7b,configuration,Mistral 7B layout,2023-12-09,63.071,True
+iRyanBell/ARC1,llama-3,configuration,Llama-3 vocabulary,2024-05-30,65.735,True
+JackFram/llama-160m,llama-160m,exception,trained from scratch,2023-05-26,24.264,False
+jebcarter/psyonic-cetacean-20B,llama-2,exception,layers stacked from Orca-2 13B,2023-11-28,59.664,True
+jsfs11/MixtureofMerges-MoE-4x7b-v4,mistral-7b,configuration,Mistral 7B layout,2024-02-11,64.531,True
+jsfs11/MixtureofMerges-MoE-4x7b-v5,mistral-7b,configuration,Mistral 7B layout,2024-02-25,64.688,True
+Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,llama-3,configuration,Llama-3 vocabulary,2024-05-11,68.521,True
+Kukedlc/NeuralSynthesis-7B-v0.1,mistral-7b,configuration,Mistral 7B layout,2024-04-06,64.367,True
+Kukedlc/NeuralSynthesis-7B-v0.3,mistral-7b,configuration,Mistral 7B layout,2024-04-07,64.371,True
+Kukedlc/NeuralSynthesis-7b-v0.4-slerp,mistral-7b,configuration,Mistral 7B layout,2024-04-12,64.279,True
+lmsys/vicuna-7b-v1.5,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-07-29,51.037,True
+MaziyarPanahi/Calme-4x7B-MoE-v0.1,mistral-7b,configuration,Mistral 7B layout,2024-03-17,64.574,True
+MaziyarPanahi/Calme-4x7B-MoE-v0.2,mistral-7b,configuration,Mistral 7B layout,2024-03-17,64.639,True
+meta-llama/Llama-2-70b-hf,llama-2,name,name matches llama-2,2023-07-11,69.832,True
+meta-llama/Meta-Llama-3-70B,llama-3,name,name matches llama-3,2024-04-17,79.233,True
+meta-llama/Meta-Llama-3-8B,llama-3,name,name matches llama-3,2024-04-17,66.495,True
+meta-llama/Meta-Llama-3-8B-Instruct,llama-3,name,name matches llama-3,2024-04-17,67.072,True
+microsoft/Orca-2-13b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-11-14,60.301,True
+microsoft/Orca-2-7b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-11-14,56.371,True
+mistral-community/Mistral-7B-v0.2,mistral-7b,configuration,Mistral 7B layout,2024-03-23,63.618,True
+mistralai/Mistral-7B-v0.1,mistral-7b,configuration,Mistral 7B layout,2023-09-20,64.164,True
+mistralai/Mistral-7B-v0.3,mistral-7b,configuration,Mistral 7B layout,2024-05-22,63.463,True
+mistralai/Mixtral-8x22B-v0.1,mixtral,exception,"trained as a mixture, not merged",2024-04-16,77.795,True
+mistralai/Mixtral-8x7B-v0.1,mixtral,exception,"trained as a mixture, not merged",2023-12-01,71.815,True
+mlabonne/ChimeraLlama-3-8B-v2,llama-3,configuration,Llama-3 vocabulary,2024-04-22,67.834,True
+mlabonne/ChimeraLlama-3-8B-v3,llama-3,configuration,Llama-3 vocabulary,2024-05-01,68.499,True
+MTSAIR/MultiVerse_70B,qwen-1,exception,Qwen vocabulary and 72B layout,2024-03-25,78.219,True
+nbeerbower/llama-3-gutenberg-8B,llama-3,configuration,Llama-3 vocabulary,2024-05-05,68.575,True
+Nekochu/Luminia-13B-v3,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2024-03-18,53.602,True
+NousResearch/Nous-Hermes-llama-2-7b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-07-25,48.335,True
+NucleusAI/nucleus-22B-token-500B,nucleus,exception,trained from scratch,2023-10-06,30.107,False
+NYTK/PULI-GPTrio,puli,exception,trained from scratch,2023-06-08,24.726,False
+NYTK/PULI-LlumiX-32K,llama-2,exception,configuration names Llama-2-7B-32K,2024-03-12,41.651,True
+openai-community/gpt2,gpt-2,name,name matches gpt2|ssh_355m,2022-03-02,25.834,False
+openai-community/gpt2-large,gpt-2,name,name matches gpt2|ssh_355m,2022-03-02,26.067,False
+OpenAssistant/oasst-sft-1-pythia-12b,pythia,name,name matches pythia|dolly,2023-03-09,26.194,False
+openchat/openchat_v3.2,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-07-30,56.824,True
+openchat/openchat_v3.2_super,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-09-04,55.899,True
+paloalma/ECE-TW3-JRGL-V1,llama-2,exception,merge based on miqu,2024-04-03,75.577,True
+pankajmathur/orca_mini_v3_13b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-08-09,56.519,True
+pankajmathur/orca_mini_v3_7b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-08-07,52.369,True
+pankajmathur/orca_mini_v5_8b,llama-3,configuration,Llama-3 vocabulary,2024-05-26,64.97,True
+pankajmathur/orca_mini_v5_8b_dpo,llama-3,configuration,Llama-3 vocabulary,2024-05-30,65.102,True
+pankajmathur/orca_mini_v5_8b_orpo,llama-3,configuration,Llama-3 vocabulary,2024-05-31,64.668,True
+postbot/gpt2-medium-emailgen,gpt-2,name,name matches gpt2|ssh_355m,2022-09-29,24.103,False
+princeton-nlp/Sheared-LLaMA-1.3B,llama-2,exception,pruned from Llama-2 7B,2023-10-10,25.705,False
+princeton-nlp/Sheared-LLaMA-2.7B,llama-2,exception,pruned from Llama-2 7B,2023-10-10,26.922,False
+pszemraj/Mistral-v0.3-6B,mistral-7b,configuration,Mistral 7B layout,2024-05-25,51.828,True
+Qwen/Qwen1.5-0.5B,qwen-1.5,name,name matches qwen1.5,2024-01-22,39.353,True
+Qwen/Qwen1.5-1.8B,qwen-1.5,name,name matches qwen1.5,2024-01-22,46.708,True
+Qwen/Qwen1.5-110B,qwen-1.5,name,name matches qwen1.5,2024-04-25,80.196,True
+Qwen/Qwen1.5-14B,qwen-1.5,name,name matches qwen1.5,2024-01-22,69.36,True
+Qwen/Qwen1.5-32B,qwen-1.5,name,name matches qwen1.5,2024-04-01,74.312,True
+Qwen/Qwen1.5-4B,qwen-1.5,name,name matches qwen1.5,2024-01-22,56.524,True
+Qwen/Qwen1.5-7B,qwen-1.5,name,name matches qwen1.5,2024-01-22,61.97,True
+Qwen/Qwen1.5-MoE-A2.7B,qwen-1.5,name,name matches qwen1.5,2024-02-29,62.541,True
+Qwen/Qwen2-0.5B,qwen-2,name,name matches qwen2,2024-05-31,45.17,True
+Qwen/Qwen2-1.5B,qwen-2,name,name matches qwen2,2024-05-31,57.259,True
+Qwen/Qwen2-72B,qwen-2,name,name matches qwen2,2024-05-22,83.791,True
+Qwen/Qwen2-7B,qwen-2,name,name matches qwen2,2024-06-04,70.452,True
+RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,mistral-7b,configuration,Mistral 7B layout,2024-01-21,64.9,True
+saishf/Neural-SOVLish-Devil-8B-L3,llama-3,configuration,Llama-3 vocabulary,2024-05-28,69.024,True
+sarvamai/OpenHathi-7B-Hi-v0.1-Base,llama-2,exception,Hindi extension of Llama-2 7B,2023-12-13,41.382,True
+shadowml/Mixolar-4x7b,solar,exception,four SOLAR 10.7B experts,2023-12-30,66.292,True
+Sharathhebbar24/SSH_355M,gpt-2,name,name matches gpt2|ssh_355m,2024-02-06,27.594,False
+spmurrayzzz/Mistral-Syndicate-7B,mistral-7b,configuration,Mistral 7B layout,2023-12-30,60.521,True
+stabilityai/stablelm-2-12b,stablelm,name,name matches stablelm,2024-03-21,62.04,True
+stabilityai/stablelm-2-1_6b,stablelm,name,name matches stablelm,2024-01-18,38.947,True
+stabilityai/stablelm-3b-4e1t,stablelm,name,name matches stablelm,2023-09-29,45.226,True
+swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,llama-3,configuration,Llama-3 vocabulary,2024-04-29,66.85,True
+teknium/CollectiveCognition-v1.1-Mistral-7B,mistral-7b,configuration,Mistral 7B layout,2023-10-04,62.35,True
+teknium/OpenHermes-13B,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-09-06,56.347,True
+teknium/OpenHermes-7B,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-09-14,48.618,True
+Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,gemma,name,name matches gemma,2024-03-17,38.205,True
+Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,gemma,name,name matches gemma,2024-03-17,54.149,True
+TencentARC/LLaMA-Pro-8B,llama-2,exception,extra layers added to Llama-2 7B,2024-01-05,47.493,True
+TencentARC/Mistral_Pro_8B_v0.1,mistral-7b,exception,extra layers added to Mistral 7B,2024-02-22,61.742,True
+tiiuae/falcon-40b,falcon,name,name matches falcon,2023-05-24,56.894,True
+tiiuae/falcon-7b,falcon,name,name matches falcon,2023-04-24,27.785,False
+tiiuae/falcon-7b-instruct,falcon,name,name matches falcon,2023-04-25,25.837,False
+TinyLlama/TinyLlama-1.1B-Chat-v1.0,tinyllama,name,name matches tinyllama,2023-12-30,25.39,False
+TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T,tinyllama,name,name matches tinyllama,2023-12-28,26.042,False
+togethercomputer/GPT-JT-6B-v1,gpt-j,name,name matches gpt-j,2022-11-24,47.19,True
+togethercomputer/GPT-NeoXT-Chat-Base-20B,gpt-neox,name,name matches neox,2023-03-03,29.919,False
+togethercomputer/LLaMA-2-7B-32K,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-07-26,43.326,True
+togethercomputer/RedPajama-INCITE-7B-Base,redpajama,name,name matches redpajama,2023-05-04,27.682,False
+togethercomputer/RedPajama-INCITE-7B-Chat,redpajama,name,name matches redpajama,2023-05-04,26.943,False
+togethercomputer/RedPajama-INCITE-7B-Instruct,redpajama,name,name matches redpajama,2023-05-05,37.618,True
+togethercomputer/RedPajama-INCITE-Base-3B-v1,redpajama,name,name matches redpajama,2023-05-04,27.028,False
+togethercomputer/RedPajama-INCITE-Chat-3B-v1,redpajama,name,name matches redpajama,2023-05-05,26.231,False
+togethercomputer/RedPajama-INCITE-Instruct-3B-v1,redpajama,name,name matches redpajama,2023-05-05,25.032,False
+upstage/SOLAR-10.7B-v1.0,solar,name,name matches solar,2023-12-12,65.479,True
+uukuguy/speechless-code-mistral-7b-v1.0,mistral-7b,configuration,Mistral 7B layout,2023-10-10,62.985,True
+uukuguy/speechless-coder-ds-6.7b,deepseek,exception,configuration names deepseek-coder-6.7b,2023-12-30,38.085,True
+uukuguy/speechless-instruct-mistral-7b-v0.2,mistral-7b,configuration,Mistral 7B layout,2024-05-22,61.265,True
+uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,llama-2,configuration,Llama-2 layout; original LLaMA models are listed as exceptions,2023-09-01,58.299,True
+uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,mistral-7b,configuration,Mistral 7B layout,2023-10-13,63.724,True
+uukuguy/speechless-zephyr-code-functionary-7b,mistral-7b,configuration,Mistral 7B layout,2024-01-23,64.708,True
+Weyaxi/Bagel-Hermes-34B-Slerp,yi,configuration,Yi vocabulary,2024-01-12,77.287,True
+yam-peleg/Hebrew-Mistral-7B,mistral-7b,configuration,Mistral 7B layout,2024-04-26,59.517,True
+Yash21/TinyYi-7B-Test,yi,configuration,Yi vocabulary,2024-01-06,24.409,False

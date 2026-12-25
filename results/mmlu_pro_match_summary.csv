@@ -1,0 +1,13 @@
+quantity,n
+mmlu_derived_items,6810
+tier_answer_diff,1
+tier_exact,6808
+tier_fuzzy,1
+exact_unique_subject_agrees,6782
+clean_also_not_edited_during,6755
+clean_answer_fixed_later,20
+clean_in_mmlu_test_split,6755
+clean_mmlu_item_used_twice,273
+clean_4_options,474
+clean_10_options,5004
+clean_all_4_original_options_kept,6311
