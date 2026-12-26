@@ -2,7 +2,7 @@
 
 *One page. Details: [`log.md`](log.md) (everything done) and
 [`notes/research_plan_v2.md`](notes/research_plan_v2.md) (the plan).*
-Last updated: 2026-12-25.
+Last updated: 2026-12-26.
 
 **Question.** When a benchmark is revised and keeps some old questions but changes
 them, can those questions still put the two versions on one scale? How wrong is the
@@ -23,8 +23,7 @@ against the truth, which we know because every model took both.
   they are. The true gap favours them, so even the direction is wrong.
 - Dropping outliers, fit audits and a guessing correction do not fix it.
 - Using only unchanged questions, or rerunning 10 older models, comes within about 1.2 to
-  2.4 points. Neither meets our 0.10-logit standard on both splits, and we cannot say
-  which is better.
+  2.4 points for a group average. Neither meets our 0.10-logit standard on both splits.
 - It is the options, not the prompt: three small models run by us with one fixed prompt lose
   0.92 to 0.98 logits when the options go from 4 to 10.
 - Exploratory: counting only the original four options removes about 87% of the shift.
@@ -32,15 +31,18 @@ against the truth, which we know because every model took both.
   numbers make a problem 1.01 logits harder and put the link off by 1.25. We had predicted much
   less. Larger numbers explain about a third. With working shown the drop is only 3 points
   (89% to 86%), and scores are too high there to test a link.
-- Rerunning older models and fitting a straight line through total scores stayed within about
-  2.3 points in both pairs. A single logit shift did not (about 5 points in the second).
+- Rerunning older models works in both pairs if the link has a slope (1 to 3 points for a group
+  average). It also orders close models far better than unchanged questions do (78% against 55%).
 
 **Data.** 6,482 MMLU questions reused in MMLU-Pro (388 unchanged, 4,798 with 10 options,
 1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
 From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
 
+**What is next.** [`notes/research_plan_v3.md`](notes/research_plan_v3.md): when do kept questions
+work as anchors, and what is the cheapest bridge that can be trusted? The paper waits for this.
+
 **Where we are.** Phases 0 to 4 and 6 are done, except chat-template models. Phase 5 is
-done too. Next: the write-up.
+done too. Next: plan v3.
 
 **Main risks**
 1. The two tests used different prompts: MMLU gave examples from the question's own

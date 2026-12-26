@@ -1,0 +1,43 @@
+pair,split,method,k,group_rmse,group_mean,model_rmse,order_all,order_near
+MMLU to MMLU-Pro,date,anchors: all kept,0,14.746,-14.746,14.941,0.61,0.461
+MMLU to MMLU-Pro,date,anchors: unchanged only,0,1.957,-1.957,2.743,0.896,0.545
+MMLU to MMLU-Pro,date,rerun: shift,3,1.497,0.996,2.316,0.948,0.724
+MMLU to MMLU-Pro,date,rerun: slope,3,3.017,1.286,3.952,0.941,0.718
+MMLU to MMLU-Pro,date,rerun: line,3,9.394,2.549,11.487,0.924,0.681
+MMLU to MMLU-Pro,date,rerun: shift,5,1.345,1.078,2.216,0.955,0.759
+MMLU to MMLU-Pro,date,rerun: slope,5,1.45,1.024,2.464,0.954,0.757
+MMLU to MMLU-Pro,date,rerun: line,5,2.561,1.655,4.788,0.935,0.681
+MMLU to MMLU-Pro,date,rerun: shift,10,1.167,0.987,2.117,0.959,0.776
+MMLU to MMLU-Pro,date,rerun: slope,10,1.276,1.056,2.298,0.958,0.776
+MMLU to MMLU-Pro,date,rerun: line,10,2.2,1.48,4.457,0.935,0.673
+MMLU to MMLU-Pro,family,anchors: all kept,0,15.012,-14.616,15.315,0.656,0.479
+MMLU to MMLU-Pro,family,anchors: unchanged only,0,2.15,-1.838,3.749,0.928,0.569
+MMLU to MMLU-Pro,family,rerun: shift,3,2.042,0.687,3.711,0.949,0.686
+MMLU to MMLU-Pro,family,rerun: slope,3,2.337,0.559,3.931,0.952,0.712
+MMLU to MMLU-Pro,family,rerun: line,3,3.874,1.033,6.122,0.934,0.667
+MMLU to MMLU-Pro,family,rerun: shift,5,1.833,0.614,3.598,0.952,0.692
+MMLU to MMLU-Pro,family,rerun: slope,5,1.51,0.345,3.273,0.96,0.724
+MMLU to MMLU-Pro,family,rerun: line,5,2.628,0.473,6.449,0.936,0.669
+MMLU to MMLU-Pro,family,rerun: shift,10,1.571,0.565,3.471,0.956,0.706
+MMLU to MMLU-Pro,family,rerun: slope,10,1.19,0.239,2.581,0.964,0.732
+MMLU to MMLU-Pro,family,rerun: line,10,2.294,0.061,4.079,0.946,0.668
+"GSM8K to GSM-Symbolic, direct",date,anchors: all kept,0,9.991,-9.991,10.363,0.739,0.579
+"GSM8K to GSM-Symbolic, direct",date,rerun: shift,3,6.931,6.362,10.188,0.921,0.691
+"GSM8K to GSM-Symbolic, direct",date,rerun: slope,3,3.945,2.87,6.364,0.933,0.664
+"GSM8K to GSM-Symbolic, direct",date,rerun: line,3,3.464,1.357,7.389,0.939,0.692
+"GSM8K to GSM-Symbolic, direct",date,rerun: shift,5,6.854,6.544,10.172,0.923,0.698
+"GSM8K to GSM-Symbolic, direct",date,rerun: slope,5,3.206,2.87,4.684,0.943,0.674
+"GSM8K to GSM-Symbolic, direct",date,rerun: line,5,2.045,1.534,3.664,0.958,0.732
+"GSM8K to GSM-Symbolic, direct",date,rerun: shift,10,6.492,6.391,9.908,0.928,0.71
+"GSM8K to GSM-Symbolic, direct",date,rerun: slope,10,3.048,2.988,4.288,0.942,0.653
+"GSM8K to GSM-Symbolic, direct",date,rerun: line,10,1.313,1.104,2.915,0.962,0.747
+"GSM8K to GSM-Symbolic, direct",family,anchors: all kept,0,9.457,-9.057,9.924,0.77,0.493
+"GSM8K to GSM-Symbolic, direct",family,rerun: shift,3,6.464,4.564,9.208,0.921,0.557
+"GSM8K to GSM-Symbolic, direct",family,rerun: slope,3,3.286,1.484,5.577,0.932,0.539
+"GSM8K to GSM-Symbolic, direct",family,rerun: line,3,3.403,0.178,5.739,0.929,0.546
+"GSM8K to GSM-Symbolic, direct",family,rerun: shift,5,6.151,4.56,8.997,0.925,0.568
+"GSM8K to GSM-Symbolic, direct",family,rerun: slope,5,2.443,1.505,4.506,0.941,0.556
+"GSM8K to GSM-Symbolic, direct",family,rerun: line,5,2.386,0.15,3.634,0.948,0.561
+"GSM8K to GSM-Symbolic, direct",family,rerun: shift,10,5.707,4.476,8.694,0.928,0.568
+"GSM8K to GSM-Symbolic, direct",family,rerun: slope,10,1.97,1.566,3.971,0.944,0.565
+"GSM8K to GSM-Symbolic, direct",family,rerun: line,10,1.613,-0.047,2.853,0.958,0.546

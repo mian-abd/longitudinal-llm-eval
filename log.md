@@ -657,10 +657,58 @@ version gives the same accuracies.
 *Consequence:* the broken link in R-039 is claimed only for answers without working. 34 of the
 45 models score over 90% with working shown, too high for the link test.
 
+### Critical review and plan v3 (2026-12-26)
+
+**A-015. The study was reviewed critically before any write-up.** `done`
+One reviewer read the rules, code and tables and recomputed the main numbers. Two literature
+and data searches ran beside it. No wrong table value was found.
+
+**R-044. Corrections that followed.** `done`
+Each was recomputed here before being accepted (`R/explore_fair_reruns.R`).
+- *Reruns in pair 2 (R-042).* A single logit shift misses by 6.5 points, but the comparison was
+  unfair: the straight line had a slope and the shift did not. With a slope the error is 3.0 on date
+  and 2.0 on families. Ability is more spread out on the copies.
+- *Control in pair 2 (R-039).* Asking twice is too easy a control: 93% of numbers repeat. Treating
+  one copy as the old form and the others as the new gives errors of −0.38 to 0.04.
+- *Points in pair 2.* M1 is −10.0 points, not −11.4. The first figure was computed differently from
+  pair 1.
+- *Individual models.* Never reported before. Unchanged questions order old/new pairs within 2 points
+  correctly 55% of the time, reruns 78%. "We cannot say which is better" was wrong for this use.
+- *Guessing correction.* Removes over half the error in points; the logit figure hid that.
+- *Arithmetic.* The error of a link must be close to minus the average move of its anchors. Now said.
+
+**R-045. When does a screen stop working?** `done, exploratory`
+`R/explore_screen_limit.R`. With 300 anchors, dropping outliers holds the error near 0.1 logits up to
+about 20% changed on the date split and does worse on families (0.15 at 10%, 0.23 at 20%). At 50%
+changed it is 0.34 and 0.53.
+
+**R-046. How small can a bridge be?** `done, exploratory`
+`R/explore_bridge_cost.R`. Ten old models spread over the score range, rerun on 300 random
+questions, give a group error of 1.6 points (date) and 1.8 (family), against 1.1 and 1.3 with all
+12,032.
+
+**R-047. Closest papers read in full.** `done`
+arXiv 2604.12843 links through identical questions only. arXiv 2608.14903 asks for designed panels of
+shared models but tests none. The bridge design question looks open, moderate confidence.
+
+**D-025. Plan v3 adopted; the paper waits.** `active`
+`notes/research_plan_v3.md`. New question: when can kept questions link two versions, and otherwise what
+is the cheapest bridge that can be trusted?
+
+**D-026. Development and confirmation data are separated.** `active`
+Everything opened so far is for development. Chat-template models, modern models, MMLU-Redux and
+HumanEval+ stay closed until `analysis_rules_v3.md` is frozen and pushed.
+
+**D-027. D-024 withdrawn.** `active`
+Rule 3 is now: rerun at least 10 models spread over the score range, with a slope. Still exploratory.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Paper draft (Phase 7) | In progress |
+| Plan v3, step 2: full bridge and anchor grids on development data | Nothing |
+| Plan v3, step 3: freeze the rules | Step 2 |
+| Plan v3, steps 4 to 6: confirmation | Downloads and up to 20 dollars of model runs |
+| Paper draft | On hold until plan v3, section 7 |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

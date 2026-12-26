@@ -7,6 +7,7 @@
 > written. Every decision is recorded in [`../log.md`](../log.md); a one-page
 > summary is in [`../context.md`](../context.md).
 
+**Superseded by [`research_plan_v3.md`](research_plan_v3.md) on 2026-12-26; kept as the record.**
 Status: criteria frozen and Phases 3, 4 and 6 run on 2026-12-25. Results are in
 [`results_v2.md`](results_v2.md). Phase 5 ran the same day. Open: the
 write-up.

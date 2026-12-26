@@ -4,6 +4,9 @@
 marked *exploratory* is not in those rules. Errors are in logits; for a question half the
 models get right, 0.10 logits is 2.5 percentage points.
 
+*Corrected 2026-12-26 after a critical review (log R-044): the pair 2 rerun comparison, its
+control, the error in points, and the claims about individual models.*
+
 ## Answer
 
 **Questions that were changed cannot carry the link.** Going from 4 to 10 options makes a
@@ -16,14 +19,15 @@ that moved differently from the rest. Here the typical question moved: 82% of th
 10-option questions got harder, by 1.4 logits on average. The screen keeps that shift and
 drops the exceptions.
 
-**A second pair agrees on the main point.** GSM8K problems with new names and numbers were 1.01
+**A stress test on a second pair points the same way.** GSM8K problems with new names and numbers were 1.01
 logits harder when models had to answer without working, and linking through them is off by 1.25
 logits. We had predicted a much smaller shift. When models show their working, accuracy falls by
 only 3 points, and the link cannot be tested there. See "Second pair" below.
 
 **What comes close:** using only unchanged questions, or rerunning about 10 older models on
-the new version. Both land within about 1.2 to 2.4 MMLU points. Neither meets our 0.10
-standard on both splits, and we cannot say which of the two is better.
+the new version. For the average of a group, both land within about 1.2 to 2.4 MMLU points,
+and neither meets our 0.10 standard on both splits. For comparing individual models, reruns
+are clearly better (see "Individual models").
 
 ![Error of each method](../figures/link_error_methods.png)
 
@@ -86,6 +90,13 @@ over 100 divisions of whole families.
 | M7 Straight line, 10 models, typical size | 0.24 | | 2.1 | 0.22 | No |
 | *M9 Original options only (exploratory)* | −0.26 | −0.42 to −0.09 | −3.6 | 0.30 | No |
 
+**Part of this is arithmetic.** If a link relies on questions that all moved the same way, its
+error must be close to minus their average move. The findings are how big the move is in a real
+revision, that screens cannot see it, and what a repair costs.
+
+**The guessing correction does more than the logits suggest.** It is scored on its own scale. In
+points it removes over half the error (−14.7 to −6.5 on date), but 5 to 6 points remain.
+
 | Rule | Outcome |
 |---|---|
 | **C1, H3** | Supported. M1 is far beyond −0.10 and its interval is below zero |
@@ -98,6 +109,21 @@ over 100 divisions of whole families.
 drawn. When families are resampled too (*exploratory*), rerunning 10 models gives 0.08
 (−0.02 to 0.38), an interval as wide as M5's. The two err in opposite directions: unchanged
 questions understate newer models a little, reruns overstate them.
+
+### Individual models *(exploratory, `R/explore_fair_reruns.R`)*
+
+A single shift moves every new model by the same amount, so a group average can look right while
+close comparisons stay wrong. Date split, reruns of 10 models:
+
+| Link | Typical error, group average | Typical error, one model | Old/new pairs in the right order | Pairs within 2 points |
+|---|---|---|---|---|
+| All kept questions | 14.7 points | 14.9 | 61% | 46% |
+| Unchanged questions only | 2.0 | 2.7 | 90% | 55% |
+| Rerun, shift | 1.2 | 2.1 | 96% | 78% |
+| Rerun, shift and slope | 1.3 | 2.3 | 96% | 78% |
+| Rerun, straight line | 2.2 | 4.5 | 94% | 67% |
+
+Unchanged questions order closely matched models little better than a coin toss.
 
 **A leftover bias in the unchanged questions.** On random splits, where the groups are
 alike, M5 is still off by −0.17 (−0.23 to −0.10) while M8 averages 0.01. Unchanged questions
@@ -148,13 +174,17 @@ families stay in; the other eight scored under 10%.
 
 Over family splits the typical sizes are 1.21 (M1), 0.88 (M2), 0.44 (M8) and 1.6 points (M7).
 
-- **By the frozen table, these changes also distort the link.** In points the M1 error is −11.4.
+- **By the frozen table, these changes also distort the link.** In points the M1 error is −10.0.
 - **Our prediction was wrong.** We expected well under 1.24 and set 0.6 as the limit.
 - **These changes were not mild.** 81% of the copies have a larger answer than their original
   (median 90 against 37), which matters when no working is allowed.
-- **Rerunning older models with a constant logit shift does badly here**, about 5 points, but a
-  straight line through total scores does not. Both groups lost about 10 points, which is not
-  the same number of logits at different score levels.
+- **Reruns need a slope here.** Ability is more spread out on the copies than on the originals, so a
+  single logit shift misses by 6.5 points. Adding a slope gives 3.0 and a straight line through
+  total scores 1.3 (family splits: 5.7, 2.0 and 1.6). *Exploratory.*
+- **The control above is too easy.** Models give the same number 93% of the time when asked
+  twice, so it hides the noise of the method. Treating one copy as the old version and the other
+  four as the new one, where difficulty is equal by design, gives errors from −0.38 to 0.04. The
+  −1.25 is well outside that.
 
 *Exploratory checks (`R/pair2_checks.R`):*
 
@@ -193,11 +223,12 @@ only in this mode):
 1. **Do not link through changed questions**, screened or not. Both pairs support this, the
    second only for answers without working.
 2. **If the revision keeps a few hundred questions truly unchanged**, and both versions are
-   run with the same prompt, link through those. Expect an error near 2 MMLU points here.
-3. **Otherwise rerun at least 10 older models on the new version**, from several families, and
-   fit a straight line from new to old total scores. Expect an error of 1 to 2.5 points. A
-   single logit shift did better in the first pair (1.2 against 2.1 points, date split) but was
-   off by about 5 in the second. *Choosing the line after seeing both pairs is exploratory.*
+   run with the same prompt, link through those. Expect an error near 2 MMLU points here for a
+   group average, and do not use it to rank close models.
+3. **Otherwise rerun at least 10 older models on the new version**, from several families and
+   spread over the score range, and let the link have a slope. Expect 1 to 3 points for a group
+   average. This is the only option tested that orders close models well. *The slope was added
+   after seeing both pairs, so this is exploratory.*
 4. Do either before claiming progress smaller than that. For benchmark makers: keep a
    block of questions word for word, options included.
 
