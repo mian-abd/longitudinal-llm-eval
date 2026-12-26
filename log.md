@@ -834,11 +834,39 @@ not valid" and stops everything, so all models stopped. Now a 403 that names a p
 rule already dated in `notes/analysis_rules_v3.md` (missing, not wrong). Real key and credit errors still stop the run. The self-test
 covers the case. The run was then resumed. No scores had been looked at, only reply counts.
 
+**A-019. The modern-model run is complete.** `done`
+53,885 of 54,000 answers, 13.84 dollars. 42 models have every answer. GPT-4o mini lacks 9 and Qwen Plus 1, refused by their provider's
+content filter; 34 more replies ended in "content_filter" and count as refused. Mistral Small 3.1 24B lacks 105 (8.8%) after five
+passes, because its provider returns server errors, so the 5% rule leaves it out. Written before any score was looked at.
+
+**R-059. Modern models that show their working (study D).** `done`
+Frozen analysis, run once: `R/modern_analysis.R`, `R/confirm_bridges.R modern`. 42 models, 9 families, 589 questions (11 dropped, refused by a provider).
+- *D1 holds.* 10 options make questions 1.22 logits harder (1.03 to 1.46). 75.3% to 60.7%; unchanged questions asked twice 65.0% and 65.4%.
+- *D2 fails.* R1 passes (0.93 and 1.47 points). R2 fails: close pairs in the right order 62% and 55%, against 74% and 66% through
+  unchanged questions. We had predicted a pass. R3: stated error right (0.72 and 0.87).
+- *D3 holds.* Error through all kept questions −0.82 logits (−1.20 to −0.62); 8.8 and 10.1 points.
+- *Unchanged questions were the best link here,* 0.2 and 0.7 points.
+
+A separate Python program gives 1.217, −0.821 and −0.016 logits, and 0.99 and 1.35 points.
+
+**R-060. Checks on study D.** `done, exploratory`
+`Rscript R/review_checks.R modern`.
+- *Why does each group of models give a smaller shift (0.66 to 1.04) than all together (1.22)?* Too few models. Simulated answers
+  with a true shift of 1.0 read 0.53 to 0.88 in the small groups and 0.95 to 0.99 with all 42. The headline number stands.
+- *179 of 1,000 resamples were lost* because the outlier screen failed in them. With all of them: 1.01 to 1.44, and −1.22 to −0.62. Same verdicts.
+- *Are unchanged questions favoured?* They are a third of the old test. Scored on the other two thirds, they still lead: 0.5 and 0.9 against 1.2 and 1.7.
+- *Replies without a letter* (4.0% with 10 options, 2.7% with 4) do not explain the shift: 1.21 with the 29 models under 3%.
+
+**D-033. What we recommend now.** `active`
+The rules (section 6) say: passes in C only, so recommend the recipe there and say where it falls short. In words: rerunning 10
+older models was never off by more than 2.3 points for a group average. Questions known to be unchanged, asked the same way, can do better without reruns, but were off
+by up to 4.6 in another set. Neither orders close models reliably.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Plan v3, steps 4 to 6: confirmation | In progress |
-| Paper draft | On hold until plan v3, section 7 |
+| Critical review of study D | In progress |
+| Paper draft | The owner, once that review is answered |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

@@ -13,7 +13,9 @@ Corrected the same day after a second critical review; what changed is in [`log.
 | | R3: stated error right within half to one and a half times | **Yes**, 0.89 and 1.34 |
 | A2, MMLU to MMLU-Redux | A1: all kept questions within 0.10 logits on both splits | **Not supported**, 0.19 and 0.11. We predicted the opposite |
 | | A2: dropping outliers is no better | **Supported**, 0.22 and 0.56 |
-| D, modern models | D1, D2, D3 | Running |
+| D, 42 modern models, with working | D1: 10 options make questions harder by over 0.10 logits | **Holds**, 1.22 (1.03 to 1.46) |
+| | D2: E10 passes both R1 and R2 | **Fails.** R1 passes (0.9 and 1.5 points), R2 fails (62% and 55% against 74% and 66%). We predicted a pass |
+| | D3: linking through all kept questions is off by more than −0.10 | **Holds**, −0.82 (−1.20 to −0.62), 8.8 points |
 
 ## 2. Unseen models (study C)
 
@@ -86,7 +88,38 @@ with few shared models and could predict scores above 100%; both are fixed and t
 inside twice the stated error in 96 to 99% of draws with 10 shared models and 89 to 100% with 5 (`results/tool_calibration.csv`). It can badly understate the error for *one*
 model when some runs have failed. It says "cannot tell" when there are too few shared models to judge the kept questions.
 
-## 6. Checked by a second program
+## 6. Modern models that show their working (study D)
+
+45 hosted models answered 400 questions with 4 and with 10 options, and 200 unchanged questions twice (53,885 answers, 13.84 dollars).
+42 models from 9 families were used, 589 questions. One model lost too many answers to server errors, one gave no letter
+in 43% of replies, one scored under 30%. "Modern" is a loose word: a few are older or small open models.
+
+| | First form | Second form |
+|---|---|---|
+| Changed questions, 4 then 10 options | 75.3% | 60.7% |
+| Unchanged questions, asked twice | 65.0% | 65.4% |
+
+- **The added options cost these models as much as the earlier ones:** 1.22 logits against 1.24. All 42 lost points, and the 17 strongest
+  lost as many (14 points) as the 9 weakest (15). So the effect is not an artefact of scoring by likelihood, nor of a different prompt.
+- **It is robust** (exploratory, `results/review_modern.csv`). Any one family left out: 1.18 to 1.25. Only models that nearly always give
+  a letter: 1.21. Small groups of models give lower values (0.82 and 1.00), but so do simulated answers with a known shift:
+  the estimate reads low with few models. With all 42 it recovers 0.95 to 0.99 of a true 1.0.
+- **The link through all kept questions breaks again**, by 8.8 and 10.1 points. That is less than the 15 of the other sets, in part because
+  here 66% of the kept questions had changed instead of 94%.
+- **Rerunning 10 models works for averages (0.9 and 1.5 points), but unchanged questions did better** (0.2 and 0.7), order close
+  pairs better, and need no reruns. This is partly built in: the 200 unchanged questions are a third of the old test. Scored on the
+  other two thirds only, they still lead, 0.5 and 0.9 against 1.2 and 1.7 (exploratory, `results/review_modern_target.csv`).
+- **Why unchanged questions did well here and not in study C** (4.6 and 3.4 points) is not settled. Here both versions were asked with the
+  same prompt and scored the same way. On the leaderboard, MMLU and MMLU-Pro were run with different set-ups.
+- **How sure are the intervals?** The frozen script lost 179 of 1,000 resamples, because the outlier screen failed in them. With all of them the
+  intervals are 1.01 to 1.44 and −1.22 to −0.62. With nine families they are rough.
+
+**What the frozen plan says to conclude** (rules, section 6): the recipe passes in C and not in D, so we recommend it for the setting of C and
+say where it falls short. It stayed under 2.5 points for group averages everywhere. It is not the best choice when a
+good set of questions is known to be unchanged and is asked in the same way, and it does not reliably order models that are close.
+
+## 7. Checked by a second program
 
 Separate Python code from the per-model files gives, for the unseen models, 1.25 and 2.19 points and a shift of 1.25; for Redux,
-0.19 and 0.11, and 0.13 and 0.09 with nothing changed.
+0.19 and 0.11, and 0.13 and 0.09 with nothing changed; for study D, a shift of 1.217, link errors of −0.821 (all kept)
+and −0.016 (unchanged), and 0.99 and 1.35 points for the recipe.

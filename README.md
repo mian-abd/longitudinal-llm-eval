@@ -22,8 +22,9 @@ flowchart TD
     A -->|"Kept questions"| K["Did the kept questions change?"]
     A -->|"Models that take both"| R["Rerun 10 older models<br/>on 300 new questions"]
     K -->|"Very few"| K1["Usable, but still off by<br/>1 to 2 points"]
-    K -->|"Most of them"| K2["Off by about 15 points.<br/>No screen we tried helps"]
-    R --> R1["Off by 1 to 2.3 points<br/>for a group average"]
+    K -->|"Most of them"| K2["Off by 9 to 15 points.<br/>No screen we tried helps"]
+    K -->|"Known which did not"| K3["Link through those only:<br/>off by 0.2 to 4.6 points"]
+    R --> R1["Off by 0.9 to 2.3 points<br/>for a group average"]
     K2 -.->|"use this instead"| R
 ```
 
@@ -34,7 +35,7 @@ flowchart LR
     D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"]
     F --> C1["142 unseen chat models<br/><b>recipe passed for groups</b>"]
     F --> C2["MMLU-Redux, a light revision<br/><b>prediction failed</b>"]
-    F --> C3["Modern models, 4 or 10 options<br/><b>running</b>"]
+    F --> C3["42 hosted models, showing working<br/><b>shift confirmed; recipe passed<br/>for groups, failed on close pairs</b>"]
 ```
 
 ## Results so far
@@ -67,15 +68,24 @@ the changed questions look like the unchanged ones.
 
 ![Accuracy on the same questions in three scorings](figures/anchor_shift_accuracy.png)
 
+**6. Hosted models that show their working lose just as much.** 42 models, from GPT-4.1 mini to Qwen3 235B, answered the same
+questions with 4 and with 10 options. Accuracy fell from 75% to 61%, a shift of 1.22 logits (1.03 to 1.46), while unchanged
+questions asked twice stayed at 65%. Linking through all kept questions was off by about 9 to 10 points. Rerunning 10 models was off by 0.9 and
+1.5 points, but **our prediction that it would also order close models better than unchanged questions failed**. Here the
+unchanged questions were the better link (0.2 and 0.7 points).
+
+![Accuracy of 42 hosted models before and after options were added](figures/v3_modern_models.png)
+
+**So which link should you use?** Questions known to be unchanged and asked in exactly the same way can be enough. In our three sets
+they were off by anything from 0.2 to 4.6 points, though, and rerunning 10 older models was never off by more than 2.3.
+
 **How big must the bridge be?** From the development data:
 
 ![Error by number of rerun models and questions](figures/v3_bridge_size.png)
 
-One prediction failed: we expected a light revision (MMLU to MMLU-Redux) to link within 0.10 logits through its kept questions. It was
+Another prediction failed: we expected a light revision (MMLU to MMLU-Redux) to link within 0.10 logits through its kept questions. It was
 off by 0.19 between older and newer models, and most of that (0.13) appears even when nothing changes. All outcomes,
 including the ones that went against us, are in [`log.md`](log.md).
-
-**In progress:** 45 modern models, showing their working, on the same questions with 4 and with 10 options.
 
 ## Use it on your own benchmark
 

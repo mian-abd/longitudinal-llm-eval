@@ -7,15 +7,15 @@ base <- theme_minimal(base_size = 12) + theme(text = element_text(colour = ink),
 save <- function(p, f, w, h) { ggsave(file.path("figures", f), p, width = w, height = h, dpi = 200); cat("wrote", f, "\n") }
 
 # 1. Error of three ways to link, on the models used to choose the recipe and on data never used for that.
-sets <- c(dev = "Development: 134 models", template = "Unseen answers: 142 chat models", modern = "Unseen answers: modern models, with working")
+sets <- c(dev = "Development: 134 models", template = "Unseen answers: 142 chat models", modern = "Unseen answers: 42 hosted models, with working")
 d <- rbindlist(lapply(names(sets), function(s) { f <- sprintf("results/confirm_%s.csv", s); if (file.exists(f)) fread(f)[, set := sets[[s]]] }))
 way <- c("anchors: all kept" = "All kept questions", "anchors: unchanged only" = "Unchanged questions only", "points: equipercentile" = "Rerun 10 older models")
 d <- d[method %in% names(way) & k %in% c(0, 10)][, `:=`(way = factor(way[method], rev(way)), set = factor(set, sets), split = factor(split, c("date", "family"), c("Older against newer models", "Different model families")))]
 p <- ggplot(d, aes(group_rmse, way, colour = split)) + geom_vline(xintercept = 2.5, colour = soft, linewidth = .4, linetype = "22") + geom_point(size = 3.2, position = position_dodge(width = .7)) +
   geom_text(aes(label = sprintf("%.1f", group_rmse), group = split), colour = ink, size = 3.3, hjust = -.6, position = position_dodge(width = .7), show.legend = FALSE) + facet_wrap(~set, ncol = 1) +
   scale_colour_manual(values = c(blue, orange)) + scale_x_continuous(limits = c(0, 1.08 * max(d$group_rmse)), expand = c(0, .2)) +
-  labs(title = "Rerunning 10 older models links the versions; the kept questions do not", subtitle = "Typical error of a group average, in points on the old version", x = NULL, y = NULL,
-    caption = "Each rerun model answers 300 questions of the new version. Dashed line: the limit of 2.5 points\nset before the unseen data were opened.") + base
+  labs(title = "Changed questions break the link; rerunning 10 older models holds", subtitle = "Typical error of a group average, in points on the old version", x = NULL, y = NULL,
+    caption = "Each rerun model answers 300 questions of the new version. Dashed line: the limit of 2.5 points\nset before the unseen data were opened. Most kept questions had changed: 94% in the first two sets,\n66% in the third.") + base
 save(p, "v3_link_error.png", 7.4, 2 + 1.5 * uniqueN(d$set))
 
 # 2. How many changed anchors can each screen take?
@@ -47,6 +47,6 @@ if (file.exists("results/modern_accuracy.csv")) {
   m <- fread("results/modern_accuracy.csv")[used == TRUE]; m <- rbind(m[, .(model, x = 100 * O_4_options, y = 100 * O_10_options, g = "Changed, 4 to 10 options")], m[, .(model, x = 100 * U_first, y = 100 * U_again, g = "Unchanged, asked twice")]); m[, g := factor(g, unique(g))]
   p <- ggplot(m, aes(x, y, colour = g)) + geom_abline(colour = soft, linewidth = .4) + geom_point(size = 2.4) + facet_wrap(~g) + scale_colour_manual(values = c(orange, blue), guide = "none") + coord_equal() +
     scale_x_continuous(labels = function(v) paste0(v, "%")) + scale_y_continuous(labels = function(v) paste0(v, "%")) +
-    labs(title = "Modern models also lose points when options are added", subtitle = "Share correct, one point per model, all showing their working", x = "First form", y = "Second form", caption = "On the line: no change between the two forms.") + base
+    labs(title = "All 42 hosted models lose points when options are added", subtitle = "Share correct, one point per model, all showing their working", x = "First form", y = "Second form", caption = "On the line: no change between the two forms.") + base
   save(p, "v3_modern_models.png", 7.4, 4.6)
 }

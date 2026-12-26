@@ -1,0 +1,23 @@
+split,method,group_rmse,model_rmse,order_near
+date,anchors: unchanged only,0.461,1.76,0.659
+date,unchanged questions + reruns,0.479,1.743,0.657
+date,"logits: slope, pulled to 1",0.595,1.738,0.696
+date,logits: slope,0.599,1.782,0.708
+date,logits: shift,0.825,1.867,0.653
+date,points: circle-arc,1.015,2.453,0.662
+date,points: line,1.106,2.342,0.654
+date,points: equipercentile,1.206,2.649,0.67
+date,points: shift,1.637,2.622,0.634
+date,anchors: all kept,8.761,9.158,0.477
+date,raw score,12.558,12.724,0.477
+family,unchanged questions + reruns,0.877,2.654,0.61
+family,anchors: unchanged only,0.923,2.69,0.618
+family,logits: shift,1.046,2.709,0.61
+family,points: shift,1.299,2.958,0.622
+family,points: line,1.409,3.308,0.591
+family,"logits: slope, pulled to 1",1.493,3.212,0.606
+family,points: circle-arc,1.525,3.053,0.59
+family,points: equipercentile,1.656,3.784,0.549
+family,logits: slope,1.837,3.731,0.603
+family,anchors: all kept,9.989,10.487,0.515
+family,raw score,13.16,13.426,0.515

@@ -44,11 +44,13 @@ From August: a Rasch fit audit of six benchmarks and a corrected simulation grid
   we had stated, and close pairs are not reliably ordered better. Most of these models come from known families. The main finding repeats (1.24 logits).
 - *A light revision, MMLU-Redux.* We predicted a link within 0.10 logits through the kept questions. It was 0.19, and 0.13 of that
   is there even when nothing changes. A strict, repeated outlier screen makes it much worse; milder ones do not.
-- *Modern models with working shown, 4 against 10 options.* Running.
+- *42 hosted models with working shown, 4 against 10 options.* The added options cost them as much: 1.22 logits (1.03 to 1.46), 75% to 61%.
+  All kept questions give a link that is off by 9 to 10 points. The recipe is off by 0.9 and 1.5 points, but fails its second test: unchanged
+  questions order close pairs better and link better here (0.2 and 0.7 points). They were off by up to 4.6 in the chat models, so neither is always best.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
-**What is next.** Finish the modern models, a second critical review, then decide on the paper with the owner.
+**What is next.** A critical review of the hosted-model study, then decide on the paper with the owner.
 Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**
@@ -56,9 +58,10 @@ Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
    subject, MMLU-Pro gave the same five maths examples to everyone. This made little
    difference in three small models; larger ones were not tested.
 2. The unchanged questions are not a random sample.
-3. Two pairs of benchmarks so far, and the second is small and tested without working shown.
-4. Someone may publish this first; recheck before writing.
-5. "Why not just rerun the models?" So rerunning is one of the methods we compare.
+3. Only nine model families in the hosted set, and two of our own predictions failed (light revision, close pairs).
+4. Two pairs of benchmarks so far, and the second is small and tested without working shown.
+5. Someone may publish this first; recheck before writing.
+6. "Why not just rerun the models?" So rerunning is one of the methods we compare.
 
 **Do not claim:** first to equate or link LLM benchmarks; that MMLU and MMLU-Pro are
 "equated"; that more than 20 anchors adds nothing (tested, wrong).

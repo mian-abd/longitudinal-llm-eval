@@ -1,0 +1,9 @@
+quantity,estimate,low,high,resamples
+"shift, O minus U",1.2168,1.0301,1.4604,821
+change of O,1.2074,1.0333,1.4207,821
+change of U (asked twice),-0.0094,-0.1047,0.0843,821
+"link error, all kept",-0.8206,-1.2047,-0.6215,821
+"link error, outliers dropped",-0.223,-1.0698,0.0623,821
+"link error, unchanged only",-0.0158,-0.4462,0.195,821
+"link error, no change (4-option form both times)",0.0533,-0.396,0.2301,821
+true gap,0.8484,0.2178,1.6783,821

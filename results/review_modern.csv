@@ -1,0 +1,11 @@
+what,estimate,low,high,models,questions
+"shift, every resample",1.217,1.012,1.439,42,589
+"link error, all kept, every resample",-0.821,-1.219,-0.623,42,589
+"shift, any one family left out: lowest and highest",,1.181,1.247,42,589
+"shift, models with under 3% replies without a letter",1.21,,,29,589
+"shift, questions with at most 2% replies without a letter",1.179,,,42,333
+"shift, 4-option score under 70%",0.818,,,9,589
+"shift, 4-option score 81% or more",1.003,,,17,589
+"simulated, true shift 1, all models",0.95,,,42,589
+"simulated, true shift 1, 81% or more",0.88,,,17,589
+"simulated, true shift 1, under 70%",0.525,,,9,589

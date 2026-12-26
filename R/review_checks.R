@@ -1,8 +1,9 @@
 # Checks asked for by the second critical review (2026-12-26). All exploratory.
 #   Rscript R/review_checks.R screens    other ways to drop anchors, with nothing, little and most changed -> results/review_screens.csv
 #   Rscript R/review_checks.R recipe     how firm is the result on the unseen models?                      -> results/review_recipe.csv
+#   Rscript R/review_checks.R modern     study D: is the shift robust, and are unchanged questions favoured? -> results/review_modern*.csv
 source("R/bridge_methods.R"); suppressPackageStartupMessages(library(future.apply)); plan(multicore, workers = 7); options(future.globals.maxSize = 8e9); rms <- function(x) sqrt(mean(x^2))
-rd <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 3) else v)]; WHAT <- commandArgs(TRUE)[1]; P <- readRDS("data/derived/pair.rds")
+rd <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 3) else v)]; WHAT <- commandArgs(TRUE)[1]; if (WHAT != "modern") P <- readRDS("data/derived/pair.rds")
 if (WHAT == "screens") {
   w <- which(P$models$main_set); M <- P$models[w]; f <- M$family; map <- fread("results/redux_map.csv")
   X1 <- P$X1[w, map$row_idx + 1L]; keep <- which(map$use != ""); X2 <- X1[, keep]; re <- which(map$use[keep] == "rekeyed")
@@ -20,7 +21,7 @@ if (WHAT == "screens") {
   set.seed(20261231); S <- c(list(split_date(M$hub_date, M$model)), lapply(1:100, function(i) split_families(f)))
   R <- rbindlist(lapply(names(sets), function(z) rbindlist(future_lapply(seq_along(S), function(i) one(sets[[z]], S[[i]])[, id := i]))[, data := z]))
   Z <- R[, .(date_error = error[id == 1], family_rmse = rms(error[id > 1]), family_mean = mean(error[id > 1]), share_kept = mean(left[id > 1])), by = .(data, method)]; fwrite(rd(Z), "results/review_screens.csv"); print(rd(Z))
-} else {
+} else if (WHAT == "recipe") {
   D <- readRDS("data/derived/template.rds"); M <- D$models; X1 <- D$X1; X2 <- D$X2; dev <- P$X1[P$models$main_set, ]; dm <- P$models[main_set == TRUE]
   # Nearest development model: correlation of right and wrong answers on MMLU.
   z <- function(X) { X <- X - rowMeans(X); X / sqrt(rowSums(X^2)) }; near <- apply(tcrossprod(z(X1), z(dev)), 1, max); cat("nearest development model, correlation:\n"); print(quantile(near, c(0, .25, .5, .75, .9, 1)), digits = 2); cat(sum(M$family %in% dm$family), "of", nrow(M), "belong to a development family;", sum(near > .9), "above 0.9\n")
@@ -33,4 +34,31 @@ if (WHAT == "screens") {
   all <- seq_len(nrow(M)); fams <- M[, .N, by = family][N >= 5, family]
   V <- c(list("all unseen models" = all, "none above 0.9 with a development model" = which(near <= .9), "none above 0.8" = which(near <= .8), "without the two collapsed runs" = which(!(M$mmlu > 55 & M$mmlu_pro < 12))), setNames(lapply(fams, function(g) which(M$family != g)), paste("without family", fams)))
   R <- rbindlist(lapply(names(V), function(v) run(V[[v]])[, check := v])); setcolorder(R, c("check", "models")); fwrite(rd(R), "results/review_recipe.csv"); options(width = 220); print(rd(R)[order(split)], nrows = 60)
+}
+if (WHAT == "modern") {
+  D <- readRDS("data/derived/modern.rds"); X1 <- D$X1; X2 <- D$X2; M <- D$models; f <- M$family; isU <- D$questions$group == "U"; J <- ncol(X1); n <- nrow(X1); old <- split_date(M$listed, M$model); fs <- unique(f)
+  shift <- function(X1, X2, z = isU, w = rep(1, nrow(X1))) { J <- ncol(X1); b <- rasch(cbind(X1, X2), w, edge = TRUE)$b; s <- b[J + seq_len(J)] - b[seq_len(J)]; mean(s[!z]) - mean(s[z]) }
+  # a. The frozen script lost resamples in which the outlier screen failed. The two results that matter, from all resamples.
+  B <- do.call(rbind, future_lapply(1:1000, function(i) { w <- tabulate(sample(length(fs), replace = TRUE), length(fs))[match(f, fs)]; q <- c(sample(which(!isU), replace = TRUE), sample(which(isU), replace = TRUE))
+    c(shift(X1[, q], X2[, q], isU[q], w), tryCatch({ A <- rasch(X1[old, q], w[old], edge = TRUE); N <- rasch(X2[!old, q], w[!old], edge = TRUE); link(A$b, N$b, "SL")[["B"]] - sum(w[!old] * ability(X1[!old, q], A$b)) / sum(w[!old]) }, error = function(e) NA)) }, future.seed = 5L))
+  row <- function(what, v, lo = NA, hi = NA, m = n, q = J) data.table(what, estimate = v, low = lo, high = hi, models = m, questions = q); ci <- function(x) quantile(x, c(.025, .975), na.rm = TRUE)
+  A <- rasch(X1[old, ], edge = TRUE); N <- rasch(X2[!old, ], edge = TRUE); e <- link(A$b, N$b, "SL")[["B"]] - mean(ability(X1[!old, ], A$b))
+  no <- fread("results/modern_accuracy.csv")[match(M$model, model), no_letter]; r <- fread("data/runs/modern.csv")[model %in% M$model]; miss <- r[, mean(is.na(letter) | letter == ""), by = .(q = sub(":.*", "", id))]; q <- miss$V1[match(as.character(D$questions$pro_id), miss$q)] <= .02
+  L <- vapply(fs, function(x) shift(X1[f != x, ], X2[f != x, ]), 0)
+  # b. The same fit on simulated answers with a true shift of 1: does the size of the group of models bias it?
+  th <- rasch(cbind(X1, X2), edge = TRUE)$theta
+  sim <- function(i) mean(unlist(future_lapply(1:18, function(z) { b <- rnorm(J, -.6, 2.1); d <- ifelse(isU, 0, 1 + rnorm(J, 0, 1.5)); g <- function(b) matrix(as.integer(runif(length(i) * J) < plogis(outer(th[i], b, "-"))), length(i)); shift(g(b), g(b + d)) }, future.seed = 7L)))
+  hi <- which(100 * rowMeans(X1[, !isU]) >= 81); lo <- which(100 * rowMeans(X1[, !isU]) < 70)
+  Z <- rbind(row("shift, every resample", shift(X1, X2), ci(B[, 1])[1], ci(B[, 1])[2]), row("link error, all kept, every resample", e, ci(B[, 2])[1], ci(B[, 2])[2]), row("shift, any one family left out: lowest and highest", NA, min(L), max(L)),
+             row("shift, models with under 3% replies without a letter", shift(X1[no < .03, ], X2[no < .03, ]), m = sum(no < .03)), row("shift, questions with at most 2% replies without a letter", shift(X1[, q], X2[, q], isU[q]), q = sum(q)),
+             row("shift, 4-option score under 70%", shift(X1[lo, ], X2[lo, ]), m = length(lo)), row("shift, 4-option score 81% or more", shift(X1[hi, ], X2[hi, ]), m = length(hi)),
+             row("simulated, true shift 1, all models", sim(seq_len(n))), row("simulated, true shift 1, 81% or more", sim(hi), m = length(hi)), row("simulated, true shift 1, under 70%", sim(lo), m = length(lo)))
+  fwrite(rd(Z), "results/review_modern.csv"); print(Z, digits = 3)
+  # c. The unchanged questions are a third of the old test they predict. Here the target is the score on the other two thirds only.
+  S <- c(list(old), lapply(1:100, function(i) { set.seed(900 + i); split_families(f) }))
+  R <- rbindlist(future_lapply(seq_along(S), function(z) { o <- which(S[[z]]); P <- prepare(X1, X2, o, which(!S[[z]]), f, seq_len(J), seq_len(J), which(isU), TRUE, c(15, 25)); bO <- P$A$b[!isU]
+    P$s1 <- 100 * rowMeans(X1[, !isU]); P$real <- P$s1[P$new]; P$D0 <- outer(P$real, P$s1[o], "-"); P$curve <- function(t) 100 * rowMeans(plogis(outer(t, bO, "-")))
+    rbindlist(c(lapply(if (z == 1) 1:100 else 1:3, function(i) { b <- bridges(P, pick_models(10, "families", P$s1[o], P$fam), sample(J, 300)); data.table(method = names(b), do.call(rbind, lapply(b, score, P = P))) }),
+      list({ b <- anchor_bridges(P); data.table(method = names(b), do.call(rbind, lapply(b, score, P = P))) })))[, split := if (z == 1) "date" else "family"] }, future.seed = 8L))
+  R <- R[, .(group_rmse = rms(group), model_rmse = rms(model), order_near = mean(order_near, na.rm = TRUE)), by = .(split, method)][order(split, group_rmse)]; fwrite(rd(R), "results/review_modern_target.csv"); print(R, digits = 2)
 }
