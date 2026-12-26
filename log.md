@@ -702,13 +702,32 @@ HumanEval+ stay closed until `analysis_rules_v3.md` is frozen and pushed.
 **D-027. D-024 withdrawn.** `active`
 Rule 3 is now: rerun at least 10 models spread over the score range, with a slope. Still exploratory.
 
+**R-048. Which bridge is best?** `done, development data`
+`R/bridge_grid.R`, both pairs, 2 to 15 models, 50 to all questions, three ways of picking models. No
+method wins everywhere: logit links do best on MMLU, score links on GSM. By the worst of four cells
+at 10 models and 300 questions: equipercentile 1.7 points, shift in points 2.2, logits with slope 2.3,
+line 2.3, logit shift 6.6. Taking models from different families helps a little. Five models cost
+about 0.7 points more. Unchanged questions plus 10 reruns do best on MMLU (0.9 and 1.5).
+
+**R-049. What do screens add?** `done, development data`
+`R/anchor_grid.R`. With 300 anchors on family splits, the outlier screen adds error when nothing changed (0.14
+logits against 0.04). A trimmed mean stays under 0.10 up to about 10% changed. On the date split the
+screen drops 22 to 25% of anchors whether none or all of them changed, so its result is no warning.
+
+**A-016. Gate G8 passed.** `done`
+Separate Python code from the per-model files: recipe error 1.23 and 1.63 points against 1.26 and 1.66
+in R; anchor errors agree within about 0.04 logits, with small differences in the screen used.
+
+**D-028. Recipe and rules frozen (gate G9).** `active`
+`notes/analysis_rules_v3.md`. The recipe is E10: 10 older models spread over the score range, 300
+questions, equipercentile link. The project owner approved the two downloads and up to 20 dollars of
+model runs.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Plan v3, step 2: full bridge and anchor grids on development data | Nothing |
-| Plan v3, step 3: freeze the rules | Step 2 |
-| Plan v3, steps 4 to 6: confirmation | Downloads and up to 20 dollars of model runs |
+| Plan v3, steps 4 to 6: confirmation | In progress |
 | Paper draft | On hold until plan v3, section 7 |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

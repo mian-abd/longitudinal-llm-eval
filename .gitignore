@@ -106,6 +106,8 @@ renv/python/
 !results/design_second_pair.csv
 !results/pair2_*.csv
 !results/explore_*.csv
+!results/bridge_*.csv
+!results/anchor_grid.csv
 !results/design_*.csv
 !figures/anchor_shift*.png
 !figures/link_*.png

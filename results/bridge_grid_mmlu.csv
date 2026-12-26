@@ -1,0 +1,1303 @@
+split,method,pick,k,q,group_rmse,group_p90,model_rmse,order_all,order_near,draws,answers
+date,raw score,families,2,50,31.661,36.982,32.139,0.34,0.461,200,100
+date,points: shift,families,2,50,4.302,6.767,6.999,0.838,0.55,200,100
+date,points: line,families,2,50,25.539,24.526,34.922,0.807,0.553,200,100
+date,points: circle-arc,families,2,50,6.865,10.979,10.471,0.827,0.547,200,100
+date,logits: shift,families,2,50,5.24,8.473,5.549,0.881,0.582,200,100
+date,logits: slope,families,2,50,5.713,9.641,7.17,0.878,0.583,200,100
+date,"logits: slope, pulled to 1",families,2,50,4.959,8.061,5.363,0.884,0.587,200,100
+date,unchanged questions + reruns,families,2,50,1.888,3.075,2.662,0.916,0.608,200,100
+date,raw score,random,2,50,31.707,36.262,32.159,0.337,0.461,200,100
+date,points: shift,random,2,50,5.033,8,7.364,0.832,0.547,200,100
+date,points: line,random,2,50,21.125,25.944,26.672,0.773,0.548,200,100
+date,points: circle-arc,random,2,50,7.525,12.535,10.821,0.825,0.548,200,100
+date,logits: shift,random,2,50,5.611,9.474,5.901,0.876,0.584,200,100
+date,logits: slope,random,2,50,6.523,10.868,7.665,0.86,0.579,200,100
+date,"logits: slope, pulled to 1",random,2,50,5.443,8.895,5.769,0.876,0.582,200,100
+date,unchanged questions + reruns,random,2,50,1.984,3.195,2.733,0.915,0.61,200,100
+date,raw score,spread,2,50,31.216,35.695,31.67,0.342,0.461,200,100
+date,points: shift,spread,2,50,4.121,7.007,6.749,0.842,0.551,200,100
+date,points: line,spread,2,50,20.408,19.552,31.231,0.803,0.547,200,100
+date,points: circle-arc,spread,2,50,6.345,9.852,9.948,0.834,0.551,200,100
+date,logits: shift,spread,2,50,5.062,7.958,5.377,0.884,0.583,200,100
+date,logits: slope,spread,2,50,5.455,8.926,6.889,0.88,0.59,200,100
+date,"logits: slope, pulled to 1",spread,2,50,4.768,6.996,5.166,0.886,0.581,200,100
+date,unchanged questions + reruns,spread,2,50,1.792,2.964,2.592,0.918,0.617,200,100
+date,raw score,families,2,100,31.534,35.243,31.808,0.329,0.461,200,200
+date,points: shift,families,2,100,3.308,5.611,5.322,0.867,0.567,200,200
+date,points: line,families,2,100,18.922,18.646,26.945,0.829,0.565,200,200
+date,points: circle-arc,families,2,100,4.952,8.58,7.762,0.864,0.571,200,200
+date,logits: shift,families,2,100,3.654,5.789,4.064,0.907,0.612,200,200
+date,logits: slope,families,2,100,5.071,8.503,6.564,0.891,0.598,200,200
+date,"logits: slope, pulled to 1",families,2,100,3.612,6.042,4.109,0.908,0.618,200,200
+date,unchanged questions + reruns,families,2,100,1.47,2.332,2.382,0.921,0.612,200,200
+date,raw score,random,2,100,31.602,34.664,31.88,0.328,0.461,200,200
+date,points: shift,random,2,100,4.077,6.321,5.857,0.86,0.566,200,200
+date,points: line,random,2,100,16.363,24.407,23.323,0.813,0.568,200,200
+date,points: circle-arc,random,2,100,6.335,10.649,8.754,0.858,0.567,200,200
+date,logits: shift,random,2,100,4.206,6.925,4.567,0.898,0.599,200,200
+date,logits: slope,random,2,100,5.755,9.213,6.963,0.876,0.595,200,200
+date,"logits: slope, pulled to 1",random,2,100,4.074,6.928,4.488,0.899,0.602,200,200
+date,unchanged questions + reruns,random,2,100,1.563,2.45,2.439,0.921,0.618,200,200
+date,raw score,spread,2,100,31.317,35.137,31.578,0.331,0.461,200,200
+date,points: shift,spread,2,100,3.523,5.628,5.372,0.866,0.568,200,200
+date,points: line,spread,2,100,14.295,19.792,21.651,0.833,0.568,200,200
+date,points: circle-arc,spread,2,100,5.306,8.267,7.899,0.864,0.573,200,200
+date,logits: shift,spread,2,100,4.037,6.923,4.409,0.904,0.61,200,200
+date,logits: slope,spread,2,100,5.457,9.366,6.937,0.896,0.612,200,200
+date,"logits: slope, pulled to 1",spread,2,100,3.956,6.263,4.427,0.906,0.614,200,200
+date,unchanged questions + reruns,spread,2,100,1.481,2.337,2.386,0.922,0.618,200,200
+date,raw score,families,2,300,31.443,33.545,31.581,0.322,0.461,200,600
+date,points: shift,families,2,300,2.56,4.025,3.906,0.888,0.584,200,600
+date,points: line,families,2,300,14.789,6.948,22.068,0.885,0.602,200,600
+date,points: circle-arc,families,2,300,3.64,6.013,5.556,0.897,0.602,200,600
+date,logits: shift,families,2,300,2.573,4.11,3.124,0.926,0.653,200,600
+date,logits: slope,families,2,300,2.927,4.229,4.231,0.924,0.657,200,600
+date,"logits: slope, pulled to 1",families,2,300,2.406,3.848,3.032,0.928,0.658,200,600
+date,unchanged questions + reruns,families,2,300,1.281,2.036,2.271,0.92,0.601,200,600
+date,raw score,random,2,300,31.171,33.732,31.314,0.325,0.461,200,600
+date,points: shift,random,2,300,3.219,5.159,4.392,0.883,0.59,200,600
+date,points: line,random,2,300,15.105,12.611,19.338,0.862,0.605,200,600
+date,points: circle-arc,random,2,300,3.807,6.157,5.687,0.897,0.602,200,600
+date,logits: shift,random,2,300,2.583,4.28,3.137,0.925,0.653,200,600
+date,logits: slope,random,2,300,3.987,7.204,5.234,0.908,0.636,200,600
+date,"logits: slope, pulled to 1",random,2,300,2.416,4.078,3.042,0.928,0.665,200,600
+date,unchanged questions + reruns,random,2,300,1.339,2.018,2.307,0.919,0.598,200,600
+date,raw score,spread,2,300,31.314,33.372,31.458,0.324,0.461,200,600
+date,points: shift,spread,2,300,2.808,4.746,4.112,0.882,0.574,200,600
+date,points: line,spread,2,300,16.297,9.885,22.265,0.883,0.599,200,600
+date,points: circle-arc,spread,2,300,3.986,6.115,5.864,0.893,0.6,200,600
+date,logits: shift,spread,2,300,2.67,4.44,3.209,0.925,0.657,200,600
+date,logits: slope,spread,2,300,3.218,4.687,4.505,0.92,0.643,200,600
+date,"logits: slope, pulled to 1",spread,2,300,2.55,4.091,3.16,0.927,0.663,200,600
+date,unchanged questions + reruns,spread,2,300,1.337,2.08,2.305,0.919,0.6,200,600
+date,raw score,families,2,1000,31.404,32.493,31.501,0.321,0.461,200,2000
+date,points: shift,families,2,1000,2.464,3.971,3.485,0.895,0.589,200,2000
+date,points: line,families,2,1000,6.335,8.274,10.374,0.914,0.643,200,2000
+date,points: circle-arc,families,2,1000,3.214,4.907,4.752,0.912,0.624,200,2000
+date,logits: shift,families,2,1000,2.149,3.455,2.784,0.935,0.683,200,2000
+date,logits: slope,families,2,1000,2.573,4.081,3.937,0.935,0.69,200,2000
+date,"logits: slope, pulled to 1",families,2,1000,2.031,3.194,2.746,0.938,0.69,200,2000
+date,unchanged questions + reruns,families,2,1000,1.227,1.796,2.242,0.92,0.597,200,2000
+date,raw score,random,2,1000,31.227,32.372,31.322,0.322,0.461,200,2000
+date,points: shift,random,2,1000,2.676,4.705,3.621,0.9,0.614,200,2000
+date,points: line,random,2,1000,22.883,14.669,32.218,0.864,0.617,200,2000
+date,points: circle-arc,random,2,1000,4.025,6.751,5.377,0.908,0.615,200,2000
+date,logits: shift,random,2,1000,2.112,3.52,2.75,0.936,0.68,200,2000
+date,logits: slope,random,2,1000,4.794,8.667,5.869,0.909,0.649,200,2000
+date,"logits: slope, pulled to 1",random,2,1000,2.159,3.63,2.83,0.937,0.681,200,2000
+date,unchanged questions + reruns,random,2,1000,1.164,1.664,2.205,0.921,0.6,200,2000
+date,raw score,spread,2,1000,31.287,32.669,31.385,0.322,0.461,200,2000
+date,points: shift,spread,2,1000,2.363,4.092,3.417,0.897,0.593,200,2000
+date,points: line,spread,2,1000,16.798,7.504,35.033,0.901,0.629,200,2000
+date,points: circle-arc,spread,2,1000,3.103,4.86,4.674,0.913,0.63,200,2000
+date,logits: shift,spread,2,1000,2.017,3.022,2.688,0.936,0.683,200,2000
+date,logits: slope,spread,2,1000,2.48,3.571,3.84,0.932,0.676,200,2000
+date,"logits: slope, pulled to 1",spread,2,1000,1.962,2.951,2.692,0.937,0.686,200,2000
+date,unchanged questions + reruns,spread,2,1000,1.259,1.885,2.261,0.919,0.594,200,2000
+date,raw score,families,2,12032,31.268,31.268,31.347,0.322,0.461,200,24064
+date,points: shift,families,2,12032,2.136,3.724,3.083,0.906,0.602,200,24064
+date,points: line,families,2,12032,5.73,9.295,8.717,0.92,0.659,200,24064
+date,points: circle-arc,families,2,12032,2.863,4.912,4.289,0.924,0.656,200,24064
+date,logits: shift,families,2,12032,1.79,2.983,2.514,0.944,0.712,200,24064
+date,logits: slope,families,2,12032,2.528,4.882,3.634,0.941,0.708,200,24064
+date,"logits: slope, pulled to 1",families,2,12032,1.768,3.085,2.521,0.945,0.715,200,24064
+date,unchanged questions + reruns,families,2,12032,1.163,1.528,2.207,0.92,0.595,200,24064
+date,raw score,random,2,12032,31.268,31.268,31.347,0.322,0.461,200,24064
+date,points: shift,random,2,12032,2.727,4.387,3.518,0.902,0.618,200,24064
+date,points: line,random,2,12032,92.012,12.175,102.572,0.895,0.656,200,24064
+date,points: circle-arc,random,2,12032,3.14,4.957,4.509,0.923,0.645,200,24064
+date,logits: shift,random,2,12032,1.656,2.663,2.426,0.944,0.712,200,24064
+date,logits: slope,random,2,12032,4.036,6.837,5.169,0.926,0.69,200,24064
+date,"logits: slope, pulled to 1",random,2,12032,1.622,2.585,2.459,0.946,0.716,200,24064
+date,unchanged questions + reruns,random,2,12032,1.204,1.617,2.231,0.919,0.592,200,24064
+date,raw score,spread,2,12032,31.268,31.268,31.347,0.322,0.461,200,24064
+date,points: shift,spread,2,12032,2.098,3.552,3.056,0.905,0.6,200,24064
+date,points: line,spread,2,12032,5.873,9.674,9.029,0.919,0.667,200,24064
+date,points: circle-arc,spread,2,12032,2.989,4.578,4.397,0.926,0.661,200,24064
+date,logits: shift,spread,2,12032,1.741,2.789,2.48,0.944,0.709,200,24064
+date,logits: slope,spread,2,12032,2.638,4.25,3.851,0.941,0.711,200,24064
+date,"logits: slope, pulled to 1",spread,2,12032,1.767,3.109,2.546,0.944,0.713,200,24064
+date,unchanged questions + reruns,spread,2,12032,1.17,1.63,2.211,0.92,0.594,200,24064
+date,raw score,families,3,50,31.575,36.695,32.038,0.339,0.461,200,150
+date,points: shift,families,3,50,3.414,5.827,6.409,0.846,0.553,200,150
+date,points: line,families,3,50,8.928,8.971,13.541,0.834,0.55,200,150
+date,points: circle-arc,families,3,50,5.191,8.479,9.243,0.837,0.555,200,150
+date,logits: shift,families,3,50,4.152,7.126,4.517,0.901,0.611,200,150
+date,logits: slope,families,3,50,4.109,6.097,5.409,0.898,0.608,200,150
+date,"logits: slope, pulled to 1",families,3,50,3.755,5.971,4.276,0.904,0.616,200,150
+date,unchanged questions + reruns,families,3,50,1.673,2.757,2.499,0.924,0.632,200,150
+date,raw score,random,3,50,31.423,35.844,31.87,0.34,0.461,200,150
+date,points: shift,random,3,50,3.905,6.648,6.596,0.845,0.555,200,150
+date,points: line,random,3,50,13.306,11.595,17.945,0.824,0.558,200,150
+date,points: circle-arc,random,3,50,6.218,10.033,9.902,0.835,0.552,200,150
+date,logits: shift,random,3,50,4.541,7.65,4.879,0.892,0.594,200,150
+date,logits: slope,random,3,50,4.575,6.846,5.989,0.891,0.608,200,150
+date,"logits: slope, pulled to 1",random,3,50,3.99,6.467,4.512,0.898,0.61,200,150
+date,unchanged questions + reruns,random,3,50,1.816,3.025,2.598,0.923,0.636,200,150
+date,raw score,spread,3,50,31.508,36.722,31.967,0.342,0.461,200,150
+date,points: shift,spread,3,50,3.3,5.022,6.326,0.847,0.552,200,150
+date,points: line,spread,3,50,8.358,11.61,14.317,0.831,0.555,200,150
+date,points: circle-arc,spread,3,50,5.002,7.594,9.216,0.84,0.556,200,150
+date,logits: shift,spread,3,50,4.189,6.732,4.554,0.899,0.603,200,150
+date,logits: slope,spread,3,50,4.285,6.853,5.641,0.893,0.594,200,150
+date,"logits: slope, pulled to 1",spread,3,50,3.773,5.898,4.308,0.901,0.603,200,150
+date,unchanged questions + reruns,spread,3,50,1.721,2.751,2.533,0.923,0.631,200,150
+date,raw score,families,3,100,31.568,35.785,31.838,0.33,0.461,200,300
+date,points: shift,families,3,100,2.738,4.525,4.96,0.87,0.566,200,300
+date,points: line,families,3,100,4.324,6.875,8.002,0.865,0.57,200,300
+date,points: circle-arc,families,3,100,3.985,6.581,7.091,0.867,0.571,200,300
+date,logits: shift,families,3,100,3.237,5.264,3.692,0.918,0.637,200,300
+date,logits: slope,families,3,100,3.143,4.905,4.416,0.915,0.633,200,300
+date,"logits: slope, pulled to 1",families,3,100,2.867,4.641,3.48,0.919,0.638,200,300
+date,unchanged questions + reruns,families,3,100,1.397,2.247,2.326,0.925,0.628,200,300
+date,raw score,random,3,100,31.268,35.441,31.534,0.332,0.461,200,300
+date,points: shift,random,3,100,3.157,5.48,5.159,0.872,0.58,200,300
+date,points: line,random,3,100,8.222,8.565,12.128,0.857,0.583,200,300
+date,points: circle-arc,random,3,100,4.561,7.4,7.418,0.873,0.578,200,300
+date,logits: shift,random,3,100,3.257,5.37,3.706,0.915,0.626,200,300
+date,logits: slope,random,3,100,4.232,6.725,5.455,0.905,0.624,200,300
+date,"logits: slope, pulled to 1",random,3,100,3.025,4.599,3.628,0.919,0.641,200,300
+date,unchanged questions + reruns,random,3,100,1.361,2.172,2.302,0.927,0.635,200,300
+date,raw score,spread,3,100,31.508,35.874,31.783,0.328,0.461,200,300
+date,points: shift,spread,3,100,2.748,4.642,4.993,0.869,0.568,200,300
+date,points: line,spread,3,100,6.808,7.726,11.986,0.861,0.572,200,300
+date,points: circle-arc,spread,3,100,4.069,6.689,7.177,0.867,0.572,200,300
+date,logits: shift,spread,3,100,3.298,5.482,3.751,0.912,0.621,200,300
+date,logits: slope,spread,3,100,3.616,5.656,4.936,0.909,0.621,200,300
+date,"logits: slope, pulled to 1",spread,3,100,3.073,5.327,3.692,0.914,0.628,200,300
+date,unchanged questions + reruns,spread,3,100,1.493,2.388,2.388,0.924,0.629,200,300
+date,raw score,families,3,300,31.277,33.481,31.424,0.324,0.461,200,900
+date,points: shift,families,3,300,2.153,3.646,3.716,0.888,0.573,200,900
+date,points: line,families,3,300,4.148,6.18,7.334,0.896,0.597,200,900
+date,points: circle-arc,families,3,300,2.902,5.148,5.091,0.896,0.6,200,900
+date,logits: shift,families,3,300,2.249,3.644,2.867,0.931,0.663,200,900
+date,logits: slope,families,3,300,2.475,3.894,3.656,0.93,0.663,200,900
+date,"logits: slope, pulled to 1",families,3,300,2.079,3.452,2.826,0.933,0.668,200,900
+date,unchanged questions + reruns,families,3,300,1.18,1.829,2.207,0.925,0.619,200,900
+date,raw score,random,3,300,31.322,33.734,31.466,0.324,0.461,200,900
+date,points: shift,random,3,300,2.665,4.264,4.017,0.887,0.585,200,900
+date,points: line,random,3,300,5.736,6.977,8.641,0.894,0.609,200,900
+date,points: circle-arc,random,3,300,3.194,4.937,5.335,0.9,0.605,200,900
+date,logits: shift,random,3,300,2.109,3.326,2.757,0.934,0.671,200,900
+date,logits: slope,random,3,300,3.102,3.882,4.152,0.925,0.66,200,900
+date,"logits: slope, pulled to 1",random,3,300,2.134,3.526,2.853,0.933,0.672,200,900
+date,unchanged questions + reruns,random,3,300,1.142,1.775,2.186,0.925,0.618,200,900
+date,raw score,spread,3,300,31.117,32.984,31.262,0.326,0.461,200,900
+date,points: shift,spread,3,300,2.065,3.241,3.643,0.891,0.578,200,900
+date,points: line,spread,3,300,3.615,6.014,6.695,0.901,0.612,200,900
+date,points: circle-arc,spread,3,300,2.943,4.747,5.13,0.901,0.613,200,900
+date,logits: shift,spread,3,300,2.172,3.596,2.809,0.931,0.664,200,900
+date,logits: slope,spread,3,300,2.332,3.697,3.556,0.928,0.655,200,900
+date,"logits: slope, pulled to 1",spread,3,300,2.028,3.297,2.788,0.933,0.672,200,900
+date,unchanged questions + reruns,spread,3,300,1.19,1.935,2.213,0.925,0.618,200,900
+date,raw score,families,3,1000,31.246,32.401,31.344,0.323,0.461,200,3000
+date,points: shift,families,3,1000,1.562,2.502,2.922,0.908,0.594,200,3000
+date,points: line,families,3,1000,3.209,5.447,5.903,0.922,0.646,200,3000
+date,points: circle-arc,families,3,1000,2.325,3.841,4.223,0.92,0.638,200,3000
+date,logits: shift,families,3,1000,1.782,2.906,2.508,0.942,0.7,200,3000
+date,logits: slope,families,3,1000,1.824,2.825,2.95,0.944,0.713,200,3000
+date,"logits: slope, pulled to 1",families,3,1000,1.645,2.599,2.47,0.945,0.712,200,3000
+date,unchanged questions + reruns,families,3,1000,0.979,1.538,2.102,0.927,0.618,200,3000
+date,raw score,random,3,1000,31.161,32.349,31.258,0.323,0.461,200,3000
+date,points: shift,random,3,1000,2.182,3.661,3.289,0.902,0.595,200,3000
+date,points: line,random,3,1000,5.615,8.074,7.962,0.909,0.644,200,3000
+date,points: circle-arc,random,3,1000,3.316,5.326,4.871,0.916,0.635,200,3000
+date,logits: shift,random,3,1000,1.959,3.017,2.633,0.94,0.692,200,3000
+date,logits: slope,random,3,1000,2.996,4.429,3.955,0.932,0.682,200,3000
+date,"logits: slope, pulled to 1",random,3,1000,1.96,3.212,2.697,0.942,0.703,200,3000
+date,unchanged questions + reruns,random,3,1000,0.961,1.494,2.092,0.928,0.624,200,3000
+date,raw score,spread,3,1000,31.312,32.487,31.409,0.322,0.461,200,3000
+date,points: shift,spread,3,1000,1.752,2.881,3.029,0.904,0.587,200,3000
+date,points: line,spread,3,1000,3.478,5.364,6.195,0.92,0.647,200,3000
+date,points: circle-arc,spread,3,1000,2.623,4.156,4.382,0.918,0.637,200,3000
+date,logits: shift,spread,3,1000,1.917,2.982,2.606,0.939,0.691,200,3000
+date,logits: slope,spread,3,1000,1.909,3.168,3.068,0.943,0.711,200,3000
+date,"logits: slope, pulled to 1",spread,3,1000,1.749,2.742,2.552,0.943,0.709,200,3000
+date,unchanged questions + reruns,spread,3,1000,1.013,1.607,2.119,0.927,0.62,200,3000
+date,raw score,families,3,12032,31.268,31.268,31.347,0.322,0.461,200,36096
+date,points: shift,families,3,12032,1.487,2.567,2.674,0.909,0.577,200,36096
+date,points: line,families,3,12032,2.718,4.748,4.999,0.925,0.644,200,36096
+date,points: circle-arc,families,3,12032,1.985,3.176,3.706,0.926,0.657,200,36096
+date,logits: shift,families,3,12032,1.583,2.492,2.374,0.946,0.717,200,36096
+date,logits: slope,families,3,12032,1.688,2.873,2.773,0.947,0.721,200,36096
+date,"logits: slope, pulled to 1",families,3,12032,1.507,2.298,2.363,0.948,0.727,200,36096
+date,unchanged questions + reruns,families,3,12032,0.969,1.44,2.1,0.926,0.614,200,36096
+date,raw score,random,3,12032,31.268,31.268,31.347,0.322,0.461,200,36096
+date,points: shift,random,3,12032,2.004,2.997,2.992,0.91,0.609,200,36096
+date,points: line,random,3,12032,4.763,7.239,7.65,0.923,0.672,200,36096
+date,points: circle-arc,random,3,12032,2.741,4.44,4.224,0.927,0.653,200,36096
+date,logits: shift,random,3,12032,1.59,2.515,2.379,0.947,0.722,200,36096
+date,logits: slope,random,3,12032,2.375,3.884,3.58,0.942,0.716,200,36096
+date,"logits: slope, pulled to 1",random,3,12032,1.563,2.501,2.464,0.948,0.729,200,36096
+date,unchanged questions + reruns,random,3,12032,0.978,1.46,2.104,0.926,0.613,200,36096
+date,raw score,spread,3,12032,31.268,31.268,31.347,0.322,0.461,200,36096
+date,points: shift,spread,3,12032,1.436,2.43,2.646,0.91,0.58,200,36096
+date,points: line,spread,3,12032,3.003,4.781,5.391,0.932,0.679,200,36096
+date,points: circle-arc,spread,3,12032,2.308,3.686,3.944,0.932,0.671,200,36096
+date,logits: shift,spread,3,12032,1.632,2.673,2.402,0.947,0.724,200,36096
+date,logits: slope,spread,3,12032,1.563,2.579,2.643,0.95,0.737,200,36096
+date,"logits: slope, pulled to 1",spread,3,12032,1.502,2.358,2.35,0.95,0.737,200,36096
+date,unchanged questions + reruns,spread,3,12032,0.918,1.403,2.074,0.928,0.618,200,36096
+date,raw score,families,5,50,32.303,38.349,32.758,0.334,0.461,200,250
+date,points: shift,families,5,50,3.129,5.263,6.277,0.842,0.547,200,250
+date,points: line,families,5,50,3.819,5.923,7.771,0.839,0.548,200,250
+date,points: circle-arc,families,5,50,4.028,6.234,8.863,0.836,0.552,200,250
+date,logits: shift,families,5,50,3.398,5.369,3.846,0.91,0.618,200,250
+date,logits: slope,families,5,50,3.306,5.14,4.509,0.904,0.605,200,250
+date,"logits: slope, pulled to 1",families,5,50,3.079,5.024,3.77,0.91,0.616,200,250
+date,points: equipercentile,families,5,50,3.936,5.629,9.232,0.856,0.576,200,250
+date,unchanged questions + reruns,families,5,50,1.807,2.99,2.588,0.923,0.631,200,250
+date,raw score,random,5,50,31.748,36.707,32.192,0.335,0.461,200,250
+date,points: shift,random,5,50,3.266,5.732,6.249,0.852,0.559,200,250
+date,points: line,random,5,50,6.242,7.497,9.898,0.84,0.557,200,250
+date,points: circle-arc,random,5,50,4.909,7.91,9.23,0.845,0.56,200,250
+date,logits: shift,random,5,50,4.077,6.555,4.441,0.905,0.618,200,250
+date,logits: slope,random,5,50,3.915,5.778,5.069,0.902,0.611,200,250
+date,"logits: slope, pulled to 1",random,5,50,3.557,5.905,4.182,0.909,0.626,200,250
+date,points: equipercentile,random,5,50,7.689,7.63,12.929,0.855,0.576,200,250
+date,unchanged questions + reruns,random,5,50,1.917,3.401,2.649,0.928,0.653,200,250
+date,raw score,spread,5,50,31.5,36.107,31.975,0.339,0.461,200,250
+date,points: shift,spread,5,50,2.948,4.89,6.23,0.853,0.559,200,250
+date,points: line,spread,5,50,4.585,6.244,8.374,0.846,0.558,200,250
+date,points: circle-arc,spread,5,50,4.706,7.94,9.093,0.847,0.562,200,250
+date,logits: shift,spread,5,50,3.893,6.266,4.273,0.904,0.603,200,250
+date,logits: slope,spread,5,50,3.825,5.683,4.851,0.907,0.621,200,250
+date,"logits: slope, pulled to 1",spread,5,50,3.494,5.58,4.091,0.907,0.611,200,250
+date,points: equipercentile,spread,5,50,5.748,7.031,10.354,0.859,0.587,200,250
+date,unchanged questions + reruns,spread,5,50,1.83,2.862,2.588,0.929,0.658,200,250
+date,raw score,families,5,100,31.178,35.123,31.447,0.331,0.461,200,500
+date,points: shift,families,5,100,2.113,3.512,4.613,0.878,0.575,200,500
+date,points: line,families,5,100,3.07,4.667,6.348,0.879,0.581,200,500
+date,points: circle-arc,families,5,100,2.976,4.595,6.488,0.877,0.58,200,500
+date,logits: shift,families,5,100,2.546,4.089,3.095,0.928,0.655,200,500
+date,logits: slope,families,5,100,2.495,4.118,3.561,0.926,0.653,200,500
+date,"logits: slope, pulled to 1",families,5,100,2.328,3.814,3.054,0.93,0.664,200,500
+date,points: equipercentile,families,5,100,3.348,4.965,6.821,0.892,0.611,200,500
+date,unchanged questions + reruns,families,5,100,1.176,1.988,2.18,0.935,0.665,200,500
+date,raw score,random,5,100,31.39,34.826,31.661,0.329,0.461,200,500
+date,points: shift,random,5,100,3.045,5.009,5.135,0.866,0.568,200,500
+date,points: line,random,5,100,4.094,6.457,7.306,0.867,0.576,200,500
+date,points: circle-arc,random,5,100,3.8,6.018,6.946,0.87,0.573,200,500
+date,logits: shift,random,5,100,2.974,4.595,3.468,0.917,0.629,200,500
+date,logits: slope,random,5,100,2.937,4.516,4.058,0.915,0.633,200,500
+date,"logits: slope, pulled to 1",random,5,100,2.59,4.438,3.312,0.921,0.64,200,500
+date,points: equipercentile,random,5,100,4.76,6.879,8.347,0.881,0.601,200,500
+date,unchanged questions + reruns,random,5,100,1.528,2.527,2.397,0.929,0.651,200,500
+date,raw score,spread,5,100,31.615,34.871,31.881,0.326,0.461,200,500
+date,points: shift,spread,5,100,2.418,4.153,4.769,0.873,0.572,200,500
+date,points: line,spread,5,100,3.537,5.687,7.176,0.876,0.583,200,500
+date,points: circle-arc,spread,5,100,3.142,5.142,6.584,0.875,0.584,200,500
+date,logits: shift,spread,5,100,2.747,4.418,3.273,0.921,0.642,200,500
+date,logits: slope,spread,5,100,2.627,3.997,3.811,0.921,0.643,200,500
+date,"logits: slope, pulled to 1",spread,5,100,2.429,3.978,3.194,0.925,0.653,200,500
+date,points: equipercentile,spread,5,100,3.687,5.511,7.625,0.887,0.612,200,500
+date,unchanged questions + reruns,spread,5,100,1.412,2.501,2.324,0.931,0.656,200,500
+date,raw score,families,5,300,31.232,33.556,31.375,0.324,0.461,200,1500
+date,points: shift,families,5,300,1.782,2.846,3.488,0.894,0.581,200,1500
+date,points: line,families,5,300,2.427,3.583,5.088,0.901,0.601,200,1500
+date,points: circle-arc,families,5,300,2.147,3.49,4.661,0.902,0.608,200,1500
+date,logits: shift,families,5,300,1.92,3.204,2.612,0.94,0.695,200,1500
+date,logits: slope,families,5,300,2.096,3.557,3.08,0.937,0.683,200,1500
+date,"logits: slope, pulled to 1",families,5,300,1.885,3.193,2.677,0.94,0.695,200,1500
+date,points: equipercentile,families,5,300,2.405,3.884,4.773,0.92,0.652,200,1500
+date,unchanged questions + reruns,families,5,300,0.975,1.64,2.086,0.934,0.653,200,1500
+date,raw score,random,5,300,31.677,34.162,31.822,0.321,0.461,200,1500
+date,points: shift,random,5,300,2.416,4.096,3.88,0.89,0.591,200,1500
+date,points: line,random,5,300,3.133,4.548,6.019,0.902,0.62,200,1500
+date,points: circle-arc,random,5,300,2.735,4.522,5.099,0.903,0.61,200,1500
+date,logits: shift,random,5,300,1.934,2.814,2.626,0.936,0.678,200,1500
+date,logits: slope,random,5,300,2.034,3.478,3.156,0.936,0.686,200,1500
+date,"logits: slope, pulled to 1",random,5,300,1.74,2.863,2.614,0.939,0.69,200,1500
+date,points: equipercentile,random,5,300,3.323,5.19,6.128,0.917,0.658,200,1500
+date,unchanged questions + reruns,random,5,300,1.022,1.784,2.11,0.933,0.652,200,1500
+date,raw score,spread,5,300,31.416,33.323,31.558,0.323,0.461,200,1500
+date,points: shift,spread,5,300,1.826,2.891,3.498,0.891,0.569,200,1500
+date,points: line,spread,5,300,2.844,5.037,5.971,0.905,0.61,200,1500
+date,points: circle-arc,spread,5,300,2.145,3.538,4.674,0.908,0.618,200,1500
+date,logits: shift,spread,5,300,1.697,2.662,2.461,0.941,0.694,200,1500
+date,logits: slope,spread,5,300,1.824,2.899,3.048,0.941,0.703,200,1500
+date,"logits: slope, pulled to 1",spread,5,300,1.594,2.477,2.557,0.943,0.706,200,1500
+date,points: equipercentile,spread,5,300,2.702,4.645,5.741,0.92,0.663,200,1500
+date,unchanged questions + reruns,spread,5,300,0.975,1.571,2.091,0.932,0.644,200,1500
+date,raw score,families,5,1000,31.401,32.475,31.499,0.321,0.461,200,5000
+date,points: shift,families,5,1000,1.496,2.335,2.901,0.902,0.569,200,5000
+date,points: line,families,5,1000,1.679,2.513,4.027,0.916,0.617,200,5000
+date,points: circle-arc,families,5,1000,1.449,2.345,3.768,0.92,0.637,200,5000
+date,logits: shift,families,5,1000,1.427,2.303,2.275,0.949,0.73,200,5000
+date,logits: slope,families,5,1000,1.378,2.475,2.405,0.95,0.731,200,5000
+date,"logits: slope, pulled to 1",families,5,1000,1.328,2.27,2.245,0.951,0.738,200,5000
+date,points: equipercentile,families,5,1000,1.538,2.608,3.323,0.941,0.704,200,5000
+date,unchanged questions + reruns,families,5,1000,0.748,1.113,1.991,0.935,0.647,200,5000
+date,raw score,random,5,1000,31.214,32.275,31.309,0.323,0.461,200,5000
+date,points: shift,random,5,1000,1.92,3.341,3.103,0.905,0.597,200,5000
+date,points: line,random,5,1000,3.566,5.08,5.863,0.926,0.662,200,5000
+date,points: circle-arc,random,5,1000,2.418,4.055,4.257,0.923,0.648,200,5000
+date,logits: shift,random,5,1000,1.512,2.482,2.328,0.948,0.725,200,5000
+date,logits: slope,random,5,1000,1.683,2.367,2.723,0.949,0.734,200,5000
+date,"logits: slope, pulled to 1",random,5,1000,1.393,2.198,2.327,0.951,0.737,200,5000
+date,points: equipercentile,random,5,1000,3.751,4.786,5.916,0.936,0.7,200,5000
+date,unchanged questions + reruns,random,5,1000,0.785,1.266,2.004,0.935,0.648,200,5000
+date,raw score,spread,5,1000,31.21,32.37,31.307,0.323,0.461,200,5000
+date,points: shift,spread,5,1000,1.434,2.185,2.851,0.903,0.571,200,5000
+date,points: line,spread,5,1000,2.502,4.245,5.138,0.925,0.651,200,5000
+date,points: circle-arc,spread,5,1000,1.817,3.103,3.943,0.928,0.662,200,5000
+date,logits: shift,spread,5,1000,1.444,2.285,2.283,0.95,0.731,200,5000
+date,logits: slope,spread,5,1000,1.412,2.212,2.496,0.951,0.739,200,5000
+date,"logits: slope, pulled to 1",spread,5,1000,1.3,2.035,2.255,0.952,0.744,200,5000
+date,points: equipercentile,spread,5,1000,2.388,3.923,4.71,0.941,0.715,200,5000
+date,unchanged questions + reruns,spread,5,1000,0.736,1.167,1.985,0.935,0.648,200,5000
+date,raw score,families,5,12032,31.268,31.268,31.347,0.322,0.461,200,60160
+date,points: shift,families,5,12032,1.379,2.071,2.615,0.905,0.56,200,60160
+date,points: line,families,5,12032,1.513,2.794,3.772,0.922,0.624,200,60160
+date,points: circle-arc,families,5,12032,1.278,2.093,3.358,0.929,0.654,200,60160
+date,logits: shift,families,5,12032,1.358,2.23,2.232,0.951,0.735,200,60160
+date,logits: slope,families,5,12032,1.318,2.403,2.338,0.952,0.739,200,60160
+date,"logits: slope, pulled to 1",families,5,12032,1.287,2.196,2.218,0.952,0.741,200,60160
+date,points: equipercentile,families,5,12032,1.437,2.508,3.025,0.953,0.748,200,60160
+date,unchanged questions + reruns,families,5,12032,0.716,1.122,1.979,0.935,0.645,200,60160
+date,raw score,random,5,12032,31.268,31.268,31.347,0.322,0.461,200,60160
+date,points: shift,random,5,12032,1.843,2.984,2.887,0.908,0.593,200,60160
+date,points: line,random,5,12032,2.967,4.83,5.199,0.934,0.682,200,60160
+date,points: circle-arc,random,5,12032,2.258,3.538,3.921,0.935,0.681,200,60160
+date,logits: shift,random,5,12032,1.399,2.162,2.251,0.953,0.746,200,60160
+date,logits: slope,random,5,12032,1.637,2.672,2.644,0.952,0.748,200,60160
+date,"logits: slope, pulled to 1",random,5,12032,1.377,2.091,2.306,0.956,0.763,200,60160
+date,points: equipercentile,random,5,12032,2.867,4.697,5.043,0.948,0.745,200,60160
+date,unchanged questions + reruns,random,5,12032,0.639,1.009,1.949,0.937,0.651,200,60160
+date,raw score,spread,5,12032,31.268,31.268,31.347,0.322,0.461,200,60160
+date,points: shift,spread,5,12032,1.32,2.042,2.585,0.907,0.565,200,60160
+date,points: line,spread,5,12032,2.261,3.858,4.69,0.933,0.667,200,60160
+date,points: circle-arc,spread,5,12032,1.615,2.624,3.554,0.937,0.687,200,60160
+date,logits: shift,spread,5,12032,1.339,2.174,2.218,0.952,0.743,200,60160
+date,logits: slope,spread,5,12032,1.334,2.237,2.393,0.954,0.751,200,60160
+date,"logits: slope, pulled to 1",spread,5,12032,1.257,2.126,2.217,0.954,0.753,200,60160
+date,points: equipercentile,spread,5,12032,2.11,3.439,4.145,0.953,0.762,200,60160
+date,unchanged questions + reruns,spread,5,12032,0.678,1.05,1.964,0.935,0.647,200,60160
+date,raw score,families,10,50,31.378,36.107,31.828,0.338,0.461,200,500
+date,points: shift,families,10,50,2.462,4.011,5.876,0.856,0.561,200,500
+date,points: line,families,10,50,2.592,4.237,6.206,0.856,0.56,200,500
+date,points: circle-arc,families,10,50,3.46,5.644,8.336,0.85,0.562,200,500
+date,logits: shift,families,10,50,3.296,5.224,3.733,0.916,0.624,200,500
+date,logits: slope,families,10,50,2.343,3.698,3.309,0.923,0.649,200,500
+date,"logits: slope, pulled to 1",families,10,50,2.423,3.865,3.149,0.922,0.642,200,500
+date,points: equipercentile,families,10,50,2.495,3.956,6.658,0.874,0.595,200,500
+date,unchanged questions + reruns,families,10,50,2.008,3.21,2.697,0.931,0.663,200,500
+date,raw score,random,10,50,31.372,36.152,31.837,0.339,0.461,200,500
+date,points: shift,random,10,50,2.446,3.773,5.949,0.856,0.561,200,500
+date,points: line,random,10,50,2.583,4.038,6.362,0.854,0.558,200,500
+date,points: circle-arc,random,10,50,3.224,5.224,8.464,0.85,0.563,200,500
+date,logits: shift,random,10,50,2.983,5.003,3.462,0.922,0.64,200,500
+date,logits: slope,random,10,50,2.27,3.634,3.326,0.923,0.646,200,500
+date,"logits: slope, pulled to 1",random,10,50,2.235,3.481,3.033,0.926,0.654,200,500
+date,points: equipercentile,random,10,50,2.763,4.049,7.212,0.869,0.594,200,500
+date,unchanged questions + reruns,random,10,50,1.803,2.812,2.551,0.934,0.67,200,500
+date,raw score,spread,10,50,32.095,37.531,32.558,0.335,0.461,200,500
+date,points: shift,spread,10,50,2.501,4.183,6.017,0.851,0.556,200,500
+date,points: line,spread,10,50,2.975,4.264,6.662,0.85,0.553,200,500
+date,points: circle-arc,spread,10,50,3.273,5.597,8.62,0.847,0.562,200,500
+date,logits: shift,spread,10,50,3.127,5.217,3.593,0.918,0.637,200,500
+date,logits: slope,spread,10,50,2.47,4.168,3.495,0.921,0.642,200,500
+date,"logits: slope, pulled to 1",spread,10,50,2.481,4.038,3.253,0.923,0.648,200,500
+date,points: equipercentile,spread,10,50,2.923,3.929,7.407,0.871,0.604,200,500
+date,unchanged questions + reruns,spread,10,50,1.959,3.244,2.669,0.93,0.66,200,500
+date,raw score,families,10,100,30.951,34.753,31.219,0.335,0.461,200,1000
+date,points: shift,families,10,100,1.942,3.148,4.524,0.879,0.577,200,1000
+date,points: line,families,10,100,1.882,2.913,5.146,0.882,0.586,200,1000
+date,points: circle-arc,families,10,100,2.269,3.791,6.14,0.88,0.583,200,1000
+date,logits: shift,families,10,100,2.399,4.073,2.977,0.93,0.658,200,1000
+date,logits: slope,families,10,100,1.841,3.025,2.848,0.934,0.679,200,1000
+date,"logits: slope, pulled to 1",families,10,100,1.892,2.991,2.712,0.934,0.675,200,1000
+date,points: equipercentile,families,10,100,1.848,2.785,5.083,0.9,0.621,200,1000
+date,unchanged questions + reruns,families,10,100,1.421,2.261,2.303,0.939,0.686,200,1000
+date,raw score,random,10,100,31.342,35.059,31.611,0.33,0.461,200,1000
+date,points: shift,random,10,100,2.102,3.372,4.622,0.879,0.576,200,1000
+date,points: line,random,10,100,2.091,3.239,5.613,0.886,0.592,200,1000
+date,points: circle-arc,random,10,100,2.624,4.668,6.342,0.882,0.587,200,1000
+date,logits: shift,random,10,100,2.175,3.381,2.8,0.935,0.675,200,1000
+date,logits: slope,random,10,100,1.938,3.093,3.105,0.936,0.686,200,1000
+date,"logits: slope, pulled to 1",random,10,100,1.817,3.068,2.767,0.939,0.693,200,1000
+date,points: equipercentile,random,10,100,2.404,3.546,6.077,0.9,0.635,200,1000
+date,unchanged questions + reruns,random,10,100,1.254,1.977,2.205,0.942,0.698,200,1000
+date,raw score,spread,10,100,30.989,34.609,31.255,0.334,0.461,200,1000
+date,points: shift,spread,10,100,1.873,3.08,4.478,0.879,0.574,200,1000
+date,points: line,spread,10,100,2.025,3.005,5.306,0.882,0.582,200,1000
+date,points: circle-arc,spread,10,100,2.401,4.074,6.232,0.882,0.586,200,1000
+date,logits: shift,spread,10,100,2.253,3.691,2.859,0.933,0.67,200,1000
+date,logits: slope,spread,10,100,1.989,3.043,2.921,0.934,0.673,200,1000
+date,"logits: slope, pulled to 1",spread,10,100,1.924,3.067,2.714,0.936,0.683,200,1000
+date,points: equipercentile,spread,10,100,1.952,2.981,5.208,0.9,0.629,200,1000
+date,unchanged questions + reruns,spread,10,100,1.293,2.093,2.224,0.941,0.694,200,1000
+date,raw score,families,10,300,31.228,33.697,31.372,0.325,0.461,200,3000
+date,points: shift,families,10,300,1.611,2.612,3.407,0.895,0.579,200,3000
+date,points: line,families,10,300,1.475,2.247,4.331,0.905,0.605,200,3000
+date,points: circle-arc,families,10,300,1.637,2.574,4.495,0.907,0.615,200,3000
+date,logits: shift,families,10,300,1.569,2.522,2.372,0.945,0.713,200,3000
+date,logits: slope,families,10,300,1.461,2.406,2.512,0.945,0.711,200,3000
+date,"logits: slope, pulled to 1",families,10,300,1.42,2.233,2.373,0.946,0.718,200,3000
+date,points: equipercentile,families,10,300,1.258,1.919,3.59,0.927,0.668,200,3000
+date,unchanged questions + reruns,families,10,300,0.92,1.574,2.043,0.941,0.684,200,3000
+date,raw score,random,10,300,31.459,33.796,31.598,0.322,0.461,200,3000
+date,points: shift,random,10,300,1.663,2.582,3.396,0.898,0.587,200,3000
+date,points: line,random,10,300,2.014,3.22,4.766,0.913,0.627,200,3000
+date,points: circle-arc,random,10,300,2.009,3.138,4.593,0.914,0.63,200,3000
+date,logits: shift,random,10,300,1.589,2.687,2.377,0.946,0.713,200,3000
+date,logits: slope,random,10,300,1.514,2.299,2.577,0.947,0.72,200,3000
+date,"logits: slope, pulled to 1",random,10,300,1.42,2.313,2.384,0.948,0.726,200,3000
+date,points: equipercentile,random,10,300,2.101,3.064,4.515,0.929,0.685,200,3000
+date,unchanged questions + reruns,random,10,300,0.84,1.367,2.002,0.945,0.698,200,3000
+date,raw score,spread,10,300,31.393,33.63,31.538,0.323,0.461,200,3000
+date,points: shift,spread,10,300,1.411,2.151,3.336,0.898,0.583,200,3000
+date,points: line,spread,10,300,1.425,2.404,4.377,0.91,0.617,200,3000
+date,points: circle-arc,spread,10,300,1.68,2.678,4.629,0.912,0.628,200,3000
+date,logits: shift,spread,10,300,1.669,2.584,2.428,0.946,0.715,200,3000
+date,logits: slope,spread,10,300,1.468,2.508,2.51,0.949,0.732,200,3000
+date,"logits: slope, pulled to 1",spread,10,300,1.446,2.388,2.383,0.949,0.734,200,3000
+date,points: equipercentile,spread,10,300,1.343,2.167,3.753,0.929,0.683,200,3000
+date,unchanged questions + reruns,spread,10,300,0.862,1.382,2.009,0.946,0.706,200,3000
+date,raw score,families,10,1000,31.181,32.45,31.279,0.323,0.461,200,10000
+date,points: shift,families,10,1000,1.305,1.873,2.795,0.904,0.569,200,10000
+date,points: line,families,10,1000,1.097,1.672,3.76,0.921,0.629,200,10000
+date,points: circle-arc,families,10,1000,1.098,1.88,3.596,0.928,0.66,200,10000
+date,logits: shift,families,10,1000,1.196,1.916,2.14,0.954,0.747,200,10000
+date,logits: slope,families,10,1000,1.294,2.284,2.378,0.953,0.748,200,10000
+date,"logits: slope, pulled to 1",families,10,1000,1.221,2.098,2.255,0.954,0.752,200,10000
+date,points: equipercentile,families,10,1000,0.929,1.549,2.718,0.947,0.733,200,10000
+date,unchanged questions + reruns,families,10,1000,0.583,0.98,1.913,0.945,0.691,200,10000
+date,raw score,random,10,1000,31.22,32.343,31.318,0.322,0.461,200,10000
+date,points: shift,random,10,1000,1.547,2.674,2.921,0.906,0.585,200,10000
+date,points: line,random,10,1000,2.088,3.5,4.45,0.927,0.658,200,10000
+date,points: circle-arc,random,10,1000,1.768,2.634,3.926,0.931,0.67,200,10000
+date,logits: shift,random,10,1000,1.348,2.119,2.219,0.954,0.753,200,10000
+date,logits: slope,random,10,1000,1.385,2.327,2.34,0.954,0.754,200,10000
+date,"logits: slope, pulled to 1",random,10,1000,1.309,2.113,2.237,0.956,0.762,200,10000
+date,points: equipercentile,random,10,1000,2.006,3.128,3.944,0.946,0.735,200,10000
+date,unchanged questions + reruns,random,10,1000,0.571,0.948,1.902,0.948,0.708,200,10000
+date,raw score,spread,10,1000,31.318,32.582,31.415,0.322,0.461,200,10000
+date,points: shift,spread,10,1000,1.247,1.862,2.761,0.905,0.57,200,10000
+date,points: line,spread,10,1000,1.392,2.285,4.045,0.927,0.653,200,10000
+date,points: circle-arc,spread,10,1000,1.342,2.265,3.749,0.932,0.674,200,10000
+date,logits: shift,spread,10,1000,1.215,1.929,2.147,0.955,0.755,200,10000
+date,logits: slope,spread,10,1000,1.296,2.204,2.353,0.956,0.761,200,10000
+date,"logits: slope, pulled to 1",spread,10,1000,1.226,1.997,2.241,0.956,0.763,200,10000
+date,points: equipercentile,spread,10,1000,1.21,1.969,3.066,0.949,0.745,200,10000
+date,unchanged questions + reruns,spread,10,1000,0.542,0.886,1.899,0.946,0.697,200,10000
+date,raw score,families,10,12032,31.268,31.268,31.347,0.322,0.461,200,120320
+date,points: shift,families,10,12032,1.245,1.722,2.547,0.904,0.554,200,120320
+date,points: line,families,10,12032,0.773,1.434,3.324,0.925,0.617,200,120320
+date,points: circle-arc,families,10,12032,0.92,1.534,3.261,0.937,0.679,200,120320
+date,logits: shift,families,10,12032,1.042,1.653,2.057,0.958,0.772,200,120320
+date,logits: slope,families,10,12032,1.055,1.961,2.153,0.957,0.763,200,120320
+date,"logits: slope, pulled to 1",families,10,12032,1.014,1.825,2.083,0.958,0.769,200,120320
+date,points: equipercentile,families,10,12032,0.7,1.176,2.122,0.963,0.792,200,120320
+date,unchanged questions + reruns,families,10,12032,0.424,0.699,1.871,0.945,0.691,200,120320
+date,raw score,random,10,12032,31.268,31.268,31.347,0.322,0.461,200,120320
+date,points: shift,random,10,12032,1.475,2.218,2.667,0.908,0.575,200,120320
+date,points: line,random,10,12032,2.26,3.804,4.503,0.934,0.674,200,120320
+date,points: circle-arc,random,10,12032,1.69,2.654,3.602,0.941,0.703,200,120320
+date,logits: shift,random,10,12032,1.19,1.832,2.129,0.958,0.772,200,120320
+date,logits: slope,random,10,12032,1.267,2.146,2.285,0.958,0.773,200,120320
+date,"logits: slope, pulled to 1",random,10,12032,1.201,1.929,2.194,0.959,0.777,200,120320
+date,points: equipercentile,random,10,12032,1.975,3.27,3.798,0.958,0.783,200,120320
+date,unchanged questions + reruns,random,10,12032,0.44,0.74,1.869,0.948,0.705,200,120320
+date,raw score,spread,10,12032,31.268,31.268,31.347,0.322,0.461,200,120320
+date,points: shift,spread,10,12032,1.169,1.634,2.511,0.906,0.559,200,120320
+date,points: line,spread,10,12032,1.316,2.12,3.785,0.934,0.658,200,120320
+date,points: circle-arc,spread,10,12032,1.281,2.088,3.421,0.945,0.718,200,120320
+date,logits: shift,spread,10,12032,1.168,1.863,2.118,0.958,0.773,200,120320
+date,logits: slope,spread,10,12032,1.162,1.875,2.205,0.959,0.778,200,120320
+date,"logits: slope, pulled to 1",spread,10,12032,1.128,1.855,2.141,0.96,0.78,200,120320
+date,points: equipercentile,spread,10,12032,1.111,1.661,2.604,0.962,0.796,200,120320
+date,unchanged questions + reruns,spread,10,12032,0.426,0.708,1.866,0.947,0.704,200,120320
+date,raw score,families,15,50,31.671,36.617,32.135,0.336,0.461,200,750
+date,points: shift,families,15,50,2.573,4.486,6.014,0.848,0.553,200,750
+date,points: line,families,15,50,2.498,4.315,6.066,0.848,0.553,200,750
+date,points: circle-arc,families,15,50,2.72,4.727,8.076,0.845,0.56,200,750
+date,logits: shift,families,15,50,2.606,4.192,3.163,0.922,0.641,200,750
+date,logits: slope,families,15,50,1.954,3.223,2.98,0.923,0.646,200,750
+date,"logits: slope, pulled to 1",families,15,50,1.978,3.501,2.839,0.925,0.652,200,750
+date,points: equipercentile,families,15,50,2.099,3.463,6.538,0.867,0.595,200,750
+date,unchanged questions + reruns,families,15,50,1.912,3.097,2.641,0.929,0.66,200,750
+date,raw score,random,15,50,31.64,36,32.089,0.338,0.461,200,750
+date,points: shift,random,15,50,2.476,4.091,5.896,0.857,0.565,200,750
+date,points: line,random,15,50,2.477,4.148,6.021,0.858,0.566,200,750
+date,points: circle-arc,random,15,50,3.229,5.131,8.491,0.853,0.568,200,750
+date,logits: shift,random,15,50,2.949,4.838,3.432,0.923,0.647,200,750
+date,logits: slope,random,15,50,2.116,3.767,2.984,0.926,0.657,200,750
+date,"logits: slope, pulled to 1",random,15,50,2.144,3.73,2.878,0.928,0.661,200,750
+date,points: equipercentile,random,15,50,2.31,3.515,6.688,0.873,0.609,200,750
+date,unchanged questions + reruns,random,15,50,2.045,3.469,2.718,0.932,0.666,200,750
+date,raw score,spread,15,50,31.478,36.829,31.939,0.342,0.461,200,750
+date,points: shift,spread,15,50,2.25,3.728,5.853,0.856,0.559,200,750
+date,points: line,spread,15,50,2.252,3.81,6.008,0.855,0.557,200,750
+date,points: circle-arc,spread,15,50,2.805,4.413,8.314,0.851,0.56,200,750
+date,logits: shift,spread,15,50,2.967,4.551,3.445,0.921,0.633,200,750
+date,logits: slope,spread,15,50,1.928,3.027,2.923,0.929,0.662,200,750
+date,"logits: slope, pulled to 1",spread,15,50,1.995,3.187,2.819,0.929,0.661,200,750
+date,points: equipercentile,spread,15,50,2.004,3.081,6.463,0.876,0.604,200,750
+date,unchanged questions + reruns,spread,15,50,2.046,3.139,2.717,0.932,0.666,200,750
+date,raw score,families,15,100,31.478,35.304,31.749,0.33,0.461,200,1500
+date,points: shift,families,15,100,1.944,3.263,4.572,0.874,0.567,200,1500
+date,points: line,families,15,100,1.677,2.815,5.013,0.878,0.576,200,1500
+date,points: circle-arc,families,15,100,2.067,3.21,6.286,0.878,0.583,200,1500
+date,logits: shift,families,15,100,2.158,3.47,2.789,0.934,0.668,200,1500
+date,logits: slope,families,15,100,1.579,2.56,2.526,0.938,0.687,200,1500
+date,"logits: slope, pulled to 1",families,15,100,1.621,2.639,2.465,0.938,0.687,200,1500
+date,points: equipercentile,families,15,100,1.446,2.503,4.776,0.902,0.641,200,1500
+date,unchanged questions + reruns,families,15,100,1.456,2.354,2.318,0.94,0.689,200,1500
+date,raw score,random,15,100,31.706,35.429,31.982,0.328,0.461,200,1500
+date,points: shift,random,15,100,1.785,2.932,4.554,0.876,0.572,200,1500
+date,points: line,random,15,100,1.54,2.504,5.125,0.881,0.582,200,1500
+date,points: circle-arc,random,15,100,2.148,3.373,6.328,0.879,0.585,200,1500
+date,logits: shift,random,15,100,1.899,2.904,2.597,0.94,0.693,200,1500
+date,logits: slope,random,15,100,1.538,2.467,2.588,0.94,0.694,200,1500
+date,"logits: slope, pulled to 1",random,15,100,1.491,2.373,2.449,0.942,0.699,200,1500
+date,points: equipercentile,random,15,100,1.565,2.487,5.087,0.901,0.637,200,1500
+date,unchanged questions + reruns,random,15,100,1.261,1.928,2.203,0.943,0.699,200,1500
+date,raw score,spread,15,100,31.308,34.901,31.585,0.331,0.461,200,1500
+date,points: shift,spread,15,100,1.839,3.054,4.558,0.877,0.573,200,1500
+date,points: line,spread,15,100,1.665,2.76,5.09,0.88,0.58,200,1500
+date,points: circle-arc,spread,15,100,2.231,3.595,6.254,0.881,0.587,200,1500
+date,logits: shift,spread,15,100,2.253,3.647,2.86,0.934,0.675,200,1500
+date,logits: slope,spread,15,100,1.616,2.605,2.635,0.939,0.695,200,1500
+date,"logits: slope, pulled to 1",spread,15,100,1.652,2.69,2.544,0.94,0.697,200,1500
+date,points: equipercentile,spread,15,100,1.485,2.311,4.771,0.903,0.64,200,1500
+date,unchanged questions + reruns,spread,15,100,1.504,2.569,2.344,0.942,0.699,200,1500
+date,raw score,families,15,300,31.344,33.292,31.485,0.323,0.461,200,4500
+date,points: shift,families,15,300,1.583,2.354,3.373,0.893,0.571,200,4500
+date,points: line,families,15,300,0.995,1.635,3.908,0.906,0.606,200,4500
+date,points: circle-arc,families,15,300,1.287,2.127,4.359,0.91,0.625,200,4500
+date,logits: shift,families,15,300,1.354,2.271,2.237,0.948,0.722,200,4500
+date,logits: slope,families,15,300,1.048,1.796,2.157,0.949,0.723,200,4500
+date,"logits: slope, pulled to 1",families,15,300,1.062,1.797,2.111,0.95,0.727,200,4500
+date,points: equipercentile,families,15,300,0.833,1.491,3.128,0.933,0.702,200,4500
+date,unchanged questions + reruns,families,15,300,0.862,1.392,2.009,0.946,0.704,200,4500
+date,raw score,random,15,300,31.541,33.759,31.684,0.321,0.461,200,4500
+date,points: shift,random,15,300,1.537,2.471,3.375,0.898,0.585,200,4500
+date,points: line,random,15,300,1.398,2.221,4.261,0.911,0.619,200,4500
+date,points: circle-arc,random,15,300,1.687,2.928,4.55,0.911,0.626,200,4500
+date,logits: shift,random,15,300,1.517,2.538,2.326,0.95,0.732,200,4500
+date,logits: slope,random,15,300,1.307,2.194,2.357,0.952,0.744,200,4500
+date,"logits: slope, pulled to 1",random,15,300,1.287,2.151,2.279,0.952,0.745,200,4500
+date,points: equipercentile,random,15,300,1.36,2.061,3.613,0.931,0.688,200,4500
+date,unchanged questions + reruns,random,15,300,0.877,1.441,2.003,0.95,0.723,200,4500
+date,raw score,spread,15,300,31.282,33.45,31.42,0.323,0.461,200,4500
+date,points: shift,spread,15,300,1.362,2.155,3.241,0.9,0.585,200,4500
+date,points: line,spread,15,300,1.169,1.799,4.145,0.913,0.627,200,4500
+date,points: circle-arc,spread,15,300,1.455,2.364,4.41,0.916,0.637,200,4500
+date,logits: shift,spread,15,300,1.407,2.253,2.26,0.951,0.736,200,4500
+date,logits: slope,spread,15,300,1.234,2.084,2.277,0.953,0.747,200,4500
+date,"logits: slope, pulled to 1",spread,15,300,1.223,1.947,2.217,0.953,0.75,200,4500
+date,points: equipercentile,spread,15,300,1.1,1.642,3.274,0.935,0.701,200,4500
+date,unchanged questions + reruns,spread,15,300,0.813,1.36,1.98,0.95,0.724,200,4500
+date,raw score,families,15,1000,31.24,32.307,31.338,0.322,0.461,200,15000
+date,points: shift,families,15,1000,1.453,2.052,2.874,0.898,0.555,200,15000
+date,points: line,families,15,1000,0.648,1.022,3.549,0.917,0.613,200,15000
+date,points: circle-arc,families,15,1000,0.789,1.239,3.537,0.925,0.65,200,15000
+date,logits: shift,families,15,1000,0.926,1.435,2.011,0.956,0.757,200,15000
+date,logits: slope,families,15,1000,0.923,1.61,2.097,0.955,0.75,200,15000
+date,"logits: slope, pulled to 1",families,15,1000,0.893,1.563,2.049,0.956,0.754,200,15000
+date,points: equipercentile,families,15,1000,0.593,0.931,2.386,0.952,0.757,200,15000
+date,unchanged questions + reruns,families,15,1000,0.521,0.853,1.892,0.947,0.701,200,15000
+date,raw score,random,15,1000,31.279,32.454,31.378,0.322,0.461,200,15000
+date,points: shift,random,15,1000,1.349,2.206,2.838,0.907,0.583,200,15000
+date,points: line,random,15,1000,1.741,2.708,4.236,0.927,0.653,200,15000
+date,points: circle-arc,random,15,1000,1.605,2.554,3.891,0.931,0.672,200,15000
+date,logits: shift,random,15,1000,1.298,1.945,2.19,0.956,0.765,200,15000
+date,logits: slope,random,15,1000,1.268,1.908,2.262,0.958,0.773,200,15000
+date,"logits: slope, pulled to 1",random,15,1000,1.239,1.864,2.209,0.958,0.774,200,15000
+date,points: equipercentile,random,15,1000,1.437,2.23,3.297,0.949,0.747,200,15000
+date,unchanged questions + reruns,random,15,1000,0.656,1.045,1.918,0.953,0.736,200,15000
+date,raw score,spread,15,1000,31.262,32.431,31.357,0.322,0.461,200,15000
+date,points: shift,spread,15,1000,1.24,1.815,2.747,0.905,0.567,200,15000
+date,points: line,spread,15,1000,1.126,1.765,3.807,0.927,0.651,200,15000
+date,points: circle-arc,spread,15,1000,1.256,1.916,3.693,0.934,0.681,200,15000
+date,logits: shift,spread,15,1000,1.201,1.856,2.137,0.957,0.767,200,15000
+date,logits: slope,spread,15,1000,1.178,1.934,2.216,0.958,0.772,200,15000
+date,"logits: slope, pulled to 1",spread,15,1000,1.157,1.815,2.171,0.958,0.773,200,15000
+date,points: equipercentile,spread,15,1000,0.955,1.485,2.635,0.951,0.75,200,15000
+date,unchanged questions + reruns,spread,15,1000,0.596,0.936,1.901,0.952,0.729,200,15000
+date,raw score,families,15,12032,31.268,31.268,31.347,0.322,0.461,200,180480
+date,points: shift,families,15,12032,1.344,1.711,2.597,0.9,0.545,200,180480
+date,points: line,families,15,12032,0.468,0.72,3.314,0.923,0.605,200,180480
+date,points: circle-arc,families,15,12032,0.644,1.007,3.185,0.936,0.669,200,180480
+date,logits: shift,families,15,12032,0.854,1.335,1.976,0.959,0.773,200,180480
+date,logits: slope,families,15,12032,0.904,1.619,2.071,0.959,0.771,200,180480
+date,"logits: slope, pulled to 1",families,15,12032,0.873,1.513,2.031,0.959,0.773,200,180480
+date,points: equipercentile,families,15,12032,0.512,0.747,1.981,0.965,0.813,200,180480
+date,unchanged questions + reruns,families,15,12032,0.38,0.611,1.855,0.948,0.707,200,180480
+date,raw score,random,15,12032,31.268,31.268,31.347,0.322,0.461,200,180480
+date,points: shift,random,15,12032,1.361,2.092,2.606,0.907,0.566,200,180480
+date,points: line,random,15,12032,1.563,2.603,3.918,0.934,0.661,200,180480
+date,points: circle-arc,random,15,12032,1.344,2.11,3.443,0.944,0.712,200,180480
+date,logits: shift,random,15,12032,1.07,1.636,2.067,0.961,0.787,200,180480
+date,logits: slope,random,15,12032,1.131,1.792,2.165,0.961,0.786,200,180480
+date,"logits: slope, pulled to 1",random,15,12032,1.097,1.681,2.123,0.961,0.789,200,180480
+date,points: equipercentile,random,15,12032,1.278,1.808,2.839,0.962,0.798,200,180480
+date,unchanged questions + reruns,random,15,12032,0.44,0.77,1.858,0.953,0.733,200,180480
+date,raw score,spread,15,12032,31.268,31.268,31.347,0.322,0.461,200,180480
+date,points: shift,spread,15,12032,1.192,1.568,2.522,0.905,0.555,200,180480
+date,points: line,spread,15,12032,1.029,1.612,3.601,0.932,0.641,200,180480
+date,points: circle-arc,spread,15,12032,1.088,1.613,3.345,0.946,0.717,200,180480
+date,logits: shift,spread,15,12032,1.022,1.561,2.044,0.961,0.785,200,180480
+date,logits: slope,spread,15,12032,1.06,1.787,2.134,0.96,0.784,200,180480
+date,"logits: slope, pulled to 1",spread,15,12032,1.033,1.621,2.096,0.961,0.786,200,180480
+date,points: equipercentile,spread,15,12032,0.841,1.311,2.192,0.963,0.799,200,180480
+date,unchanged questions + reruns,spread,15,12032,0.42,0.693,1.856,0.952,0.727,200,180480
+date,anchors: unchanged only,"",0,25,4.022,6.608,4.468,0.874,0.563,200,0
+date,anchors: unchanged only,"",0,50,2.837,4.775,3.426,0.895,0.58,200,0
+date,anchors: unchanged only,"",0,100,2.524,3.977,3.175,0.896,0.565,200,0
+date,anchors: unchanged only,"",0,200,2.183,3.07,2.911,0.897,0.547,200,0
+date,anchors: unchanged only,"",0,Inf,1.957,1.957,2.743,0.896,0.545,200,
+date,anchors: all kept,"",0,,14.746,14.746,14.941,0.61,0.461,200,
+family,raw score,families,2,50,31.161,36.225,31.667,0.52,0.488,300,100
+family,points: shift,families,2,50,4.786,7.355,7.396,0.863,0.563,300,100
+family,points: line,families,2,50,11.951,12.706,23.764,0.813,0.556,300,100
+family,points: circle-arc,families,2,50,6.171,9.843,10.323,0.842,0.555,300,100
+family,logits: shift,families,2,50,5.655,9.314,6.48,0.884,0.582,300,100
+family,logits: slope,families,2,50,5.767,9.864,7.339,0.886,0.587,300,100
+family,"logits: slope, pulled to 1",families,2,50,5.496,9.212,6.319,0.888,0.586,300,100
+family,unchanged questions + reruns,families,2,50,2.129,3.516,3.774,0.938,0.624,300,100
+family,raw score,random,2,50,31.258,36.074,31.764,0.519,0.488,300,100
+family,points: shift,random,2,50,5.161,8.909,7.65,0.86,0.57,300,100
+family,points: line,random,2,50,11.293,14.211,18.154,0.79,0.559,300,100
+family,points: circle-arc,random,2,50,6.356,10.238,10.627,0.843,0.565,300,100
+family,logits: shift,random,2,50,5.187,8.357,6.08,0.89,0.589,300,100
+family,logits: slope,random,2,50,6.264,9.219,8.064,0.879,0.591,300,100
+family,"logits: slope, pulled to 1",random,2,50,5.117,8.114,6.112,0.891,0.592,300,100
+family,unchanged questions + reruns,random,2,50,2.168,3.537,3.799,0.936,0.617,300,100
+family,raw score,spread,2,50,31.163,36.12,31.665,0.518,0.488,300,100
+family,points: shift,spread,2,50,4.861,7.835,7.43,0.864,0.572,300,100
+family,points: line,spread,2,50,10.585,14.55,20.759,0.783,0.555,300,100
+family,points: circle-arc,spread,2,50,6.398,11.008,10.388,0.843,0.566,300,100
+family,logits: shift,spread,2,50,5.303,9.063,6.166,0.888,0.587,300,100
+family,logits: slope,spread,2,50,5.522,9.372,7.406,0.888,0.594,300,100
+family,"logits: slope, pulled to 1",spread,2,50,5.151,8.738,6.052,0.892,0.593,300,100
+family,unchanged questions + reruns,spread,2,50,2.127,3.511,3.769,0.938,0.623,300,100
+family,raw score,families,2,100,30.946,34.677,31.269,0.513,0.488,300,200
+family,points: shift,families,2,100,4.149,6.81,6.111,0.889,0.584,300,200
+family,points: line,families,2,100,7.227,8.113,12.994,0.859,0.583,300,200
+family,points: circle-arc,families,2,100,4.797,8.222,7.756,0.88,0.583,300,200
+family,logits: shift,families,2,100,4.191,6.59,5.247,0.907,0.604,300,200
+family,logits: slope,families,2,100,4.338,6.574,6.089,0.911,0.613,300,200
+family,"logits: slope, pulled to 1",families,2,100,4.072,6.485,5.095,0.911,0.608,300,200
+family,unchanged questions + reruns,families,2,100,2.041,3.48,3.726,0.937,0.612,300,200
+family,raw score,random,2,100,30.983,34.557,31.305,0.512,0.488,300,200
+family,points: shift,random,2,100,4.309,7.211,6.213,0.888,0.583,300,200
+family,points: line,random,2,100,16.709,12.292,24.704,0.806,0.562,300,200
+family,points: circle-arc,random,2,100,5.378,8.839,8.166,0.874,0.574,300,200
+family,logits: shift,random,2,100,4.279,6.626,5.309,0.908,0.6,300,200
+family,logits: slope,random,2,100,5.142,8.206,6.959,0.897,0.596,300,200
+family,"logits: slope, pulled to 1",random,2,100,4.12,6.319,5.196,0.911,0.606,300,200
+family,unchanged questions + reruns,random,2,100,2.034,3.423,3.718,0.936,0.608,300,200
+family,raw score,spread,2,100,31.005,35.219,31.33,0.513,0.488,300,200
+family,points: shift,spread,2,100,3.906,6.6,5.957,0.892,0.578,300,200
+family,points: line,spread,2,100,8.642,8.524,17.078,0.837,0.57,300,200
+family,points: circle-arc,spread,2,100,4.872,8.075,7.812,0.879,0.574,300,200
+family,logits: shift,spread,2,100,3.829,5.99,4.955,0.913,0.6,300,200
+family,logits: slope,spread,2,100,4.314,6.154,6.235,0.914,0.617,300,200
+family,"logits: slope, pulled to 1",spread,2,100,3.756,6.126,4.921,0.916,0.605,300,200
+family,unchanged questions + reruns,spread,2,100,1.945,3.077,3.671,0.938,0.609,300,200
+family,raw score,families,2,300,30.667,33.238,30.859,0.51,0.488,300,600
+family,points: shift,families,2,300,3.177,5.004,4.675,0.92,0.615,300,600
+family,points: line,families,2,300,5.232,6.214,11.635,0.889,0.612,300,600
+family,points: circle-arc,families,2,300,3.684,6.054,5.587,0.912,0.608,300,600
+family,logits: shift,families,2,300,2.973,4.617,4.332,0.934,0.65,300,600
+family,logits: slope,families,2,300,3.151,4.837,4.913,0.934,0.653,300,600
+family,"logits: slope, pulled to 1",families,2,300,2.894,4.519,4.21,0.936,0.654,300,600
+family,unchanged questions + reruns,families,2,300,1.806,2.761,3.602,0.94,0.613,300,600
+family,raw score,random,2,300,31.051,33.377,31.248,0.509,0.488,300,600
+family,points: shift,random,2,300,3.443,5.589,4.911,0.918,0.621,300,600
+family,points: line,random,2,300,11.996,9.619,22.182,0.834,0.596,300,600
+family,points: circle-arc,random,2,300,3.946,6.328,5.957,0.909,0.613,300,600
+family,logits: shift,random,2,300,3.266,5.341,4.536,0.927,0.637,300,600
+family,logits: slope,random,2,300,4.175,6.125,6.182,0.92,0.65,300,600
+family,"logits: slope, pulled to 1",random,2,300,3.132,4.909,4.451,0.932,0.645,300,600
+family,unchanged questions + reruns,random,2,300,1.864,3.021,3.63,0.939,0.611,300,600
+family,raw score,spread,2,300,30.901,33.257,31.099,0.509,0.488,300,600
+family,points: shift,spread,2,300,3.495,5.906,4.945,0.915,0.615,300,600
+family,points: line,spread,2,300,11.996,6.667,24.49,0.874,0.605,300,600
+family,points: circle-arc,spread,2,300,3.767,6.115,5.743,0.911,0.612,300,600
+family,logits: shift,spread,2,300,2.95,4.855,4.31,0.929,0.628,300,600
+family,logits: slope,spread,2,300,2.845,4.702,4.947,0.934,0.649,300,600
+family,"logits: slope, pulled to 1",spread,2,300,2.832,4.713,4.141,0.933,0.635,300,600
+family,unchanged questions + reruns,spread,2,300,1.866,3.009,3.63,0.938,0.607,300,600
+family,raw score,families,2,1000,30.782,32.537,30.932,0.508,0.488,300,2000
+family,points: shift,families,2,1000,2.87,4.537,4.18,0.929,0.637,300,2000
+family,points: line,families,2,1000,7.316,5.158,30.752,0.918,0.652,300,2000
+family,points: circle-arc,families,2,1000,3.066,5.204,4.599,0.928,0.631,300,2000
+family,logits: shift,families,2,1000,2.587,4.125,4.058,0.938,0.658,300,2000
+family,logits: slope,families,2,1000,2.22,3.588,4.075,0.948,0.689,300,2000
+family,"logits: slope, pulled to 1",families,2,1000,2.427,3.887,3.818,0.943,0.669,300,2000
+family,unchanged questions + reruns,families,2,1000,1.729,2.62,3.558,0.939,0.608,300,2000
+family,raw score,random,2,1000,30.886,32.474,31.038,0.508,0.488,300,2000
+family,points: shift,random,2,1000,3.076,4.53,4.347,0.93,0.64,300,2000
+family,points: line,random,2,1000,20.737,7.234,27.867,0.852,0.614,300,2000
+family,points: circle-arc,random,2,1000,3.042,4.907,4.687,0.93,0.639,300,2000
+family,logits: shift,random,2,1000,2.499,3.87,4.011,0.941,0.669,300,2000
+family,logits: slope,random,2,1000,3.51,4.51,5.649,0.932,0.667,300,2000
+family,"logits: slope, pulled to 1",random,2,1000,2.449,3.675,3.971,0.943,0.674,300,2000
+family,unchanged questions + reruns,random,2,1000,1.701,2.699,3.547,0.939,0.606,300,2000
+family,raw score,spread,2,1000,30.838,32.38,30.987,0.508,0.488,300,2000
+family,points: shift,spread,2,1000,2.903,4.407,4.2,0.93,0.631,300,2000
+family,points: line,spread,2,1000,7.19,5.783,25.077,0.899,0.629,300,2000
+family,points: circle-arc,spread,2,1000,3.107,5.16,4.677,0.928,0.63,300,2000
+family,logits: shift,spread,2,1000,2.462,4.05,3.98,0.941,0.662,300,2000
+family,logits: slope,spread,2,1000,2.573,3.709,4.616,0.942,0.671,300,2000
+family,"logits: slope, pulled to 1",spread,2,1000,2.379,3.9,3.833,0.944,0.672,300,2000
+family,unchanged questions + reruns,spread,2,1000,1.71,2.631,3.549,0.939,0.605,300,2000
+family,raw score,families,2,12032,30.845,31.928,30.978,0.508,0.488,300,24064
+family,points: shift,families,2,12032,2.564,3.981,3.849,0.938,0.647,300,24064
+family,points: line,families,2,12032,4.171,4.163,18.995,0.932,0.671,300,24064
+family,points: circle-arc,families,2,12032,2.706,4.234,4.11,0.936,0.639,300,24064
+family,logits: shift,families,2,12032,2.342,3.872,3.927,0.944,0.676,300,24064
+family,logits: slope,families,2,12032,1.829,2.863,3.638,0.953,0.702,300,24064
+family,"logits: slope, pulled to 1",families,2,12032,2.168,3.786,3.686,0.948,0.687,300,24064
+family,unchanged questions + reruns,families,2,12032,1.741,2.694,3.57,0.94,0.61,300,24064
+family,raw score,random,2,12032,30.845,31.928,30.978,0.508,0.488,300,24064
+family,points: shift,random,2,12032,2.874,4.401,4.062,0.937,0.661,300,24064
+family,points: line,random,2,12032,8.594,6.684,18.987,0.905,0.658,300,24064
+family,points: circle-arc,random,2,12032,2.829,4.644,4.273,0.935,0.65,300,24064
+family,logits: shift,random,2,12032,2.472,3.92,3.986,0.94,0.666,300,24064
+family,logits: slope,random,2,12032,3.703,4.498,5.4,0.935,0.689,300,24064
+family,"logits: slope, pulled to 1",random,2,12032,2.323,3.573,3.81,0.945,0.682,300,24064
+family,unchanged questions + reruns,random,2,12032,1.728,2.624,3.558,0.939,0.606,300,24064
+family,raw score,spread,2,12032,30.845,31.928,30.978,0.508,0.488,300,24064
+family,points: shift,spread,2,12032,2.649,4.133,3.906,0.938,0.647,300,24064
+family,points: line,spread,2,12032,2.879,4.351,6.401,0.936,0.681,300,24064
+family,points: circle-arc,spread,2,12032,2.619,3.98,4.13,0.94,0.661,300,24064
+family,logits: shift,spread,2,12032,2.036,3.277,3.732,0.946,0.672,300,24064
+family,logits: slope,spread,2,12032,1.807,2.665,3.772,0.955,0.717,300,24064
+family,"logits: slope, pulled to 1",spread,2,12032,1.916,3.173,3.477,0.951,0.687,300,24064
+family,unchanged questions + reruns,spread,2,12032,1.696,2.581,3.543,0.939,0.602,300,24064
+family,raw score,families,3,50,31.135,36.319,31.64,0.519,0.488,300,150
+family,points: shift,families,3,50,4.143,6.845,6.993,0.868,0.564,300,150
+family,points: line,families,3,50,6.232,7.467,12.385,0.848,0.561,300,150
+family,points: circle-arc,families,3,50,5.667,8.849,9.924,0.849,0.557,300,150
+family,logits: shift,families,3,50,4.586,6.983,5.557,0.904,0.598,300,150
+family,logits: slope,families,3,50,4.793,7.436,6.432,0.906,0.612,300,150
+family,"logits: slope, pulled to 1",families,3,50,4.481,7.024,5.485,0.908,0.605,300,150
+family,unchanged questions + reruns,families,3,50,2.249,3.685,3.841,0.936,0.618,300,150
+family,raw score,random,3,50,30.971,35.773,31.472,0.52,0.488,300,150
+family,points: shift,random,3,50,4.115,6.195,6.947,0.872,0.567,300,150
+family,points: line,random,3,50,7.912,9.475,13.125,0.808,0.547,300,150
+family,points: circle-arc,random,3,50,5.242,8.632,9.655,0.855,0.563,300,150
+family,logits: shift,random,3,50,4.646,7.71,5.603,0.902,0.599,300,150
+family,logits: slope,random,3,50,5.25,7.541,7.134,0.898,0.594,300,150
+family,"logits: slope, pulled to 1",random,3,50,4.454,7.172,5.618,0.905,0.596,300,150
+family,unchanged questions + reruns,random,3,50,2.269,3.747,3.851,0.935,0.612,300,150
+family,raw score,spread,3,50,31.205,35.977,31.715,0.518,0.488,300,150
+family,points: shift,spread,3,50,4.328,6.721,7.128,0.87,0.572,300,150
+family,points: line,spread,3,50,5.413,7.922,10.489,0.827,0.556,300,150
+family,points: circle-arc,spread,3,50,5.644,9.11,9.896,0.851,0.564,300,150
+family,logits: shift,spread,3,50,4.523,7.453,5.509,0.903,0.599,300,150
+family,logits: slope,spread,3,50,4.534,7.052,6.349,0.904,0.605,300,150
+family,"logits: slope, pulled to 1",spread,3,50,4.343,7.057,5.453,0.906,0.604,300,150
+family,unchanged questions + reruns,spread,3,50,2.17,3.403,3.797,0.938,0.625,300,150
+family,raw score,families,3,100,30.883,34.507,31.199,0.512,0.488,300,300
+family,points: shift,families,3,100,3.094,5.148,5.409,0.903,0.592,300,300
+family,points: line,families,3,100,4.063,5.844,7.819,0.893,0.593,300,300
+family,points: circle-arc,families,3,100,3.746,6.243,7.064,0.891,0.585,300,300
+family,logits: shift,families,3,100,3.248,5.197,4.521,0.928,0.634,300,300
+family,logits: slope,families,3,100,3.215,4.929,4.764,0.931,0.64,300,300
+family,"logits: slope, pulled to 1",families,3,100,3.111,5.215,4.261,0.932,0.641,300,300
+family,unchanged questions + reruns,families,3,100,1.734,2.913,3.568,0.943,0.631,300,300
+family,raw score,random,3,100,31.164,35.005,31.483,0.512,0.488,300,300
+family,points: shift,random,3,100,3.559,5.433,5.716,0.9,0.594,300,300
+family,points: line,random,3,100,5.149,7.109,11.011,0.85,0.579,300,300
+family,points: circle-arc,random,3,100,4.255,6.654,7.544,0.887,0.588,300,300
+family,logits: shift,random,3,100,3.599,5.796,4.777,0.921,0.618,300,300
+family,logits: slope,random,3,100,4.007,5.936,6.002,0.914,0.615,300,300
+family,"logits: slope, pulled to 1",random,3,100,3.437,5.553,4.719,0.923,0.624,300,300
+family,unchanged questions + reruns,random,3,100,1.913,3.195,3.656,0.941,0.63,300,300
+family,raw score,spread,3,100,31.027,34.664,31.35,0.512,0.488,300,300
+family,points: shift,spread,3,100,3.48,5.479,5.678,0.9,0.592,300,300
+family,points: line,spread,3,100,4.926,6.356,9.355,0.872,0.589,300,300
+family,points: circle-arc,spread,3,100,4.236,6.827,7.436,0.89,0.591,300,300
+family,logits: shift,spread,3,100,3.366,5.376,4.604,0.923,0.625,300,300
+family,logits: slope,spread,3,100,3.544,5.632,5.306,0.925,0.632,300,300
+family,"logits: slope, pulled to 1",spread,3,100,3.312,5.34,4.503,0.927,0.632,300,300
+family,unchanged questions + reruns,spread,3,100,1.883,2.95,3.641,0.94,0.625,300,300
+family,raw score,families,3,300,30.837,33.155,31.029,0.509,0.488,300,900
+family,points: shift,families,3,300,2.713,4.38,4.387,0.926,0.625,300,900
+family,points: line,families,3,300,2.943,4.817,5.863,0.919,0.632,300,900
+family,points: circle-arc,families,3,300,2.961,4.831,5.231,0.921,0.62,300,900
+family,logits: shift,families,3,300,2.558,4.263,4.062,0.939,0.655,300,900
+family,logits: slope,families,3,300,2.312,3.946,3.874,0.946,0.677,300,900
+family,"logits: slope, pulled to 1",families,3,300,2.416,4.018,3.766,0.944,0.668,300,900
+family,unchanged questions + reruns,families,3,300,1.655,2.586,3.534,0.944,0.628,300,900
+family,raw score,random,3,300,30.93,33.507,31.125,0.509,0.488,300,900
+family,points: shift,random,3,300,3.015,5.07,4.605,0.922,0.617,300,900
+family,points: line,random,3,300,3.94,5.469,8.135,0.892,0.617,300,900
+family,points: circle-arc,random,3,300,3.047,5.001,5.305,0.919,0.62,300,900
+family,logits: shift,random,3,300,2.423,3.98,3.956,0.939,0.645,300,900
+family,logits: slope,random,3,300,2.596,3.946,4.609,0.939,0.659,300,900
+family,"logits: slope, pulled to 1",random,3,300,2.288,3.727,3.765,0.944,0.657,300,900
+family,unchanged questions + reruns,random,3,300,1.655,2.691,3.525,0.942,0.619,300,900
+family,raw score,spread,3,300,30.979,33.641,31.173,0.509,0.488,300,900
+family,points: shift,spread,3,300,2.713,4.46,4.41,0.924,0.618,300,900
+family,points: line,spread,3,300,3.293,4.816,7.842,0.907,0.611,300,900
+family,points: circle-arc,spread,3,300,3.143,5.252,5.318,0.918,0.614,300,900
+family,logits: shift,spread,3,300,2.39,3.776,3.939,0.941,0.657,300,900
+family,logits: slope,spread,3,300,2.33,3.718,4.127,0.944,0.673,300,900
+family,"logits: slope, pulled to 1",spread,3,300,2.284,3.628,3.668,0.945,0.669,300,900
+family,unchanged questions + reruns,spread,3,300,1.654,2.648,3.526,0.941,0.616,300,900
+family,raw score,families,3,1000,30.755,32.207,30.905,0.509,0.488,300,3000
+family,points: shift,families,3,1000,2.458,3.712,3.91,0.934,0.628,300,3000
+family,points: line,families,3,1000,2.626,4.015,4.684,0.935,0.642,300,3000
+family,points: circle-arc,families,3,1000,2.779,4.529,4.379,0.931,0.631,300,3000
+family,logits: shift,families,3,1000,2.092,3.372,3.783,0.948,0.678,300,3000
+family,logits: slope,families,3,1000,1.802,2.811,3.298,0.955,0.7,300,3000
+family,"logits: slope, pulled to 1",families,3,1000,1.949,3.206,3.445,0.952,0.69,300,3000
+family,unchanged questions + reruns,families,3,1000,1.686,2.558,3.547,0.942,0.62,300,3000
+family,raw score,random,3,1000,30.874,32.697,31.024,0.508,0.488,300,3000
+family,points: shift,random,3,1000,2.626,4.156,4.024,0.935,0.642,300,3000
+family,points: line,random,3,1000,3.613,4.684,7.42,0.922,0.648,300,3000
+family,points: circle-arc,random,3,1000,2.713,4.431,4.466,0.934,0.651,300,3000
+family,logits: shift,random,3,1000,2.209,3.502,3.833,0.945,0.672,300,3000
+family,logits: slope,random,3,1000,1.998,3.14,3.939,0.951,0.697,300,3000
+family,"logits: slope, pulled to 1",random,3,1000,1.98,3.182,3.514,0.952,0.692,300,3000
+family,unchanged questions + reruns,random,3,1000,1.644,2.607,3.521,0.942,0.617,300,3000
+family,raw score,spread,3,1000,30.899,32.527,31.049,0.508,0.488,300,3000
+family,points: shift,spread,3,1000,2.525,3.865,3.958,0.935,0.64,300,3000
+family,points: line,spread,3,1000,2.807,4.237,5.429,0.931,0.65,300,3000
+family,points: circle-arc,spread,3,1000,2.647,4.485,4.409,0.935,0.651,300,3000
+family,logits: shift,spread,3,1000,2.015,3.202,3.722,0.948,0.674,300,3000
+family,logits: slope,spread,3,1000,1.909,3.137,3.648,0.953,0.697,300,3000
+family,"logits: slope, pulled to 1",spread,3,1000,1.909,3.002,3.438,0.952,0.69,300,3000
+family,unchanged questions + reruns,spread,3,1000,1.569,2.426,3.486,0.942,0.615,300,3000
+family,raw score,families,3,12032,30.845,31.928,30.978,0.508,0.488,300,36096
+family,points: shift,families,3,12032,2.225,3.312,3.632,0.94,0.64,300,36096
+family,points: line,families,3,12032,2.465,3.755,4.473,0.941,0.658,300,36096
+family,points: circle-arc,families,3,12032,2.529,4.014,3.943,0.937,0.637,300,36096
+family,logits: shift,families,3,12032,2.035,3.598,3.746,0.95,0.686,300,36096
+family,logits: slope,families,3,12032,1.643,2.559,3.139,0.958,0.716,300,36096
+family,"logits: slope, pulled to 1",families,3,12032,1.859,3.127,3.368,0.955,0.702,300,36096
+family,unchanged questions + reruns,families,3,12032,1.58,2.33,3.496,0.943,0.623,300,36096
+family,raw score,random,3,12032,30.845,31.928,30.978,0.508,0.488,300,36096
+family,points: shift,random,3,12032,2.47,3.682,3.787,0.941,0.657,300,36096
+family,points: line,random,3,12032,3.796,4.29,6.307,0.932,0.683,300,36096
+family,points: circle-arc,random,3,12032,2.437,4.1,4.016,0.942,0.665,300,36096
+family,logits: shift,random,3,12032,1.969,3.223,3.7,0.95,0.687,300,36096
+family,logits: slope,random,3,12032,2.137,3.136,3.987,0.953,0.715,300,36096
+family,"logits: slope, pulled to 1",random,3,12032,1.843,3.069,3.449,0.955,0.705,300,36096
+family,unchanged questions + reruns,random,3,12032,1.569,2.425,3.487,0.943,0.617,300,36096
+family,raw score,spread,3,12032,30.845,31.928,30.978,0.508,0.488,300,36096
+family,points: shift,spread,3,12032,2.428,3.471,3.76,0.94,0.644,300,36096
+family,points: line,spread,3,12032,2.672,3.931,4.839,0.942,0.671,300,36096
+family,points: circle-arc,spread,3,12032,2.404,4.015,3.952,0.941,0.66,300,36096
+family,logits: shift,spread,3,12032,1.876,3.149,3.654,0.952,0.693,300,36096
+family,logits: slope,spread,3,12032,1.722,2.792,3.346,0.958,0.719,300,36096
+family,"logits: slope, pulled to 1",spread,3,12032,1.768,3.028,3.292,0.957,0.712,300,36096
+family,unchanged questions + reruns,spread,3,12032,1.593,2.394,3.499,0.942,0.615,300,36096
+family,raw score,families,5,50,31.733,37.289,32.243,0.516,0.488,300,250
+family,points: shift,families,5,50,3.609,5.715,6.755,0.875,0.57,300,250
+family,points: line,families,5,50,3.95,5.988,7.7,0.865,0.565,300,250
+family,points: circle-arc,families,5,50,4.88,7.57,9.559,0.856,0.562,300,250
+family,logits: shift,families,5,50,3.737,5.905,4.886,0.917,0.619,300,250
+family,logits: slope,families,5,50,3.866,5.694,5.312,0.92,0.624,300,250
+family,"logits: slope, pulled to 1",families,5,50,3.678,5.439,4.761,0.921,0.622,300,250
+family,points: equipercentile,families,5,50,4.117,6.013,8.373,0.864,0.567,300,250
+family,unchanged questions + reruns,families,5,50,2.229,3.639,3.837,0.939,0.632,300,250
+family,raw score,random,5,50,31.327,36.871,31.832,0.519,0.488,300,250
+family,points: shift,random,5,50,3.875,5.965,6.848,0.875,0.567,300,250
+family,points: line,random,5,50,4.529,7.03,9.31,0.845,0.553,300,250
+family,points: circle-arc,random,5,50,4.833,8.231,9.615,0.856,0.554,300,250
+family,logits: shift,random,5,50,4.043,6.569,5.126,0.912,0.602,300,250
+family,logits: slope,random,5,50,4.06,6.489,5.862,0.911,0.609,300,250
+family,"logits: slope, pulled to 1",random,5,50,3.842,6.388,5.138,0.915,0.608,300,250
+family,points: equipercentile,random,5,50,4.769,6.822,9.834,0.859,0.563,300,250
+family,unchanged questions + reruns,random,5,50,2.262,3.648,3.857,0.939,0.636,300,250
+family,raw score,spread,5,50,30.8,35.803,31.31,0.52,0.488,300,250
+family,points: shift,spread,5,50,3.555,5.65,6.659,0.878,0.578,300,250
+family,points: line,spread,5,50,3.64,5.589,7.786,0.862,0.568,300,250
+family,points: circle-arc,spread,5,50,4.356,6.739,9.162,0.861,0.569,300,250
+family,logits: shift,spread,5,50,3.777,6.128,4.909,0.916,0.613,300,250
+family,logits: slope,spread,5,50,3.54,5.706,5.135,0.92,0.616,300,250
+family,"logits: slope, pulled to 1",spread,5,50,3.535,5.531,4.708,0.92,0.618,300,250
+family,points: equipercentile,spread,5,50,3.819,6.011,8.292,0.867,0.573,300,250
+family,unchanged questions + reruns,spread,5,50,2.027,3.391,3.718,0.943,0.641,300,250
+family,raw score,families,5,100,30.878,34.58,31.204,0.514,0.488,300,500
+family,points: shift,families,5,100,2.895,4.647,5.345,0.904,0.594,300,500
+family,points: line,families,5,100,3.112,5.026,6.226,0.898,0.592,300,500
+family,points: circle-arc,families,5,100,3.621,6.053,6.964,0.893,0.59,300,500
+family,logits: shift,families,5,100,2.799,4.447,4.207,0.936,0.646,300,500
+family,logits: slope,families,5,100,2.698,4.153,4.028,0.941,0.659,300,500
+family,"logits: slope, pulled to 1",families,5,100,2.674,4.299,3.861,0.941,0.657,300,500
+family,points: equipercentile,families,5,100,2.874,4.509,6.129,0.901,0.597,300,500
+family,unchanged questions + reruns,families,5,100,1.81,2.908,3.608,0.945,0.642,300,500
+family,raw score,random,5,100,31.034,34.353,31.36,0.512,0.488,300,500
+family,points: shift,random,5,100,3.162,5.14,5.509,0.904,0.599,300,500
+family,points: line,random,5,100,3.697,5.449,7.771,0.88,0.595,300,500
+family,points: circle-arc,random,5,100,3.855,6.268,7.184,0.892,0.592,300,500
+family,logits: shift,random,5,100,2.999,5.177,4.341,0.931,0.638,300,500
+family,logits: slope,random,5,100,2.952,4.699,4.935,0.932,0.648,300,500
+family,"logits: slope, pulled to 1",random,5,100,2.819,4.853,4.27,0.936,0.652,300,500
+family,points: equipercentile,random,5,100,3.547,5.472,7.541,0.895,0.598,300,500
+family,unchanged questions + reruns,random,5,100,1.905,3.34,3.655,0.943,0.641,300,500
+family,raw score,spread,5,100,30.995,34.678,31.312,0.512,0.488,300,500
+family,points: shift,spread,5,100,3.179,5.043,5.463,0.904,0.595,300,500
+family,points: line,spread,5,100,3.984,5.431,7.357,0.896,0.593,300,500
+family,points: circle-arc,spread,5,100,3.961,6.397,7.28,0.893,0.592,300,500
+family,logits: shift,spread,5,100,2.991,4.681,4.336,0.93,0.627,300,500
+family,logits: slope,spread,5,100,3.022,4.675,4.523,0.933,0.64,300,500
+family,"logits: slope, pulled to 1",spread,5,100,2.915,4.438,4.093,0.934,0.638,300,500
+family,points: equipercentile,spread,5,100,3.79,5.216,7.473,0.899,0.599,300,500
+family,unchanged questions + reruns,spread,5,100,1.862,2.948,3.633,0.943,0.637,300,500
+family,raw score,families,5,300,30.769,33.176,30.961,0.509,0.488,300,1500
+family,points: shift,families,5,300,2.219,3.534,4.102,0.928,0.616,300,1500
+family,points: line,families,5,300,2.442,4.063,4.784,0.927,0.619,300,1500
+family,points: circle-arc,families,5,300,2.753,4.535,4.987,0.923,0.618,300,1500
+family,logits: shift,families,5,300,1.894,3.239,3.654,0.949,0.673,300,1500
+family,logits: slope,families,5,300,1.789,2.97,3.243,0.953,0.687,300,1500
+family,"logits: slope, pulled to 1",families,5,300,1.766,3.03,3.165,0.953,0.687,300,1500
+family,points: equipercentile,families,5,300,2.025,3.355,4.397,0.934,0.643,300,1500
+family,unchanged questions + reruns,families,5,300,1.51,2.535,3.46,0.945,0.631,300,1500
+family,raw score,random,5,300,31.089,33.601,31.283,0.508,0.488,300,1500
+family,points: shift,random,5,300,2.62,4.091,4.35,0.927,0.623,300,1500
+family,points: line,random,5,300,2.814,4.421,5.774,0.921,0.636,300,1500
+family,points: circle-arc,random,5,300,2.936,4.742,5.255,0.922,0.629,300,1500
+family,logits: shift,random,5,300,2.234,3.672,3.848,0.944,0.663,300,1500
+family,logits: slope,random,5,300,2.032,3.518,3.838,0.949,0.683,300,1500
+family,"logits: slope, pulled to 1",random,5,300,2.007,3.401,3.498,0.951,0.686,300,1500
+family,points: equipercentile,random,5,300,2.547,4.268,5.48,0.93,0.647,300,1500
+family,unchanged questions + reruns,random,5,300,1.592,2.587,3.5,0.946,0.64,300,1500
+family,raw score,spread,5,300,30.676,33.414,30.866,0.509,0.488,300,1500
+family,points: shift,spread,5,300,2.608,3.972,4.3,0.928,0.625,300,1500
+family,points: line,spread,5,300,2.969,4.609,5.276,0.926,0.631,300,1500
+family,points: circle-arc,spread,5,300,2.938,4.597,5.14,0.922,0.626,300,1500
+family,logits: shift,spread,5,300,2.179,3.436,3.817,0.946,0.667,300,1500
+family,logits: slope,spread,5,300,2.05,3.294,3.483,0.951,0.685,300,1500
+family,"logits: slope, pulled to 1",spread,5,300,2.039,3.161,3.286,0.951,0.682,300,1500
+family,points: equipercentile,spread,5,300,2.57,3.82,5.12,0.935,0.648,300,1500
+family,unchanged questions + reruns,spread,5,300,1.589,2.527,3.5,0.945,0.634,300,1500
+family,raw score,families,5,1000,30.8,32.517,30.947,0.508,0.488,300,5000
+family,points: shift,families,5,1000,2.27,3.621,3.777,0.937,0.632,300,5000
+family,points: line,families,5,1000,2.373,3.812,4.204,0.938,0.645,300,5000
+family,points: circle-arc,families,5,1000,2.63,4.246,4.313,0.934,0.645,300,5000
+family,logits: shift,families,5,1000,1.749,2.956,3.59,0.954,0.699,300,5000
+family,logits: slope,families,5,1000,1.479,2.3,2.859,0.959,0.713,300,5000
+family,"logits: slope, pulled to 1",families,5,1000,1.57,2.66,2.987,0.958,0.713,300,5000
+family,points: equipercentile,families,5,1000,1.711,2.833,3.491,0.953,0.694,300,5000
+family,unchanged questions + reruns,families,5,1000,1.488,2.353,3.456,0.946,0.633,300,5000
+family,raw score,random,5,1000,30.817,32.458,30.968,0.508,0.488,300,5000
+family,points: shift,random,5,1000,2.571,3.863,3.993,0.935,0.637,300,5000
+family,points: line,random,5,1000,2.724,4.195,5.507,0.935,0.658,300,5000
+family,points: circle-arc,random,5,1000,2.508,4.194,4.31,0.936,0.651,300,5000
+family,logits: shift,random,5,1000,1.989,3.132,3.709,0.948,0.677,300,5000
+family,logits: slope,random,5,1000,1.8,2.912,3.48,0.955,0.709,300,5000
+family,"logits: slope, pulled to 1",random,5,1000,1.763,2.947,3.204,0.956,0.706,300,5000
+family,points: equipercentile,random,5,1000,2.386,3.854,5.344,0.945,0.678,300,5000
+family,unchanged questions + reruns,random,5,1000,1.518,2.53,3.467,0.946,0.637,300,5000
+family,raw score,spread,5,1000,30.902,32.548,31.051,0.508,0.488,300,5000
+family,points: shift,spread,5,1000,2.256,3.502,3.784,0.939,0.637,300,5000
+family,points: line,spread,5,1000,2.492,3.842,4.61,0.939,0.648,300,5000
+family,points: circle-arc,spread,5,1000,2.382,3.742,4.271,0.936,0.647,300,5000
+family,logits: shift,spread,5,1000,1.738,2.83,3.582,0.954,0.7,300,5000
+family,logits: slope,spread,5,1000,1.519,2.556,2.981,0.959,0.715,300,5000
+family,"logits: slope, pulled to 1",spread,5,1000,1.582,2.686,2.973,0.959,0.717,300,5000
+family,points: equipercentile,spread,5,1000,1.937,3.245,4.016,0.952,0.687,300,5000
+family,unchanged questions + reruns,spread,5,1000,1.413,2.333,3.423,0.947,0.635,300,5000
+family,raw score,families,5,12032,30.845,31.928,30.978,0.508,0.488,300,60160
+family,points: shift,families,5,12032,2.128,3.204,3.574,0.94,0.632,300,60160
+family,points: line,families,5,12032,2.197,3.409,3.938,0.942,0.648,300,60160
+family,points: circle-arc,families,5,12032,2.43,3.971,3.886,0.938,0.645,300,60160
+family,logits: shift,families,5,12032,1.593,2.572,3.52,0.956,0.704,300,60160
+family,logits: slope,families,5,12032,1.242,1.99,2.594,0.962,0.723,300,60160
+family,"logits: slope, pulled to 1",families,5,12032,1.384,2.216,2.844,0.961,0.718,300,60160
+family,points: equipercentile,families,5,12032,1.423,2.399,3.067,0.962,0.726,300,60160
+family,unchanged questions + reruns,families,5,12032,1.46,2.354,3.446,0.946,0.632,300,60160
+family,raw score,random,5,12032,30.845,31.928,30.978,0.508,0.488,300,60160
+family,points: shift,random,5,12032,2.306,3.462,3.682,0.943,0.654,300,60160
+family,points: line,random,5,12032,2.575,3.825,4.76,0.945,0.68,300,60160
+family,points: circle-arc,random,5,12032,2.357,3.968,3.937,0.942,0.664,300,60160
+family,logits: shift,random,5,12032,1.739,2.787,3.586,0.953,0.695,300,60160
+family,logits: slope,random,5,12032,1.435,2.331,3.182,0.961,0.733,300,60160
+family,"logits: slope, pulled to 1",random,5,12032,1.515,2.535,3.051,0.961,0.729,300,60160
+family,points: equipercentile,random,5,12032,2.193,3.564,4.314,0.956,0.721,300,60160
+family,unchanged questions + reruns,random,5,12032,1.422,2.229,3.428,0.947,0.635,300,60160
+family,raw score,spread,5,12032,30.845,31.928,30.978,0.508,0.488,300,60160
+family,points: shift,spread,5,12032,2.174,3.166,3.601,0.944,0.65,300,60160
+family,points: line,spread,5,12032,2.386,3.53,4.407,0.946,0.676,300,60160
+family,points: circle-arc,spread,5,12032,2.149,3.663,3.801,0.945,0.675,300,60160
+family,logits: shift,spread,5,12032,1.538,2.457,3.489,0.956,0.704,300,60160
+family,logits: slope,spread,5,12032,1.293,2.095,2.895,0.962,0.729,300,60160
+family,"logits: slope, pulled to 1",spread,5,12032,1.38,2.315,2.869,0.962,0.727,300,60160
+family,points: equipercentile,spread,5,12032,1.755,3.099,3.686,0.962,0.732,300,60160
+family,unchanged questions + reruns,spread,5,12032,1.395,2.15,3.415,0.947,0.63,300,60160
+family,raw score,families,10,50,31.432,36.491,31.926,0.518,0.488,300,500
+family,points: shift,families,10,50,3.366,5.423,6.53,0.882,0.574,300,500
+family,points: line,families,10,50,3.337,5.331,6.781,0.88,0.573,300,500
+family,points: circle-arc,families,10,50,4.701,7.797,9.646,0.863,0.568,300,500
+family,logits: shift,families,10,50,3.475,5.648,4.68,0.922,0.616,300,500
+family,logits: slope,families,10,50,3.13,4.895,4.384,0.93,0.635,300,500
+family,"logits: slope, pulled to 1",families,10,50,3.163,4.989,4.273,0.93,0.635,300,500
+family,points: equipercentile,families,10,50,3.306,5.184,7.434,0.873,0.574,300,500
+family,unchanged questions + reruns,families,10,50,2.449,4.034,3.968,0.937,0.636,300,500
+family,raw score,random,10,50,31.34,35.839,31.838,0.518,0.488,300,500
+family,points: shift,random,10,50,3.563,6.17,6.645,0.88,0.576,300,500
+family,points: line,random,10,50,3.463,5.603,7.323,0.871,0.576,300,500
+family,points: circle-arc,random,10,50,4.331,7.398,9.459,0.862,0.564,300,500
+family,logits: shift,random,10,50,3.627,5.914,4.803,0.919,0.615,300,500
+family,logits: slope,random,10,50,3.286,5.259,4.793,0.928,0.635,300,500
+family,"logits: slope, pulled to 1",random,10,50,3.274,5.185,4.558,0.927,0.631,300,500
+family,points: equipercentile,random,10,50,3.852,5.493,8.112,0.872,0.577,300,500
+family,unchanged questions + reruns,random,10,50,2.501,4.053,4.008,0.938,0.645,300,500
+family,raw score,spread,10,50,30.893,35.958,31.392,0.52,0.488,300,500
+family,points: shift,spread,10,50,3.402,5.796,6.53,0.879,0.569,300,500
+family,points: line,spread,10,50,3.322,5.43,6.788,0.877,0.568,300,500
+family,points: circle-arc,spread,10,50,4.422,6.95,9.281,0.861,0.561,300,500
+family,logits: shift,spread,10,50,3.508,5.643,4.712,0.923,0.63,300,500
+family,logits: slope,spread,10,50,3.139,5.045,4.414,0.931,0.644,300,500
+family,"logits: slope, pulled to 1",spread,10,50,3.196,5.216,4.32,0.93,0.644,300,500
+family,points: equipercentile,spread,10,50,3.452,5.545,7.551,0.869,0.57,300,500
+family,unchanged questions + reruns,spread,10,50,2.4,4.007,3.944,0.94,0.645,300,500
+family,raw score,families,10,100,30.923,34.546,31.246,0.512,0.488,300,1000
+family,points: shift,families,10,100,2.541,4.109,5.149,0.905,0.594,300,1000
+family,points: line,families,10,100,2.685,4.186,5.634,0.903,0.594,300,1000
+family,points: circle-arc,families,10,100,3.303,5.192,6.855,0.893,0.59,300,1000
+family,logits: shift,families,10,100,2.507,4.086,4.004,0.939,0.645,300,1000
+family,logits: slope,families,10,100,2.265,3.709,3.485,0.945,0.659,300,1000
+family,"logits: slope, pulled to 1",families,10,100,2.268,3.823,3.379,0.945,0.658,300,1000
+family,points: equipercentile,families,10,100,2.347,3.987,5.832,0.902,0.599,300,1000
+family,unchanged questions + reruns,families,10,100,1.834,2.943,3.615,0.944,0.641,300,1000
+family,raw score,random,10,100,31.247,34.748,31.568,0.512,0.488,300,1000
+family,points: shift,random,10,100,2.97,4.817,5.384,0.905,0.599,300,1000
+family,points: line,random,10,100,3.211,5.012,6.256,0.9,0.602,300,1000
+family,points: circle-arc,random,10,100,3.658,6.084,7.215,0.894,0.596,300,1000
+family,logits: shift,random,10,100,2.714,4.399,4.149,0.936,0.644,300,1000
+family,logits: slope,random,10,100,2.582,4.295,4.041,0.94,0.656,300,1000
+family,"logits: slope, pulled to 1",random,10,100,2.532,4.186,3.791,0.941,0.658,300,1000
+family,points: equipercentile,random,10,100,3.074,4.884,6.438,0.9,0.605,300,1000
+family,unchanged questions + reruns,random,10,100,1.973,3.146,3.696,0.945,0.656,300,1000
+family,raw score,spread,10,100,30.982,34.813,31.306,0.512,0.488,300,1000
+family,points: shift,spread,10,100,2.818,4.606,5.304,0.905,0.595,300,1000
+family,points: line,spread,10,100,2.928,4.804,5.631,0.903,0.597,300,1000
+family,points: circle-arc,spread,10,100,3.53,5.923,6.951,0.894,0.594,300,1000
+family,logits: shift,spread,10,100,2.555,4.218,4.042,0.939,0.653,300,1000
+family,logits: slope,spread,10,100,2.427,4.015,3.627,0.944,0.665,300,1000
+family,"logits: slope, pulled to 1",spread,10,100,2.419,4.032,3.497,0.945,0.667,300,1000
+family,points: equipercentile,spread,10,100,2.55,4.242,5.757,0.904,0.603,300,1000
+family,unchanged questions + reruns,spread,10,100,1.889,3.008,3.648,0.946,0.655,300,1000
+family,raw score,families,10,300,30.793,33.104,30.986,0.509,0.488,300,3000
+family,points: shift,families,10,300,2.228,3.436,4.108,0.931,0.623,300,3000
+family,points: line,families,10,300,2.326,3.608,4.423,0.931,0.63,300,3000
+family,points: circle-arc,families,10,300,2.494,4.047,4.943,0.926,0.625,300,3000
+family,logits: shift,families,10,300,1.794,2.984,3.61,0.952,0.688,300,3000
+family,logits: slope,families,10,300,1.598,2.561,2.879,0.957,0.703,300,3000
+family,"logits: slope, pulled to 1",families,10,300,1.617,2.612,2.873,0.958,0.705,300,3000
+family,points: equipercentile,families,10,300,1.658,2.683,4.004,0.938,0.656,300,3000
+family,unchanged questions + reruns,families,10,300,1.428,2.229,3.434,0.951,0.661,300,3000
+family,raw score,random,10,300,30.864,33.541,31.057,0.509,0.488,300,3000
+family,points: shift,random,10,300,2.405,3.667,4.214,0.93,0.626,300,3000
+family,points: line,random,10,300,2.507,3.836,4.932,0.929,0.631,300,3000
+family,points: circle-arc,random,10,300,2.528,4.226,4.941,0.925,0.625,300,3000
+family,logits: shift,random,10,300,1.99,3.301,3.713,0.951,0.689,300,3000
+family,logits: slope,random,10,300,1.723,2.798,3.135,0.956,0.702,300,3000
+family,"logits: slope, pulled to 1",random,10,300,1.74,2.928,3.056,0.957,0.706,300,3000
+family,points: equipercentile,random,10,300,1.891,3.025,4.362,0.936,0.651,300,3000
+family,unchanged questions + reruns,random,10,300,1.55,2.619,3.487,0.951,0.667,300,3000
+family,raw score,spread,10,300,30.821,33.306,31.017,0.51,0.488,300,3000
+family,points: shift,spread,10,300,2.36,3.845,4.209,0.932,0.633,300,3000
+family,points: line,spread,10,300,2.557,4.033,4.661,0.932,0.639,300,3000
+family,points: circle-arc,spread,10,300,2.516,4.211,4.98,0.927,0.635,300,3000
+family,logits: shift,spread,10,300,1.914,3.203,3.672,0.952,0.69,300,3000
+family,logits: slope,spread,10,300,1.71,2.838,2.932,0.957,0.708,300,3000
+family,"logits: slope, pulled to 1",spread,10,300,1.738,2.941,2.905,0.958,0.709,300,3000
+family,points: equipercentile,spread,10,300,1.773,2.7,4.114,0.939,0.66,300,3000
+family,unchanged questions + reruns,spread,10,300,1.466,2.361,3.45,0.951,0.667,300,3000
+family,raw score,families,10,1000,30.849,32.529,31,0.508,0.488,300,10000
+family,points: shift,families,10,1000,2.084,3.002,3.699,0.939,0.633,300,10000
+family,points: line,families,10,1000,2.14,3.255,3.902,0.941,0.648,300,10000
+family,points: circle-arc,families,10,1000,2.218,3.412,4.104,0.938,0.651,300,10000
+family,logits: shift,families,10,1000,1.405,2.304,3.431,0.957,0.705,300,10000
+family,logits: slope,families,10,1000,1.171,1.871,2.511,0.962,0.721,300,10000
+family,"logits: slope, pulled to 1",families,10,1000,1.204,1.887,2.493,0.963,0.725,300,10000
+family,points: equipercentile,families,10,1000,1.226,2.037,3.091,0.955,0.703,300,10000
+family,unchanged questions + reruns,families,10,1000,1.25,1.885,3.362,0.951,0.655,300,10000
+family,raw score,random,10,1000,30.908,32.568,31.06,0.508,0.488,300,10000
+family,points: shift,random,10,1000,2.219,3.432,3.788,0.94,0.641,300,10000
+family,points: line,random,10,1000,2.372,3.65,4.28,0.942,0.653,300,10000
+family,points: circle-arc,random,10,1000,2.308,3.778,4.153,0.938,0.655,300,10000
+family,logits: shift,random,10,1000,1.605,2.717,3.522,0.956,0.707,300,10000
+family,logits: slope,random,10,1000,1.332,2.266,2.73,0.962,0.724,300,10000
+family,"logits: slope, pulled to 1",random,10,1000,1.367,2.359,2.72,0.962,0.73,300,10000
+family,points: equipercentile,random,10,1000,1.629,2.683,3.536,0.955,0.697,300,10000
+family,unchanged questions + reruns,random,10,1000,1.33,2.091,3.396,0.952,0.663,300,10000
+family,raw score,spread,10,1000,30.956,32.655,31.109,0.508,0.488,300,10000
+family,points: shift,spread,10,1000,2.141,2.973,3.753,0.94,0.643,300,10000
+family,points: line,spread,10,1000,2.314,3.439,4.108,0.942,0.657,300,10000
+family,points: circle-arc,spread,10,1000,2.222,3.548,4.169,0.939,0.657,300,10000
+family,logits: shift,spread,10,1000,1.488,2.407,3.468,0.958,0.713,300,10000
+family,logits: slope,spread,10,1000,1.238,1.887,2.55,0.964,0.732,300,10000
+family,"logits: slope, pulled to 1",spread,10,1000,1.284,1.939,2.576,0.964,0.736,300,10000
+family,points: equipercentile,spread,10,1000,1.323,2.143,3.225,0.956,0.701,300,10000
+family,unchanged questions + reruns,spread,10,1000,1.25,1.979,3.364,0.952,0.662,300,10000
+family,raw score,families,10,12032,30.845,31.928,30.978,0.508,0.488,300,120320
+family,points: shift,families,10,12032,2.02,2.84,3.511,0.943,0.642,300,120320
+family,points: line,families,10,12032,2.042,2.822,3.684,0.946,0.662,300,120320
+family,points: circle-arc,families,10,12032,2.081,3.271,3.731,0.944,0.666,300,120320
+family,logits: shift,families,10,12032,1.293,2.113,3.387,0.959,0.715,300,120320
+family,logits: slope,families,10,12032,1.037,1.706,2.429,0.965,0.734,300,120320
+family,"logits: slope, pulled to 1",families,10,12032,1.084,1.733,2.474,0.965,0.735,300,120320
+family,points: equipercentile,families,10,12032,1.038,1.7,2.687,0.967,0.756,300,120320
+family,unchanged questions + reruns,families,10,12032,1.199,1.841,3.344,0.952,0.654,300,120320
+family,raw score,random,10,12032,30.845,31.928,30.978,0.508,0.488,300,120320
+family,points: shift,random,10,12032,2.193,3.145,3.613,0.944,0.652,300,120320
+family,points: line,random,10,12032,2.402,3.638,4.246,0.947,0.677,300,120320
+family,points: circle-arc,random,10,12032,2.21,3.543,3.831,0.944,0.673,300,120320
+family,logits: shift,random,10,12032,1.62,2.624,3.529,0.956,0.705,300,120320
+family,logits: slope,random,10,12032,1.261,2.061,2.712,0.964,0.741,300,120320
+family,"logits: slope, pulled to 1",random,10,12032,1.32,2.194,2.72,0.964,0.743,300,120320
+family,points: equipercentile,random,10,12032,1.735,2.967,3.512,0.963,0.744,300,120320
+family,unchanged questions + reruns,random,10,12032,1.353,2.067,3.405,0.952,0.665,300,120320
+family,raw score,spread,10,12032,30.845,31.928,30.978,0.508,0.488,300,120320
+family,points: shift,spread,10,12032,2.062,2.901,3.535,0.944,0.647,300,120320
+family,points: line,spread,10,12032,2.199,3.196,3.944,0.947,0.671,300,120320
+family,points: circle-arc,spread,10,12032,2.104,3.417,3.759,0.944,0.67,300,120320
+family,logits: shift,spread,10,12032,1.411,2.235,3.433,0.959,0.721,300,120320
+family,logits: slope,spread,10,12032,1.087,1.713,2.491,0.965,0.742,300,120320
+family,"logits: slope, pulled to 1",spread,10,12032,1.152,1.845,2.465,0.966,0.748,300,120320
+family,points: equipercentile,spread,10,12032,1.19,2.091,3.016,0.966,0.754,300,120320
+family,unchanged questions + reruns,spread,10,12032,1.212,1.836,3.348,0.952,0.662,300,120320
+family,raw score,families,15,50,31.164,36.33,31.672,0.519,0.488,300,750
+family,points: shift,families,15,50,2.995,4.703,6.392,0.883,0.576,300,750
+family,points: line,families,15,50,2.956,4.695,6.583,0.882,0.577,300,750
+family,points: circle-arc,families,15,50,4.106,6.51,9.093,0.866,0.572,300,750
+family,logits: shift,families,15,50,3.033,4.784,4.356,0.93,0.634,300,750
+family,logits: slope,families,15,50,2.755,4.113,3.995,0.937,0.649,300,750
+family,"logits: slope, pulled to 1",families,15,50,2.773,4.158,3.913,0.937,0.649,300,750
+family,points: equipercentile,families,15,50,2.925,4.445,7.323,0.874,0.574,300,750
+family,unchanged questions + reruns,families,15,50,2.325,3.532,3.891,0.94,0.647,300,750
+family,raw score,random,15,50,31.44,36.397,31.93,0.516,0.488,300,750
+family,points: shift,random,15,50,3.449,5.637,6.554,0.879,0.58,300,750
+family,points: line,random,15,50,3.43,5.827,6.851,0.878,0.579,300,750
+family,points: circle-arc,random,15,50,4.538,7.267,9.414,0.86,0.575,300,750
+family,logits: shift,random,15,50,3.386,5.538,4.616,0.924,0.622,300,750
+family,logits: slope,random,15,50,3.137,5.528,4.419,0.93,0.628,300,750
+family,"logits: slope, pulled to 1",random,15,50,3.117,5.347,4.292,0.93,0.629,300,750
+family,points: equipercentile,random,15,50,3.185,5.23,7.236,0.873,0.583,300,750
+family,unchanged questions + reruns,random,15,50,2.636,4.44,4.09,0.936,0.637,300,750
+family,raw score,spread,15,50,31.216,36.157,31.719,0.518,0.488,300,750
+family,points: shift,spread,15,50,3.197,5.274,6.469,0.882,0.578,300,750
+family,points: line,spread,15,50,3.103,5.17,6.592,0.881,0.577,300,750
+family,points: circle-arc,spread,15,50,4.239,7.192,9.234,0.864,0.571,300,750
+family,logits: shift,spread,15,50,3.267,5.521,4.52,0.926,0.628,300,750
+family,logits: slope,spread,15,50,2.936,4.945,4.183,0.932,0.642,300,750
+family,"logits: slope, pulled to 1",spread,15,50,2.964,4.958,4.101,0.932,0.641,300,750
+family,points: equipercentile,spread,15,50,3.042,5.096,7.227,0.874,0.574,300,750
+family,unchanged questions + reruns,spread,15,50,2.477,4.173,3.982,0.937,0.64,300,750
+family,raw score,families,15,100,30.789,34.425,31.097,0.514,0.488,300,1500
+family,points: shift,families,15,100,2.665,4.12,5.121,0.91,0.605,300,1500
+family,points: line,families,15,100,2.698,4.267,5.399,0.908,0.604,300,1500
+family,points: circle-arc,families,15,100,3.278,5.414,6.836,0.899,0.596,300,1500
+family,logits: shift,families,15,100,2.407,3.804,3.948,0.942,0.661,300,1500
+family,logits: slope,families,15,100,2.214,3.632,3.364,0.947,0.668,300,1500
+family,"logits: slope, pulled to 1",families,15,100,2.23,3.668,3.351,0.947,0.67,300,1500
+family,points: equipercentile,families,15,100,2.344,3.941,5.497,0.906,0.606,300,1500
+family,unchanged questions + reruns,families,15,100,1.919,3.106,3.665,0.947,0.663,300,1500
+family,raw score,random,15,100,31.164,34.934,31.478,0.511,0.488,300,1500
+family,points: shift,random,15,100,2.827,4.571,5.257,0.906,0.594,300,1500
+family,points: line,random,15,100,2.982,4.619,5.722,0.905,0.597,300,1500
+family,points: circle-arc,random,15,100,3.358,5.574,7.066,0.894,0.59,300,1500
+family,logits: shift,random,15,100,2.71,4.202,4.146,0.937,0.65,300,1500
+family,logits: slope,random,15,100,2.556,3.983,3.725,0.943,0.661,300,1500
+family,"logits: slope, pulled to 1",random,15,100,2.533,3.944,3.62,0.943,0.66,300,1500
+family,points: equipercentile,random,15,100,2.524,4.05,5.773,0.904,0.602,300,1500
+family,unchanged questions + reruns,random,15,100,2.089,3.3,3.762,0.946,0.663,300,1500
+family,raw score,spread,15,100,31.123,35.022,31.448,0.513,0.488,300,1500
+family,points: shift,spread,15,100,2.745,4.508,5.282,0.906,0.597,300,1500
+family,points: line,spread,15,100,2.84,4.543,5.543,0.905,0.598,300,1500
+family,points: circle-arc,spread,15,100,3.53,5.899,7.042,0.895,0.594,300,1500
+family,logits: shift,spread,15,100,2.528,4.251,4.022,0.939,0.643,300,1500
+family,logits: slope,spread,15,100,2.316,3.754,3.517,0.946,0.662,300,1500
+family,"logits: slope, pulled to 1",spread,15,100,2.307,3.929,3.417,0.946,0.663,300,1500
+family,points: equipercentile,spread,15,100,2.496,3.89,5.648,0.907,0.602,300,1500
+family,unchanged questions + reruns,spread,15,100,2.016,3.238,3.716,0.944,0.649,300,1500
+family,raw score,families,15,300,30.691,33.059,30.88,0.509,0.488,300,4500
+family,points: shift,families,15,300,2.236,3.403,4.078,0.932,0.628,300,4500
+family,points: line,families,15,300,2.337,3.482,4.307,0.933,0.634,300,4500
+family,points: circle-arc,families,15,300,2.473,4.119,4.88,0.927,0.63,300,4500
+family,logits: shift,families,15,300,1.788,2.792,3.604,0.952,0.686,300,4500
+family,logits: slope,families,15,300,1.556,2.459,2.79,0.958,0.711,300,4500
+family,"logits: slope, pulled to 1",families,15,300,1.576,2.435,2.757,0.958,0.711,300,4500
+family,points: equipercentile,families,15,300,1.59,2.447,3.972,0.937,0.651,300,4500
+family,unchanged questions + reruns,families,15,300,1.455,2.347,3.445,0.952,0.672,300,4500
+family,raw score,random,15,300,30.759,32.99,30.945,0.509,0.488,300,4500
+family,points: shift,random,15,300,2.395,3.661,4.147,0.933,0.636,300,4500
+family,points: line,random,15,300,2.633,4.17,4.917,0.931,0.642,300,4500
+family,points: circle-arc,random,15,300,2.561,4.296,4.999,0.927,0.633,300,4500
+family,logits: shift,random,15,300,1.931,3.096,3.687,0.951,0.686,300,4500
+family,logits: slope,random,15,300,1.709,2.776,3.035,0.957,0.705,300,4500
+family,"logits: slope, pulled to 1",random,15,300,1.72,2.793,2.997,0.957,0.708,300,4500
+family,points: equipercentile,random,15,300,1.848,2.756,4.341,0.94,0.658,300,4500
+family,unchanged questions + reruns,random,15,300,1.556,2.508,3.496,0.952,0.677,300,4500
+family,raw score,spread,15,300,30.889,33.164,31.083,0.509,0.488,300,4500
+family,points: shift,spread,15,300,2.325,3.531,4.178,0.931,0.628,300,4500
+family,points: line,spread,15,300,2.504,3.849,4.512,0.931,0.631,300,4500
+family,points: circle-arc,spread,15,300,2.537,4.061,5.012,0.926,0.631,300,4500
+family,logits: shift,spread,15,300,1.758,2.929,3.594,0.953,0.694,300,4500
+family,logits: slope,spread,15,300,1.595,2.557,2.777,0.958,0.706,300,4500
+family,"logits: slope, pulled to 1",spread,15,300,1.604,2.633,2.76,0.958,0.708,300,4500
+family,points: equipercentile,spread,15,300,1.574,2.556,3.913,0.938,0.65,300,4500
+family,unchanged questions + reruns,spread,15,300,1.452,2.303,3.447,0.953,0.676,300,4500
+family,raw score,families,15,1000,30.821,32.547,30.97,0.508,0.488,300,15000
+family,points: shift,families,15,1000,2.14,3.156,3.714,0.94,0.639,300,15000
+family,points: line,families,15,1000,2.154,3.154,3.812,0.943,0.656,300,15000
+family,points: circle-arc,families,15,1000,2.195,3.541,4.08,0.94,0.657,300,15000
+family,logits: shift,families,15,1000,1.479,2.467,3.463,0.958,0.712,300,15000
+family,logits: slope,families,15,1000,1.194,1.95,2.421,0.964,0.735,300,15000
+family,"logits: slope, pulled to 1",families,15,1000,1.239,2.057,2.465,0.964,0.735,300,15000
+family,points: equipercentile,families,15,1000,1.035,1.63,2.878,0.958,0.715,300,15000
+family,unchanged questions + reruns,families,15,1000,1.296,2.083,3.383,0.954,0.675,300,15000
+family,raw score,random,15,1000,30.938,32.671,31.089,0.508,0.488,300,15000
+family,points: shift,random,15,1000,2.23,3.361,3.787,0.939,0.642,300,15000
+family,points: line,random,15,1000,2.484,3.684,4.264,0.941,0.657,300,15000
+family,points: circle-arc,random,15,1000,2.319,3.826,4.195,0.938,0.654,300,15000
+family,logits: shift,random,15,1000,1.594,2.723,3.518,0.956,0.707,300,15000
+family,logits: slope,random,15,1000,1.341,2.139,2.561,0.963,0.731,300,15000
+family,"logits: slope, pulled to 1",random,15,1000,1.36,2.208,2.556,0.963,0.734,300,15000
+family,points: equipercentile,random,15,1000,1.591,2.681,3.43,0.954,0.695,300,15000
+family,unchanged questions + reruns,random,15,1000,1.368,2.28,3.414,0.953,0.676,300,15000
+family,raw score,spread,15,1000,30.945,32.641,31.098,0.508,0.488,300,15000
+family,points: shift,spread,15,1000,2.186,3.125,3.778,0.939,0.639,300,15000
+family,points: line,spread,15,1000,2.276,3.235,3.968,0.942,0.654,300,15000
+family,points: circle-arc,spread,15,1000,2.223,3.626,4.144,0.939,0.657,300,15000
+family,logits: shift,spread,15,1000,1.485,2.438,3.468,0.958,0.715,300,15000
+family,logits: slope,spread,15,1000,1.246,2.073,2.505,0.964,0.734,300,15000
+family,"logits: slope, pulled to 1",spread,15,1000,1.276,2.096,2.504,0.964,0.737,300,15000
+family,points: equipercentile,spread,15,1000,1.17,1.831,3.05,0.956,0.707,300,15000
+family,unchanged questions + reruns,spread,15,1000,1.293,1.997,3.383,0.954,0.674,300,15000
+family,raw score,families,15,12032,30.845,31.928,30.978,0.508,0.488,300,180480
+family,points: shift,families,15,12032,2.085,2.789,3.548,0.943,0.645,300,180480
+family,points: line,families,15,12032,2.122,2.919,3.636,0.947,0.668,300,180480
+family,points: circle-arc,families,15,12032,2.106,3.279,3.751,0.944,0.67,300,180480
+family,logits: shift,families,15,12032,1.346,2.213,3.41,0.96,0.722,300,180480
+family,logits: slope,families,15,12032,1.028,1.584,2.323,0.966,0.741,300,180480
+family,"logits: slope, pulled to 1",families,15,12032,1.076,1.635,2.35,0.966,0.744,300,180480
+family,points: equipercentile,families,15,12032,0.955,1.461,2.588,0.968,0.764,300,180480
+family,unchanged questions + reruns,families,15,12032,1.218,1.8,3.355,0.954,0.673,300,180480
+family,raw score,random,15,12032,30.845,31.928,30.978,0.508,0.488,300,180480
+family,points: shift,random,15,12032,2.067,2.91,3.538,0.945,0.652,300,180480
+family,points: line,random,15,12032,2.182,3.161,3.884,0.948,0.672,300,180480
+family,points: circle-arc,random,15,12032,2.072,3.281,3.746,0.945,0.669,300,180480
+family,logits: shift,random,15,12032,1.466,2.355,3.459,0.959,0.72,300,180480
+family,logits: slope,random,15,12032,1.036,1.639,2.357,0.966,0.744,300,180480
+family,"logits: slope, pulled to 1",random,15,12032,1.101,1.729,2.388,0.966,0.748,300,180480
+family,points: equipercentile,random,15,12032,1.244,2.13,2.92,0.967,0.76,300,180480
+family,unchanged questions + reruns,random,15,12032,1.252,1.926,3.367,0.955,0.681,300,180480
+family,raw score,spread,15,12032,30.845,31.928,30.978,0.508,0.488,300,180480
+family,points: shift,spread,15,12032,2.051,2.78,3.528,0.944,0.649,300,180480
+family,points: line,spread,15,12032,2.127,2.98,3.7,0.948,0.673,300,180480
+family,points: circle-arc,spread,15,12032,2.032,3.225,3.727,0.946,0.675,300,180480
+family,logits: shift,spread,15,12032,1.334,2.172,3.402,0.96,0.723,300,180480
+family,logits: slope,spread,15,12032,1.018,1.642,2.353,0.966,0.742,300,180480
+family,"logits: slope, pulled to 1",spread,15,12032,1.065,1.706,2.351,0.966,0.745,300,180480
+family,points: equipercentile,spread,15,12032,1.029,1.767,2.694,0.968,0.764,300,180480
+family,unchanged questions + reruns,spread,15,12032,1.173,1.795,3.336,0.955,0.674,300,180480
+family,anchors: unchanged only,"",0,25,4.516,7.814,5.481,0.895,0.566,300,0
+family,anchors: unchanged only,"",0,50,3.588,5.862,4.749,0.912,0.582,300,0
+family,anchors: unchanged only,"",0,100,2.75,4.624,4.147,0.924,0.588,300,0
+family,anchors: unchanged only,"",0,200,2.37,3.762,3.909,0.927,0.576,300,0
+family,anchors: unchanged only,"",0,Inf,2.205,3.118,3.808,0.929,0.577,300,
+family,anchors: all kept,"",0,,14.828,18.224,15.139,0.664,0.488,300,
