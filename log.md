@@ -941,6 +941,18 @@ rounding error. `python/math_check.py` compares answers by value, with no outsid
 **D-037. Pilot of study G: at most 3 dollars, original forms only.** `active`
 Rules in `notes/analysis_rules_v5.md`, part 1. Spending approved by the owner.
 
+**R-065. Pilot of study G: passed.** `done`
+12 models, 100 original problems, 0.43 dollars. Average 64%, 7.7% without an answer, 1 grading mistake in 130 answers compared with the key by hand (fixed). Amazon blocked 26 of 100 replies partway; the blocked texts were ordinary
+solutions, so its filter may be reacting to known text. Stopped by me before the end: DeepSeek V3-0324 (28 replies, too slow) and Gemma 3 27B (88).
+
+**D-038. Rules for the full study G frozen.** `active`
+`notes/analysis_rules_v5.md`, part 2. Each of the three conditions of the working thesis (D-036) is broken on purpose, with a control. 39 models, 278 problems, five runs each.
+First design (a third of the problems kept, target only the removed ones) met G1, the control, in 5 of 8 simulated studies; changed to half kept and the whole first version as target: 40 of 40.
+
+**Q-004. Budget for the full run.** `open`
+Estimate 24 dollars for the four forms with working, 1 to 3 for answer only. Unknown: answer length of 29 models not in the pilot. Smaller option: the 32 cheapest models, about 14 dollars, but that drops the
+strongest models and narrows the range.
+
 ### Next
 
 | | Needs |

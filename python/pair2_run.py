@@ -12,6 +12,7 @@ import csv, glob, json, os, random, re, sys, threading, time, urllib.error, urll
 from concurrent.futures import ThreadPoolExecutor
 
 URL = "https://openrouter.ai/api/v1/chat/completions"
+TIMEOUT = 120                                                                  # seconds for one reply
 DIR = "data/runs/pair2"
 ASK = {"direct": "Reply with only the final answer as a number. Do not show any working.",
        "steps": "Solve the problem step by step. End with a line of the form 'Answer: <number>'."}
@@ -62,13 +63,13 @@ def key():
 def ask(m, mode, item, url, k):
     body = {"model": m["model"], "temperature": 0, "max_tokens": TOKENS[mode], "usage": {"include": True},
             "provider": {"order": [m["provider"]], "allow_fallbacks": False},
-            "messages": [{"role": "user", "content": item[1] + "\n\n" + ASK[mode]}]}
+            "messages": [{"role": "user", "content": item[1] + ("\n\n" + ASK[mode] if ASK[mode] else "")}]}
     for t in range(6):
         if stop.is_set():
             return None
         try:
             r = urllib.request.Request(url, json.dumps(body).encode(), {"Authorization": "Bearer " + k, "Content-Type": "application/json"})
-            a = json.load(urllib.request.urlopen(r, timeout=120))
+            a = json.load(urllib.request.urlopen(r, timeout=TIMEOUT))
             if a.get("choices") and not a["choices"][0].get("error"):
                 return a
             err = a.get("error") or a["choices"][0].get("error")

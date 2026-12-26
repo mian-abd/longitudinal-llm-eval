@@ -58,7 +58,7 @@ what was removed. Each failed in at least one real case here. Rerunning older mo
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
-**What is next.** The paper waits: nearly all evidence is MMLU. A second benchmark comes first (`log.md`, D-034). LiveBench is done; next is one with changed questions and working shown (MATH-Perturb). The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
+**What is next.** The paper waits: nearly all evidence is MMLU. A second benchmark comes first (`log.md`, D-034). LiveBench is done. Next is study G: hard maths problems with working shown (MATH-Perturb), which tests all three conditions with rules fixed first ([`notes/analysis_rules_v5.md`](notes/analysis_rules_v5.md)). The pilot passed; the full run waits for a budget. The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
 Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**

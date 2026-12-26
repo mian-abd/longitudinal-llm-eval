@@ -1,0 +1,41 @@
+case,split,method,typical,highest,simulated
+unchanged,date,kept questions,1.1,2.35,nothing wrong
+unchanged,date,rerun 10,1.98,3.69,nothing wrong
+simple change,date,kept questions,0.95,1.81,nothing wrong
+simple change,date,rerun 10,1.89,3.37,nothing wrong
+hard change,date,kept questions,0.95,2.28,nothing wrong
+hard change,date,rerun 10,1.83,3.36,nothing wrong
+asked for the answer only,date,kept questions,1.06,2.08,nothing wrong
+asked for the answer only,date,rerun 10,1.71,3.15,nothing wrong
+"general questions, linked by general questions",date,kept questions,1.23,2.37,nothing wrong
+"general questions, linked by maths",date,kept questions,1.64,3.27,nothing wrong
+unchanged,family,kept questions,1.1,1.54,nothing wrong
+unchanged,family,rerun 10,1.83,2.85,nothing wrong
+simple change,family,kept questions,1.07,1.48,nothing wrong
+simple change,family,rerun 10,1.7,2.51,nothing wrong
+hard change,family,kept questions,1.05,1.69,nothing wrong
+hard change,family,rerun 10,1.76,2.49,nothing wrong
+asked for the answer only,family,kept questions,1.03,1.54,nothing wrong
+asked for the answer only,family,rerun 10,1.63,2.33,nothing wrong
+"general questions, linked by general questions",family,kept questions,1.44,2.23,nothing wrong
+"general questions, linked by maths",family,kept questions,1.46,2.04,nothing wrong
+unchanged,date,kept questions,1.05,1.62,all three conditions broken
+unchanged,date,rerun 10,1.72,2.98,all three conditions broken
+simple change,date,kept questions,3.75,5.65,all three conditions broken
+simple change,date,rerun 10,1.63,3.22,all three conditions broken
+hard change,date,kept questions,12.72,14.55,all three conditions broken
+hard change,date,rerun 10,1.75,3.49,all three conditions broken
+asked for the answer only,date,kept questions,15.85,18.3,all three conditions broken
+asked for the answer only,date,rerun 10,2.04,3.66,all three conditions broken
+"general questions, linked by general questions",date,kept questions,1.33,3.1,all three conditions broken
+"general questions, linked by maths",date,kept questions,4.86,14.6,all three conditions broken
+unchanged,family,kept questions,1.09,1.77,all three conditions broken
+unchanged,family,rerun 10,1.76,2.46,all three conditions broken
+simple change,family,kept questions,3.85,5.93,all three conditions broken
+simple change,family,rerun 10,1.74,2.5,all three conditions broken
+hard change,family,kept questions,12.84,14.49,all three conditions broken
+hard change,family,rerun 10,1.75,2.31,all three conditions broken
+asked for the answer only,family,kept questions,15.99,17.88,all three conditions broken
+asked for the answer only,family,rerun 10,1.8,2.46,all three conditions broken
+"general questions, linked by general questions",family,kept questions,1.32,1.92,all three conditions broken
+"general questions, linked by maths",family,kept questions,4.48,5.96,all three conditions broken

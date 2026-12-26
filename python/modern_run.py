@@ -55,6 +55,7 @@ def items(pilot):
             out.append((r["pro_id"] + ":new", show(b["question"], b["options"]), b["answer"], len(b["options"])))
     random.Random(1).shuffle(out)
     return out
+WORKERS = 6                                                                    # questions asked at once, per model
 
 
 def letter(text, n):
@@ -94,7 +95,7 @@ def run_model(m, todo_all, url, k, limit):
     todo = [i for i in todo_all if i[0] not in done]
     if done:
         random.shuffle(todo)                                     # else the three tried first are the ones refused last time
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(WORKERS) as ex:
         list(ex.map(one, todo[:3]))                              # a model no longer offered fails here, cheaply
         if len(bad) < 3:
             list(ex.map(one, todo[3:]))

@@ -115,6 +115,7 @@ renv/python/
 !results/tool_*.csv
 !results/why_*.csv
 !results/livebench_*.csv
+!results/maths_*.csv
 !results/review_*.csv
 !results/design_*.csv
 !figures/anchor_shift*.png

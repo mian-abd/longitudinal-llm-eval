@@ -24,6 +24,7 @@ def extract(text):
 
 def tidy(s):
     s = str(s).strip().replace("\u2212", "-").replace("$", "").replace("\\\\", ";")
+    s = re.sub(r"(?<=\S)\s*(\\q?quad\s*)*\\text\s*\{\s*(for|if|where|when|with)\b.*$", "", s, flags=re.S) if "cases" not in s else s   # "..., for x > 3"
     s = re.sub(r"\\(left|right|displaystyle|bigl|bigr|Big|big)(?![a-z])|\\[!;:]|\\,|~", "", s)
     s = re.sub(r"\\(text|mathrm|textbf|mathbf|mbox|operatorname)\s*\{([^{}]*)\}", r" \2 ", s)
     s = s.replace("dfrac", "frac").replace("tfrac", "frac").replace("{,}", ",").replace("\\quad", " ")
