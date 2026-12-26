@@ -582,11 +582,31 @@ At OpenRouter's public prices on 2026-12-25 the 40 cheapest non-reasoning models
 about 2 dollars, at 250 output tokens per answer. Strong models get nearly everything right
 on GSM8K, so weaker ones must be favoured.
 
+### Second pair
+
+**D-023. Run GSM8K to GSM-Symbolic with a 10 dollar limit.** `active`
+Approved by the project owner, who also gave standing permission to push finished work.
+Rules are frozen in `notes/analysis_rules_pair2.md` before any model was asked anything.
+
+**X-013. The obvious design would have given a false finding.** `done`
+`R/design_second_pair.R` with easier problems: when models get 88% right, the link shows an
+error of −0.29 although nothing changed. Hosted models do about that well on GSM8K when they
+show their working. So a pilot on original problems picks the way of asking that brings
+accuracy closer to 50%, and every link error is reported beside a no-change link (the same
+problems asked twice).
+
+**A-012. Models chosen, runner and analysis written and tested.** `done`
+45 models from 10 families (`results/pair2_models.csv`), one fixed provider each. Estimated
+cost 1 dollar for direct answers and 5 for step-by-step. `python/pair2_run.py` passed its test on
+a fake local server: retries, no repeated questions, stops at the limit. `R/pair2_analysis.R`
+recovers a known shift of 0.5 within 0.02 at four difficulty levels, with a spread of about
+0.08 per run. A full dry run on made-up replies worked and its output was deleted.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Phase 5: run the second pair | The owner's decision, an API key set up by the owner, a spending limit |
-| Paper draft (Phase 7) | Decision on whether Phase 5 comes first |
+| Phase 5: run the second pair | The owner's API key in `.env` |
+| Paper draft (Phase 7) | The second pair |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

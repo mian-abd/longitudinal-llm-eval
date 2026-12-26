@@ -104,6 +104,7 @@ renv/python/
 !results/prompt_test*.csv
 !results/rq2_uncertainty.csv
 !results/design_second_pair.csv
+!results/pair2_*.csv
 !figures/anchor_shift*.png
 !figures/link_*.png
 !results/mmlu_pro_versions.csv
