@@ -24,6 +24,7 @@ if ("simulate" %in% commandArgs(TRUE)) {                         # known truth: 
   dr <- function(b) matrix(as.integer(runif(n * J) < plogis(outer(th, b, "-"))), n); print(study(dr(b), dr(b + .8 * !isU), isU, rep(1:15, 3), seq_len(n), as.character(1:n), 200L), digits = 2); quit()
 }
 d <- fread("data/runs/modern.csv"); M <- fread("results/pair2_models.csv"); Q <- fread("results/modern_questions.csv", colClasses = list(character = "pro_id")); d[, c("pro_id", "form") := tstrsplit(id, ":", fixed = TRUE)]
+d <- d[!finish %in% c("content_filter", "error")]                # the provider refused or failed: missing, not wrong
 d[, group := Q$group[match(pro_id, Q$pro_id)]]; stopifnot(!anyNA(d$group), !anyDuplicated(d[, .(model, id)]))
 ac <- d[, .(replies = .N, no_letter = mean(is.na(letter) | letter == ""), cut_off = mean(finish == "length"), O_4_options = mean(correct[group == "O" & form == "old"]), O_10_options = mean(correct[group == "O" & form == "new"]),
             U_first = mean(correct[group == "U" & form == "old"]), U_again = mean(correct[group == "U" & form == "new"]), dollars = sum(cost)), by = model]

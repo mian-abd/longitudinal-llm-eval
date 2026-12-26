@@ -38,11 +38,17 @@ against the truth, which we know because every model took both.
 1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
 From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
 
-**What is next.** [`notes/research_plan_v3.md`](notes/research_plan_v3.md): when do kept questions
-work as anchors, and what is the cheapest bridge that can be trusted? The paper waits for this.
+**Tested on data nobody had opened** ([`notes/results_v3.md`](notes/results_v3.md), rules frozen first)
+- *142 unseen chat models.* The recipe (rerun 10 older models on 300 questions) is off by 1.2 and 2.3 points for a group
+  average, inside the 2.5 limit. For one model it is 6 to 8 points, more than we had stated. The main finding repeats (1.24 logits).
+- *A light revision, MMLU-Redux.* We predicted a link within 0.10 logits through the kept questions. It was 0.19, and 0.13 of that
+  is there even when nothing changes. Dropping outliers makes it much worse.
+- *Modern models with working shown, 4 against 10 options.* Running.
 
-**Where we are.** Phases 0 to 4 and 6 are done, except chat-template models. Phase 5 is
-done too. Next: plan v3.
+**Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
+
+**What is next.** Finish the modern models, a second critical review, then decide on the paper with the owner.
+Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**
 1. The two tests used different prompts: MMLU gave examples from the question's own

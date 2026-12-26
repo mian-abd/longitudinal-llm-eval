@@ -72,7 +72,7 @@ def letter(text, n):
 
 def run_model(m, todo_all, url, k, limit):
     path = f"{DIR}/{m['model'].replace('/', '__')}.jsonl"
-    done = {json.loads(x)["id"] for x in open(path)} if os.path.exists(path) else set()
+    done = {json.loads(x)["id"] for x in open(path) if json.loads(x)["finish"] != "error"} if os.path.exists(path) else set()
     bad = []
 
     def one(it):
@@ -114,7 +114,10 @@ def main(what, limit=20.0, url=P.URL, k=None):
     with open(DIR + ".csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["model", "id", "correct", "letter", "finish", "provider", "cost", "out"])
         for p in sorted(glob.glob(f"{DIR}/*.jsonl")):
+            last = {}                                              # a reply that ended in an error is asked again: keep the newest
             for r in map(json.loads, open(p)):
+                last[r["id"]] = r
+            for r in last.values():
                 w.writerow([os.path.basename(p)[:-6].replace("__", "/")] + [r[c] for c in ("id", "correct", "letter", "finish", "provider", "cost", "out")])
     if what == "pilot":
         R = [json.loads(l) for p in glob.glob(f"{DIR}/*.jsonl") for l in open(p)]

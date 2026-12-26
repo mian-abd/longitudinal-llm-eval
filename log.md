@@ -794,6 +794,13 @@ it warns in 3 to 7% of cases without a change and 84% (3 shared models) or 100% 
 group error stayed inside twice the stated error in 97 to 99% of 100 draws each (`results/tool_calibration.csv`). It mostly
 overstates the group error, by up to a factor of two.
 
+**D-031. HumanEval+ (study E) is left out.** `active`
+It needs a sealed container for code written by models. None is installed on this machine, and it would add only 31 models. The plan
+listed it as optional.
+
+**D-032. README carries the charts and a flowchart, and work is pushed as it is done.** `active`
+Asked for by the project owner. `R/figures_v3.R` draws the charts from `results/`. Findings so far: `notes/results_v3.md`.
+
 ### Next
 
 | | Needs |
