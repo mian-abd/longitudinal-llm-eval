@@ -10,19 +10,100 @@ items are trustworthy enough to serve as anchors, and (2) uses those anchors to
 estimate a scale transformation placing two benchmark versions on a common
 latent ability scale.
 
-> **Current status (2026-12-25).** The project now asks whether questions that were
-> *changed* in a benchmark revision can still link the two versions. Start with
-> [`context.md`](context.md), then [`notes/research_plan_v2.md`](notes/research_plan_v2.md)
-> and [`log.md`](log.md). Results for MMLU to MMLU-Pro and GSM8K to GSM-Symbolic are in
-> [`notes/results_v2.md`](notes/results_v2.md). The rest of this page describes the August 2026 work.
-> Its simulation results were corrected on 2026-12-25 (`log.md`, X-004).
+> **Status, 2026-12-26.** The question is now: *when can kept questions link two versions of a
+> benchmark, and when they cannot, what is the cheapest bridge that can be trusted?*
+> Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
+
+## The research in one picture
+
+```mermaid
+flowchart TD
+    Q["A benchmark gets a new version.<br/>Old and new models never took the same test."] --> A{"Link through what?"}
+    A -->|"Kept questions"| K["Did the kept questions change?"]
+    A -->|"Models that take both"| R["Rerun 10 older models<br/>on 300 new questions"]
+    K -->|"About 1 in 10 or fewer"| K1["Usable. Do not drop outliers:<br/>it adds error"]
+    K -->|"Most of them"| K2["Off by about 15 points.<br/>Screening does not help"]
+    R --> R1["Off by 1 to 2.3 points<br/>for a group average"]
+    K2 -.->|"use this instead"| R
+
+    subgraph how["How it is tested"]
+        direction LR
+        D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"] --> C1["142 unseen<br/>chat models"]
+        F --> C2["MMLU-Redux,<br/>a light revision"]
+        F --> C3["Modern models,<br/>4 or 10 options"]
+    end
+```
+
+## Results so far
+
+**1. Kept questions that changed cannot link two versions.** Most questions reused in MMLU-Pro went from 4 to 10
+options, which makes them 1.24 logits harder. Linking through them makes newer models look about 15 points worse than
+they are. The same happens in 142 models that were never used to build the method.
+
+**2. Rerunning 10 older models on 300 questions works.** The recipe and its limit of 2.5 points were
+[frozen in public](notes/analysis_rules_v3.md) first, then tested on the unseen models. It passed: 1.2 points between older
+and newer models, 2.3 between model families. For a single model the error is larger, 6 to 8 points there, mostly
+because some models break under a chat template.
+
+![Typical link error by method, development and unseen models](figures/v3_link_error.png)
+
+**3. Kept questions work only while few of them changed.** Beyond about one in ten, the error passes 0.10 logits whatever
+the screen.
+
+![Link error by share of kept questions that changed](figures/v3_changed_share.png)
+
+**4. Dropping outliers can hurt.** With no question changed at all, the usual outlier screen still puts the link off by
+about 6 points on average across model families.
+
+![Error after a light revision and with no change](figures/v3_light_revision.png)
+
+**5. The harder part is the added options, not the questions.** Counting only the original four options,
+the changed questions look like the unchanged ones.
+
+![Accuracy on the same questions in three scorings](figures/anchor_shift_accuracy.png)
+
+**How big must the bridge be?** From the development data:
+
+![Error by number of rerun models and questions](figures/v3_bridge_size.png)
+
+One prediction failed: we expected a light revision (MMLU to MMLU-Redux) to link within 0.10 logits through its kept questions. It was
+off by 0.19 between older and newer models, and most of that (0.13) appears even when nothing changes. All outcomes,
+including the ones that went against us, are in [`log.md`](log.md).
+
+**In progress:** 45 modern models, showing their working, on the same questions with 4 and with 10 options.
+
+## Use it on your own benchmark
+
+```bash
+Rscript R/link_versions.R old.csv new.csv 2
+```
+
+Two files with columns `model, question, correct`. Models in both files form the bridge. It prints old-version scores
+for the new models, the likely error, how many more models to rerun for the target (here 2 points), and a warning if the kept
+questions moved.
+
+## Where things are
+
+| | |
+|---|---|
+| Plan and frozen rules | [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/analysis_rules_v3.md`](notes/analysis_rules_v3.md) |
+| First two benchmark pairs | [`notes/results_v2.md`](notes/results_v2.md) |
+| Charts above | `Rscript R/figures_v3.R` |
+| Question text | Never stored here; result tables hold IDs and counts only |
+
+---
+
+## Earlier work, August 2026
+
+*The rest of this page describes the first phase. Its simulation results were corrected on 2026-12-25
+(`log.md`, X-004).*
 
 The pipeline has two stages:
 
 1. **Fit audit.** Fit a Rasch (1PL) model per benchmark and compute infit and
    outfit mean-square statistics per item. Items whose response patterns are
    inconsistent with the model are unfit to serve as anchors.
-2. **Equating.** Using fit-passing shared items, estimate the transformation
+2. **Linking.** Using fit-passing shared items, estimate the transformation
    `theta* = A·theta + B` by the Stocking–Lord and Haebara characteristic-curve
    methods.
 
