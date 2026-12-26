@@ -876,10 +876,41 @@ Our own correction: "never off by more than 2.3 points" (README, D-033) was wron
 *Conditions for a paper (plan v3, section 7).* 1, 2, 4 and 5 are met. 3 is met in part: anchors were shown failing when most changed, but
 in the real light revision they missed our 0.10 limit, mostly for reasons that have nothing to do with the revision.
 
+**D-034. No paper yet. A second benchmark outside MMLU comes first.** `active`
+The owner pointed out that nearly everything rests on MMLU and its revisions. GSM8K to GSM-Symbolic is the only other pair, and it was
+informative only without working shown. Before a paper: (1) explain when unchanged questions work, done in R-062; (2) repeat the main tests on another
+benchmark; (3) a one-page thesis.
+
+**R-062. Why unchanged questions link well in one set and badly in others.** `done, exploratory`
+`Rscript R/why_unchanged.R`. The new models answered the unchanged questions in both runs, so the error splits in two.
+- *Same models, same questions, other set-up:* −0.18 and −0.15 logits in the development set (date split, family average), −0.31 and −0.30 in the
+  142 chat models, +0.06 and +0.05 in the hosted run with one set-up.
+- *Unchanged questions not typical of the test:* −0.10 to −0.01 everywhere.
+- The two parts add up to the error of the actual link within about 0.05.
+- Not separated: examples, chat template and scoring changed together.
+
+**A-020. How the field works, and who else is on this.** `done`
+Public repositories and papers of the AI measurement group at Stanford, read online. No paper of theirs links two versions of a benchmark. Their textbook, *AI Measurement
+Science* (aimsbook.org, chapter 2), names it as open: when a question pool changes, scores from different times are not comparable
+"without equating procedures". Closest in method: a safety study across languages (arXiv 2605.17173) that picks anchors by their agreement and compares six
+anchor choices. Habits worth copying: one command that rebuilds every figure, answers per question published as one long table, and the same model
+refitted under several anchor choices.
+
+**A-021. Candidates for a second benchmark.** `done`
+| Candidate | What it would test | Size | Cost | Weak point |
+|---|---|---|---|---|
+| LiveBench releases | A real revision with kept, unchanged questions and one set-up | 494 questions, 195 models, answers public | None | Partial credit; only language, instructions and coding are public |
+| MATH-Perturb | Kept but changed questions, with working shown | 279 hard problems in three forms | A paid run | Small; not a real new version |
+| MMMU-Pro | Options from 4 to 10, with images | 1,730 | A paid run | The same change as MMLU-Pro |
+| Putnam-AXIOM | Changed constants | 100 problems | A paid run | Too few, answers hard to grade |
+
+Choice: LiveBench first, then MATH-Perturb. Rules are frozen before either is opened.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Paper draft | The owner |
+| Second benchmark: LiveBench, then MATH-Perturb (A-021) | The owner: download and spending |
+| Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

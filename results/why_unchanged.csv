@@ -1,0 +1,13 @@
+set,split,what,set_up,questions,both,link
+134 development,date,typical size,0.182,0.011,0.193,0.14
+134 development,date,average,-0.182,-0.011,-0.193,-0.14
+134 development,family,typical size,0.161,0.067,0.171,0.157
+134 development,family,average,-0.151,-0.014,-0.165,-0.141
+142 chat,date,typical size,0.307,0.097,0.404,0.406
+142 chat,date,average,-0.307,-0.097,-0.404,-0.406
+142 chat,family,typical size,0.303,0.076,0.321,0.293
+142 chat,family,average,-0.301,-0.011,-0.312,-0.279
+"42 hosted, one set-up",date,typical size,0.061,0.051,0.011,0.016
+"42 hosted, one set-up",date,average,0.061,-0.051,0.011,-0.016
+"42 hosted, one set-up",family,typical size,0.055,0.05,0.056,0.058
+"42 hosted, one set-up",family,average,0.047,-0.02,0.027,0.024

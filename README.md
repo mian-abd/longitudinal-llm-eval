@@ -78,8 +78,13 @@ unchanged questions came closer (0.2 and 0.7 points), though not beyond doubt: w
 
 **So which link should you use?** By our frozen rules the recipe is recommended for settings like the 142 chat models, for group averages only.
 Comparing across our three MMLU sets is exploratory: the typical error was 0.9 to 2.3 points for rerunning 10 older models and 0.2 to 4.6 for
-unchanged questions. Single draws can be worse. Unchanged questions did well where both versions were asked in exactly the same
-way; whether that is the reason has not been tested.
+unchanged questions. Single draws can be worse. Unchanged questions did well where both versions were asked in exactly the same way.
+
+**7. A question can stay the same while the test does not** (exploratory). In the two larger sets the old and new versions were run with
+different examples and templates. The same models then lost 2.5 and 4.2 points on *identical* questions, and that explains most of the error of
+a link through unchanged questions. With one set-up it nearly disappears.
+
+![Link error through unchanged questions, split into two causes](figures/v3_why_unchanged.png)
 
 **How big must the bridge be?** From the development data:
 

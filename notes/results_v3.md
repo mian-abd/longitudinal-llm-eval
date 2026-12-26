@@ -119,8 +119,7 @@ in 43% of replies, one scored under 30%. "Modern" is a loose word: a few are old
   pairs better, and need no reruns. The lead is not beyond doubt: they win in 88 of 100 divisions of the nine families, which overlap heavily, and in 71% of draws
   when models and questions are drawn again (`results/review_modern_duel.csv`). It is also partly built in: the 200 unchanged questions are a third of the old test. Scored on the
   other two thirds only, they still lead, 0.5 and 0.9 against 1.2 and 1.7 (exploratory, `results/review_modern_target.csv`).
-- **Why unchanged questions did well here and not in study C** (4.6 and 3.4 points) is not settled, and we have not tested it. One possible reason: here both versions were asked with the
-  same prompt and scored the same way. On the leaderboard, MMLU and MMLU-Pro were run with different set-ups.
+- **Why unchanged questions did well here and not in study C** (4.6 and 3.4 points): see section 7.
 - **What the comparison rests on.** Changed and unchanged questions differ in subject (60 against 3 in maths), so the shift is right only if an unchanged question stays as hard when
   asked again. It does: 65.0% and 65.4%.
 - **How sure are the intervals?** The frozen script lost 179 of 1,000 resamples, because the outlier screen failed in them. With all of them the
@@ -130,7 +129,24 @@ in 43% of replies, one scored under 30%. "Modern" is a loose word: a few are old
 say where it falls short: it does not reliably order models that are close. Its typical error for group averages stayed under 2.5 points in every set.
 Exploratory: a good set of questions known to be unchanged, asked in the same way, may do as well or better without reruns.
 
-## 7. Checked by a second program
+## 7. Why unchanged questions fail (exploratory)
+
+In every set the new models answered the unchanged questions in both runs, so the error can be split in two (`R/why_unchanged.R`, in logits,
+date split / average over family divisions):
+
+| | 134 development | 142 chat | 42 hosted |
+|---|---|---|---|
+| Set-up of the two runs | different | different, chat template added | the same |
+| The same models answer the same questions differently | −0.18 / −0.15 | −0.31 / −0.30 | +0.06 / +0.05 |
+| The unchanged questions are not typical of the test | −0.01 / −0.01 | −0.10 / −0.01 | −0.05 / −0.02 |
+| Same result on the same question in both runs | 81% | 78% | 93% |
+
+So the wording of a question can stay the same while the test does not. When MMLU and MMLU-Pro were run with different examples, scoring and chat
+templates, the same models lost 2.5 and 4.2 points on identical questions, and that error goes straight into the link. With one set-up it is
+nearly gone. Rerunning older models takes in this change along with all others, which would explain why it was steadier.
+We cannot say which part of the set-up is to blame: examples, template and scoring changed together.
+
+## 8. Checked by a second program
 
 Separate Python code from the per-model files gives, for the unseen models, 1.25 and 2.19 points and a shift of 1.25; for Redux,
 0.19 and 0.11, and 0.13 and 0.09 with nothing changed; for study D, a shift of 1.217, link errors of −0.821 (all kept)

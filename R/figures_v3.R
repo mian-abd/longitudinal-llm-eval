@@ -50,3 +50,15 @@ if (file.exists("results/modern_accuracy.csv")) {
     labs(title = "All 42 hosted models lose points when options are added", subtitle = "Share correct, one point per model, all showing their working", x = "First form", y = "Second form", caption = "On the line: no change between the two forms.") + base
   save(p, "v3_modern_models.png", 7.4, 4.6)
 }
+
+# 6. Why unchanged questions fail: the error split in two, averaged over 100 divisions of model families.
+if (file.exists("results/why_unchanged.csv")) {
+  w <- melt(fread("results/why_unchanged.csv")[split == "family" & what == "average"], id.vars = "set", measure.vars = c("set_up", "questions"), variable.name = "part", value.name = "v")
+  w[, part := factor(part, c("set_up", "questions"), c("Same questions, answered differently in the new run", "Unchanged questions not typical of the test"))]
+  w[, set := factor(set, rev(c("134 development", "142 chat", "42 hosted, one set-up")), rev(c("134 models,\ntwo set-ups", "142 chat models,\ntwo set-ups", "42 hosted models,\none set-up")))]
+  p <- ggplot(w, aes(v, set, colour = part)) + geom_vline(xintercept = 0, colour = soft, linewidth = .4) + geom_point(size = 3.4, position = position_dodge(width = .5)) +
+    geom_text(aes(label = sprintf("%+.2f", v), group = part), colour = ink, size = 3.3, vjust = -1, position = position_dodge(width = .5), show.legend = FALSE) + scale_colour_manual(values = c(orange, blue)) + scale_x_continuous(limits = c(-.36, .12)) +
+    guides(colour = guide_legend(ncol = 1)) + labs(title = "Unchanged questions fail when the two runs are set up differently", subtitle = "Error in the new models' level, in logits, when read from unchanged questions", x = NULL, y = NULL,
+      caption = "Average over 100 divisions of model families. Below zero: the new models look worse than they are.") + base
+  save(p, "v3_why_unchanged.png", 7.4, 4.2)
+}

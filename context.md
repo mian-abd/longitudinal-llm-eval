@@ -47,11 +47,12 @@ From August: a Rasch fit audit of six benchmarks and a corrected simulation grid
 - *42 hosted models with working shown, 4 against 10 options.* The added options cost them about as much: 1.22 logits (1.01 to 1.44), 75% to 61%.
   All kept questions give a link that is off by 9 to 10 points. The recipe is off by 0.9 and 1.5 points, but fails its second test: unchanged
   questions order close pairs better, and probably link better here (0.2 and 0.7 points; they win 71% of redraws). They were off by 4.6 in the chat models.
-  Which method to prefer when is exploratory. All errors are typical errors, not maximums.
+  *Why:* where the two versions were run with different set-ups, the same models answered identical questions differently (−0.15 to −0.31 logits), and that is most of the error.
+  With one set-up it is about 0.05. Which method to prefer when is exploratory. All errors are typical errors, not maximums.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
-**What is next.** Decide on the paper with the owner. The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
+**What is next.** The paper waits: nearly all evidence is MMLU. First a second benchmark outside it (`log.md`, D-034), then a one-page thesis. The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
 Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**

@@ -1,0 +1,319 @@
+set,model,family,template_before,first,second,same,old_total,change
+134 development,01-ai/Yi-1.5-34B,yi,FALSE,64.175,63.144,87.113,77.14,-1.031
+134 development,01-ai/Yi-1.5-34B-32K,yi,FALSE,64.433,62.113,88.402,77.56,-2.32
+134 development,01-ai/Yi-1.5-6B,yi,FALSE,44.33,42.01,81.701,63.438,-2.32
+134 development,01-ai/Yi-1.5-9B,yi,FALSE,52.577,49.742,85.309,69.42,-2.835
+134 development,01-ai/Yi-1.5-9B-32K,yi,FALSE,51.289,50.258,84.536,69.328,-1.031
+134 development,01-ai/Yi-9B,yi,FALSE,54.124,50.515,82.99,68.48,-3.608
+134 development,152334H/miqu-1-70b-sf,llama-2,FALSE,62.887,56.186,85.052,75.509,-6.701
+134 development,4season/final_model_test_v2,internlm-2,FALSE,53.608,52.577,85.052,67.312,-1.031
+134 development,AbacusResearch/Jallabi-34B,yi,FALSE,63.402,63.144,89.433,76.307,-0.258
+134 development,BEE-spoke-data/Meta-Llama-3-8Bee,llama-3,FALSE,46.392,42.268,78.351,64.542,-4.124
+134 development,CausalLM/34b-beta,yi,FALSE,79.381,82.474,89.691,86.576,3.093
+134 development,Changgil/K2S3-v0.1,mistral-7b,FALSE,38.66,35.052,81.959,58.688,-3.608
+134 development,Deci/DeciLM-7B,decilm,FALSE,39.433,36.598,80.67,58.425,-2.835
+134 development,Eric111/CatunaMayo,mistral-7b,FALSE,50.515,44.072,80.155,64.407,-6.443
+134 development,Eric111/CatunaMayo-DPO,mistral-7b,FALSE,50.258,43.557,79.897,64.471,-6.701
+134 development,Intel/neural-chat-7b-v3,mistral-7b,FALSE,44.33,39.948,79.639,61.209,-4.381
+134 development,Intel/neural-chat-7b-v3-1,mistral-7b,FALSE,43.041,41.495,82.99,61.43,-1.546
+134 development,Intel/neural-chat-7b-v3-2,mistral-7b,FALSE,46.392,39.948,77.577,62.256,-6.443
+134 development,Intel/neural-chat-7b-v3-3,mistral-7b,FALSE,46.907,40.206,78.866,61.964,-6.701
+134 development,Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,llama-3,FALSE,50,48.711,82.732,67.156,-1.289
+134 development,Kukedlc/NeuralSynthesis-7B-v0.1,mistral-7b,FALSE,49.227,43.557,77.32,63.809,-5.67
+134 development,Kukedlc/NeuralSynthesis-7B-v0.3,mistral-7b,FALSE,49.742,42.526,78.351,63.823,-7.216
+134 development,Kukedlc/NeuralSynthesis-7b-v0.4-slerp,mistral-7b,FALSE,49.227,42.784,77.577,63.695,-6.443
+134 development,MTSAIR/MultiVerse_70B,qwen-1,FALSE,65.722,64.175,87.113,79.163,-1.546
+134 development,MaziyarPanahi/Calme-4x7B-MoE-v0.1,mistral-7b,FALSE,47.938,42.526,82.216,63.809,-5.412
+134 development,MaziyarPanahi/Calme-4x7B-MoE-v0.2,mistral-7b,FALSE,47.938,42.268,82.99,63.83,-5.67
+134 development,NYTK/PULI-LlumiX-32K,llama-2,FALSE,26.546,25.258,76.031,40.998,-1.289
+134 development,Nekochu/Luminia-13B-v3,llama-2,FALSE,30.928,29.897,81.443,53.333,-1.031
+134 development,NousResearch/Nous-Hermes-llama-2-7b,llama-2,FALSE,25.515,26.546,84.536,47.287,1.031
+134 development,Qwen/Qwen1.5-0.5B,qwen-1.5,FALSE,27.062,29.897,82.732,38.271,2.835
+134 development,Qwen/Qwen1.5-1.8B,qwen-1.5,FALSE,29.381,28.093,82.216,45.407,-1.289
+134 development,Qwen/Qwen1.5-110B,qwen-1.5,FALSE,69.33,66.237,91.237,81,-3.093
+134 development,Qwen/Qwen1.5-14B,qwen-1.5,FALSE,51.804,45.619,87.113,67.889,-6.186
+134 development,Qwen/Qwen1.5-32B,qwen-1.5,FALSE,62.371,56.701,86.082,73.615,-5.67
+134 development,Qwen/Qwen1.5-4B,qwen-1.5,FALSE,37.371,39.433,75.258,55.078,2.062
+134 development,Qwen/Qwen1.5-7B,qwen-1.5,FALSE,43.814,39.175,81.959,60.383,-4.639
+134 development,Qwen/Qwen1.5-MoE-A2.7B,qwen-1.5,FALSE,41.495,41.495,80.928,61.124,0
+134 development,Qwen/Qwen2-0.5B,qwen-2,FALSE,34.278,32.474,85.825,44.217,-1.804
+134 development,Qwen/Qwen2-1.5B,qwen-2,FALSE,38.66,37.371,86.856,55.954,-1.289
+134 development,Qwen/Qwen2-72B,qwen-2,FALSE,69.845,67.526,91.495,84.205,-2.32
+134 development,Qwen/Qwen2-7B,qwen-2,FALSE,52.062,53.866,81.701,69.164,1.804
+134 development,RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,mistral-7b,FALSE,48.454,42.784,80.928,64.279,-5.67
+134 development,Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,gemma,FALSE,28.866,26.546,75,37.63,-2.32
+134 development,Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,gemma,FALSE,33.763,34.794,83.505,52.343,1.031
+134 development,TencentARC/LLaMA-Pro-8B,llama-2,FALSE,26.546,28.093,78.351,46.332,1.546
+134 development,TencentARC/Mistral_Pro_8B_v0.1,mistral-7b,FALSE,37.887,33.763,81.959,60.511,-4.124
+134 development,Weyaxi/Bagel-Hermes-34B-Slerp,yi,FALSE,64.691,64.948,88.402,77.866,0.258
+134 development,abacusai/Smaug-72B-v0.1,qwen-1,FALSE,63.66,61.598,88.144,77.361,-2.062
+134 development,abacusai/bigstral-12b-32k,mistral-7b,FALSE,39.691,35.825,81.701,58.546,-3.866
+134 development,abacusai/bigyi-15b,yi,FALSE,44.588,45.361,85.309,63.303,0.773
+134 development,ai4bharat/Airavata,llama-2,FALSE,25,25.515,87.113,43.192,0.515
+134 development,allknowingroger/LimyQstar-7B-slerp,mistral-7b,FALSE,48.196,43.814,79.124,64.3,-4.381
+134 development,allknowingroger/Meme-7B-slerp,mistral-7b,FALSE,42.526,40.722,80.67,61.729,-1.804
+134 development,allknowingroger/MultiCalm-7B-slerp,mistral-7b,FALSE,48.711,43.041,77.835,63.659,-5.67
+134 development,allknowingroger/MultiverseEx26-7B-slerp,mistral-7b,FALSE,49.227,42.784,77.577,63.773,-6.443
+134 development,allknowingroger/NeuralWestSeverus-7B-slerp,mistral-7b,FALSE,47.165,42.526,80.412,64.179,-4.639
+134 development,allknowingroger/Neuralcoven-7B-slerp,mistral-7b,FALSE,49.227,44.33,80.155,64.421,-4.897
+134 development,allknowingroger/Neuralmultiverse-7B-slerp,mistral-7b,FALSE,48.711,43.299,78.608,63.737,-5.412
+134 development,allknowingroger/ROGERphi-7B-slerp,mistral-7b,FALSE,49.485,43.557,81.701,63.396,-5.928
+134 development,allknowingroger/Strangecoven-7B-slerp,mistral-7b,FALSE,50,46.134,81.186,64.592,-3.866
+134 development,allknowingroger/WestlakeMaziyar-7B-slerp,mistral-7b,FALSE,48.196,44.33,81.186,64.25,-3.866
+134 development,allknowingroger/limyClown-7B-slerp,mistral-7b,FALSE,49.227,42.526,77.835,63.866,-6.701
+134 development,automerger/YamshadowExperiment28-7B,mistral-7b,FALSE,49.227,43.299,78.093,63.844,-5.928
+134 development,bigcode/starcoder2-15b,starcoder-2,FALSE,30.928,29.639,82.216,48.782,-1.289
+134 development,bigcode/starcoder2-3b,starcoder-2,FALSE,25.773,25.258,77.835,36.661,-0.515
+134 development,bigcode/starcoder2-7b,starcoder-2,FALSE,29.381,27.835,76.289,39.004,-1.546
+134 development,cloudyu/Mixtral_11Bx2_MoE_19B,solar,FALSE,52.577,48.711,83.763,65.318,-3.866
+134 development,cloudyu/Mixtral_34Bx2_MoE_60B,yi,FALSE,64.433,64.175,85.825,78.016,-0.258
+134 development,cloudyu/Mixtral_7Bx2_MoE,mistral-7b,FALSE,48.711,43.041,80.928,64.364,-5.67
+134 development,deepseek-ai/deepseek-moe-16b-base,deepseek,FALSE,26.289,25.258,80.412,45.236,-1.031
+134 development,dzakwan/dzakwan-MoE-4x7b-Beta,mistral-7b,FALSE,48.711,43.814,80.67,63.944,-4.897
+134 development,fblgit/UNA-TheBeagle-7b-v1,mistral-7b,FALSE,47.165,40.722,82.732,63.032,-6.443
+134 development,fhai50032/RolePlayLake-7B,mistral-7b,FALSE,50.773,44.588,82.99,63.581,-6.186
+134 development,flammenai/Mahou-1.2a-llama3-8B,llama-3,FALSE,49.227,48.711,84.536,67.056,-0.515
+134 development,flammenai/Mahou-1.2a-mistral-7B,mistral-7b,FALSE,46.649,45.103,81.959,63.844,-1.546
+134 development,freewheelin/free-evo-qwen72b-v0.8-re,qwen-1,FALSE,65.464,63.402,88.66,78.928,-2.062
+134 development,google/gemma-2b,gemma,FALSE,25.773,26.804,79.381,40.87,1.031
+134 development,google/gemma-7b,gemma,FALSE,45.361,38.144,79.897,63.31,-7.216
+134 development,huggyllama/llama-13b,llama-1,FALSE,28.351,27.062,79.124,46.867,-1.289
+134 development,huggyllama/llama-65b,llama-1,FALSE,44.588,38.402,78.351,63.737,-6.186
+134 development,huggyllama/llama-7b,llama-1,FALSE,26.031,28.608,68.041,35.18,2.577
+134 development,iRyanBell/ARC1,llama-3,FALSE,45.103,43.041,79.381,64.806,-2.062
+134 development,ibivibiv/multimaster-7b-v6,mistral-7b,FALSE,48.969,44.33,81.443,64.065,-4.639
+134 development,ibm/merlinite-7b,mistral-7b,FALSE,49.227,42.526,80.412,63.901,-6.701
+134 development,jebcarter/psyonic-cetacean-20B,llama-2,FALSE,35.309,37.371,81.959,58.674,2.062
+134 development,jsfs11/MixtureofMerges-MoE-4x7b-v4,mistral-7b,FALSE,48.196,42.01,79.381,63.958,-6.186
+134 development,jsfs11/MixtureofMerges-MoE-4x7b-v5,mistral-7b,FALSE,47.68,42.784,78.608,63.979,-4.897
+134 development,lmsys/vicuna-7b-v1.5,llama-2,FALSE,28.608,28.093,81.959,49.907,-0.515
+134 development,meta-llama/Llama-2-70b-hf,llama-2,FALSE,54.124,51.031,81.443,69.185,-3.093
+134 development,meta-llama/Meta-Llama-3-70B,llama-3,FALSE,69.588,63.144,86.856,78.643,-6.443
+134 development,meta-llama/Meta-Llama-3-8B,llama-3,FALSE,47.423,44.072,77.062,65.304,-3.351
+134 development,meta-llama/Meta-Llama-3-8B-Instruct,llama-3,FALSE,46.134,47.165,82.99,65.667,1.031
+134 development,microsoft/Orca-2-13b,llama-2,FALSE,36.598,36.598,83.505,59.187,0
+134 development,microsoft/Orca-2-7b,llama-2,FALSE,31.443,33.505,78.351,55.362,2.062
+134 development,mistral-community/Mistral-7B-v0.2,mistral-7b,FALSE,43.041,37.629,75,62.577,-5.412
+134 development,mistralai/Mistral-7B-v0.1,mistral-7b,FALSE,41.495,39.948,75.773,62.641,-1.546
+134 development,mistralai/Mistral-7B-v0.3,mistral-7b,FALSE,43.041,37.629,75.515,62.47,-5.412
+134 development,mistralai/Mixtral-8x22B-v0.1,mixtral,FALSE,67.526,60.309,85.052,77.439,-7.216
+134 development,mistralai/Mixtral-8x7B-v0.1,mixtral,FALSE,56.443,52.062,85.825,70.367,-4.381
+134 development,mlabonne/ChimeraLlama-3-8B-v2,llama-3,FALSE,48.454,48.196,82.216,66.458,-0.258
+134 development,mlabonne/ChimeraLlama-3-8B-v3,llama-3,FALSE,49.742,47.165,82.99,67.049,-2.577
+134 development,nbeerbower/llama-3-gutenberg-8B,llama-3,FALSE,49.485,47.165,84.278,66.935,-2.32
+134 development,openchat/openchat_v3.2,llama-2,FALSE,34.278,30.928,76.031,56.609,-3.351
+134 development,openchat/openchat_v3.2_super,llama-2,FALSE,32.99,32.732,79.124,55.391,-0.258
+134 development,paloalma/ECE-TW3-JRGL-V1,llama-2,FALSE,63.918,58.505,86.856,75.929,-5.412
+134 development,pankajmathur/orca_mini_v3_13b,llama-2,FALSE,33.247,31.701,84.021,55.918,-1.546
+134 development,pankajmathur/orca_mini_v3_7b,llama-2,FALSE,27.32,29.639,79.639,51.638,2.32
+134 development,pankajmathur/orca_mini_v5_8b,llama-3,FALSE,50.258,47.165,79.381,63.972,-3.093
+134 development,pankajmathur/orca_mini_v5_8b_dpo,llama-3,FALSE,49.742,47.68,78.866,63.923,-2.062
+134 development,pankajmathur/orca_mini_v5_8b_orpo,llama-3,FALSE,44.588,45.361,80.67,63.438,0.773
+134 development,pszemraj/Mistral-v0.3-6B,mistral-7b,FALSE,30.155,30.928,79.639,50.434,0.773
+134 development,saishf/Neural-SOVLish-Devil-8B-L3,llama-3,FALSE,50.258,48.196,80.928,67.832,-2.062
+134 development,sarvamai/OpenHathi-7B-Hi-v0.1-Base,llama-2,FALSE,25.515,25.515,76.289,40.051,0
+134 development,shadowml/Mixolar-4x7b,solar,FALSE,52.32,48.711,84.536,65.354,-3.608
+134 development,spmurrayzzz/Mistral-Syndicate-7B,mistral-7b,FALSE,38.402,36.34,79.897,59.066,-2.062
+134 development,stabilityai/stablelm-2-12b,stablelm,FALSE,38.66,38.402,83.247,61.387,-0.258
+134 development,stabilityai/stablelm-2-1_6b,stablelm,FALSE,31.701,30.67,76.804,37.858,-1.031
+134 development,stabilityai/stablelm-3b-4e1t,stablelm,FALSE,27.062,29.124,75.773,44.645,2.062
+134 development,swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,llama-3,FALSE,47.938,49.742,83.763,65.639,1.804
+134 development,teknium/CollectiveCognition-v1.1-Mistral-7B,mistral-7b,FALSE,39.691,36.082,80.412,60.974,-3.608
+134 development,teknium/OpenHermes-13B,llama-2,FALSE,35.567,32.474,79.897,56.31,-3.093
+134 development,teknium/OpenHermes-7B,llama-2,FALSE,24.485,27.062,82.474,47.864,2.577
+134 development,tiiuae/falcon-40b,falcon,FALSE,36.856,33.505,83.763,55.875,-3.351
+134 development,togethercomputer/GPT-JT-6B-v1,gpt-j,FALSE,33.247,27.835,77.062,44.41,-5.412
+134 development,togethercomputer/LLaMA-2-7B-32K,llama-2,FALSE,24.227,25.515,76.546,42.757,1.289
+134 development,togethercomputer/RedPajama-INCITE-7B-Instruct,redpajama,FALSE,21.392,24.485,81.443,37.31,3.093
+134 development,upstage/SOLAR-10.7B-v1.0,solar,FALSE,45.619,45.876,86.856,64.136,0.258
+134 development,uukuguy/speechless-code-mistral-7b-v1.0,mistral-7b,FALSE,45.361,42.01,81.701,62.399,-3.351
+134 development,uukuguy/speechless-coder-ds-6.7b,deepseek,FALSE,23.969,28.608,80.412,36.134,4.639
+134 development,uukuguy/speechless-instruct-mistral-7b-v0.2,mistral-7b,FALSE,39.175,38.66,77.835,60.255,-0.515
+134 development,uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,llama-2,FALSE,35.309,30.928,81.701,58.012,-4.381
+134 development,uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,mistral-7b,FALSE,44.072,39.433,82.99,62.548,-4.639
+134 development,uukuguy/speechless-zephyr-code-functionary-7b,mistral-7b,FALSE,43.299,42.01,79.639,63.232,-1.289
+134 development,yam-peleg/Hebrew-Mistral-7B,mistral-7b,FALSE,38.144,37.371,78.093,58.667,-0.773
+142 chat,0-hero/Matter-0.2-7B-DPO,mistral-7b,FALSE,42.526,24.742,59.021,62.064,-17.784
+142 chat,01-ai/Yi-1.5-34B-Chat-16K,yi,FALSE,64.948,60.567,86.34,77.781,-4.381
+142 chat,01-ai/Yi-1.5-6B-Chat,yi,FALSE,46.649,45.876,78.608,62.79,-0.773
+142 chat,01-ai/Yi-1.5-9B-Chat,yi,TRUE,52.577,51.031,78.866,69.534,-1.546
+142 chat,01-ai/Yi-1.5-9B-Chat-16K,yi,FALSE,54.381,55.928,83.505,69.762,1.546
+142 chat,01-ai/Yi-34B-Chat,yi,FALSE,63.144,57.99,79.897,74.954,-5.155
+142 chat,Artples/L-MChat-7b,mistral-7b,FALSE,51.289,44.588,79.381,64.457,-6.701
+142 chat,Artples/L-MChat-Small,phi-2,FALSE,38.402,35.567,70.876,55.847,-2.835
+142 chat,Azure99/blossom-v5-32b,qwen-1.5,FALSE,62.371,54.897,82.732,74.156,-7.474
+142 chat,Azure99/blossom-v5-llama3-8b,llama-3,FALSE,47.938,29.897,58.763,64.371,-18.041
+142 chat,Azure99/blossom-v5.1-34b,yi,FALSE,63.66,58.247,85.309,77.852,-5.412
+142 chat,Ba2han/Llama-Phi-3_DoRA,phi-3,FALSE,52.835,49.742,81.443,69.2,-3.093
+142 chat,BramVanroy/GEITje-7B-ultra,mistral-7b,FALSE,30.928,25.773,75.258,48.576,-5.155
+142 chat,CohereForAI/aya-23-8B,command-r,FALSE,35.309,32.474,75,55.113,-2.835
+142 chat,CohereForAI/c4ai-command-r-plus,command-r,FALSE,61.082,57.474,76.804,75.445,-3.608
+142 chat,CohereForAI/c4ai-command-r-v01,command-r,FALSE,50,47.68,76.546,68.138,-2.32
+142 chat,Corianas/Neural-Mistral-7B,mistral-7b,FALSE,41.237,37.629,78.866,59.422,-3.608
+142 chat,Danielbrdz/Barcenas-Llama3-8b-ORPO,llama-3,FALSE,48.969,50.515,79.897,66.565,1.546
+142 chat,Deci/DeciLM-7B-instruct,decilm,FALSE,37.629,34.794,80.67,59.308,-2.835
+142 chat,Gryphe/Pantheon-RP-1.0-8b-Llama-3,llama-3,FALSE,46.907,40.722,76.804,65.226,-6.186
+142 chat,HuggingFaceH4/zephyr-7b-beta,mistral-7b,FALSE,38.144,36.34,75,59.785,-1.804
+142 chat,HuggingFaceH4/zephyr-7b-gemma-v0.1,gemma,FALSE,40.979,40.979,74.742,57.741,0
+142 chat,Josephgflowers/Cinder-Phi-2-V1-F16-gguf,phi-2,FALSE,36.34,35.309,74.227,53.311,-1.031
+142 chat,Kquant03/CognitiveFusion2-4x7B-BF16,mistral-7b,FALSE,49.227,39.691,74.485,63.709,-9.536
+142 chat,Kukedlc/NeuralExperiment-7b-MagicCoder-v7.5,mistral-7b,FALSE,46.392,41.753,76.289,64.029,-4.639
+142 chat,Kukedlc/NeuralLLaMa-3-8b-ORPO-v0.3,llama-3,FALSE,51.546,37.629,68.041,67.063,-13.918
+142 chat,MaziyarPanahi/Llama-3-8B-Instruct-v0.8,llama-3,FALSE,49.485,50.515,78.866,66.743,1.031
+142 chat,MaziyarPanahi/Llama-3-8B-Instruct-v0.9,llama-3,FALSE,48.711,50.773,77.835,66.707,2.062
+142 chat,NTQAI/Nxcode-CQ-7B-orpo,qwen-1.5,FALSE,23.196,27.577,76.031,37.573,4.381
+142 chat,NousResearch/Hermes-2-Pro-Llama-3-8B,llama-3,FALSE,46.392,41.753,78.351,64.101,-4.639
+142 chat,NousResearch/Hermes-2-Pro-Mistral-7B,mistral-7b,TRUE,41.753,41.753,76.804,61.01,0
+142 chat,NousResearch/Hermes-2-Theta-Llama-3-8B,llama-3,TRUE,48.196,44.072,80.928,65.646,-4.124
+142 chat,NousResearch/Nous-Hermes-2-Mistral-7B-DPO,mistral-7b,TRUE,46.907,42.526,74.485,62.178,-4.381
+142 chat,NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,mixtral,TRUE,60.052,52.577,80.155,71.77,-7.474
+142 chat,NousResearch/Nous-Hermes-2-SOLAR-10.7B,solar,FALSE,50.515,45.876,82.99,65.361,-4.639
+142 chat,Open-Orca/Mistral-7B-OpenOrca,mistral-7b,FALSE,41.753,35.567,77.835,61.152,-6.186
+142 chat,OpenBuddy/openbuddy-llama3-8b-v21.1-8k,llama-3,FALSE,44.33,42.526,81.186,62.698,-1.804
+142 chat,OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,mixtral,FALSE,54.897,52.577,82.732,70.424,-2.32
+142 chat,Qwen/Qwen1.5-1.8B-Chat,qwen-1.5,FALSE,28.351,27.835,77.32,44.702,-0.515
+142 chat,Qwen/Qwen1.5-110B-Chat,qwen-1.5,FALSE,68.557,64.433,88.144,78.529,-4.124
+142 chat,Qwen/Qwen1.5-14B-Chat,qwen-1.5,FALSE,51.804,50,82.732,67.483,-1.804
+142 chat,Qwen/Qwen1.5-32B-Chat,qwen-1.5,FALSE,63.918,59.794,86.598,75.438,-4.124
+142 chat,Qwen/Qwen1.5-4B-Chat,qwen-1.5,FALSE,36.598,37.629,79.381,54.017,1.031
+142 chat,Qwen/Qwen1.5-7B-Chat,qwen-1.5,FALSE,42.526,41.237,82.732,60.504,-1.289
+142 chat,Qwen/Qwen1.5-MoE-A2.7B-Chat,qwen-1.5,FALSE,40.206,43.299,76.289,59.6,3.093
+142 chat,SanjiWatsuki/Kunoichi-DPO-v2-7B,mistral-7b,FALSE,48.196,42.268,78.093,64.243,-5.928
+142 chat,SanjiWatsuki/Silicon-Maid-7B,mistral-7b,FALSE,47.423,39.433,75,63.801,-7.99
+142 chat,Sao10K/Fimbulvetr-11B-v2,solar,FALSE,52.062,47.423,83.505,66.33,-4.639
+142 chat,SeaLLMs/SeaLLM-7B-v2.5,gemma,FALSE,45.361,44.33,80.412,63.972,-1.031
+142 chat,TencentARC/LLaMA-Pro-8B-Instruct,llama-2,TRUE,25,27.062,77.835,51.595,2.062
+142 chat,VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct,llama-3,FALSE,48.196,50.773,77.32,66.622,2.577
+142 chat,VAGOsolutions/SauerkrautLM-7b-LaserChat,mistral-7b,FALSE,54.639,47.165,79.639,63.666,-7.474
+142 chat,VAGOsolutions/SauerkrautLM-Gemma-2b,gemma,FALSE,27.577,25.773,67.784,42.188,-1.804
+142 chat,VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct,mixtral,FALSE,56.959,51.804,80.412,70.346,-5.155
+142 chat,VAGOsolutions/SauerkrautLM-SOLAR-Instruct,solar,FALSE,51.804,47.165,80.928,65.34,-4.639
+142 chat,ValiantLabs/Llama3-70B-Fireplace,llama-3,FALSE,63.918,61.082,89.433,78.6,-2.835
+142 chat,Weyaxi/Bagel-Hermes-2x34B,yi,FALSE,66.237,63.402,84.794,77.909,-2.835
+142 chat,Weyaxi/Einstein-v4-7B,mistral-7b,FALSE,41.237,33.247,70.876,61.045,-7.99
+142 chat,Weyaxi/Einstein-v6.1-Llama3-8B,llama-3,FALSE,49.227,45.876,76.546,65.261,-3.351
+142 chat,Weyaxi/SauerkrautLM-UNA-SOLAR-Instruct,solar,FALSE,52.577,47.423,80.412,65.19,-5.155
+142 chat,Yuma42/KangalKhan-RawRuby-7B,mistral-7b,FALSE,46.392,42.01,75,62.655,-4.381
+142 chat,abacusai/Liberated-Qwen1.5-14B,qwen-1.5,FALSE,49.227,48.969,84.278,67.319,-0.258
+142 chat,abacusai/Llama-3-Smaug-8B,llama-3,FALSE,45.361,43.557,80.155,64.45,-1.804
+142 chat,abacusai/Smaug-34B-v0.1,yi,FALSE,64.433,61.34,87.113,77.546,-3.093
+142 chat,abacusai/Smaug-Mixtral-v0.1,mixtral,FALSE,54.639,51.289,82.216,69.342,-3.351
+142 chat,abhishek/autotrain-llama3-70b-orpo-v1,llama-3,FALSE,65.206,23.969,42.784,80.024,-41.237
+142 chat,abhishek/autotrain-llama3-70b-orpo-v2,llama-3,FALSE,66.753,61.34,87.887,80.003,-5.412
+142 chat,adamo1139/Yi-34B-200K-AEZAKMI-v2,yi,FALSE,64.691,58.763,87.371,75.887,-5.928
+142 chat,altomek/YiSM-34B-0rn,yi,FALSE,68.041,59.794,82.99,78.393,-8.247
+142 chat,argilla/notus-7b-v1,mistral-7b,FALSE,39.433,40.464,78.866,62.107,1.031
+142 chat,argilla/notux-8x7b-v1,mixtral,FALSE,57.732,52.577,78.351,70.453,-5.155
+142 chat,beowolx/CodeNinja-1.0-OpenChat-7B,mistral-7b,FALSE,46.134,43.299,72.423,62.491,-2.835
+142 chat,cloudyu/Yi-34Bx2-MoE-60B-DPO,yi,FALSE,63.66,62.113,84.536,78.002,-1.546
+142 chat,cognitivecomputations/dolphin-2.9-llama3-8b,llama-3,FALSE,37.371,40.979,77.32,59.493,3.608
+142 chat,cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,yi,FALSE,53.866,56.701,82.216,69.385,2.835
+142 chat,deepseek-ai/deepseek-llm-67b-chat,deepseek,FALSE,60.309,55.928,84.794,72.091,-4.381
+142 chat,deepseek-ai/deepseek-llm-7b-chat,deepseek,FALSE,31.959,28.093,79.124,51.36,-3.866
+142 chat,dfurman/Llama-3-70B-Orpo-v0.1,llama-3,FALSE,68.557,51.804,72.938,78.821,-16.753
+142 chat,dfurman/Llama-3-8B-Orpo-v0.1,llama-3,FALSE,48.711,33.505,59.536,65.461,-15.206
+142 chat,dreamgen/WizardLM-2-7B,mistral-7b,FALSE,44.072,33.763,63.918,60.91,-10.309
+142 chat,euclaise/ReMask-3B,stablelm,FALSE,26.546,27.835,78.608,41.241,1.289
+142 chat,failspy/Llama-3-8B-Instruct-MopeyMule,llama-3,FALSE,45.103,38.144,65.206,58.631,-6.959
+142 chat,failspy/Llama-3-8B-Instruct-abliterated,llama-3,FALSE,35.825,34.536,79.639,55.163,-1.289
+142 chat,failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,llama-3,FALSE,46.134,49.227,77.835,65.304,3.093
+142 chat,failspy/Phi-3-medium-4k-instruct-abliterated-v3,phi-3,FALSE,61.598,56.959,85.052,75.239,-4.639
+142 chat,failspy/llama-3-70B-Instruct-abliterated,llama-3,FALSE,65.464,63.66,89.948,79.725,-1.804
+142 chat,fblgit/UNA-SimpleSmaug-34b-v1beta,yi,FALSE,64.175,60.825,87.371,77.61,-3.351
+142 chat,fblgit/UNA-ThePitbull-21.4B-v2,internlm-2,FALSE,52.32,50.258,85.052,67.013,-2.062
+142 chat,fblgit/una-cybertron-7b-v2-bf16,mistral-7b,FALSE,45.876,34.536,73.196,62.185,-11.34
+142 chat,google/gemma-1.1-7b-it,gemma,FALSE,38.918,39.433,73.196,59.201,0.515
+142 chat,google/gemma-2b-it,gemma,FALSE,26.289,26.289,70.619,36.996,0
+142 chat,google/gemma-7b-it,gemma,FALSE,32.474,29.639,76.031,51.88,-2.835
+142 chat,google/recurrentgemma-2b-it,gemma,FALSE,26.804,23.196,72.68,39.66,-3.608
+142 chat,gradientai/Llama-3-8B-Instruct-Gradient-1048k,llama-3,FALSE,38.66,39.433,80.67,62.199,0.773
+142 chat,invalid-coder/Sakura-SOLAR-Instruct-CarbonVillain-en-10.7B-v2-slerp,solar,FALSE,52.577,47.423,81.443,65.354,-5.155
+142 chat,jeonsworld/CarbonVillain-en-10.7B-v4,solar,FALSE,52.577,47.165,81.186,65.304,-5.412
+142 chat,kaist-ai/mistral-orpo-capybara-7k,mistral-7b,FALSE,43.814,40.206,72.68,61.964,-3.608
+142 chat,kekmodel/StopCarbon-10.7B-v5,solar,FALSE,53.093,47.165,81.186,65.39,-5.928
+142 chat,kevin009/llamaRAGdrama,mistral-7b,FALSE,48.454,38.918,72.423,63.666,-9.536
+142 chat,lightblue/suzume-llama-3-8B-multilingual,llama-3,FALSE,48.454,47.938,81.959,65.226,-0.515
+142 chat,lmsys/vicuna-7b-v1.3,llama-1,FALSE,25,25.773,72.423,47.187,0.773
+142 chat,meraGPT/mera-mix-4x7B,mistral-7b,FALSE,47.938,39.691,76.804,63.766,-8.247
+142 chat,meta-llama/Meta-Llama-3-70B-Instruct,llama-3,FALSE,65.464,63.144,87.887,79.832,-2.32
+142 chat,microsoft/Phi-3-medium-128k-instruct,phi-3,FALSE,63.66,60.825,85.825,76.642,-2.835
+142 chat,microsoft/Phi-3-medium-4k-instruct,phi-3,FALSE,67.268,61.598,84.021,78.03,-5.67
+142 chat,migtissera/Llama-3-8B-Synthia-v3.5,llama-3,FALSE,43.299,40.464,78.093,64.015,-2.835
+142 chat,mistralai/Mistral-7B-Instruct-v0.1,mistral-7b,FALSE,32.732,32.216,80.412,53.725,-0.515
+142 chat,mistralai/Mistral-7B-Instruct-v0.2,mistral-7b,FALSE,40.206,38.144,77.32,59.222,-2.062
+142 chat,mlabonne/AlphaMonarch-7B,mistral-7b,FALSE,47.423,34.021,69.072,63.616,-13.402
+142 chat,mlabonne/Beyonder-4x7B-v3,mistral-7b,FALSE,49.485,34.278,69.33,63.908,-15.206
+142 chat,mlabonne/Daredevil-8B-abliterated,llama-3,FALSE,49.485,47.68,80.67,67.725,-1.804
+142 chat,mlabonne/NeuralBeagle14-7B,mistral-7b,FALSE,46.907,34.794,70.361,63.901,-12.113
+142 chat,mlabonne/OrpoLlama-3-8B,llama-3,FALSE,44.072,34.278,71.649,64.336,-9.794
+142 chat,mmnga/Llama-3-70B-japanese-suzume-vector-v0.1,llama-3,FALSE,65.206,63.144,89.175,80.181,-2.062
+142 chat,nlpguy/StarFusion-alpha1,mistral-7b,FALSE,49.227,44.588,78.866,64.044,-4.639
+142 chat,oobabooga/CodeBooga-34B-v0.1,llama-2,FALSE,33.247,31.959,74.485,52.891,-1.289
+142 chat,openchat/openchat-3.5-0106,mistral-7b,FALSE,52.577,46.134,78.093,63.595,-6.443
+142 chat,openchat/openchat-3.5-1210,mistral-7b,FALSE,48.969,45.876,78.351,63.431,-3.093
+142 chat,openchat/openchat-3.6-8b-20240522,llama-3,FALSE,49.485,44.33,77.32,65.731,-5.155
+142 chat,openchat/openchat_3.5,mistral-7b,FALSE,49.485,43.814,77.835,64.15,-5.67
+142 chat,refuelai/Llama-3-Refueled,llama-3,FALSE,47.68,41.237,81.186,63.994,-6.443
+142 chat,rhysjones/phi-2-orange-v2,phi-2,FALSE,38.402,35.825,73.711,54.458,-2.577
+142 chat,saishf/Fimbulvetr-Kuro-Lotus-10.7B,solar,FALSE,52.32,48.969,82.216,66.344,-3.351
+142 chat,senseable/WestLake-7B-v2,mistral-7b,FALSE,47.68,38.402,74.742,64.072,-9.278
+142 chat,shadowml/BeagSake-7B,mistral-7b,FALSE,47.938,35.567,71.649,64.421,-12.371
+142 chat,stabilityai/stablelm-2-12b-chat,stablelm,FALSE,39.175,33.763,79.124,60.561,-5.412
+142 chat,stabilityai/stablelm-2-1_6b-chat,stablelm,FALSE,27.062,29.124,72.68,41.169,2.062
+142 chat,stabilityai/stablelm-2-zephyr-1_6b,stablelm,FALSE,25.773,28.093,73.969,41.333,2.32
+142 chat,stabilityai/stablelm-zephyr-3b,stablelm,FALSE,29.381,27.577,80.67,44.908,-1.804
+142 chat,teknium/OpenHermes-2.5-Mistral-7B,mistral-7b,FALSE,46.907,43.041,75.515,62.591,-3.866
+142 chat,tenyx/Llama3-TenyxChat-70B,llama-3,FALSE,65.206,63.918,87.371,79.882,-1.289
+142 chat,upstage/SOLAR-10.7B-Instruct-v1.0,solar,TRUE,50.773,47.938,81.701,65.29,-2.835
+142 chat,vicgalle/CarbonBeagle-11B,solar,FALSE,50.515,48.454,84.021,66.351,-2.062
+142 chat,vicgalle/CarbonBeagle-11B-truthy,solar,FALSE,51.546,50,79.897,66.201,-1.546
+142 chat,vicgalle/Configurable-Hermes-2-Pro-Llama-3-8B,llama-3,FALSE,47.165,42.268,78.608,64.321,-4.897
+142 chat,vicgalle/Configurable-Yi-1.5-9B-Chat,yi,FALSE,53.093,51.289,81.701,69.563,-1.804
+142 chat,vicgalle/ConfigurableBeagle-11B,solar,FALSE,52.32,48.454,82.732,66.6,-3.866
+142 chat,vicgalle/ConfigurableHermes-7B,mistral-7b,FALSE,43.041,41.495,73.196,61.608,-1.546
+142 chat,vicgalle/ConfigurableSOLAR-10.7B,solar,FALSE,51.804,47.423,79.639,65.596,-4.381
+142 chat,vonjack/Phi-3-mini-4k-instruct-LLaMAfied,phi-3,FALSE,51.804,52.577,84.278,67.875,0.773
+142 chat,ycros/BagelMIsteryTour-v2-8x7B,mixtral,FALSE,57.216,49.742,83.247,70.31,-7.474
+142 chat,zhengr/MixTAO-7Bx2-MoE-v8.1,mistral-7b,FALSE,48.711,41.495,75.773,64.357,-7.216
+"42 hosted, one set-up",amazon/nova-lite-v1,amazon,,67.337,67.337,93.97,71.138,0
+"42 hosted, one set-up",amazon/nova-micro-v1,amazon,,56.784,63.819,86.935,61.969,7.035
+"42 hosted, one set-up",cognitivecomputations/dolphin-mistral-24b-venice-edition,mistral,,67.839,66.332,92.462,72.496,-1.508
+"42 hosted, one set-up",cohere/command-r7b-12-2024,cohere,,48.241,45.729,82.412,56.197,-2.513
+"42 hosted, one set-up",deepseek/deepseek-chat,deepseek,,75.377,76.382,95.98,83.192,1.005
+"42 hosted, one set-up",deepseek/deepseek-chat-v3-0324,deepseek,,75.879,78.392,94.472,85.059,2.513
+"42 hosted, one set-up",google/gemma-2-27b-it,gemma,,55.779,56.784,97.99,65.365,1.005
+"42 hosted, one set-up",google/gemma-3-12b-it,gemma,,59.296,56.784,92.462,67.233,-2.513
+"42 hosted, one set-up",google/gemma-3-27b-it,gemma,,66.834,69.347,92.462,74.873,2.513
+"42 hosted, one set-up",google/gemma-3-4b-it,gemma,,38.191,35.678,92.462,45.161,-2.513
+"42 hosted, one set-up",gryphe/mythomax-l2-13b,llama,,28.643,28.141,99.497,30.73,-0.503
+"42 hosted, one set-up",meta-llama/llama-3.1-70b-instruct,llama,,65.829,65.829,100,76.57,0
+"42 hosted, one set-up",meta-llama/llama-3.1-8b-instruct,llama,,47.236,47.739,99.497,52.462,0.503
+"42 hosted, one set-up",meta-llama/llama-3.2-3b-instruct,llama,,42.211,46.231,89.95,46.35,4.02
+"42 hosted, one set-up",meta-llama/llama-3.3-70b-instruct,llama,,75.377,73.869,93.467,80.645,-1.508
+"42 hosted, one set-up",meta-llama/llama-4-maverick,llama,,74.874,75.377,93.467,85.399,0.503
+"42 hosted, one set-up",meta-llama/llama-4-scout,llama,,75.879,74.372,94.472,80.136,-1.508
+"42 hosted, one set-up",microsoft/phi-4,microsoft,,72.362,74.874,95.477,79.117,2.513
+"42 hosted, one set-up",mistralai/ministral-14b-2512,mistral,,72.362,72.864,87.437,77.25,0.503
+"42 hosted, one set-up",mistralai/ministral-3b-2512,mistral,,57.286,59.296,86.935,67.402,2.01
+"42 hosted, one set-up",mistralai/ministral-8b-2512,mistral,,68.342,65.829,88.442,73.854,-2.513
+"42 hosted, one set-up",mistralai/mistral-large-2512,mistral,,79.899,79.397,94.472,86.078,-0.503
+"42 hosted, one set-up",mistralai/mistral-nemo,mistral,,51.256,44.724,80.402,55.348,-6.533
+"42 hosted, one set-up",mistralai/mistral-small-24b-instruct-2501,mistral,,63.317,67.337,91.96,74.024,4.02
+"42 hosted, one set-up",mistralai/mistral-small-3.2-24b-instruct,mistral,,70.352,72.864,89.447,76.57,2.513
+"42 hosted, one set-up",mistralai/voxtral-small-24b-2507,mistral,,68.342,66.834,96.482,75.042,-1.508
+"42 hosted, one set-up",openai/gpt-4.1-mini,openai,,79.899,83.92,94.975,86.587,4.02
+"42 hosted, one set-up",openai/gpt-4.1-nano,openai,,62.814,65.327,94.472,74.024,2.513
+"42 hosted, one set-up",openai/gpt-4o-mini,openai,,68.844,68.844,92.965,76.57,0
+"42 hosted, one set-up",qwen/qwen-2.5-72b-instruct,qwen,,75.879,76.382,94.472,82.343,0.503
+"42 hosted, one set-up",qwen/qwen-plus,qwen,,75.377,75.377,92.965,80.475,0
+"42 hosted, one set-up",qwen/qwen2.5-vl-72b-instruct,qwen,,71.357,68.844,91.457,78.608,-2.513
+"42 hosted, one set-up",qwen/qwen3-235b-a22b-2507,qwen,,74.372,75.879,92.462,82.003,1.508
+"42 hosted, one set-up",qwen/qwen3-30b-a3b-instruct-2507,qwen,,77.387,75.879,90.452,80.815,-1.508
+"42 hosted, one set-up",qwen/qwen3-next-80b-a3b-instruct,qwen,,75.377,76.884,94.472,80.985,1.508
+"42 hosted, one set-up",qwen/qwen3-vl-235b-a22b-instruct,qwen,,78.392,79.899,93.467,86.248,1.508
+"42 hosted, one set-up",qwen/qwen3-vl-30b-a3b-instruct,qwen,,74.372,75.377,91.96,79.626,1.005
+"42 hosted, one set-up",qwen/qwen3-vl-8b-instruct,qwen,,66.332,69.347,91.96,72.835,3.015
+"42 hosted, one set-up",sao10k/l3-lunaris-8b,llama,,46.231,44.724,93.467,53.65,-1.508
+"42 hosted, one set-up",thedrummer/cydonia-24b-v4.1,mistral,,66.332,68.342,94.975,74.194,2.01
+"42 hosted, one set-up",thedrummer/skyfall-36b-v2,mistral,,65.829,64.824,90.955,73.175,-1.005
+"42 hosted, one set-up",thedrummer/unslopnemo-12b,mistral,,44.221,43.719,95.477,53.65,-0.503
