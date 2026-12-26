@@ -1,0 +1,13 @@
+answers,method,typical_error,bias,covered,half_width
+100,answers only,4.65,0,94.25,9.55
+100,prediction only,3.78,-0.08,,
+100,"prediction, corrected",3.81,-0.06,95.25,7.83
+200,answers only,3.43,0.3,95.75,6.72
+200,prediction only,2.92,0.19,,
+200,"prediction, corrected",2.92,0.22,94.25,5.46
+400,answers only,2.35,-0.06,95.25,4.73
+400,prediction only,1.99,-0.02,,
+400,"prediction, corrected",1.99,-0.03,94.5,3.81
+800,answers only,1.67,-0.14,96.25,3.3
+800,prediction only,1.3,0.02,,
+800,"prediction, corrected",1.3,0.01,96,2.65

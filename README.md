@@ -102,6 +102,13 @@ Another prediction failed: we expected a light revision (MMLU to MMLU-Redux) to 
 off by 0.19 between older and newer models, and most of that (0.13) appears even when nothing changes. All outcomes,
 including the ones that went against us, are in [`log.md`](log.md).
 
+## Next: predict, then correct (draft plan)
+
+Tests on data we already hold suggest that nobody needs to ask every model everything. About 300 randomly scattered answers repair the average wherever the kept questions fail. Single models remain off by 2 to 8 points,
+and that is what we want to understand next. Exploratory so far; the plan with the system design is in [`notes/research_plan_v4.md`](notes/research_plan_v4.md).
+
+![Error of three ways to link](figures/v4_two_way.png)
+
 ## Use it on your own benchmark
 
 ```bash

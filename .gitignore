@@ -115,12 +115,14 @@ renv/python/
 !results/tool_*.csv
 !results/why_*.csv
 !results/livebench_*.csv
+!results/plan_*.csv
 !results/maths_*.csv
 !results/review_*.csv
 !results/design_*.csv
 !figures/anchor_shift*.png
 !figures/link_*.png
 !figures/v3_*.png
+!figures/v4_*.png
 !results/mmlu_pro_versions.csv
 !results/mmlu_pro_question_changes.csv
 !results/explore_changed_anchor_sim.csv

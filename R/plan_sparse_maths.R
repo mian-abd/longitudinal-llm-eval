@@ -1,0 +1,16 @@
+# Planning evidence for plan v4: can study G run on a scattered fraction of its answers? Simulated data, same verdicts as notes/analysis_rules_v5.md.
+# Rscript R/plan_sparse_maths.R   Output: results/plan_sparse_maths.csv
+L0 <- readLines("R/maths_analysis.R"); L0 <- L0[seq_len(grep('^if \\(MODE == "simulate"\\)', L0) - 1)]; L0[grep("^MODE", L0)] <- 'rms <- function(x) sqrt(mean(x^2)); LIMIT <- 2.5'; eval(parse(text = L0)); suppressPackageStartupMessages({library(mgcv); library(parallel)}); plan(sequential)
+sim <- function(seed, ch, r) { set.seed(seed); n <- 39; M <- data.table(model = sprintf("m%02d", 1:n), family = rep(1:13, 3), listed = seq_len(n)); d <- function(t, b) matrix(as.integer(runif(n * length(b)) < plogis(outer(t, b, "-"))), n)
+  g <- rnorm(n, .9 + .8 * (seq_len(n) / n - .5), .9); a <- .9 * (r * g + sqrt(1 - r^2) * rnorm(n, 0, 1.2)); b <- rnorm(278, 0, 1.6); z <- function(m) b + m + if (m) rnorm(278, 0, .8) else 0; bu <- rnorm(200, 0, 1.3)
+  list(M = M, D = list(a = d(a, b), b = d(a, b), s = d(a, z(ch[1])), h = d(a, z(ch[2])), c = d(a, z(ch[3])), T = d(g, rnorm(400, 0, 1.3)), U1 = d(g, bu), U2 = d(g, bu))) }
+fill <- function(D, frac) { f <- c("a", "b", "s", "h", "c"); n <- nrow(D$a); J <- ncol(D$a); q <- c(a = min(1, 2 * frac), b = frac, s = frac, h = frac, c = frac)      # the original form counts in every case: twice the share
+  X <- rbindlist(lapply(f, function(k) data.table(m = rep(seq_len(n), J), j = rep(seq_len(J), each = n), form = k, y = c(D[[k]]), use = as.vector(replicate(J, { r <- q[[k]] * n; seq_len(n) %in% sample(n, floor(r) + (runif(1) < r - floor(r))) })))))
+  X[, `:=`(mf = factor(m), jf = factor(j), form = factor(form, f), jk = interaction(j, form, drop = TRUE), changed = as.numeric(form %in% c("s", "h", "c")))]
+  g <- bam(y ~ form + s(mf, bs = "re") + s(mf, form, bs = "re") + s(jf, bs = "re") + s(jk, by = changed, bs = "re"), family = binomial, data = X[use == TRUE], discrete = TRUE, nthreads = 1L, drop.unused.levels = FALSE)
+  p <- predict(g, X, type = "response", discrete = FALSE); p[X$use] <- X$y[X$use]; for (k in f) D[[k]] <- matrix(p[X$form == k], n); D$cells <- sum(X$use); D }
+G <- CJ(case = c("nothing wrong", "all broken"), frac = c(.1, .2, 1), seed = 1:16); G <- G[sample(.N)]
+R <- mclapply(seq_len(nrow(G)), function(i) tryCatch({ w <- G$case[i] == "all broken"; x <- sim(G$seed[i], if (w) c(.2, .8, 1) else c(0, 0, 0), if (w) .7 else 1); D <- if (G$frac[i] < 1) fill(x$D, G$frac[i]) else c(x$D, cells = 5 * 39 * 278)
+  L <- links(D, x$M, 24L, 8L, 1L, G$seed[i]); S <- shifts(D, x$M$family, 40L); u <- L[case == "unchanged" & method == "kept questions", max(typical_error)]; as.data.table(c(as.list(verdict(L, S)), control = u, cells = D$cells)) }, error = function(e) as.character(conditionMessage(e))), mc.cores = 8L, mc.preschedule = FALSE)
+bad <- !vapply(R, is.data.table, TRUE); cat("failed:", sum(bad), if (any(bad)) unlist(R[bad])[1], "\n"); Z <- cbind(G[!bad], rbindlist(R[!bad]))[, c(.(studies = .N, answers = round(mean(cells))), lapply(.SD, function(v) round(mean(v), 2)), .(control_highest = round(max(control), 2))), by = .(case, frac), .SDcols = c("G1", "G2", "G3", "G4", "G5", "control")][order(case, frac)]
+fwrite(Z, "results/plan_sparse_maths.csv"); print(Z)

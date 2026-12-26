@@ -949,15 +949,36 @@ solutions, so its filter may be reacting to known text. Stopped by me before the
 `notes/analysis_rules_v5.md`, part 2. Each of the three conditions of the working thesis (D-036) is broken on purpose, with a control. 39 models, 278 problems, five runs each.
 First design (a third of the problems kept, target only the removed ones) met G1, the control, in 5 of 8 simulated studies; changed to half kept and the whole first version as target: 40 of 40.
 
-**Q-004. Budget for the full run.** `open`
+**Q-004. Budget for the full run.** `closed, see D-039`
 Estimate 24 dollars for the four forms with working, 1 to 3 for answer only. Unknown: answer length of 29 models not in the pilot. Smaller option: the 32 cheapest models, about 14 dollars, but that drops the
 strongest models and narrows the range.
+
+**D-039. The full run of study G is stopped before it began. A deeper plan comes first.** `active`
+The owner asked for a detailed plan, a system design and smarter methods, prediction above all, instead of asking every model everything. Rules v5, part 2, were never used and will be replaced by rules v6. Q-004 is closed.
+
+**A-022. Research for the plan.** `done`
+Topics: how the AI measurement group at Stanford predicts results; other ways to evaluate with few runs; designs from human testing; free data on real revisions; novelty and venues; cheap text-only revisions. Many sources were read
+only as abstracts or summaries. Main lessons: prediction without correction fails on stronger models (2506.07673); no published test of prediction on a revised benchmark was found; no free table of 20 or more models on both versions beyond those we have.
+
+**R-066. Planning tests on owned data.** `done, exploratory`
+All data had been opened before. Not yet repeated by a second program.
+- *Scattered answers* (`R/plan_replay.R`, `R/plan_replay_both.R`): 10% of the new-version answers, scattered, reproduce the full study D within 0.06 logits and 0.9 points; the same number on few questions, 0.21 and 3.2.
+- *Forward bridge* (`R/plan_bridge.R`): 1,000 scattered answers from 30 models are about as good as 3,000 from 10, but worse in most cells.
+- *Forward bridge as a check* (`R/plan_diagnose.R`): its interval held only 68% of the time in the worst case. A rule mixing it with the kept questions was up to 1.1 points worse than good kept questions alone. Dropped.
+- *Both bridges, compared fairly* (`R/plan_two_way.R`): with 300 scattered answers the average is within 1.8 to 2.9 points going forward (old models, new questions) and 1.6 to 2.2 going back (new models, old questions), where kept questions were off by 5 to 16. The back
+  bridge's intervals held 93% to 97%. Kept questions add nothing to it. It needs 40% to 50% fewer answers than plain random sampling.
+- *Single models:* 2 to 5 points with one shift for all, 7.6 on LiveBench, where a model's own 53 answers do better (3.1).
+- *Text* (`python/plan_text.py`): question text explains about 1% of which questions got harder, 13% with old difficulty.
+- *Study G with a fifth of the answers* (`R/plan_sparse_maths.R`): true effects of change and set-up found in 16 of 16 simulated studies, but the control passed in only 14 of 16.
+
+**D-040. Draft plan, version 4: predict, then correct.** `waiting for the owner`
+`notes/research_plan_v4.md`. Two critical reviews changed it. The first: rerunning old models does not sample what we want to know, so its intervals were too narrow; a back bridge was added. The second: the kept questions do nothing in the corrected method, and the forward bridge had been treated unfairly on LiveBench. Both were true. Thesis now: shared questions are neither enough nor necessary for the average, and single models need their own answers.
 
 ### Next
 
 | | Needs |
 |---|---|
-| MATH-Perturb (A-021), and a test of the three conditions (D-036) | The owner: spending |
+| Agree on plan v4 (D-040), then its step S0 on owned data | The owner: reading the plan |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

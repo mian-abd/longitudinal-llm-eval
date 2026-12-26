@@ -1,0 +1,25 @@
+set,split,anchors,answers,true_error_logits,told_logits,interval_covers,flagged,kept_alone,rerun_alone,mix
+134 open models,date,all kept questions,300,-1.21,-1.29,91.88,100,15.74,2.37,2.32
+134 open models,date,all kept questions,1000,-1.21,-1.27,88.12,100,15.74,1.43,1.4
+134 open models,date,unchanged questions,300,-0.2,-0.28,91.88,39.38,2.6,2.37,2.23
+134 open models,date,unchanged questions,1000,-0.2,-0.27,88.12,76.88,2.6,1.43,1.42
+134 open models,family,all kept questions,300,-1.2,-1.26,86.88,100,16.05,2.8,2.85
+134 open models,family,all kept questions,1000,-1.2,-1.25,68.12,100,16.05,2.19,2.2
+134 open models,family,unchanged questions,300,-0.13,-0.19,86.88,18.75,2.17,2.8,2.49
+134 open models,family,unchanged questions,1000,-0.13,-0.17,68.12,39.38,2.17,2.19,2.18
+142 chat models,date,all kept questions,300,-1.28,-1.31,96.25,100,15.43,1.81,1.79
+142 chat models,date,all kept questions,1000,-1.28,-1.33,92.5,100,15.43,1.41,1.35
+142 chat models,date,unchanged questions,300,-0.22,-0.26,96.25,23.12,2.62,1.81,1.97
+142 chat models,date,unchanged questions,1000,-0.22,-0.27,92.5,65.62,2.62,1.41,1.38
+142 chat models,family,all kept questions,300,-1.36,-1.39,93.12,100,16.24,2.16,2.17
+142 chat models,family,all kept questions,1000,-1.36,-1.38,90.62,100,16.24,1.57,1.56
+142 chat models,family,unchanged questions,300,-0.27,-0.3,93.12,36.88,3.35,2.16,2.29
+142 chat models,family,unchanged questions,1000,-0.27,-0.3,90.62,68.12,3.35,1.57,1.74
+42 hosted models,date,all kept questions,300,-0.83,-0.9,87.5,99.38,8.77,1.98,2.03
+42 hosted models,date,all kept questions,1000,-0.83,-0.91,90.62,100,8.77,1.16,1.1
+42 hosted models,date,unchanged questions,300,-0.02,-0.1,87.5,15.62,0.22,1.98,1.33
+42 hosted models,date,unchanged questions,1000,-0.02,-0.1,90.62,16.25,0.22,1.16,0.8
+42 hosted models,family,all kept questions,300,-0.89,-0.88,96.25,99.38,9.93,1.7,1.89
+42 hosted models,family,all kept questions,1000,-0.89,-0.87,90.62,100,9.93,1.09,1.14
+42 hosted models,family,unchanged questions,300,0.03,0.03,96.25,5,0.71,1.7,1.08
+42 hosted models,family,unchanged questions,1000,0.03,0.04,90.62,10,0.71,1.09,0.85

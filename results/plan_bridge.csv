@@ -1,0 +1,173 @@
+set,split,answers,models_rerun,pattern,group_error,one_model_error
+134 open models,date,100,3,same questions,3.72,4.8
+134 open models,date,100,3,scattered,3.62,4.7
+134 open models,date,100,10,same questions,4.38,5.4
+134 open models,date,100,10,scattered,3.84,4.9
+134 open models,date,100,30,same questions,7.48,8.1
+134 open models,date,100,30,scattered,3.74,4.8
+134 open models,date,100,all old,same questions,14.9,15.5
+134 open models,date,100,all old,scattered,4.29,5.3
+134 open models,date,300,3,same questions,2.59,4
+134 open models,date,300,3,scattered,2.87,4.2
+134 open models,date,300,10,same questions,2.79,4.1
+134 open models,date,300,10,scattered,2.82,4.1
+134 open models,date,300,30,same questions,4.83,5.7
+134 open models,date,300,30,scattered,2.87,4.2
+134 open models,date,300,all old,same questions,6.15,6.9
+134 open models,date,300,all old,scattered,2.65,4
+134 open models,date,1000,3,same questions,2.21,3.7
+134 open models,date,1000,3,scattered,2.33,3.8
+134 open models,date,1000,10,same questions,2.42,3.9
+134 open models,date,1000,10,scattered,2.2,3.7
+134 open models,date,1000,30,same questions,2.59,4
+134 open models,date,1000,30,scattered,2.46,3.9
+134 open models,date,1000,all old,same questions,3.77,4.8
+134 open models,date,1000,all old,scattered,2.2,3.7
+134 open models,date,3000,3,same questions,2.52,3.9
+134 open models,date,3000,3,scattered,2.26,3.8
+134 open models,date,3000,10,same questions,2.13,3.7
+134 open models,date,3000,10,scattered,2.13,3.7
+134 open models,date,3000,30,same questions,2.31,3.8
+134 open models,date,3000,30,scattered,2.16,3.7
+134 open models,date,3000,all old,same questions,2.34,3.8
+134 open models,date,3000,all old,scattered,2.01,3.6
+134 open models,family,100,3,same questions,5.1,6.1
+134 open models,family,100,3,scattered,4.92,5.9
+134 open models,family,100,10,same questions,6.54,7.3
+134 open models,family,100,10,scattered,4.42,5.5
+134 open models,family,100,30,same questions,10.36,10.9
+134 open models,family,100,30,scattered,4.33,5.4
+134 open models,family,100,all old,same questions,14.36,14.8
+134 open models,family,100,all old,scattered,4.96,5.9
+134 open models,family,300,3,same questions,3.99,5.2
+134 open models,family,300,3,scattered,3.19,4.6
+134 open models,family,300,10,same questions,4.52,5.5
+134 open models,family,300,10,scattered,2.9,4.3
+134 open models,family,300,30,same questions,5.7,6.6
+134 open models,family,300,30,scattered,3.25,4.6
+134 open models,family,300,all old,same questions,8.15,8.8
+134 open models,family,300,all old,scattered,2.9,4.4
+134 open models,family,1000,3,same questions,2.51,4.1
+134 open models,family,1000,3,scattered,2.49,4.1
+134 open models,family,1000,10,same questions,2.43,4.1
+134 open models,family,1000,10,scattered,1.8,3.7
+134 open models,family,1000,30,same questions,3.96,5.1
+134 open models,family,1000,30,scattered,2.25,3.9
+134 open models,family,1000,all old,same questions,4.8,5.8
+134 open models,family,1000,all old,scattered,1.94,3.8
+134 open models,family,3000,3,same questions,2.26,4
+134 open models,family,3000,3,scattered,2.36,4
+134 open models,family,3000,10,same questions,2.06,3.8
+134 open models,family,3000,10,scattered,1.64,3.6
+134 open models,family,3000,30,same questions,2.04,3.8
+134 open models,family,3000,30,scattered,1.51,3.6
+134 open models,family,3000,all old,same questions,3.07,4.5
+134 open models,family,3000,all old,scattered,1.65,3.6
+142 chat models,date,100,3,same questions,4.24,5
+142 chat models,date,100,3,scattered,5.24,5.9
+142 chat models,date,100,10,same questions,3.7,4.6
+142 chat models,date,100,10,scattered,4.06,4.9
+142 chat models,date,100,30,same questions,5.21,5.9
+142 chat models,date,100,30,scattered,4.47,5.2
+142 chat models,date,100,all old,same questions,11.52,12
+142 chat models,date,100,all old,scattered,4.01,4.8
+142 chat models,date,300,3,same questions,2.81,3.9
+142 chat models,date,300,3,scattered,2.96,4
+142 chat models,date,300,10,same questions,2.89,3.9
+142 chat models,date,300,10,scattered,2.61,3.7
+142 chat models,date,300,30,same questions,2.93,4
+142 chat models,date,300,30,scattered,2.64,3.8
+142 chat models,date,300,all old,same questions,3.48,4.4
+142 chat models,date,300,all old,scattered,2.51,3.7
+142 chat models,date,1000,3,same questions,3.01,4
+142 chat models,date,1000,3,scattered,3.09,4.1
+142 chat models,date,1000,10,same questions,2.37,3.6
+142 chat models,date,1000,10,scattered,2.57,3.7
+142 chat models,date,1000,30,same questions,2.02,3.3
+142 chat models,date,1000,30,scattered,1.73,3.2
+142 chat models,date,1000,all old,same questions,2.42,3.6
+142 chat models,date,1000,all old,scattered,1.92,3.3
+142 chat models,date,3000,3,same questions,3.42,4.3
+142 chat models,date,3000,3,scattered,3.33,4.3
+142 chat models,date,3000,10,same questions,2.05,3.4
+142 chat models,date,3000,10,scattered,2.13,3.4
+142 chat models,date,3000,30,same questions,1.7,3.2
+142 chat models,date,3000,30,scattered,1.59,3.1
+142 chat models,date,3000,all old,same questions,1.77,3.2
+142 chat models,date,3000,all old,scattered,1.53,3.1
+142 chat models,family,100,3,same questions,3.96,6.3
+142 chat models,family,100,3,scattered,3.94,6.3
+142 chat models,family,100,10,same questions,5.36,7.3
+142 chat models,family,100,10,scattered,4.5,6.7
+142 chat models,family,100,30,same questions,7.2,8.7
+142 chat models,family,100,30,scattered,3.73,6.2
+142 chat models,family,100,all old,same questions,13.59,14.5
+142 chat models,family,100,all old,scattered,3.43,6
+142 chat models,family,300,3,same questions,2.94,5.7
+142 chat models,family,300,3,scattered,2.95,5.7
+142 chat models,family,300,10,same questions,3.55,6.1
+142 chat models,family,300,10,scattered,2.82,5.7
+142 chat models,family,300,30,same questions,3.74,6.2
+142 chat models,family,300,30,scattered,1.94,5.3
+142 chat models,family,300,all old,same questions,6.26,8
+142 chat models,family,300,all old,scattered,2.04,5.3
+142 chat models,family,1000,3,same questions,2.53,5.5
+142 chat models,family,1000,3,scattered,2.4,5.5
+142 chat models,family,1000,10,same questions,1.99,5.3
+142 chat models,family,1000,10,scattered,1.77,5.2
+142 chat models,family,1000,30,same questions,2.16,5.4
+142 chat models,family,1000,30,scattered,1.65,5.2
+142 chat models,family,1000,all old,same questions,3.19,5.8
+142 chat models,family,1000,all old,scattered,1.3,5.1
+142 chat models,family,3000,3,same questions,2.36,5.5
+142 chat models,family,3000,3,scattered,2.58,5.6
+142 chat models,family,3000,10,same questions,1.42,5.1
+142 chat models,family,3000,10,scattered,1.36,5.1
+142 chat models,family,3000,30,same questions,1.8,5.2
+142 chat models,family,3000,30,scattered,1.15,5
+142 chat models,family,3000,all old,same questions,1.71,5.2
+142 chat models,family,3000,all old,scattered,1.03,5
+42 hosted models,date,100,3,same questions,3.84,4.2
+42 hosted models,date,100,3,scattered,3.08,3.5
+42 hosted models,date,100,10,same questions,4.05,4.4
+42 hosted models,date,100,10,scattered,3.33,3.7
+42 hosted models,date,100,30,same questions,5.17,5.5
+42 hosted models,date,100,30,scattered,2.6,3
+42 hosted models,date,300,3,same questions,2.13,2.6
+42 hosted models,date,300,3,scattered,1.88,2.4
+42 hosted models,date,300,10,same questions,2.57,3
+42 hosted models,date,300,10,scattered,1.77,2.3
+42 hosted models,date,300,30,same questions,2.6,3
+42 hosted models,date,300,30,scattered,1.72,2.3
+42 hosted models,date,1000,3,same questions,1.45,2
+42 hosted models,date,1000,3,scattered,1.57,2.1
+42 hosted models,date,1000,10,same questions,1.37,2
+42 hosted models,date,1000,10,scattered,1.28,1.9
+42 hosted models,date,1000,30,same questions,1.62,2.2
+42 hosted models,date,1000,30,scattered,1.1,1.8
+42 hosted models,date,3000,10,same questions,0.9,1.7
+42 hosted models,date,3000,10,scattered,0.91,1.7
+42 hosted models,date,3000,30,same questions,1.13,1.8
+42 hosted models,date,3000,30,scattered,0.86,1.7
+42 hosted models,family,100,3,same questions,4.35,4.9
+42 hosted models,family,100,3,scattered,3.6,4.2
+42 hosted models,family,100,10,same questions,4.61,5.2
+42 hosted models,family,100,10,scattered,3.62,4.3
+42 hosted models,family,100,30,same questions,5.17,5.7
+42 hosted models,family,100,30,scattered,3.1,3.8
+42 hosted models,family,300,3,same questions,2.28,3.2
+42 hosted models,family,300,3,scattered,2.2,3.1
+42 hosted models,family,300,10,same questions,2.7,3.5
+42 hosted models,family,300,10,scattered,2.02,3
+42 hosted models,family,300,30,same questions,2.63,3.5
+42 hosted models,family,300,30,scattered,1.98,2.9
+42 hosted models,family,1000,3,same questions,1.33,2.6
+42 hosted models,family,1000,3,scattered,1.35,2.6
+42 hosted models,family,1000,10,same questions,1.69,2.8
+42 hosted models,family,1000,10,scattered,1.37,2.6
+42 hosted models,family,1000,30,same questions,1.39,2.6
+42 hosted models,family,1000,30,scattered,1.18,2.5
+42 hosted models,family,3000,10,same questions,0.94,2.4
+42 hosted models,family,3000,10,scattered,0.91,2.4
+42 hosted models,family,3000,30,same questions,0.98,2.4
+42 hosted models,family,3000,30,scattered,0.59,2.2

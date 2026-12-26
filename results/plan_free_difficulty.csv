@@ -1,0 +1,6 @@
+what,value
+"difficulty, 4 options: older open models against hosted models",0.66
+"difficulty, 10 options: same",0.59
+change in difficulty per question: same,0.52
+"average change, logits: older open models (these questions)",1.52
+"average change, logits: hosted models",1.22

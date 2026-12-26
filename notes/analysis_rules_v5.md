@@ -41,6 +41,8 @@ by a benchmark's new version.
 
 ## Part 2: the full test
 
+**Never run.** Withdrawn on 2026-12-26 before any of these answers was asked; a new plan ([`research_plan_v4.md`](research_plan_v4.md)) comes first.
+
 *Frozen 2026-12-26, before any changed form, second run or answer-only reply was asked. Script: [`R/maths_analysis.R`](../R/maths_analysis.R).*
 
 **What it tests.** Our working thesis says kept questions link two versions only if they (1) did not change, (2) are asked the same way and (3) measure the same skills as the

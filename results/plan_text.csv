@@ -1,0 +1,8 @@
+predictor,correlation,share_explained,questions
+"highest possible, given noise",0.972,0.946,4798
+subject area,0.106,0.011,4798
+simple text features,0.062,0.003,4798
+old difficulty,0.34,0.115,4798
+simple + subject + old difficulty,0.36,0.129,4798
+"words (3,000)",0.075,-0.004,4798
+everything,0.191,0.036,4798

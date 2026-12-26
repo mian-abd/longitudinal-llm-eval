@@ -1,0 +1,6 @@
+predictor,auc,accuracy,correlation,answers_saved_by_correction
+none,0.417,0.607,0,0
+score_only,0.821,0.765,0.559,0.312
+plus_old_answer,0.83,0.771,0.577,0.333
+plus_free,0.858,0.789,0.619,0.383
+plus_other_models_new_form,0.909,0.831,0.711,0.505

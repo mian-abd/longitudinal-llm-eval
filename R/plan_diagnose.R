@@ -1,0 +1,18 @@
+# Planning evidence for plan v4: treat the kept questions as a prediction of the link and a small scattered rerun as its correction.
+# (1) Does the small rerun tell how far off the kept questions are, with an honest interval? (2) Is a weighted mix better than either alone?
+# Exploratory; data already opened.   Rscript R/plan_diagnose.R   Output: results/plan_diagnose.csv
+source("R/bridge_methods.R"); suppressPackageStartupMessages(library(parallel)); rms <- function(x) sqrt(mean(x^2)); G <- readRDS("data/derived/modern.rds"); P <- readRDS("data/derived/pair.rds"); T <- readRDS("data/derived/template.rds")
+dcol <- function(m) as.character(m[[intersect(c("date", "listed", "created", "released", "submitted"), names(m))[1]]])
+mk <- function(D) { k <- rowMeans(D$X1) >= .35; list(X1 = D$X1[k, ], X2 = D$X2[k, ], i1 = D$map$i1, i2 = D$map$i2, U = D$map$group == "U", fam = D$models$family[k], d = dcol(D$models)[k]) }
+S <- list("134 open models" = mk(P), "142 chat models" = mk(T), "42 hosted models" = list(X1 = G$X1, X2 = G$X2, i1 = seq_len(ncol(G$X1)), i2 = seq_len(ncol(G$X2)), U = G$questions$group == "U", fam = G$models$family, d = G$models$listed))
+one <- function(s, split, seed) { set.seed(seed); n <- nrow(s$X1); o <- if (split == "date") seq_len(n) %in% order(if (length(s$d)) s$d else seq_len(n))[seq_len(n %/% 2)] else split_families(s$fam); old <- which(o); new <- which(!o)
+  A <- rasch(s$X1[old, ], edge = TRUE); N <- rasch(s$X2[new, ], edge = TRUE); s1 <- 100 * rowMeans(s$X1); curve <- function(t) 100 * mean(plogis(outer(t, A$b, "-"))); real <- mean(s1[new])
+  B0 <- uniroot(function(B) curve(N$theta + B) - real, c(-6, 6))$root                                         # the shift that would have been exactly right
+  rbindlist(lapply(c(300, 1000), function(Q) { k <- min(30, length(old)); i <- pick_models(k, "families", s1[old], s$fam[old]); m <- rep(i, each = round(Q / k)); j <- unlist(lapply(seq_len(k), function(z) sample(ncol(s$X2), round(Q / k)))); y <- s$X2[cbind(old[m], j)]; of <- A$theta[m] - N$b[j]
+    B <- -coef(suppressWarnings(glm(y ~ 1 + offset(of), family = binomial)))[[1]]; p <- plogis(of - B); H <- sum(p * (1 - p)); sc <- tapply(p - y, m, sum); se <- sqrt(sum(sc^2) * k / (k - 1)) / H                       # error clustered by rerun model
+    rbindlist(lapply(c("all kept questions", "unchanged questions"), function(w) { q <- if (w == "all kept questions") rep(TRUE, length(s$U)) else s$U; bk <- link(A$b[s$i1[q]], N$b[s$i2[q]], "SL")[["B"]]; d <- bk - B; tau2 <- max(0, d^2 - se^2); a <- tau2 / (tau2 + se^2)   # a: weight on the rerun
+      e <- function(z) curve(N$theta + z) - real; data.table(answers = Q, anchors = w, true_anchor_error = bk - B0, told = d, se = se, hit = abs(d - (bk - B0)) < 1.96 * se, flagged = abs(d) > 1.96 * se, anchors_alone = e(bk), rerun_alone = e(B), mix = e(a * B + (1 - a) * bk)) })) })) }
+g <- CJ(set = names(S), split = c("date", "family"), seed = 1:160); g <- g[sample(.N)]
+R <- mclapply(seq_len(nrow(g)), function(i) one(S[[g$set[i]]], g$split[i], g$seed[i])[, `:=`(set = g$set[i], split = g$split[i])], mc.cores = 8L, mc.preschedule = FALSE); bad <- !vapply(R, is.data.table, TRUE); cat("failed:", sum(bad), if (any(bad)) as.character(R[bad][[1]]), "\n"); R <- rbindlist(R[!bad])
+Z <- R[, .(true_error_logits = mean(true_anchor_error), told_logits = mean(told), interval_covers = 100 * mean(hit), flagged = 100 * mean(flagged), kept_alone = rms(anchors_alone), rerun_alone = rms(rerun_alone), mix = rms(mix)), by = .(set, split, anchors, answers)][order(set, split, anchors, answers)]
+fwrite(Z[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/plan_diagnose.csv"); options(width = 200); print(Z, digits = 2)
