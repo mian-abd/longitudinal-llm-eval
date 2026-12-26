@@ -150,13 +150,15 @@ def selftest():
         else:
             assert a[3] == 4 and b[3] > 4; O += b[3] == 10
     print("U pairs", U, "| O pairs with 10 options", O)
-    gold, seen = {i[1]: i[2] for i in its}, []
+    gold, seen, refuse = {i[1]: i[2] for i in its}, [], ""
 
     class H(BaseHTTPRequestHandler):
         def do_POST(self):
             b = json.loads(self.rfile.read(int(self.headers["Content-Length"]))); seen.append(b)
             if len(seen) % 17 == 0:
                 self.send_response(429); self.end_headers(); return
+            if refuse and b["messages"][0]["content"].startswith(refuse):
+                self.send_response(403); self.end_headers(); self.wfile.write(b'{"error":{"message":"Upstream error","code":403,"metadata":{"provider_name":"x"}}}'); return
             a = {"choices": [{"message": {"content": "Answer: " + gold[b["messages"][0]["content"].rsplit("\n\n", 1)[0]]}, "finish_reason": "stop"}], "provider": "fake", "usage": {"cost": 0.001, "completion_tokens": 3}}
             self.send_response(200); self.end_headers(); self.wfile.write(json.dumps(a).encode())
 
@@ -169,6 +171,8 @@ def selftest():
         main("pilot", 9, url, "test"); n = len(seen); r = list(csv.DictReader(open(DIR + ".csv")))
         assert len(r) == 500 and all(x["correct"] == "1" for x in r)
         main("pilot", 9, url, "test"); assert len(seen) == n                               # nothing asked twice
+        refuse = items(True)[0][1]; DIR = d + "/refused"; main("pilot", 9, url, "test"); assert not P.stop.is_set()   # one refused question stops nothing
+        assert len(list(csv.DictReader(open(DIR + ".csv")))) == 495; refuse = ""; DIR = d + "/m"
         main("full", 1.5, url, "test"); assert 1.5 <= P.spent[0] < 1.7                     # stops at the limit
     assert all(b["provider"]["allow_fallbacks"] is False and b["temperature"] == 0 and b["max_tokens"] == 1500 for b in seen)
     print("SELFTEST PASS")

@@ -828,6 +828,12 @@ that tests changed questions as anchors. Closest new work: *Rethinking IRT for L
 estimation with few models, and a psychometric audit of MMLU (2609.09372); both seen as abstracts only. Not searched: Google Scholar, ACL Anthology
 and OpenReview directly. Confidence that the bridge question is open: moderate. For human tests, drifting anchors are well studied and must be cited.
 
+**X-020. The modern-model run stopped early, and why.** `done`
+At 30,848 of 54,000 answers one provider's content filter refused a single question with error 403. The script reads 403 as "the key is
+not valid" and stops everything, so all models stopped. Now a 403 that names a provider counts as a refused question, under the
+rule already dated in `notes/analysis_rules_v3.md` (missing, not wrong). Real key and credit errors still stop the run. The self-test
+covers the case. The run was then resumed. No scores had been looked at, only reply counts.
+
 ### Next
 
 | | Needs |

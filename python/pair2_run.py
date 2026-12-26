@@ -73,7 +73,9 @@ def ask(m, mode, item, url, k):
                 return a
             err = a.get("error") or a["choices"][0].get("error")
         except urllib.error.HTTPError as e:
-            err = f"{e.code} {e.read()[:250]!r}"
+            err = f"{e.code} {e.read()[:600]!r}"
+            if e.code == 403 and "provider_name" in err:                      # the provider refused this question, not our key
+                break
             if e.code in (401, 402, 403) and "in-flight" not in err:         # in-flight: credit is only reserved, wait
                 stop.set(); print("stopping:", err); return None
             if e.code in (400, 404):
