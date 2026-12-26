@@ -602,11 +602,54 @@ a fake local server: retries, no repeated questions, stops at the limit. `R/pair
 recovers a known shift of 0.5 within 0.02 at four difficulty levels, with a spread of about
 0.08 per run. A full dry run on made-up replies worked and its output was deleted.
 
+**A-013. Second pair run, main mode.** `done`
+Pilot on original problems only: 18.7% right with direct answers, 88.9% step by step. Direct is
+closer to 50%, so by the frozen rule it is the main mode. 45 models gave 31,487 of 31,500
+answers for 0.75 dollars. The 13 missing are from Llama 3.2 3B, which scores 7% and is left out
+by the rule. 37 models from 9 families remain; the other eight score under 10%.
+
+**R-039. Changing names and numbers also breaks the link.** `done`
+`R/pair2_analysis.R direct`. Copies are 1.01 logits harder (0.70 to 1.36); the original asked
+again moves 0.02. M1 on the date split is −1.25 (−1.78 to −0.61), 1.21 over family splits. The
+same link with nothing changed gives 0.02. By the frozen table: "also distorts the link".
+997 of 1,000 resamples valid. Separate Python version: shift 1.09, M1 −1.18.
+
+**R-040. The prediction for the second pair was wrong.** `done`
+We predicted a shift much smaller than 1.24, wrong if above 0.6. It is 1.01. We assumed new
+numbers were a mild change. They are not when models must answer without working: 81% of the
+copies have a larger answer than their original (median 90 against 37).
+
+**R-041. What explains the shift?** `done, exploratory`
+`R/pair2_checks.R`, `python/pair2_sizes.py`.
+- Answer key: fine. With working shown, the ten models with at least 50 problems answered in both forms get 91% of originals and 88% of copies.
+- Number size: holding it fixed lowers the shift from 1.12 to 0.77 (0.40 to 1.16).
+- Recall of the original answer: no sign. Wrong replies match it 1.5% of the time, and another
+  copy's answer 1.4%.
+- Replies cut off: leaving out the three models with over 5% cut off changes M1 from −1.25 to
+  −1.19.
+- Very hard problems: other treatments give M1 from −1.05 to −1.49.
+
+**R-042. Rerunning models with a constant shift fails in the second pair.** `done`
+M8 with 10 models: 0.45 on date and 0.44 on families, against 0.09 and 0.12 in the first pair.
+The straight line (M7) gives 1.3 and 1.6 points, against 2.1 and 2.3 in the first pair. Weaker
+models seem to lose more logits, but the interval includes zero (−0.42 to 0.11 per logit).
+
+**D-024. Working rule 3 now says: rerun at least 10 models and fit a straight line.** `active, exploratory`
+A constant shift was better in the first pair and far worse in the second; the line stayed
+within about 2.3 points on both splits of both. This was chosen after seeing the results.
+
+**X-014. Two faults during the runs.** `done`
+- OpenRouter refused step-by-step requests because it reserves the highest possible cost of
+  every request in progress. The runner treated this as final and stopped. It now waits and
+  retries on that message only, and runs fewer models at once. Self-test passes.
+- The step-by-step run was stopped at 8,476 of 31,500 answers (0.97 dollars) to stay within
+  the credit available. Before a run, check the credit as well as the key's own limit.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Phase 5: run the second pair | The owner's API key in `.env` |
-| Paper draft (Phase 7) | The second pair |
+| Phase 5: finish step-by-step mode (accuracy only) | About 5 dollars of OpenRouter credit |
+| Paper draft (Phase 7) | In progress |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

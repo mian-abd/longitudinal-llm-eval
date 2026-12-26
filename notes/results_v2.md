@@ -16,6 +16,10 @@ that moved differently from the rest. Here the typical question moved: 82% of th
 10-option questions got harder, by 1.4 logits on average. The screen keeps that shift and
 drops the exceptions.
 
+**A second pair agrees on the main point.** GSM8K problems with new names and numbers were 1.01
+logits harder when models had to answer without working, and linking through them is off by 1.25
+logits. We had predicted a much smaller shift. See "Second pair" below.
+
 **What comes close:** using only unchanged questions, or rerunning about 10 older models on
 the new version. Both land within about 1.2 to 2.4 MMLU points. Neither meets our 0.10
 standard on both splits, and we cannot say which of the two is better.
@@ -120,21 +124,72 @@ differences; anchors cannot.
 An independent Python version, written from the per-model files without the R code, gives
 the same true gap (0.571), M1 with simple means (−1.05) and reruns of all older models (0.08).
 
+## Second pair: GSM8K to GSM-Symbolic
+
+Rules were frozen first in [`analysis_rules_pair2.md`](analysis_rules_pair2.md). GSM-Symbolic
+rewrites 100 GSM8K problems with new names and numbers. We asked 45 hosted models each original
+twice and 5 rewritten copies, with one prompt for both versions. The pilot chose **direct
+answers** (final number only): five models got 19% of the originals right that way and 89% with
+working shown, and 19% is closer to the 50% where links are measured best. 37 models from 9
+families stay in; the other eight scored under 10%.
+
+| Result | Estimate | 95% interval |
+|---|---|---|
+| Accuracy, originals to copies | 26.2% to 16.0% | |
+| **Shift of the copies** | **1.01** | 0.70 to 1.36 |
+| Same, original asked again (control) | 0.02 | −0.06 to 0.09 |
+| True gap, newer minus older models | 0.28 | −0.20 to 1.24 |
+| **M1 All problems, date split** | **−1.25** | −1.78 to −0.61 |
+| Same link when nothing changed | 0.02 | −0.11 to 0.31 |
+| M2 Drop outliers | −0.76 | −1.72 to −0.10 |
+| M8 Rerun 10 models, typical size | 0.45 | |
+| M7 Straight line, 10 models, typical size | 1.3 points | |
+
+Over family splits the typical sizes are 1.21 (M1), 0.88 (M2), 0.44 (M8) and 1.6 points (M7).
+
+- **By the frozen table, these changes also distort the link.** In points the M1 error is −11.4.
+- **Our prediction was wrong.** We expected well under 1.24 and set 0.6 as the limit.
+- **These changes were not mild.** 81% of the copies have a larger answer than their original
+  (median 90 against 37), which matters when no working is allowed.
+- **Rerunning older models with a constant logit shift does badly here**, about 5 points, but a
+  straight line through total scores does not. Both groups lost about 10 points, which is not
+  the same number of logits at different score levels.
+
+*Exploratory checks (`R/pair2_checks.R`):*
+
+| Check | Estimate | 95% interval |
+|---|---|---|
+| Shift from one logistic model | 1.12 | 0.83 to 1.48 |
+| Same, holding the size of the numbers fixed | 0.77 | 0.40 to 1.16 |
+| Drop per logit of ability | −0.22 | −0.42 to 0.11 |
+
+- Number size explains about a third of the shift. The rest is unexplained. Memorised originals
+  would fit, but we found no direct sign: wrong replies to a copy match the original's answer no
+  more often (1.5%) than another copy's (1.4%).
+- Seven other ways of computing the link give −1.05 to −1.49. No model solved 18 of the
+  originals or 162 of the 500 copies, so the exact size depends on how those are treated.
+- A separate Python version gives a shift of 1.09 and an M1 error of −1.18.
+- **With working shown, the drop looks small:** 91% to 88% for the ten models with at least 50
+  problems answered in both forms. That run is unfinished, and near 90% our link test does not work.
+
 ## Working rule
 
-1. **Do not link through changed questions**, screened or not.
+1. **Do not link through changed questions**, screened or not. Both pairs support this.
 2. **If the revision keeps a few hundred questions truly unchanged**, and both versions are
    run with the same prompt, link through those. Expect an error near 2 MMLU points here.
-3. **Otherwise rerun at least 10 older models on the new version**, from several families.
-   Expect 1 to 2 points.
+3. **Otherwise rerun at least 10 older models on the new version**, from several families, and
+   fit a straight line from new to old total scores. Expect an error of 1 to 2.5 points. A
+   single logit shift did better in the first pair (1.2 against 2.1 points, date split) but was
+   off by about 5 in the second. *Choosing the line after seeing both pairs is exploratory.*
 4. Do either before claiming progress smaller than that. For benchmark makers: keep a
    block of questions word for word, options included.
 
-This rule comes from one pair of benchmarks.
+Points 1 and 3 rest on two pairs, point 2 on one.
 
 ## Limits
 
-- One revision, one kind of main change. Q4 is untested.
+- Two revisions. The second has only 100 problems and 37 models, and was tested without working
+  shown, which is not how these problems are normally used.
 - The unchanged questions are few (388) and not random: 8 are maths, none are from
   business or chemistry.
 - The two tests used different prompts. We subtract its effect using unchanged questions,

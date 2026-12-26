@@ -13,7 +13,7 @@ latent ability scale.
 > **Current status (2026-12-25).** The project now asks whether questions that were
 > *changed* in a benchmark revision can still link the two versions. Start with
 > [`context.md`](context.md), then [`notes/research_plan_v2.md`](notes/research_plan_v2.md)
-> and [`log.md`](log.md). Results for MMLU to MMLU-Pro are in
+> and [`log.md`](log.md). Results for MMLU to MMLU-Pro and GSM8K to GSM-Symbolic are in
 > [`notes/results_v2.md`](notes/results_v2.md). The rest of this page describes the August 2026 work.
 > Its simulation results were corrected on 2026-12-25 (`log.md`, X-004).
 

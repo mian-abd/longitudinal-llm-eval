@@ -1,0 +1,20 @@
+check,estimate,low,high
+"shift, one logistic model",1.116,0.832,1.48
+"shift, same number size",0.771,0.4,1.161
+"extra difficulty, answer 10 times larger",0.589,0.127,1.137
+"extra difficulty, largest number 10 times larger",0.294,-0.361,1.054
+drop per logit of ability,-0.219,-0.416,0.106
+"same, second asking of the originals (should be 0)",-0.011,,
+link: main,-1.247,,
+link: without models often cut off,-1.186,,
+link: without never-solved questions,-1.094,,
+link: Haebara,-1.051,,
+link: mean-mean,-1.153,,
+link: problems at least 3 models solve in both forms,-1.485,,
+link: no-change link,0.024,,
+link: half of problems whose answers grew least,-1.049,,
+link: half whose answers grew most,-1.412,,
+link: main (points),-11.425,,
+link: without models often cut off (points),-10.871,,
+rerun of all older models,0.456,,
+rerun of all older models (points),5.113,,

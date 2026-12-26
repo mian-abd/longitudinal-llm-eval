@@ -73,8 +73,8 @@ def ask(m, mode, item, url, k):
                 return a
             err = a.get("error") or a["choices"][0].get("error")
         except urllib.error.HTTPError as e:
-            err = f"{e.code} {e.read()[:150]!r}"
-            if e.code in (401, 402, 403):
+            err = f"{e.code} {e.read()[:250]!r}"
+            if e.code in (401, 402, 403) and "in-flight" not in err:         # in-flight: credit is only reserved, wait
                 stop.set(); print("stopping:", err); return None
             if e.code in (400, 404):
                 break
@@ -127,7 +127,7 @@ def main(what, limit=9.0, url=URL, k=None):
         modes = (what,)
     for mode in modes:
         os.makedirs(f"{DIR}/{mode}", exist_ok=True)
-        with ThreadPoolExecutor(8) as ex:
+        with ThreadPoolExecutor(6 if mode == "steps" else 16) as ex:   # steps reserve more credit
             list(ex.map(lambda m: run_model(m, mode, items, url, k, limit), models))
         with open(f"{DIR}/{mode}.csv", "w", newline="") as f:
             w = csv.writer(f); w.writerow(["model", "id", "correct", "number", "finish", "provider", "cost", "out"])

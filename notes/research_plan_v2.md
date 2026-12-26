@@ -8,7 +8,8 @@
 > summary is in [`../context.md`](../context.md).
 
 Status: criteria frozen and Phases 3, 4 and 6 run on 2026-12-25. Results are in
-[`results_v2.md`](results_v2.md). Open: Phase 5 (a second pair) and the write-up.
+[`results_v2.md`](results_v2.md). Phase 5 ran the same day; open: the
+step-by-step half of Phase 5 and the write-up.
 
 ---
 
@@ -283,8 +284,9 @@ Match questions, count models, check weights, size the pilot.
 **Phase 4. Remedies (Q3).** Done 2026-12-25; the rule is in `results_v2.md`. `R/link_methods.R` runs M0 to M8 on held-out families and
 later models, then turns the results into the link, correct or rerun rule.
 
-**Phase 5. Second kind of change (Q4).** Only if Phase 3 gives a clear answer.
-GSM-Symbolic first, if model runs are affordable.
+**Phase 5. Second kind of change (Q4).** Main mode done 2026-12-25 (log R-039 to R-042):
+GSM-Symbolic, 45 models, direct answers. The pattern holds. The step-by-step mode, for
+accuracy only, is a quarter done.
 
 **Phase 6. Robustness.** Done 2026-12-25 except chat-template models, whose results would
 need a new download. Guessing-floor and 2PL models, one model per family, strict
@@ -305,6 +307,7 @@ precision match, chat-template models, alternative splits.
 
 | Date | Change | Reason |
 |---|---|---|
+| 2026-12-25 | Phase 5 main mode done; the prediction of a mild shift was wrong; rule 3 changed to a straight line | Log R-039 to R-042, D-024 |
 | 2026-12-25 | Task 1.4 closed; prompt test added; precision of the Phase 5 pair estimated | Log R-035 to R-038 |
 | 2026-12-25 | Phases 3, 4 and 6 closed; G5 passed; G7 rechecked | Log R-026 to R-034 |
 | 2026-12-25 | Pilot done; 179 models; G4 passed; C0 proposed | Log R-022 to R-025, D-018 |
