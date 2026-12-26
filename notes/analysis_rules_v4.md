@@ -45,3 +45,4 @@ one that fails as in MMLU to MMLU-Pro (9 to 15 points). A pass is weak evidence,
 
 | Date | Change | Reason | Before the scores were read? |
 |---|---|---|---|
+| 2026-12-26 | No change to the test. The rules say all 38 models answered all three parts. One of them, command-r-03-2024, had not answered the 50 paraphrase questions, so the rule on missing answers dropped them all, plus one story question: 218 kept, 75 removed, 50 added | Found when the test ran | No. The frozen outcome stands; a run with 37 models and all 100 added questions is reported next to it |

@@ -1,0 +1,13 @@
+split,method,group_rmse,group_mean,model_rmse,order_near
+date,"rerun 10, logits: shift",1.7,-1.668,7.765,0.619
+date,kept questions,2.428,-2.428,7.955,0.619
+date,"rerun 10, points: shift",3.816,-3.737,8.784,0.646
+date,"rerun 10, points: equipercentile",5.21,-5.088,9.926,0.587
+date,same mean as the old group,15.649,-15.649,20.48,0.476
+date,added questions read as removed,23.658,-23.658,24.258,0.429
+family,"rerun 10, points: equipercentile",3.517,-0.279,9.63,0.544
+family,"rerun 10, points: shift",3.881,-0.354,8.123,0.544
+family,"rerun 10, logits: shift",4.193,-0.57,8.76,0.523
+family,kept questions,5.032,-0.79,9.193,0.527
+family,same mean as the old group,9.209,-0.379,16.379,0.517
+family,added questions read as removed,22.161,-22.155,22.921,0.49

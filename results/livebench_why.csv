@@ -1,0 +1,39 @@
+check,split,method,group_rmse,group_mean,model_rmse
+as frozen,date,kept questions,2.43,-2.43,7.95
+as frozen,date,"rerun 10, points: equipercentile",5.21,-5.09,9.93
+as frozen,family,"rerun 10, points: equipercentile",3.52,-0.28,9.63
+as frozen,family,kept questions,5.03,-0.79,9.19
+kept language questions only,date,"rerun 10, points: equipercentile",8.54,-8.46,10.55
+kept language questions only,date,kept questions,10.01,-10.01,11.68
+kept language questions only,family,"rerun 10, points: equipercentile",4.39,-0.45,10.08
+kept language questions only,family,kept questions,5.54,-0.52,9.52
+kept coding questions only,date,"rerun 10, points: equipercentile",2.91,-2.1,9.57
+kept coding questions only,date,kept questions,4.73,4.73,9.68
+kept coding questions only,family,"rerun 10, points: equipercentile",3.83,-0.48,9.67
+kept coding questions only,family,kept questions,5.99,-1.1,11.12
+target: removed connections only,date,"rerun 10, points: equipercentile",3.79,-3,13.1
+target: removed connections only,date,kept questions,4.95,-4.95,12.69
+target: removed connections only,family,"rerun 10, points: equipercentile",5.01,-1.15,12.86
+target: removed connections only,family,kept questions,7.57,-0.86,12.26
+"target: half of the kept questions, linked through the other half",date,kept questions,1.41,1.41,3.94
+"target: half of the kept questions, linked through the other half",date,"rerun 10, points: equipercentile",4.12,3.99,6.36
+"target: half of the kept questions, linked through the other half",family,kept questions,1.63,0.04,4.19
+"target: half of the kept questions, linked through the other half",family,"rerun 10, points: equipercentile",1.64,0.59,4.86
+"target: kept coding, linked through kept language",date,"rerun 10, points: equipercentile",7.53,-7.19,14.27
+"target: kept coding, linked through kept language",date,kept questions,11.47,-11.47,14.2
+"target: kept coding, linked through kept language",family,kept questions,4.2,0.84,10.1
+"target: kept coding, linked through kept language",family,"rerun 10, points: equipercentile",4.88,0.81,11.88
+without the two o1 models,date,kept questions,0.11,0.11,5.13
+without the two o1 models,date,"rerun 10, points: equipercentile",2.49,-2.22,6.32
+without the two o1 models,family,kept questions,3.41,-0.1,7.33
+without the two o1 models,family,"rerun 10, points: equipercentile",3.56,0.51,8.44
+other divisions 1,family,"rerun 10, points: equipercentile",3.56,-0.43,9.18
+other divisions 1,family,kept questions,4.86,-0.62,9.02
+other divisions 2,family,"rerun 10, points: equipercentile",3.62,-0.4,9.05
+other divisions 2,family,kept questions,4.82,-0.27,8.9
+other divisions 3,family,"rerun 10, points: equipercentile",3.64,-0.26,9.08
+other divisions 3,family,kept questions,4.74,-0.53,8.92
+"37 models, 100 added questions",date,kept questions,2.66,-2.66,8.04
+"37 models, 100 added questions",date,"rerun 10, points: equipercentile",3.98,-3.74,9.31
+"37 models, 100 added questions",family,"rerun 10, points: equipercentile",4.07,-0.96,9.54
+"37 models, 100 added questions",family,kept questions,5.1,-0.83,8.72

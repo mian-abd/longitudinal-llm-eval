@@ -23,10 +23,26 @@ system2(".venv/bin/python", c("-c", shQuote("import pandas as pd; pd.read_parque
 Q <- unique(fread("data/livebench/questions.csv")[, .(question_id, released = substr(as.character(livebench_release_date), 1, 10))], by = "question_id")
 J <- J[Q, on = "question_id", nomatch = NULL][model %in% M$model][order(tstamp)][, .SD[.N], by = .(model, question_id)]      # newest answer
 J[, part := fcase(task %in% c("LCB_generation", "coding_completion", "plot_unscrambling", "typos"), "kept", task %in% c("connections", "story_generation") & released < "2024-11-01", "removed", task %in% c("connections", "paraphrase") & released > "2024-11-01", "added")]
-J <- J[!is.na(part)]; ok <- J[, .N, by = question_id][N == nrow(M), question_id]; cat("questions answered by all 38 models:\n"); cov <- unique(J[, .(question_id, task, part)])[, .(questions = .N, used = sum(question_id %in% ok)), by = .(part, task)]; print(cov); fwrite(cov, "results/livebench_coverage.csv")
+J <- JJ <- J[!is.na(part)]; ok <- J[, .N, by = question_id][N == nrow(M), question_id]; cat("questions answered by all 38 models:\n"); cov <- unique(J[, .(question_id, task, part)])[, .(questions = .N, used = sum(question_id %in% ok)), by = .(part, task)]; print(cov); fwrite(cov, "results/livebench_coverage.csv")
 J <- J[question_id %in% ok]; g <- function(p) { m <- as.matrix(dcast(J[part == p], model ~ question_id, value.var = "score"), rownames = "model"); m <- m[M$model, ]; stopifnot(!anyNA(m), m >= 0, m <= 1); unname(m) }
 K <- g("kept"); R <- g("removed"); A <- g("added"); s <- data.table(M, kept = 100 * rowMeans(K), removed = 100 * rowMeans(R), added = 100 * rowMeans(A)); fwrite(s[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/livebench_scores.csv")
 Z <- run(K, R, A); fwrite(Z[, lapply(.SD, function(v) if (is.double(v)) round(v, 3) else v)], "results/livebench_links.csv"); print(Z, digits = 2); cat("mean scores: kept", mean(K), "removed", mean(R), "added", mean(A), "\n")
 w <- function(m) Z[method == m][order(split)]; k <- w("kept questions"); a <- w("added questions read as removed"); e <- w("rerun 10, points: equipercentile")
 ok2 <- function(x) if (all(x)) "PASS" else "FAIL"
 cat("F1 kept questions within 4 points on both splits:", ok2(k$group_rmse <= 4), "\nF2 closer than reading the added part as the removed part, on both:", ok2(k$group_rmse < a$group_rmse), "\nF3 recipe within 4 points on both:", ok2(e$group_rmse <= 4), "\n")
+# Exploratory, after the frozen result: why was it off?
+if ("why" %in% commandArgs(TRUE)) {
+  t <- unique(J[part == "kept", .(question_id, task)]); t <- t[match(sort(unique(J[part == "kept", question_id])), question_id), task]; code <- t %in% c("LCB_generation", "coding_completion"); rt <- unique(J[part == "removed", .(question_id, task)])[order(question_id), task]
+  one <- function(what, K, R, A) run(K, R, A)[method %in% c("kept questions", "rerun 10, points: equipercentile"), .(check = what, split, method, group_rmse, group_mean, model_rmse)]
+  M0 <- M; h <- which(!code); set.seed(5); half <- sample(rep(1:2, length.out = ncol(K))); part <- function(k) K[, k, drop = FALSE]
+  W <- rbind(one("as frozen", K, R, A), one("kept language questions only", part(!code), R, A), one("kept coding questions only", part(code), R, A), one("target: removed connections only", K, R[, rt == "connections"], A), one("target: half of the kept questions, linked through the other half", part(half == 1), part(half == 2), A),
+             one("target: kept coding, linked through kept language", part(!code), part(code), A), { i <- !grepl("^o1", M0$model); M <<- M0[i]; z <- one("without the two o1 models", K[i, ], R[i, ], A[i, ]); M <<- M0; z })
+  fwrite(W[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/livebench_why.csv"); options(width = 200); print(W[method == "kept questions"], digits = 2)
+  c0 <- function(a, b) round(cor(qlogis(pmin(rowMeans(a), .97)), qlogis(pmin(rowMeans(b), .97))), 2); cat("correlations of model scores: kept coding - kept language", c0(part(code), part(!code)), "; kept - removed", c0(K, R), "; removed connections - added connections", c0(R[, rt == "connections"], A), "; two halves of kept", c0(part(half == 1), part(half == 2)), "\n")
+  # More divisions of families, and the 37 models that also answered the paraphrase questions.
+  seeds <- rbindlist(lapply(1:3, function(z) run(K, R, A, 200L, 2L, z)[split == "family" & method %in% c("kept questions", "rerun 10, points: equipercentile"), .(check = paste("other divisions", z), split, method, group_rmse, group_mean, model_rmse)]))
+  M <<- M0[model != "command-r-03-2024"]; J2 <- JJ[model %in% M$model]; ok <- J2[, .N, by = question_id][N == nrow(M), question_id]; J2 <- J2[question_id %in% ok]
+  g2 <- function(p) { m <- as.matrix(dcast(J2[part == p], model ~ question_id, value.var = "score"), rownames = "model"); unname(m[M$model, ]) }; A2 <- g2("added")
+  p37 <- run(g2("kept"), g2("removed"), A2)[method %in% c("kept questions", "rerun 10, points: equipercentile"), .(check = paste("37 models,", ncol(A2), "added questions"), split, method, group_rmse, group_mean, model_rmse)]; M <<- M0
+  W <- rbind(W, seeds, p37); fwrite(W[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/livebench_why.csv"); print(W[grepl("other|37", check)], digits = 2)
+}

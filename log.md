@@ -920,11 +920,25 @@ taken from it. Question text stays in `data/`, outside Git.
 **D-035. Rules for LiveBench frozen.** `active`
 `notes/analysis_rules_v4.md`. The limit is 4 points, because simulation shows that 38 models and 76 target questions cannot support 2.5. Only coverage was looked at.
 
+**R-063. LiveBench: both links miss the limit.** `done`
+Frozen test, run once (`Rscript R/livebench.R test`). Kept questions 2.4 (date) and 5.0 points (family), limit 4: F1 fails. F2 passes (reading the added questions as the removed ones is off by 23.7 and 22.2).
+Recipe 5.2 and 3.5: F3 fails. We had predicted three passes.
+
+*Our mistake:* the rules said all 38 models answered everything. One had not answered the paraphrase questions, so all 50 were dropped. With 37 models and those questions: kept 2.7 and 5.1, recipe 4.0 and 4.1.
+
+**R-064. Why LiveBench failed.** `done, exploratory`
+`Rscript R/livebench.R test why`. Kept and removed questions measure different things (correlation of model scores 0.68; two halves of the kept questions 0.94). Kept questions predict their own kind within 1.4 and 1.6 points.
+Without the two o1 models: 0.1 and 3.4. Separate Python program: −2.35 on the date split, 4.3 on its own family divisions.
+
+**D-036. Working thesis: three conditions.** `active`
+Kept questions link two versions only if they (1) did not change, (2) are asked the same way, (3) measure the same skills as what was removed. Broken in MMLU-Pro (1), the leaderboard set-ups (2) and LiveBench (3). Human testing
+has long required all three; what is new is showing that each fails in real LLM benchmarks, and by how much. Conditions 2 and 3 rest on exploratory analyses. They need a test with rules fixed first.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Second benchmark: LiveBench, then MATH-Perturb (A-021) | The owner: download and spending |
+| MATH-Perturb (A-021), and a test of the three conditions (D-036) | The owner: spending |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

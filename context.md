@@ -50,9 +50,15 @@ From August: a Rasch fit audit of six benchmarks and a corrected simulation grid
   *Why:* where the two versions were run with different set-ups, the same models answered identical questions differently (−0.15 to −0.31 logits), and that is most of the error.
   With one set-up it is about 0.05. Which method to prefer when is exploratory. All errors are typical errors, not maximums.
 
+- *LiveBench, the first real revision outside MMLU* (38 models). Two tasks replaced, the rest kept word for word. Kept questions were off by 2.4 and 5.0 points, the recipe by 5.2 and 3.5. Both miss
+  the frozen limit of 4. The kept tasks measure something else than the removed ones; for questions of their own kind the error is 1.4 and 1.6.
+
+**Working thesis** (not proven). Kept questions can link two versions only if three things hold: the questions did not change, they are asked the same way, and they measure the same skills as
+what was removed. Each failed in at least one real case here. Rerunning older models covers the first two, but not the third when the skills differ between models.
+
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
-**What is next.** The paper waits: nearly all evidence is MMLU. First a second benchmark outside it (`log.md`, D-034), then a one-page thesis. The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
+**What is next.** The paper waits: nearly all evidence is MMLU. A second benchmark comes first (`log.md`, D-034). LiveBench is done; next is one with changed questions and working shown (MATH-Perturb). The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
 Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**

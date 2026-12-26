@@ -1,0 +1,9 @@
+part,task,questions,used
+removed,connections,50,50
+removed,story_generation,26,25
+kept,LCB_generation,78,78
+kept,coding_completion,50,50
+added,connections,50,50
+kept,typos,50,50
+kept,plot_unscrambling,40,40
+added,paraphrase,50,0

@@ -35,6 +35,7 @@ flowchart LR
     D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"]
     F --> C1["142 unseen chat models<br/><b>recipe passed for groups</b>"]
     F --> C2["MMLU-Redux, a light revision<br/><b>prediction failed</b>"]
+    F --> C4["LiveBench, outside MMLU<br/><b>both links missed the limit<br/>on one of two splits</b>"]
     F --> C3["42 hosted models, showing working<br/><b>shift confirmed; recipe passed<br/>for groups, failed on close pairs</b>"]
 ```
 
@@ -85,6 +86,13 @@ different examples and templates. The same models then lost 2.5 and 4.2 points o
 a link through unchanged questions. With one set-up it nearly disappears.
 
 ![Link error through unchanged questions, split into two causes](figures/v3_why_unchanged.png)
+
+**8. Kept questions only speak for questions of their own kind.** Our first real revision outside MMLU is LiveBench, which swapped two of
+its tasks in November 2024 and kept the rest word for word. We expected kept questions to work here, and **by our frozen limit of 4 points they did not**:
+off by 2.4 points between older and newer models but 5.0 between families. Rerunning 10 models missed the limit too (5.2 and 3.5). The kept tasks were code and
+typos, the removed ones mostly word puzzles. For more questions of the *same* kind, the error is 1.4 and 1.6 (exploratory). Comparing the two scores directly would be off by more than 20.
+
+![LiveBench link error, by what is predicted](figures/v3_livebench.png)
 
 **How big must the bridge be?** From the development data:
 

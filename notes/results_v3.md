@@ -151,3 +151,23 @@ We cannot say which part of the set-up is to blame: examples, template and scori
 Separate Python code from the per-model files gives, for the unseen models, 1.25 and 2.19 points and a shift of 1.25; for Redux,
 0.19 and 0.11, and 0.13 and 0.09 with nothing changed; for study D, a shift of 1.217, link errors of −0.821 (all kept)
 and −0.016 (unchanged), and 0.99 and 1.35 points for the recipe.
+
+## 9. A real revision outside MMLU: LiveBench (study F)
+
+Rules: [`analysis_rules_v4.md`](analysis_rules_v4.md). In November 2024 LiveBench replaced two tasks and kept four unchanged. 38 models, 218 kept, 75 removed, 50 added
+questions. The link has to predict the new models' score on the removed questions.
+
+| | Date | Family | Outcome |
+|---|---|---|---|
+| F1: kept questions, at most 4 points on both | 2.4 | 5.0 | **Fails.** We predicted a pass |
+| F2: closer than reading the added questions as the removed ones | 2.4 against 23.7 | 5.0 against 22.2 | **Passes** |
+| F3: rerunning 10 models (equipercentile), at most 4 points on both | 5.2 | 3.5 | **Fails.** We predicted a pass |
+
+- **Why (exploratory, `results/livebench_why.csv`).** The kept questions are about code, typos and plot order; the removed ones are mostly word connections.
+  Models' scores on the two correlate at 0.68, against 0.94 between two halves of the kept questions. When the kept questions predict *more questions of their own kind*, the error is
+  1.4 and 1.6 points. The two o1 models matter most: far better at the removed tasks than their other scores suggest. Without them: 0.1 and 3.4.
+- **Firm?** Other sets of family divisions give 4.7 to 5.0, and with 37 models and all added questions 5.1. A separate Python program gives −2.35 on the date split (−2.43 here) and
+  4.3 on its own family divisions. All are over the limit.
+- **Even so, the kept questions are far better than nothing.** The new connections puzzles were much harder than the old ones (29% against 52% for the parts as a whole), and a reader who
+  compared the two scores directly would be off by 22 to 24 points.
+- **Weak point:** 38 models from 11 families and 75 target questions. In simulation a sound link was off by 1.5 to 3.1 points here.

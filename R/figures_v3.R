@@ -62,3 +62,13 @@ if (file.exists("results/why_unchanged.csv")) {
       caption = "Average over 100 divisions of model families. Below zero: the new models look worse than they are.") + base
   save(p, "v3_why_unchanged.png", 7.4, 4.2)
 }
+
+# 7. LiveBench: the kept questions predict questions of their own kind, not those of another.
+if (file.exists("results/livebench_why.csv")) {
+  l <- fread("results/livebench_why.csv")[method == "kept questions" & check %in% c("as frozen", "target: half of the kept questions, linked through the other half")]
+  l[, `:=`(m = factor(check, unique(check), c("The removed questions:\nother skills", "More questions of\nthe kept kind")), split = factor(split, c("date", "family"), c("Older against newer models", "Different model families")))]
+  p <- ggplot(l, aes(group_rmse, m, colour = split)) + geom_vline(xintercept = 4, colour = soft, linewidth = .4, linetype = "22") + geom_point(size = 3.4, position = position_dodge(width = .6)) + geom_text(aes(label = sprintf("%.1f", group_rmse), group = split), colour = ink, size = 3.3, hjust = -.6, position = position_dodge(width = .6), show.legend = FALSE) +
+    scale_colour_manual(values = c(blue, orange)) + scale_x_continuous(limits = c(0, 6), expand = c(0, .1)) + labs(title = "Kept questions only speak for questions of their own kind", subtitle = "LiveBench, 38 models: typical error of a group average, in points, by what is predicted", x = NULL, y = NULL,
+      caption = "Dashed line: the limit of 4 points set before the scores were read. The second row is exploratory.") + base
+  save(p, "v3_livebench.png", 7.4, 3.4)
+}
