@@ -92,6 +92,8 @@ def run_model(m, todo_all, url, k, limit):
                 P.stop.set(); print(f"stopping: {P.spent[0]:.2f} dollars reached the limit")
             open(path, "a").write(json.dumps(row) + "\n")
     todo = [i for i in todo_all if i[0] not in done]
+    if done:
+        random.shuffle(todo)                                     # else the three tried first are the ones refused last time
     with ThreadPoolExecutor(6) as ex:
         list(ex.map(one, todo[:3]))                              # a model no longer offered fails here, cheaply
         if len(bad) < 3:
