@@ -8,11 +8,10 @@ Evidence, in order: named exceptions below, the declared base, the configuration
 Input: data/meta/model_configs.json, built here from Hugging Face on first run.
 Output: results/model_families_v2.csv
 """
-import csv, json, os, re, time
+import csv, json, os, re, sys, time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-CACHE = "data/meta/model_configs.json"
 EXCEPTIONS = {   # model: (family, reason)
     "152334H/miqu-1-70b-sf": ("llama-2", "Llama-2 70B layout; leaked Mistral model built on Llama-2"),
     "paloalma/ECE-TW3-JRGL-V1": ("llama-2", "merge based on miqu"),
@@ -48,6 +47,26 @@ EXCEPTIONS = {   # model: (family, reason)
     "cloudyu/Mixtral_11Bx2_MoE_19B": ("solar", "two SOLAR 10.7B experts"),
     "shadowml/Mixolar-4x7b": ("solar", "four SOLAR 10.7B experts"),
 }
+TEMPLATE = {     # study C of plan v3, read by hand from declared bases, configurations and names
+    "mixtral": ("eight Mixtral experts", """abacusai/Smaug-Mixtral-v0.1 argilla/notux-8x7b-v1 NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO
+        OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct ycros/BagelMIsteryTour-v2-8x7B"""),
+    "llama-1": ("Vicuna 1.3 is built on LLaMA 1", "lmsys/vicuna-7b-v1.3"),
+    "llama-2": ("Code Llama 34B, or Llama-2 7B with added layers", "oobabooga/CodeBooga-34B-v0.1 TencentARC/LLaMA-Pro-8B-Instruct"),
+    "llama-3": ("Llama-3 70B or 8B by name or declared base", """abhishek/autotrain-llama3-70b-orpo-v1 abhishek/autotrain-llama3-70b-orpo-v2
+        Weyaxi/Einstein-v6.1-Llama3-8B"""),
+    "phi-2": ("Phi-2 layout", "Artples/L-MChat-Small Josephgflowers/Cinder-Phi-2-V1-F16-gguf rhysjones/phi-2-orange-v2"),
+    "phi-3": ("Phi-3 vocabulary", """Ba2han/Llama-Phi-3_DoRA failspy/Phi-3-medium-4k-instruct-abliterated-v3 microsoft/Phi-3-medium-128k-instruct
+        microsoft/Phi-3-medium-4k-instruct vonjack/Phi-3-mini-4k-instruct-LLaMAfied"""),
+    "qwen-1.5": ("Qwen1.5 or CodeQwen1.5 layout", "Azure99/blossom-v5-32b NTQAI/Nxcode-CQ-7B-orpo"),
+    "yi": ("two Yi-34B experts", "cloudyu/Yi-34Bx2-MoE-60B-DPO Weyaxi/Bagel-Hermes-2x34B"),
+    "command-r": ("Cohere", "CohereForAI/aya-23-8B CohereForAI/c4ai-command-r-plus CohereForAI/c4ai-command-r-v01"),
+    "stablelm": ("StableLM 3B layout", "euclaise/ReMask-3B"),
+    "internlm-2": ("InternLM2 vocabulary (92,544)", "fblgit/UNA-ThePitbull-21.4B-v2"),
+    "gemma": ("Gemma 7B layout", "SeaLLMs/SeaLLM-7B-v2.5"),
+    "solar": ("SOLAR 10.7B layout, 48 layers", """jeonsworld/CarbonVillain-en-10.7B-v4 kekmodel/StopCarbon-10.7B-v5 saishf/Fimbulvetr-Kuro-Lotus-10.7B
+        Sao10K/Fimbulvetr-11B-v2 vicgalle/CarbonBeagle-11B vicgalle/CarbonBeagle-11B-truthy vicgalle/ConfigurableBeagle-11B"""),
+}
+EXCEPTIONS.update({m: (f, why) for f, (why, ms) in TEMPLATE.items() for m in ms.split() if m not in EXCEPTIONS})
 NAMES = [("pythia|dolly", "pythia"), ("redpajama", "redpajama"), ("neox", "gpt-neox"), ("gpt-neo-", "gpt-neo"),
          ("gpt-j", "gpt-j"), ("gpt-sw3", "gpt-sw3"), ("gpt2|ssh_355m", "gpt-2"), ("bloom", "bloom"),
          (r"opt-\d", "opt"), ("falcon", "falcon"), ("gemma", "gemma"), ("olmo", "olmo"),
@@ -107,31 +126,44 @@ def fetch(models):
         return list(ex.map(one, models))
 
 
-models = [r["model"] for r in csv.DictReader(open("results/shared_models_mmlu_runs.csv")) if r["state"] == "match"]
-if not os.path.exists(CACHE):
-    json.dump(fetch(models), open(CACHE, "w"), indent=0)
-conf = {c["model"]: c for c in json.load(open(CACHE))}
-info = {r["model"]: r for r in csv.DictReader(open("results/shared_models_weights.csv"))}
-out = []
-for m in models:
-    hit = EXCEPTIONS.get(m)
-    why = "exception"
-    if not hit:
-        hit, why = by_config(conf[m]), "configuration"
-    if not hit:
-        hit = next(((f, "name matches " + p) for p, f in NAMES if re.search(p, m.lower())), None)
-        why = "name"
-    if not hit and info[m]["architecture"] == "MistralForCausalLM" and info[m]["params_b"] == "7.242":
-        hit, why = ("mistral-7b", "Mistral 7B layout and size; configuration not public"), "layout"
-    assert hit, m
-    out.append(dict(model=m, family=hit[0], evidence=why, reason=hit[1], hub_date=info[m]["hub_date"],
-                    mmlu=info[m]["mmlu"], main_set=float(info[m]["mmlu"]) >= 35))
-with open("results/model_families_v2.csv", "w", newline="") as f:
-    w = csv.DictWriter(f, out[0].keys())
-    w.writeheader()
-    w.writerows(out)
-main = [r for r in out if r["main_set"]]
-print(len(out), "models,", len({r["family"] for r in out}), "families; main set", len(main), "models,",
-      len({r["family"] for r in main}), "families")
-print("main set:", Counter(r["family"] for r in main).most_common())
-print("how decided:", dict(Counter(r["evidence"] for r in out)))
+def main(source, cache, dest):
+    models = [r["model"] for r in csv.DictReader(open(source)) if r["state"] == "match"]
+    if not os.path.exists(cache):
+        json.dump(fetch(models), open(cache, "w"), indent=0)
+    conf = {c["model"]: c for c in json.load(open(cache))}
+    info = {r["model"]: r for r in csv.DictReader(open("results/shared_models_weights.csv"))}
+    out, open_cases = [], []
+    for m in models:
+        hit = EXCEPTIONS.get(m)
+        why = "exception"
+        if not hit:
+            hit, why = by_config(conf[m]), "configuration"
+        if not hit:
+            hit = next(((f, "name matches " + p) for p, f in NAMES if re.search(p, m.lower())), None)
+            why = "name"
+        if not hit and info[m]["architecture"] == "MistralForCausalLM" and info[m]["params_b"] == "7.242":
+            hit, why = ("mistral-7b", "Mistral 7B layout and size; configuration not public"), "layout"
+        if not hit:
+            open_cases.append((m, conf[m]))
+            continue
+        out.append(dict(model=m, family=hit[0], evidence=why, reason=hit[1], hub_date=info[m]["hub_date"],
+                        mmlu=info[m]["mmlu"], main_set=float(info[m]["mmlu"]) >= 35))
+    if open_cases:
+        print("NO FAMILY YET:", *open_cases, sep="\n  ")
+        raise SystemExit(1)
+    with open(dest, "w", newline="") as f:
+        w = csv.DictWriter(f, out[0].keys())
+        w.writeheader()
+        w.writerows(out)
+    main = [r for r in out if r["main_set"]]
+    print(len(out), "models,", len({r["family"] for r in out}), "families; main set", len(main), "models,",
+          len({r["family"] for r in main}), "families")
+    print("main set:", Counter(r["family"] for r in main).most_common())
+    print("how decided:", dict(Counter(r["evidence"] for r in out)))
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["template"]:                       # study C of plan v3
+        main("results/template_models.csv", "data/meta/template_configs.json", "results/template_families.csv")
+    else:
+        main("results/shared_models_mmlu_runs.csv", "data/meta/model_configs.json", "results/model_families_v2.csv")

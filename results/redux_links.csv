@@ -1,0 +1,6 @@
+method,anchors,date_error,low,high,date_points,resamples,family_mean,family_rmse,family_points_rmse
+all kept,4832,0.1924,0.0127,0.4014,2.2495,1000,0.0832,0.1128,1.4602
+outliers dropped,4045,0.2189,-0.0105,0.7375,2.5776,1000,0.0383,0.5593,6.2715
+trimmed 20%,4832,0.2162,0.0026,0.3803,2.5441,1000,0.0228,0.1922,2.1372
+unchanged key only,4745,0.1579,-0.0133,0.3757,1.8215,1000,0.0457,0.0878,1.1286
+raw score,,,,,1.4389,1000,,,1.3242

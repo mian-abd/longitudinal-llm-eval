@@ -1,0 +1,9 @@
+what,value
+old version questions,5690
+new version questions,5421
+corrected key,100
+mean score old,61.884
+mean score new,63.214
+rekeyed: right with old key,18.194
+rekeyed: right with new key,55.216
+"shift of rekeyed, median logits",-3.047

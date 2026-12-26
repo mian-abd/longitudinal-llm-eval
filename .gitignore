@@ -108,6 +108,10 @@ renv/python/
 !results/explore_*.csv
 !results/bridge_*.csv
 !results/anchor_grid.csv
+!results/redux_*.csv
+!results/template_*.csv
+!results/confirm_*.csv
+!results/modern_*.csv
 !results/design_*.csv
 !figures/anchor_shift*.png
 !figures/link_*.png

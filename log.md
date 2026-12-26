@@ -723,6 +723,45 @@ in R; anchor errors agree within about 0.04 logits, with small differences in th
 questions, equipercentile link. The project owner approved the two downloads and up to 20 dollars of
 model runs.
 
+## 2026-12-26 · Confirmation tests
+
+**X-015. MMLU-Redux 2.0 opened (gate G10 passed).** `done`
+`python/fetch_redux.py`, one fixed commit, CC BY 4.0, text kept out of Git. 5,690 of 5,700 questions match ours
+(99.8%). 5,321 of them keep their key, 100 get one new key, 269 are left out as faulty.
+
+**D-029. How Redux corrections are read.** `active`
+Written into the rules before any link was computed: `ok` means unchanged; `wrong_groundtruth` with exactly one
+option given means a new key; the rest is left out.
+
+**R-050. A1 fails, A2 holds.** `done, frozen test`
+`R/redux_analysis.R`. Linking MMLU to Redux through all kept questions is off by 0.19 logits (0.01 to
+0.40; 2.2 points) on the date split and 0.11 on families. The rule asked for 0.10 on both, so "light revisions
+are safe to link" is **not supported**, against our prediction. Dropping outliers is worse on both (0.22 and
+0.56), so "screening is not needed" is supported. Reading the raw score as if nothing had changed is off by
+1.4 and 1.3 points, less than any link gives on the date split.
+
+**R-051. The link is off even when nothing changed.** `done, exploratory`
+Added after seeing R-050. With the 5,321 unchanged questions as *both* versions, the link is off by 0.13 logits
+(1.5 points) on the date split and 0.09 on families; dropping outliers gives 0.20 and 0.56. So most of the error
+in R-050 is what this method leaves with no change at all, and the 0.10 rule could not have been met
+on the date split. The revision itself adds about 0.06.
+
+**A-017. Separate check of R-050 and R-051.** `done`
+Own Python code: 0.19, 0.22, 0.22 and 0.11, 0.56, 0.19 for Redux; 0.13, 0.20, 0.19 and 0.09, 0.56, 0.19 with no
+change. R and Python agree within about 0.01.
+
+**X-016. Unseen models for study C (gate G11 passed).** `done`
+`python/list_template_models.py`: of 151 candidates 142 have a run on each leaderboard that reproduces the published
+score (60 needed). Families given by `assign_families.py template` before any link was computed: 16
+families. Eight-expert Mixtral fine-tunes were moved by hand from Mistral 7B, where the automatic rule put them.
+
+**X-017. Study D pilot (gate G12 passed).** `done`
+`python/modern_run.py pilot`, 5 models, 100 questions, 4-option form only: 66.5% correct, 0.06 dollars; the full run should cost
+about 7 dollars. One provider refused one question.
+
+**D-030. Two details of study D fixed before its answers were compared.** `active`
+Questions a provider refuses are dropped for everyone; the shift is O minus U in one joint fit.
+
 ### Next
 
 | | Needs |

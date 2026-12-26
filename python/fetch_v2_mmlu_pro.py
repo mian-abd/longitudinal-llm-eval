@@ -3,8 +3,8 @@
 Usage: .venv/bin/python python/fetch_v2_mmlu_pro.py ORG/MODEL [RUN]
 
 The archive is gated: accept its terms on Hugging Face, then `hf auth login`.
-RUN defaults to the one chosen in results/shared_models_runs.csv, which reproduces
-the published score. The file is about 330 MB, mostly repeated prompts, and is
+RUN defaults to the one chosen in results/shared_models_runs.csv (or, for study C,
+results/template_models.csv), which reproduces the published score. The file is about 330 MB, mostly repeated prompts, and is
 deleted after reading. Every record is checked (id, question, options and their
 order, answer) against the MMLU-Pro releases on disk; one release must fit with no
 mismatch at all. The recorded result is also checked against the option scores.
@@ -29,6 +29,10 @@ def prompt(r):
         f"{l}. {o}\n" for l, o in zip(LETTERS, r["options"])) + "Answer:"
 
 
+def squash(s):
+    return "".join(s.split())
+
+
 def releases():
     for d in sorted(glob.glob("data/items/mmlu_pro_versions/*")):
         t = pq.read_table(glob.glob(d + "/data/test*.parquet")[0]).to_pylist()
@@ -39,7 +43,10 @@ def main(model, run=None):
     name = model.replace("/", "__")
     repo, raw = f"open-llm-leaderboard/{name}-details", f"data/runs/raw_v2/{name}"
     get = lambda f: hf_hub_download(repo, f"{name}/{f}", repo_type="dataset", local_dir=raw)
-    chosen = {r["model"]: r for r in csv.DictReader(open("results/shared_models_runs.csv"))}[model]
+    chosen = {r["model"]: r for r in csv.DictReader(open("results/shared_models_runs.csv"))}.get(model)
+    if chosen is None:                                     # study C: models run through a chat template
+        r = {r["model"]: r for r in csv.DictReader(open("results/template_models.csv"))}[model]
+        chosen = dict(run=r["pro_run"], published=r["mmlu_pro"], release=None)
     default = run is None
     run = run or chosen["run"]
     j = json.load(open(get(f"results_{run}.json")))
@@ -48,7 +55,7 @@ def main(model, run=None):
     except EntryNotFoundError:
         path = get(f"samples_{TASK}_{run}.json")
 
-    out, docs, bad, ties = [], {}, Counter(), 0
+    out, docs, bad, ties, template = [], {}, Counter(), 0, bool(j.get("chat_template"))
     shots, count = defaultdict(Counter), Counter()
     for line in open(path, encoding="utf-8"):
         a = json.loads(line)
@@ -57,9 +64,15 @@ def main(model, run=None):
         args = [a["arguments"][f"gen_args_{i}"] for i in range(len(a["arguments"]))]
         full, end = args[0]["arg_0"], prompt(d)
         bad["target"] += a["target"] != d["answer"]
-        bad["prompt"] += not full.endswith(end) or any(x["arg_0"] != full for x in args)
+        bad["prompt"] += any(x["arg_0"] != full for x in args)
+        if template:      # the template wraps the question and may trim spaces; nothing long may follow it
+            whole, part = squash(full), squash(end)
+            at = whole.rfind(part)
+            bad["prompt"] += at < 0 or len(whole) - at - len(part) > 200
+        else:
+            bad["prompt"] += not full.endswith(end)
         bad["choices"] += [x["arg_1"].strip() for x in args] != list(LETTERS[:n])
-        before = full[:-len(end)]
+        before = full[:full.rfind(d["question"].strip())] if template else full[:-len(end)]
         shots[d["category"]][hashlib.sha256(before.encode()).hexdigest()[:8]] += 1
         count[before.count("\nAnswer:")] += 1
         lp = [float(x[0]) for x in a["filtered_resps"]]
@@ -77,7 +90,7 @@ def main(model, run=None):
           f"examples per prompt {dict(count)}, distinct example blocks {len(blocks)}")
     assert len(out) == len(docs) == 12032 and not sum(bad.values()) and fits
     assert abs(score - reported) < 0.001
-    assert not default or (chosen["release"] in fits and abs(score - float(chosen["published"])) < 0.01)
+    assert not default or (chosen["release"] in (*fits, None) and abs(score - float(chosen["published"])) < 0.01)
     os.makedirs("data/runs/mmlu_pro", exist_ok=True)
     dest = f"data/runs/mmlu_pro/{name}__{run}"
     with gzip.open(dest + ".csv.gz", "wt", newline="") as g:
