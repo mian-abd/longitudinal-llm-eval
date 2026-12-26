@@ -1,0 +1,281 @@
+set,split,per_model,way,error,middle,covers,half_width
+livebench,date,5,"own answers, spread",12.823,8.167,,
+livebench,date,5,old difficulty + own answers,10.932,5.719,88.684,17.493
+livebench,date,5,new version + one shift,7.19,4.288,,
+livebench,date,5,I as fixed,6.613,4.015,91.14,12.766
+livebench,date,5,I2 repaired,6.59,3.937,95.263,14.8
+livebench,date,5,"I3 odd models, 5%",6.493,3.83,96.14,16.117
+livebench,date,5,"I3 odd models, 2%",6.561,3.915,95.263,15.565
+livebench,date,15,"own answers, spread",6.601,4.444,,
+livebench,date,15,old difficulty + own answers,6.648,4.066,95.702,14.377
+livebench,date,15,new version + one shift,6.752,4.035,,
+livebench,date,15,I as fixed,5.189,3.013,90.702,9.949
+livebench,date,15,I2 repaired,5.172,2.967,93.333,10.905
+livebench,date,15,"I3 odd models, 5%",5.03,2.953,95.789,12.44
+livebench,date,15,"I3 odd models, 2%",5.126,2.966,94.561,12.223
+gsm_steps,family,5,"own answers, spread",10.888,6,,
+gsm_steps,family,5,old difficulty + own answers,8.414,2.801,93.045,12.142
+gsm_steps,family,5,new version + one shift,4.733,1.897,,
+gsm_steps,family,5,I as fixed,4.416,1.812,85.871,5.6
+gsm_steps,family,5,I2 repaired,4.007,1.745,91.728,7.035
+gsm_steps,family,5,"I3 odd models, 5%",4.058,1.772,95.754,7.951
+gsm_steps,family,5,"I3 odd models, 2%",4.022,1.77,95.461,7.604
+gsm_steps,family,15,"own answers, spread",5.915,3.667,,
+gsm_steps,family,15,old difficulty + own answers,4.931,2.119,95.461,8.216
+gsm_steps,family,15,new version + one shift,4.493,1.756,,
+gsm_steps,family,15,I as fixed,3.456,1.605,90.556,4.662
+gsm_steps,family,15,I2 repaired,3.043,1.436,96.413,5.616
+gsm_steps,family,15,"I3 odd models, 5%",3.1,1.435,98.023,6.441
+gsm_steps,family,15,"I3 odd models, 2%",3.07,1.441,97.731,6.303
+gsm_steps,family,50,"own answers, spread",2.494,1,,
+gsm_steps,family,50,old difficulty + own answers,2.319,1.228,93.338,3.887
+gsm_steps,family,50,new version + one shift,4.411,1.542,,
+gsm_steps,family,50,I as fixed,2.102,1.003,92.094,3.11
+gsm_steps,family,50,I2 repaired,1.918,0.968,94.143,3.274
+gsm_steps,family,50,"I3 odd models, 5%",1.919,0.969,97.438,4.045
+gsm_steps,family,50,"I3 odd models, 2%",1.915,0.974,97.365,4.026
+livebench,family,5,"own answers, spread",13.702,9,,
+livebench,family,5,old difficulty + own answers,10.698,6.737,91.406,18.26
+livebench,family,5,new version + one shift,7.709,4.724,,
+livebench,family,5,I as fixed,7.047,4.503,90.712,12.569
+livebench,family,5,I2 repaired,7.048,4.435,94.792,14.982
+livebench,family,5,"I3 odd models, 5%",6.944,4.385,96.875,16.385
+livebench,family,5,"I3 odd models, 2%",7.002,4.388,95.833,15.823
+livebench,family,15,"own answers, spread",7.175,4.611,,
+livebench,family,15,old difficulty + own answers,6.46,4.579,96.875,14.22
+livebench,family,15,new version + one shift,7.544,4.869,,
+livebench,family,15,I as fixed,5.627,3.655,90.538,9.947
+livebench,family,15,I2 repaired,5.612,3.724,94.444,11.388
+livebench,family,15,"I3 odd models, 5%",5.427,3.632,97.396,12.936
+livebench,family,15,"I3 odd models, 2%",5.542,3.713,96.788,12.792
+gsm_steps,date,5,"own answers, spread",10.097,6,,
+gsm_steps,date,5,old difficulty + own answers,7.35,1.635,96.449,10.658
+gsm_steps,date,5,new version + one shift,6.663,2.27,,
+gsm_steps,date,5,I as fixed,6.057,2.115,75.58,4.506
+gsm_steps,date,5,I2 repaired,4.702,1.72,89.13,6.037
+gsm_steps,date,5,"I3 odd models, 5%",4.746,1.712,94.71,6.807
+gsm_steps,date,5,"I3 odd models, 2%",4.752,1.7,94.275,6.473
+gsm_steps,date,15,"own answers, spread",5.027,2.667,,
+gsm_steps,date,15,old difficulty + own answers,4.483,1.976,96.667,7.591
+gsm_steps,date,15,new version + one shift,6.821,1.883,,
+gsm_steps,date,15,I as fixed,4.615,1.422,86.957,4.028
+gsm_steps,date,15,I2 repaired,2.669,1.198,97.826,5.105
+gsm_steps,date,15,"I3 odd models, 5%",2.719,1.217,98.478,5.837
+gsm_steps,date,15,"I3 odd models, 2%",2.702,1.198,98.406,5.703
+gsm_steps,date,50,"own answers, spread",2.145,1,,
+gsm_steps,date,50,old difficulty + own answers,1.899,1.256,94.783,3.624
+gsm_steps,date,50,new version + one shift,6.778,1.858,,
+gsm_steps,date,50,I as fixed,2.14,0.957,92.174,2.896
+gsm_steps,date,50,I2 repaired,1.535,0.839,96.594,3.003
+gsm_steps,date,50,"I3 odd models, 5%",1.546,0.852,98.696,3.722
+gsm_steps,date,50,"I3 odd models, 2%",1.537,0.83,98.696,3.703
+hosted42,date,5,"own answers, spread",15.484,12.496,,
+hosted42,date,5,old difficulty + own answers,8.611,5.134,93.889,14.819
+hosted42,date,5,new version + one shift,3.666,2.481,,
+hosted42,date,5,I as fixed,3.676,2.463,96.349,7.662
+hosted42,date,5,I2 repaired,3.9,2.508,98.73,10.649
+hosted42,date,5,"I3 odd models, 5%",4.092,2.499,98.73,10.992
+hosted42,date,5,"I3 odd models, 2%",3.957,2.498,98.254,10.265
+hosted42,date,15,"own answers, spread",8.266,6.146,,
+hosted42,date,15,old difficulty + own answers,6.229,3.857,95.317,11.705
+hosted42,date,15,new version + one shift,2.151,1.388,,
+hosted42,date,15,I as fixed,2.286,1.418,98.651,5.748
+hosted42,date,15,I2 repaired,2.567,1.549,99.841,7.456
+hosted42,date,15,"I3 odd models, 5%",2.814,1.596,99.365,7.664
+hosted42,date,15,"I3 odd models, 2%",2.632,1.563,99.206,7.376
+hosted42,date,50,"own answers, spread",4.245,2.815,,
+hosted42,date,50,old difficulty + own answers,3.841,2.436,95.952,7.443
+hosted42,date,50,new version + one shift,1.839,1.211,,
+hosted42,date,50,I as fixed,1.877,1.17,97.937,4.31
+hosted42,date,50,I2 repaired,1.922,1.193,98.81,4.786
+hosted42,date,50,"I3 odd models, 5%",1.977,1.215,99.286,5.188
+hosted42,date,50,"I3 odd models, 2%",1.938,1.198,99.127,5.074
+hosted42,date,150,"own answers, spread",2.146,1.413,,
+hosted42,date,150,old difficulty + own answers,2.084,1.37,95.556,4.139
+hosted42,date,150,new version + one shift,1.567,1.043,,
+hosted42,date,150,I as fixed,1.364,0.905,97.302,3.037
+hosted42,date,150,I2 repaired,1.369,0.906,97.54,3.11
+hosted42,date,150,"I3 odd models, 5%",1.38,0.907,99.444,3.645
+hosted42,date,150,"I3 odd models, 2%",1.369,0.904,99.444,3.622
+chat142,date,5,"own answers, spread",16.874,13.293,,
+chat142,date,5,old difficulty + own answers,8.487,5.162,93.592,16.703
+chat142,date,5,new version + one shift,6.465,2.119,,
+chat142,date,5,I as fixed,5.99,2.249,93.897,8.434
+chat142,date,5,I2 repaired,5.96,2.345,97.465,13.827
+chat142,date,5,"I3 odd models, 5%",5.493,2.394,97.254,13.084
+chat142,date,5,"I3 odd models, 2%",5.589,2.345,96.925,12.981
+chat142,date,15,"own answers, spread",9.526,6.622,,
+chat142,date,15,old difficulty + own answers,6.808,4.219,93.991,12.837
+chat142,date,15,new version + one shift,6.258,2.078,,
+chat142,date,15,I as fixed,5.225,2.307,94.718,8.609
+chat142,date,15,I2 repaired,5.231,2.377,95.962,10.07
+chat142,date,15,"I3 odd models, 5%",4.588,2.117,95.634,9.022
+chat142,date,15,"I3 odd models, 2%",4.669,2.096,95.211,8.947
+chat142,date,50,"own answers, spread",5.006,3.261,,
+chat142,date,50,old difficulty + own answers,4.45,2.92,94.085,8.334
+chat142,date,50,new version + one shift,6.214,1.82,,
+chat142,date,50,I as fixed,3.794,2.149,95.376,7.069
+chat142,date,50,I2 repaired,3.801,2.185,95.657,7.255
+chat142,date,50,"I3 odd models, 5%",3.179,1.737,94.225,5.916
+chat142,date,50,"I3 odd models, 2%",3.212,1.769,94.343,5.984
+chat142,date,150,"own answers, spread",2.932,1.972,,
+chat142,date,150,old difficulty + own answers,2.798,1.832,93.216,5.13
+chat142,date,150,new version + one shift,6.194,1.927,,
+chat142,date,150,I as fixed,2.608,1.671,93.545,4.791
+chat142,date,150,I2 repaired,2.609,1.662,93.732,4.824
+chat142,date,150,"I3 odd models, 5%",2.252,1.417,94.413,4.251
+chat142,date,150,"I3 odd models, 2%",2.266,1.415,94.366,4.246
+gsm_direct,family,5,"own answers, spread",15.857,11,,
+gsm_direct,family,5,old difficulty + own answers,9.203,5.993,92.328,16.699
+gsm_direct,family,5,new version + one shift,6.945,4.544,,
+gsm_direct,family,5,I as fixed,6.344,4.153,85.638,9.778
+gsm_direct,family,5,I2 repaired,5.548,3.826,94.915,13.162
+gsm_direct,family,5,"I3 odd models, 5%",5.675,3.926,97.413,14.177
+gsm_direct,family,5,"I3 odd models, 2%",5.572,3.865,97.324,13.588
+gsm_direct,family,15,"own answers, spread",8.106,5.667,,
+gsm_direct,family,15,old difficulty + own answers,6.594,4.638,92.507,11.818
+gsm_direct,family,15,new version + one shift,5.919,4.03,,
+gsm_direct,family,15,I as fixed,4.484,2.991,90.633,7.76
+gsm_direct,family,15,I2 repaired,3.738,2.502,97.681,9.087
+gsm_direct,family,15,"I3 odd models, 5%",3.845,2.538,99.108,10.346
+gsm_direct,family,15,"I3 odd models, 2%",3.761,2.5,99.197,10.132
+gsm_direct,family,50,"own answers, spread",3.482,2,,
+gsm_direct,family,50,old difficulty + own answers,3.246,2.16,93.22,5.974
+gsm_direct,family,50,new version + one shift,5.776,3.815,,
+gsm_direct,family,50,I as fixed,2.757,1.879,91.793,4.962
+gsm_direct,family,50,I2 repaired,2.463,1.616,95.629,5.075
+gsm_direct,family,50,"I3 odd models, 5%",2.48,1.629,99.108,6.441
+gsm_direct,family,50,"I3 odd models, 2%",2.461,1.627,99.108,6.42
+open134,date,5,"own answers, spread",16.512,12.168,,
+open134,date,5,old difficulty + own answers,7.854,3.361,85.796,12.592
+open134,date,5,new version + one shift,2.502,1.664,,
+open134,date,5,I as fixed,2.41,1.579,99.104,6.659
+open134,date,5,I2 repaired,2.557,1.614,99.876,9.296
+open134,date,5,"I3 odd models, 5%",2.91,1.759,99.776,10.153
+open134,date,5,"I3 odd models, 2%",2.639,1.653,99.428,8.913
+open134,date,15,"own answers, spread",9.182,5.667,,
+open134,date,15,old difficulty + own answers,6.491,3.347,90.299,11.491
+open134,date,15,new version + one shift,2.053,1.54,,
+open134,date,15,I as fixed,1.822,1.263,98.93,4.903
+open134,date,15,I2 repaired,1.884,1.281,99.602,5.84
+open134,date,15,"I3 odd models, 5%",2.247,1.324,99.104,6.229
+open134,date,15,"I3 odd models, 2%",2.036,1.297,98.557,5.565
+open134,date,50,"own answers, spread",4.943,3.42,,
+open134,date,50,old difficulty + own answers,4.346,2.796,94.726,8.611
+open134,date,50,new version + one shift,1.912,1.459,,
+open134,date,50,I as fixed,1.497,1.023,95.821,3.275
+open134,date,50,I2 repaired,1.52,1.024,96.343,3.493
+open134,date,50,"I3 odd models, 5%",1.647,1.045,95.572,3.553
+open134,date,50,"I3 odd models, 2%",1.57,1.032,94.502,3.28
+open134,date,150,"own answers, spread",2.796,1.844,,
+open134,date,150,old difficulty + own answers,2.67,1.781,96.318,5.484
+open134,date,150,new version + one shift,1.829,1.356,,
+open134,date,150,I as fixed,1.255,0.864,91.766,2.236
+open134,date,150,I2 repaired,1.258,0.864,92.189,2.285
+open134,date,150,"I3 odd models, 5%",1.266,0.863,91.02,2.264
+open134,date,150,"I3 odd models, 2%",1.263,0.864,89.776,2.141
+hosted42,family,5,"own answers, spread",16.084,12.462,,
+hosted42,family,5,old difficulty + own answers,9.982,5.613,92.465,17.55
+hosted42,family,5,new version + one shift,3.95,2.493,,
+hosted42,family,5,I as fixed,3.983,2.457,96.782,8.166
+hosted42,family,5,I2 repaired,4.154,2.469,99.294,11.569
+hosted42,family,5,"I3 odd models, 5%",4.433,2.486,98.901,11.891
+hosted42,family,5,"I3 odd models, 2%",4.237,2.473,98.666,11.179
+hosted42,family,15,"own answers, spread",8.789,6.191,,
+hosted42,family,15,old difficulty + own answers,7.127,4.4,93.878,12.957
+hosted42,family,15,new version + one shift,2.754,1.639,,
+hosted42,family,15,I as fixed,2.814,1.559,98.116,6.267
+hosted42,family,15,I2 repaired,3.001,1.634,99.294,8.107
+hosted42,family,15,"I3 odd models, 5%",3.168,1.683,99.372,8.406
+hosted42,family,15,"I3 odd models, 2%",3.042,1.685,99.294,8.053
+hosted42,family,50,"own answers, spread",4.55,2.883,,
+hosted42,family,50,old difficulty + own answers,4.31,2.67,94.349,7.864
+hosted42,family,50,new version + one shift,2.397,1.352,,
+hosted42,family,50,I as fixed,2.244,1.326,97.41,4.7
+hosted42,family,50,I2 repaired,2.298,1.385,98.038,5.245
+hosted42,family,50,"I3 odd models, 5%",2.392,1.425,97.959,5.641
+hosted42,family,50,"I3 odd models, 2%",2.331,1.409,97.959,5.55
+hosted42,family,150,"own answers, spread",2.359,1.482,,
+hosted42,family,150,old difficulty + own answers,2.294,1.506,94.819,4.297
+hosted42,family,150,new version + one shift,2.262,1.223,,
+hosted42,family,150,I as fixed,1.672,1.001,95.369,3.255
+hosted42,family,150,I2 repaired,1.676,0.999,95.997,3.334
+hosted42,family,150,"I3 odd models, 5%",1.687,0.988,97.567,3.891
+hosted42,family,150,"I3 odd models, 2%",1.681,0.997,97.567,3.868
+chat142,family,5,"own answers, spread",17.227,13.311,,
+chat142,family,5,old difficulty + own answers,8.407,4.938,93.338,16.219
+chat142,family,5,new version + one shift,5.102,2.254,,
+chat142,family,5,I as fixed,4.875,2.275,95.045,7.727
+chat142,family,5,I2 repaired,5.007,2.384,98.506,12.936
+chat142,family,5,"I3 odd models, 5%",4.882,2.483,98.364,12.608
+chat142,family,5,"I3 odd models, 2%",4.829,2.408,97.985,12.1
+chat142,family,15,"own answers, spread",9.566,6.6,,
+chat142,family,15,old difficulty + own answers,6.66,4.066,93.409,12.537
+chat142,family,15,new version + one shift,4.836,1.783,,
+chat142,family,15,I as fixed,4.336,1.992,94.95,7.374
+chat142,family,15,I2 repaired,4.369,2.054,97.392,8.994
+chat142,family,15,"I3 odd models, 5%",4.085,1.976,96.61,8.497
+chat142,family,15,"I3 odd models, 2%",4.033,1.981,96.041,8.299
+chat142,family,50,"own answers, spread",5.18,3.543,,
+chat142,family,50,old difficulty + own answers,4.493,2.903,93.433,8.255
+chat142,family,50,new version + one shift,4.761,1.719,,
+chat142,family,50,I as fixed,3.412,1.873,95.59,6.216
+chat142,family,50,I2 repaired,3.41,1.867,96.278,6.477
+chat142,family,50,"I3 odd models, 5%",2.901,1.645,93.433,5.394
+chat142,family,50,"I3 odd models, 2%",2.885,1.636,93.717,5.452
+chat142,family,150,"own answers, spread",2.917,1.956,,
+chat142,family,150,old difficulty + own answers,2.764,1.806,93.362,5.124
+chat142,family,150,new version + one shift,4.731,1.675,,
+chat142,family,150,I as fixed,2.398,1.441,94.476,4.42
+chat142,family,150,I2 repaired,2.399,1.446,94.666,4.459
+chat142,family,150,"I3 odd models, 5%",2.11,1.296,94.168,3.929
+chat142,family,150,"I3 odd models, 2%",2.104,1.292,93.812,3.913
+gsm_direct,date,5,"own answers, spread",15.517,11,,
+gsm_direct,date,5,old difficulty + own answers,9.436,6.734,93.246,17.788
+gsm_direct,date,5,new version + one shift,6.52,4.419,,
+gsm_direct,date,5,I as fixed,5.918,4.134,89.737,9.981
+gsm_direct,date,5,I2 repaired,5.259,3.515,96.579,13.284
+gsm_direct,date,5,"I3 odd models, 5%",5.35,3.55,98.333,14.271
+gsm_direct,date,5,"I3 odd models, 2%",5.277,3.481,97.895,13.695
+gsm_direct,date,15,"own answers, spread",8.247,5,,
+gsm_direct,date,15,old difficulty + own answers,7.15,4.654,91.316,12.519
+gsm_direct,date,15,new version + one shift,6.098,4.197,,
+gsm_direct,date,15,I as fixed,4.424,2.943,91.754,7.991
+gsm_direct,date,15,I2 repaired,3.649,2.413,98.86,9.471
+gsm_direct,date,15,"I3 odd models, 5%",3.775,2.464,99.211,10.648
+gsm_direct,date,15,"I3 odd models, 2%",3.669,2.427,99.211,10.438
+gsm_direct,date,50,"own answers, spread",3.541,2,,
+gsm_direct,date,50,old difficulty + own answers,3.43,2.309,93.333,6.167
+gsm_direct,date,50,new version + one shift,5.852,4.104,,
+gsm_direct,date,50,I as fixed,2.697,1.81,93.772,5.081
+gsm_direct,date,50,I2 repaired,2.523,1.708,95.702,5.192
+gsm_direct,date,50,"I3 odd models, 5%",2.532,1.713,98.684,6.563
+gsm_direct,date,50,"I3 odd models, 2%",2.518,1.707,98.684,6.539
+open134,family,5,"own answers, spread",17.869,15.18,,
+open134,family,5,old difficulty + own answers,9.406,4.934,91.434,16.914
+open134,family,5,new version + one shift,3.512,2.163,,
+open134,family,5,I as fixed,3.335,2.086,98.551,8.149
+open134,family,5,I2 repaired,3.309,2.025,99.9,12.558
+open134,family,5,"I3 odd models, 5%",3.808,2.17,99.55,12.761
+open134,family,5,"I3 odd models, 2%",3.437,2.072,99.55,12.035
+open134,family,15,"own answers, spread",9.966,6.666,,
+open134,family,15,old difficulty + own answers,7.39,4.201,91.134,12.584
+open134,family,15,new version + one shift,3.03,1.756,,
+open134,family,15,I as fixed,2.661,1.503,98.352,6.487
+open134,family,15,I2 repaired,2.6,1.46,99.276,7.695
+open134,family,15,"I3 odd models, 5%",3.048,1.535,98.576,7.938
+open134,family,15,"I3 odd models, 2%",2.766,1.486,98.352,7.478
+open134,family,50,"own answers, spread",5.246,3.575,,
+open134,family,50,old difficulty + own answers,4.66,3.001,93.631,8.663
+open134,family,50,new version + one shift,2.847,1.532,,
+open134,family,50,I as fixed,2.034,1.178,95.654,4.215
+open134,family,50,I2 repaired,1.998,1.158,96.329,4.403
+open134,family,50,"I3 odd models, 5%",2.165,1.159,95.504,4.396
+open134,family,50,"I3 odd models, 2%",2.065,1.153,94.83,4.237
+open134,family,150,"own answers, spread",3.039,2.021,,
+open134,family,150,old difficulty + own answers,2.903,1.92,93.257,5.372
+open134,family,150,new version + one shift,2.798,1.407,,
+open134,family,150,I as fixed,1.65,0.941,92.208,2.978
+open134,family,150,I2 repaired,1.64,0.95,92.757,3.013
+open134,family,150,"I3 odd models, 5%",1.674,0.965,92.133,3.042
+open134,family,150,"I3 odd models, 2%",1.66,0.955,91.508,2.957

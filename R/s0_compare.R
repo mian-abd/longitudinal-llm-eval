@@ -1,6 +1,6 @@
 # S0, the auditor: hide the new models' answers on the old version, estimate them with every approach, compare with the truth. Rules: notes/s0_rules.md.
 #   Rscript R/s0_compare.R tune                  options of method I on the two building sets
-#   Rscript R/s0_compare.R run|half|small [SET ...] [draws=2000]     complete tables | half of all answers missing | 12 + 12 models and 300 + 300 questions
+#   Rscript R/s0_compare.R run|half|small [SET ...] [draws=2000] [merge]     complete tables | half of all answers missing | 12 + 12 models and 300 + 300 questions
 # Output: results/s0_{tune,run,half,small}_{average,models}.csv
 source("R/predict_correct.R"); suppressPackageStartupMessages(library(parallel)); rms <- function(x) sqrt(mean(x^2, na.rm = TRUE))
 A <- commandArgs(TRUE); MODE <- A[1]; stopifnot(MODE %in% c("tune", "run", "half", "small")); n0 <- grep("^draws=", A, value = TRUE); DRAWS <- if (length(n0)) as.integer(sub("draws=", "", n0)) else 2000L
@@ -49,7 +49,7 @@ PER <- if (MODE == "run") 10L else if (MODE == "half") 20L else 2L              
 out <- list(); for (s in SETS) { t0 <- Sys.time(); g <- CJ(split = c("date", "family"), block = seq_len(ceiling(DRAWS / PER)))
   R <- mclapply(seq_len(nrow(g)), function(i) { set.seed(1e5 + 7 * i); e <- prep(S[[s]], g$split[i]); rbindlist(lapply(seq_len(PER), function(r) rbindlist(lapply(BUD[BUD <= length(e$d$new) * length(e$d$target) / 2 | BUD == 100], function(Q) one(e$d, e$P[[1]], e$P[[2]], Q)))))[, `:=`(split = g$split[i], block = i)] }, mc.cores = CORES, mc.preschedule = FALSE)
   bad <- !vapply(R, is.data.table, TRUE); if (any(bad)) cat(s, "failed blocks:", sum(bad), as.character(R[bad][[1]]), "\n"); out[[s]] <- rbindlist(R[!bad])[, set := s]; cat(s, format(Sys.time() - t0), "\n") }
-R <- rbindlist(out); saveRDS(R, sprintf("data/derived/s0_%s.rds", MODE)); rd <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)]; options(width = 200)
+R <- rbindlist(out); F <- sprintf("data/derived/s0_%s.rds", MODE); if ("merge" %in% A) R <- rbind(readRDS(F)[!set %in% SETS], R); saveRDS(R, F); rd <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)]; options(width = 200)
 a <- R[kind == "average", .(draws = .N, error = 100 * rms(v1), mean_error = 100 * mean(v1), covers = 100 * mean(v2), half_width = 100 * mean(v3)), by = .(set, split, answers, way)]; fwrite(rd(a), sprintf("results/s0_%s_average.csv", MODE))
 m <- R[kind == "models" & !way %like% "^size", .(draws = .N, error = 100 * rms(v1), covers = 100 * mean(v2), half_width = 100 * mean(v3)), by = .(set, split, answers, way)]; fwrite(rd(m), sprintf("results/s0_%s_models.csv", MODE))
 z <- R[way %like% "^size", .(told = 100 * mean(v1), real = 100 * mean(v2), typical_miss = 100 * rms(v1 - v2)), by = .(set, split, answers, way)]; fwrite(rd(z), sprintf("results/s0_%s_size.csv", MODE))

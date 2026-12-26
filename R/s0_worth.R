@@ -1,0 +1,13 @@
+# S0, exploratory: how many answers per model does the new version save? For the error reached with k answers per model plus the new version, how many answers are needed without it
+# (old difficulties and own answers only; curves read off on log scales).   Rscript R/s0_worth.R    Output: results/s0_worth.csv, figures/s0_worth.png
+l <- readLines("R/figures_v3.R"); eval(parse(text = l[seq_len(grep("^save <- function", l))])); z <- fread("results/s0_value_models.csv"); m <- "I3 odd models, 2%"
+nm <- c(open134 = "MMLU to MMLU-Pro, 134 open models", chat142 = "MMLU to MMLU-Pro, 142 chat models", hosted42 = "4 to 10 options, 42 hosted models", livebench = "LiveBench, 38 models", gsm_direct = "GSM8K to GSM-Symbolic, answer only", gsm_steps = "GSM8K to GSM-Symbolic, with working")
+u <- z[, .(error = sqrt(mean(error^2))), by = .(set, per_model, way)]
+need <- function(e, k, v) { v <- log(v); k <- log(k); n <- length(v); e <- log(e); if (e >= v[1]) return(exp(k[1])); if (e <= v[n]) return(exp(k[n] + (v[n] - e) / max(.2, (v[n - 1] - v[n]) / (k[n] - k[n - 1])))); exp(approx(rev(v), rev(k), e)$y) }
+W <- u[way == m, { b <- u[set == .BY$set & way == "old difficulty + own answers"][order(per_model)]; .(per_model, with_new = error, without_new = b$error[match(per_model, b$per_model)], answers_needed_without = vapply(error, need, 0, k = b$per_model, v = b$error), beyond_tested = error < min(b$error)) }, by = set][, times := answers_needed_without / per_model]
+fwrite(W[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/s0_worth.csv"); print(W, digits = 2)
+w <- c("own answers, spread" = "Own answers only", "old difficulty + own answers" = "Own answers and old difficulties"); w[m] <- "The same, plus the new version's results"
+d <- u[way %in% names(w)]; d[, way := factor(w[way], w)]; d[, set := factor(nm[set], nm)]
+p <- ggplot(d, aes(per_model, error, colour = way, shape = way)) + geom_line(linewidth = .7) + geom_point(size = 2.4) + facet_wrap(~set, ncol = 2) + scale_x_log10(breaks = c(5, 15, 50, 150)) + scale_y_continuous(limits = c(0, 18), expand = c(0, .3)) + scale_colour_manual(values = c(orange, aqua, blue)) + scale_shape_manual(values = c(17, 15, 16)) +
+  labs(title = "Single models: a few answers go much further when the new version's results are used", subtitle = "Typical error of one model's score on the old version, in points, by old questions asked per model", x = "Old questions asked per model", y = NULL, caption = "Both kinds of division together. Exploratory: this method was improved on these same data; the new benchmarks are its test.") + guides(colour = guide_legend(ncol = 1), shape = guide_legend(ncol = 1))
+save(p + base, "s0_worth.png", 8, 8.4)

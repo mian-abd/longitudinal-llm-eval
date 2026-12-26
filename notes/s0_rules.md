@@ -66,4 +66,13 @@ Fixed before the chat models, LiveBench and the two GSM8K sets were run.
 
 ## Changes after the first full run
 
-None yet.
+Outcome: Gate 1 is **not passed** (A2, A3, A5 and the single-model half of A4 fail). Results: [`results_s0.md`](results_s0.md). The rules above are unchanged. Everything below came after the first full run and is exploratory.
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-26 | Fallback when every sampled answer is right | The fit broke in approach J on GSM8K with working. Only J was run again |
+| 2026-12-26 | A3 judged from unrounded numbers | Two cases sat on the limit and had passed only through rounding. Now they fail |
+| 2026-12-26 | Fewer than 2,000 draws in two cases (GSM8K, by family, 1,000 answers: 670 and 1,550) | Computing time |
+| 2026-12-26 | GSM8K with working has 45 models, not "37 or fewer" | The wrong number was in the table above |
+| 2026-12-26 | New variants I2 and I3 for single models | A2 failed |
+| 2026-12-26 | Sample spread evenly over difficulty, as a comparison | Proposed by the critical review |

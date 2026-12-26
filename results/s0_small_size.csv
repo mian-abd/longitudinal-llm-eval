@@ -1,0 +1,61 @@
+set,split,answers,way,told,real,typical_miss
+open134,date,100,size,3.7,3.31,1.36
+open134,date,100,"size, by subject",3.8,3.24,1.5
+open134,date,300,size,3.66,3.31,1.35
+open134,date,300,"size, by subject",3.7,3.24,1.42
+open134,date,1000,size,3.41,3.31,1.2
+open134,date,1000,"size, by subject",3.41,3.24,1.2
+open134,family,100,size,3.56,3.42,1.43
+open134,family,100,"size, by subject",3.78,3.44,1.65
+open134,family,300,size,3.63,3.42,1.39
+open134,family,300,"size, by subject",3.79,3.44,1.56
+open134,family,1000,size,3.44,3.42,1.25
+open134,family,1000,"size, by subject",3.5,3.44,1.29
+hosted42,date,100,size,2.4,1.11,1.56
+hosted42,date,100,"size, by subject",2.35,1.03,1.58
+hosted42,date,300,size,2.37,1.11,1.52
+hosted42,date,300,"size, by subject",2.31,1.03,1.52
+hosted42,date,1000,size,2.2,1.11,1.36
+hosted42,date,1000,"size, by subject",2.16,1.03,1.37
+hosted42,family,100,size,2.57,2.26,1.22
+hosted42,family,100,"size, by subject",2.71,2.14,1.33
+hosted42,family,300,size,2.58,2.26,1.2
+hosted42,family,300,"size, by subject",2.67,2.14,1.28
+hosted42,family,1000,size,2.46,2.26,1.1
+hosted42,family,1000,"size, by subject",2.51,2.14,1.15
+chat142,date,100,size,3.43,6.29,4.73
+chat142,date,100,"size, by subject",3.64,6.23,4.59
+chat142,date,300,size,3.98,6.29,3.79
+chat142,date,300,"size, by subject",4.11,6.23,3.77
+chat142,date,1000,size,4.47,6.29,2.9
+chat142,date,1000,"size, by subject",4.52,6.23,2.89
+chat142,family,100,size,3.4,4.89,3.47
+chat142,family,100,"size, by subject",3.57,4.87,3.37
+chat142,family,300,size,3.75,4.89,2.79
+chat142,family,300,"size, by subject",3.87,4.87,2.75
+chat142,family,1000,size,3.93,4.89,2.19
+chat142,family,1000,"size, by subject",3.98,4.87,2.16
+livebench,date,100,size,3.36,6.35,3.47
+livebench,date,100,"size, by subject",3.32,5.13,2.67
+livebench,date,300,size,3.61,6.35,3.16
+livebench,date,300,"size, by subject",3.42,5.13,2.52
+livebench,family,100,size,3.42,6.3,3.36
+livebench,family,100,"size, by subject",3.43,5.83,2.93
+livebench,family,300,size,3.66,6.3,3.05
+livebench,family,300,"size, by subject",3.6,5.83,2.71
+gsm_direct,date,100,size,3.11,6.17,3.29
+gsm_direct,date,100,"size, by subject",3.11,6.17,3.29
+gsm_direct,date,300,size,3.3,6.17,3.09
+gsm_direct,date,300,"size, by subject",3.3,6.17,3.09
+gsm_direct,family,100,size,3.1,5.92,3.39
+gsm_direct,family,100,"size, by subject",3.1,5.92,3.39
+gsm_direct,family,300,size,3.3,5.92,3.15
+gsm_direct,family,300,"size, by subject",3.3,5.92,3.15
+gsm_steps,date,100,size,1.02,5.76,6.25
+gsm_steps,date,100,"size, by subject",1.02,5.76,6.25
+gsm_steps,date,300,size,1.42,5.76,5.7
+gsm_steps,date,300,"size, by subject",1.42,5.76,5.7
+gsm_steps,family,100,size,1.37,3.93,4.18
+gsm_steps,family,100,"size, by subject",1.37,3.93,4.18
+gsm_steps,family,300,size,1.59,3.93,3.85
+gsm_steps,family,300,"size, by subject",1.59,3.93,3.85

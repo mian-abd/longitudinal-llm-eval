@@ -1,6 +1,9 @@
 # Research plan, version 4: predict, then correct
 
-2026-12-26. **Draft for reading. No new study has started, and no money is spent until this is agreed.** It replaces the plan to run study G in full ([`analysis_rules_v5.md`](analysis_rules_v5.md),
+> **Status after S0 (2026-12-26): under revision.** Step S0 was agreed and run. Gate 1 was not passed, so S1 and S2 have not started and no money was spent. Averages turned out easy, single models are the open problem, and T2 and T3 do not stand as written.
+> Section 6 also describes a weight λ that the program does not use; it corrects with a shift in logits instead. Results and proposed changes: [`results_s0.md`](results_s0.md).
+
+2026-12-26. It replaces the plan to run study G in full ([`analysis_rules_v5.md`](analysis_rules_v5.md),
 part 2) and builds on [`research_plan_v3.md`](research_plan_v3.md).
 
 ## 1. The short version

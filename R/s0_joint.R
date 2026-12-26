@@ -1,0 +1,7 @@
+# S0, approach K: is fitting all answers of both versions in one model any different from the forward bridge F? Same answers for both.   Rscript R/s0_joint.R     Output: results/s0_joint.csv
+source("R/predict_correct.R"); R <- list()
+for (n in c("hosted42", "gsm_direct")) { s <- readRDS(sprintf("data/store/%s.rds", n)); for (Q in c(300, 1000)) for (i in 1:8) { set.seed(i); o <- split_families(s$models$family); old <- which(o); new <- which(!o); A <- rasch(s$old[old, ], edge = TRUE); N <- rasch(s$new[new, ], edge = TRUE)
+  P <- predictor(A, N, s$new[new, ], s$target, s$qo$subject, s$qn$subject, FALSE); w <- plan_forward(100 * rowMeans(s$old[old, ]), s$models$family[old], seq_len(ncol(s$new)), Q); w[, y := s$new[cbind(old[g], j)]]; f <- 100 * mean(P$sum(rep(forward_shift(A, N, w), P$G))) / P$J
+  Jo <- ncol(s$old); X <- matrix(NA_real_, length(o), Jo + ncol(s$new)); X[old, seq_len(Jo)] <- s$old[old, ]; X[new, Jo + seq_len(ncol(s$new))] <- s$new[new, ]; X[cbind(old[w$g], Jo + w$j)] <- w$y; K <- rasch_gaps(X, tol = 1e-7, maxit = 20000)
+  R[[length(R) + 1]] <- data.table(set = n, answers = Q, draw = i, forward = f, joint = 100 * mean(plogis(outer(K$theta[new], K$b[s$target], "-"))), truth = 100 * mean(s$old[new, ])) } }
+R <- rbindlist(R); Z <- R[, .(draws = .N, typical_difference = sqrt(mean((forward - joint)^2)), forward_error = sqrt(mean((forward - truth)^2)), joint_error = sqrt(mean((joint - truth)^2))), by = .(set, answers)]; fwrite(Z[, lapply(.SD, function(v) if (is.double(v)) round(v, 2) else v)], "results/s0_joint.csv"); print(Z, digits = 2)

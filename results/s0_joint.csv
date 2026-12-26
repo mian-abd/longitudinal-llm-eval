@@ -1,0 +1,5 @@
+set,answers,draws,typical_difference,forward_error,joint_error
+hosted42,300,8,0.27,1.98,2
+hosted42,1000,8,0.19,1.49,1.52
+gsm_direct,300,8,1.42,5.94,5.29
+gsm_direct,1000,8,1.63,5.83,4.85

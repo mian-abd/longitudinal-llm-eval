@@ -124,6 +124,7 @@ renv/python/
 !figures/link_*.png
 !figures/v3_*.png
 !figures/v4_*.png
+!figures/s0_*.png
 !results/mmlu_pro_versions.csv
 !results/mmlu_pro_question_changes.csv
 !results/explore_changed_anchor_sim.csv

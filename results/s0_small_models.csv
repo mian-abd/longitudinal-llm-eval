@@ -1,0 +1,289 @@
+set,split,answers,way,draws,error,covers,half_width
+open134,date,100,own answers only,2000,16.86,,
+open134,date,100,one shift for all,2000,5.61,,
+open134,date,100,I own deviations,2000,5.42,95.39,11.22
+open134,date,100,"one shift for all, by subject",2000,5.56,,
+open134,date,100,"I own deviations, by subject",2000,5.41,95.65,11.35
+open134,date,100,"J picked questions, by subject",2000,5.33,94.43,10.54
+open134,date,100,F old models rerun,2000,7.11,,
+open134,date,100,"B 10 old models, same questions",2000,8.78,,
+open134,date,100,E kept questions,2000,18.14,,
+open134,date,300,own answers only,2000,9.28,,
+open134,date,300,one shift for all,2000,4.55,,
+open134,date,300,I own deviations,2000,3.99,96.23,8.47
+open134,date,300,"one shift for all, by subject",2000,4.5,,
+open134,date,300,"I own deviations, by subject",2000,3.98,96.36,8.49
+open134,date,300,"J picked questions, by subject",2000,4.17,93.38,7.81
+open134,date,300,F old models rerun,2000,5.59,,
+open134,date,300,"B 10 old models, same questions",2000,6.37,,
+open134,date,300,E kept questions,2000,18.14,,
+open134,date,1000,own answers only,2000,4.54,,
+open134,date,1000,one shift for all,2000,4.16,,
+open134,date,1000,I own deviations,2000,2.75,95.45,5.58
+open134,date,1000,"one shift for all, by subject",2000,4.1,,
+open134,date,1000,"I own deviations, by subject",2000,2.75,95.48,5.57
+open134,date,1000,"J picked questions, by subject",2000,2.99,89.41,4.85
+open134,date,1000,F old models rerun,2000,4.94,,
+open134,date,1000,"B 10 old models, same questions",2000,5.25,,
+open134,date,1000,E kept questions,2000,18.14,,
+open134,date,100,E unchanged questions,62,7.07,,
+open134,date,300,E unchanged questions,62,7.07,,
+open134,date,1000,E unchanged questions,62,7.07,,
+open134,family,100,own answers only,2000,16.63,,
+open134,family,100,one shift for all,2000,5.89,,
+open134,family,100,I own deviations,2000,5.75,93.2,10.8
+open134,family,100,"one shift for all, by subject",2000,5.9,,
+open134,family,100,"I own deviations, by subject",2000,5.82,93.46,11.07
+open134,family,100,"J picked questions, by subject",2000,6.2,88.35,10.08
+open134,family,100,F old models rerun,2000,6.97,,
+open134,family,100,"B 10 old models, same questions",2000,8.97,,
+open134,family,100,E kept questions,2000,16.93,,
+open134,family,300,own answers only,2000,9.31,,
+open134,family,300,one shift for all,2000,4.71,,
+open134,family,300,I own deviations,2000,4.26,94.26,8.26
+open134,family,300,"one shift for all, by subject",2000,4.73,,
+open134,family,300,"I own deviations, by subject",2000,4.33,94.23,8.37
+open134,family,300,"J picked questions, by subject",2000,4.72,88.54,7.56
+open134,family,300,F old models rerun,2000,5.6,,
+open134,family,300,"B 10 old models, same questions",2000,6.33,,
+open134,family,300,E kept questions,2000,16.93,,
+open134,family,1000,own answers only,2000,4.51,,
+open134,family,1000,one shift for all,2000,4.25,,
+open134,family,1000,I own deviations,2000,2.92,93.43,5.42
+open134,family,1000,"one shift for all, by subject",2000,4.27,,
+open134,family,1000,"I own deviations, by subject",2000,2.93,93.34,5.43
+open134,family,1000,"J picked questions, by subject",2000,3.63,80.42,4.59
+open134,family,1000,F old models rerun,2000,5.05,,
+open134,family,1000,"B 10 old models, same questions",2000,5.27,,
+open134,family,1000,E kept questions,2000,16.93,,
+open134,family,100,E unchanged questions,54,8.73,,
+open134,family,300,E unchanged questions,54,8.73,,
+open134,family,1000,E unchanged questions,54,8.73,,
+hosted42,date,100,own answers only,2000,14.12,,
+hosted42,date,100,one shift for all,2000,3.89,,
+hosted42,date,100,I own deviations,2000,3.91,96.69,8.28
+hosted42,date,100,"one shift for all, by subject",2000,3.86,,
+hosted42,date,100,"I own deviations, by subject",2000,3.89,96.65,8.24
+hosted42,date,100,"J picked questions, by subject",2000,3.48,94.71,6.94
+hosted42,date,100,F old models rerun,2000,3.95,,
+hosted42,date,100,"B 10 old models, same questions",2000,4.78,,
+hosted42,date,100,E kept questions,2000,9.85,,
+hosted42,date,100,E unchanged questions,2000,2.54,,
+hosted42,date,300,own answers only,2000,7.9,,
+hosted42,date,300,one shift for all,2000,2.74,,
+hosted42,date,300,I own deviations,2000,2.75,97.7,6.17
+hosted42,date,300,"one shift for all, by subject",2000,2.7,,
+hosted42,date,300,"I own deviations, by subject",2000,2.73,97.62,6.11
+hosted42,date,300,"J picked questions, by subject",2000,2.63,94.56,5.13
+hosted42,date,300,F old models rerun,2000,2.87,,
+hosted42,date,300,"B 10 old models, same questions",2000,3.33,,
+hosted42,date,300,E kept questions,2000,9.85,,
+hosted42,date,300,E unchanged questions,2000,2.54,,
+hosted42,date,1000,own answers only,2000,3.85,,
+hosted42,date,1000,one shift for all,2000,2.3,,
+hosted42,date,1000,I own deviations,2000,1.98,96.68,4.16
+hosted42,date,1000,"one shift for all, by subject",2000,2.25,,
+hosted42,date,1000,"I own deviations, by subject",2000,1.98,96.72,4.14
+hosted42,date,1000,"J picked questions, by subject",2000,1.76,91.86,3.05
+hosted42,date,1000,F old models rerun,2000,2.48,,
+hosted42,date,1000,"B 10 old models, same questions",2000,2.61,,
+hosted42,date,1000,E kept questions,2000,9.85,,
+hosted42,date,1000,E unchanged questions,2000,2.54,,
+hosted42,family,100,own answers only,2000,14.81,,
+hosted42,family,100,one shift for all,2000,4.54,,
+hosted42,family,100,I own deviations,2000,4.46,95.33,8.7
+hosted42,family,100,"one shift for all, by subject",2000,4.49,,
+hosted42,family,100,"I own deviations, by subject",2000,4.45,95.7,8.88
+hosted42,family,100,"J picked questions, by subject",2000,4.22,94.47,7.7
+hosted42,family,100,F old models rerun,2000,5,,
+hosted42,family,100,"B 10 old models, same questions",2000,5.99,,
+hosted42,family,100,E kept questions,2000,10.94,,
+hosted42,family,100,E unchanged questions,2000,3.32,,
+hosted42,family,300,own answers only,2000,8.31,,
+hosted42,family,300,one shift for all,2000,3.6,,
+hosted42,family,300,I own deviations,2000,3.36,95.9,6.54
+hosted42,family,300,"one shift for all, by subject",2000,3.54,,
+hosted42,family,300,"I own deviations, by subject",2000,3.35,96.13,6.62
+hosted42,family,300,"J picked questions, by subject",2000,3.26,93.99,5.67
+hosted42,family,300,F old models rerun,2000,3.85,,
+hosted42,family,300,"B 10 old models, same questions",2000,4.43,,
+hosted42,family,300,E kept questions,2000,10.94,,
+hosted42,family,300,E unchanged questions,2000,3.32,,
+hosted42,family,1000,own answers only,2000,4.06,,
+hosted42,family,1000,one shift for all,2000,3.14,,
+hosted42,family,1000,I own deviations,2000,2.31,95.47,4.41
+hosted42,family,1000,"one shift for all, by subject",2000,3.08,,
+hosted42,family,1000,"I own deviations, by subject",2000,2.31,95.47,4.42
+hosted42,family,1000,"J picked questions, by subject",2000,2.21,91.25,3.35
+hosted42,family,1000,F old models rerun,2000,3.49,,
+hosted42,family,1000,"B 10 old models, same questions",2000,3.67,,
+hosted42,family,1000,E kept questions,2000,10.94,,
+hosted42,family,1000,E unchanged questions,2000,3.32,,
+chat142,date,100,own answers only,2000,16.61,,
+chat142,date,100,one shift for all,2000,8.4,,
+chat142,date,100,I own deviations,2000,7.55,89.06,10.58
+chat142,date,100,"one shift for all, by subject",2000,8.36,,
+chat142,date,100,"I own deviations, by subject",2000,7.5,89.58,10.84
+chat142,date,100,"J picked questions, by subject",2000,7.49,87.2,9.84
+chat142,date,100,F old models rerun,2000,8.79,,
+chat142,date,100,"B 10 old models, same questions",2000,9.73,,
+chat142,date,100,E kept questions,2000,19.29,,
+chat142,date,300,own answers only,2000,9.22,,
+chat142,date,300,one shift for all,2000,7.71,,
+chat142,date,300,I own deviations,2000,5.33,91.24,8.45
+chat142,date,300,"one shift for all, by subject",2000,7.66,,
+chat142,date,300,"I own deviations, by subject",2000,5.34,91.35,8.52
+chat142,date,300,"J picked questions, by subject",2000,5.36,88.62,7.68
+chat142,date,300,F old models rerun,2000,8.11,,
+chat142,date,300,"B 10 old models, same questions",2000,8.38,,
+chat142,date,300,E kept questions,2000,19.29,,
+chat142,date,1000,own answers only,2000,4.51,,
+chat142,date,1000,one shift for all,2000,7.48,,
+chat142,date,1000,I own deviations,2000,3.16,92.47,5.59
+chat142,date,1000,"one shift for all, by subject",2000,7.43,,
+chat142,date,1000,"I own deviations, by subject",2000,3.16,92.38,5.59
+chat142,date,1000,"J picked questions, by subject",2000,3.18,86.26,4.62
+chat142,date,1000,F old models rerun,2000,7.82,,
+chat142,date,1000,"B 10 old models, same questions",2000,7.89,,
+chat142,date,1000,E kept questions,2000,19.29,,
+chat142,date,100,E unchanged questions,50,10.15,,
+chat142,date,300,E unchanged questions,50,10.15,,
+chat142,date,1000,E unchanged questions,50,10.15,,
+chat142,family,100,own answers only,2000,16.69,,
+chat142,family,100,one shift for all,2000,7.19,,
+chat142,family,100,I own deviations,2000,6.67,91.45,10.53
+chat142,family,100,"one shift for all, by subject",2000,7.17,,
+chat142,family,100,"I own deviations, by subject",2000,6.65,91.89,10.73
+chat142,family,100,"J picked questions, by subject",2000,6.77,88.33,9.74
+chat142,family,100,F old models rerun,2000,7.82,,
+chat142,family,100,"B 10 old models, same questions",2000,8.94,,
+chat142,family,100,E kept questions,2000,18.51,,
+chat142,family,300,own answers only,2000,9.22,,
+chat142,family,300,one shift for all,2000,6.41,,
+chat142,family,300,I own deviations,2000,4.86,92.6,8.25
+chat142,family,300,"one shift for all, by subject",2000,6.4,,
+chat142,family,300,"I own deviations, by subject",2000,4.87,92.76,8.31
+chat142,family,300,"J picked questions, by subject",2000,4.96,88.69,7.49
+chat142,family,300,F old models rerun,2000,6.98,,
+chat142,family,300,"B 10 old models, same questions",2000,7.32,,
+chat142,family,300,E kept questions,2000,18.51,,
+chat142,family,1000,own answers only,2000,4.51,,
+chat142,family,1000,one shift for all,2000,6.08,,
+chat142,family,1000,I own deviations,2000,3.06,92.66,5.45
+chat142,family,1000,"one shift for all, by subject",2000,6.06,,
+chat142,family,1000,"I own deviations, by subject",2000,3.06,92.7,5.45
+chat142,family,1000,"J picked questions, by subject",2000,3.28,84.2,4.51
+chat142,family,1000,F old models rerun,2000,6.63,,
+chat142,family,1000,"B 10 old models, same questions",2000,6.68,,
+chat142,family,1000,E kept questions,2000,18.51,,
+chat142,family,100,E unchanged questions,42,8.94,,
+chat142,family,300,E unchanged questions,42,8.94,,
+chat142,family,1000,E unchanged questions,42,8.94,,
+livebench,date,100,own answers only,2000,13.25,,
+livebench,date,100,one shift for all,2000,8.03,,
+livebench,date,100,I own deviations,2000,6.97,90.07,11.97
+livebench,date,100,"one shift for all, by subject",2000,7.22,,
+livebench,date,100,"I own deviations, by subject",2000,6.34,91.31,11.92
+livebench,date,100,"J picked questions, by subject",2000,6.03,90.57,10.95
+livebench,date,100,F old models rerun,2000,8.19,,
+livebench,date,100,"B 10 old models, same questions",2000,8.88,,
+livebench,date,100,E kept questions,2000,8.28,,
+livebench,date,300,own answers only,2000,6.65,,
+livebench,date,300,one shift for all,2000,7.69,,
+livebench,date,300,I own deviations,2000,4.74,91.94,8.69
+livebench,date,300,"one shift for all, by subject",2000,6.83,,
+livebench,date,300,"I own deviations, by subject",2000,4.38,92.72,8.57
+livebench,date,300,"J picked questions, by subject",2000,3.54,94.53,7.45
+livebench,date,300,F old models rerun,2000,7.73,,
+livebench,date,300,"B 10 old models, same questions",2000,7.86,,
+livebench,date,300,E kept questions,2000,8.28,,
+livebench,family,100,own answers only,2000,13.48,,
+livebench,family,100,one shift for all,2000,8.01,,
+livebench,family,100,I own deviations,2000,6.92,90.69,11.91
+livebench,family,100,"one shift for all, by subject",2000,7.68,,
+livebench,family,100,"I own deviations, by subject",2000,6.69,91.47,11.95
+livebench,family,100,"J picked questions, by subject",2000,6.39,89.85,11.01
+livebench,family,100,F old models rerun,2000,8.22,,
+livebench,family,100,"B 10 old models, same questions",2000,8.68,,
+livebench,family,100,E kept questions,2000,9.01,,
+livebench,family,300,own answers only,2000,6.76,,
+livebench,family,300,one shift for all,2000,7.62,,
+livebench,family,300,I own deviations,2000,4.69,92.88,8.65
+livebench,family,300,"one shift for all, by subject",2000,7.27,,
+livebench,family,300,"I own deviations, by subject",2000,4.59,92.98,8.64
+livebench,family,300,"J picked questions, by subject",2000,3.91,93.91,7.48
+livebench,family,300,F old models rerun,2000,7.87,,
+livebench,family,300,"B 10 old models, same questions",2000,8.01,,
+livebench,family,300,E kept questions,2000,9.01,,
+gsm_direct,date,100,own answers only,2000,14.63,,
+gsm_direct,date,100,one shift for all,2000,7.61,,
+gsm_direct,date,100,I own deviations,2000,6.6,85.13,9.93
+gsm_direct,date,100,"one shift for all, by subject",2000,7.61,,
+gsm_direct,date,100,"I own deviations, by subject",2000,6.6,85.13,9.93
+gsm_direct,date,100,"J picked questions, by subject",2000,6.41,76.51,8.55
+gsm_direct,date,100,F old models rerun,2000,12.87,,
+gsm_direct,date,100,"B 10 old models, same questions",2000,14.37,,
+gsm_direct,date,100,E kept questions,2000,9.58,,
+gsm_direct,date,300,own answers only,2000,7.64,,
+gsm_direct,date,300,one shift for all,2000,6.99,,
+gsm_direct,date,300,I own deviations,2000,4.56,88.63,7.45
+gsm_direct,date,300,"one shift for all, by subject",2000,6.99,,
+gsm_direct,date,300,"I own deviations, by subject",2000,4.56,88.63,7.45
+gsm_direct,date,300,"J picked questions, by subject",2000,4.41,79.38,5.98
+gsm_direct,date,300,F old models rerun,2000,11.81,,
+gsm_direct,date,300,"B 10 old models, same questions",2000,12.36,,
+gsm_direct,date,300,E kept questions,2000,9.58,,
+gsm_direct,family,100,own answers only,2000,14.16,,
+gsm_direct,family,100,one shift for all,2000,7.57,,
+gsm_direct,family,100,I own deviations,2000,6.56,85.14,9.69
+gsm_direct,family,100,"one shift for all, by subject",2000,7.57,,
+gsm_direct,family,100,"I own deviations, by subject",2000,6.56,85.14,9.69
+gsm_direct,family,100,"J picked questions, by subject",2000,6.36,78.48,8.36
+gsm_direct,family,100,F old models rerun,2000,12.75,,
+gsm_direct,family,100,"B 10 old models, same questions",2000,14.52,,
+gsm_direct,family,100,E kept questions,2000,9.43,,
+gsm_direct,family,300,own answers only,2000,7.44,,
+gsm_direct,family,300,one shift for all,2000,7,,
+gsm_direct,family,300,I own deviations,2000,4.54,88.67,7.29
+gsm_direct,family,300,"one shift for all, by subject",2000,7,,
+gsm_direct,family,300,"I own deviations, by subject",2000,4.54,88.67,7.29
+gsm_direct,family,300,"J picked questions, by subject",2000,4.38,77.3,5.73
+gsm_direct,family,300,F old models rerun,2000,11.59,,
+gsm_direct,family,300,"B 10 old models, same questions",2000,12.57,,
+gsm_direct,family,300,E kept questions,2000,9.43,,
+gsm_steps,date,100,own answers only,2000,8.48,,
+gsm_steps,date,100,one shift for all,2000,6.86,,
+gsm_steps,date,100,I own deviations,2000,6.04,73.77,4.72
+gsm_steps,date,100,"one shift for all, by subject",2000,6.86,,
+gsm_steps,date,100,"I own deviations, by subject",2000,6.04,73.77,4.72
+gsm_steps,date,100,"J picked questions, by subject",2000,6.09,89.63,3.85
+gsm_steps,date,100,F old models rerun,2000,8.74,,
+gsm_steps,date,100,"B 10 old models, same questions",2000,9.03,,
+gsm_steps,date,100,E kept questions,2000,8.67,,
+gsm_steps,date,300,own answers only,2000,4.42,,
+gsm_steps,date,300,one shift for all,2000,6.88,,
+gsm_steps,date,300,I own deviations,2000,3.92,84.21,3.87
+gsm_steps,date,300,"one shift for all, by subject",2000,6.88,,
+gsm_steps,date,300,"I own deviations, by subject",2000,3.92,84.21,3.87
+gsm_steps,date,300,"J picked questions, by subject",2000,3.44,86.5,2.47
+gsm_steps,date,300,F old models rerun,2000,8.45,,
+gsm_steps,date,300,"B 10 old models, same questions",2000,8.7,,
+gsm_steps,date,300,E kept questions,2000,8.67,,
+gsm_steps,family,100,own answers only,2000,9.3,,
+gsm_steps,family,100,one shift for all,2000,5.86,,
+gsm_steps,family,100,I own deviations,2000,5.26,81.58,5.61
+gsm_steps,family,100,"one shift for all, by subject",2000,5.86,,
+gsm_steps,family,100,"I own deviations, by subject",2000,5.26,81.58,5.61
+gsm_steps,family,100,"J picked questions, by subject",2000,5.87,85.19,4.54
+gsm_steps,family,100,F old models rerun,2000,10.88,,
+gsm_steps,family,100,"B 10 old models, same questions",2000,11.63,,
+gsm_steps,family,100,E kept questions,2000,8.79,,
+gsm_steps,family,300,own answers only,2000,4.86,,
+gsm_steps,family,300,one shift for all,2000,5.5,,
+gsm_steps,family,300,I own deviations,2000,3.57,87.21,4.29
+gsm_steps,family,300,"one shift for all, by subject",2000,5.5,,
+gsm_steps,family,300,"I own deviations, by subject",2000,3.57,87.21,4.29
+gsm_steps,family,300,"J picked questions, by subject",2000,3.47,85.62,2.94
+gsm_steps,family,300,F old models rerun,2000,10.02,,
+gsm_steps,family,300,"B 10 old models, same questions",2000,10.46,,
+gsm_steps,family,300,E kept questions,2000,8.79,,

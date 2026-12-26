@@ -1,0 +1,181 @@
+set,split,answers,way,draws,error,covers,half_width,size_told,size_real,size_miss
+chat142,date,300,one shift,250,6.52,,,,,
+chat142,date,300,own answers,250,22.65,,,,,
+chat142,date,300,I as fixed,250,6.17,93.21,8.19,3.06,6.22,3.28
+chat142,date,300,slope chosen by the data,250,6.17,93.31,8.46,3.03,6.22,3.31
+chat142,date,300,wider interval,250,6.17,97.24,13.69,3.06,6.22,3.28
+chat142,date,300,both,250,6.17,97.29,13.74,3.03,6.22,3.31
+chat142,date,1000,one shift,250,6.29,,,,,
+chat142,date,1000,own answers,250,12.33,,,,,
+chat142,date,1000,I as fixed,250,5.25,94.65,8.65,4.63,6.22,2.14
+chat142,date,1000,slope chosen by the data,250,5.26,94.43,8.66,4.56,6.22,2.19
+chat142,date,1000,wider interval,250,5.25,96.46,10.28,4.63,6.22,2.14
+chat142,date,1000,both,250,5.26,96.28,10.27,4.56,6.22,2.19
+chat142,date,3000,one shift,250,6.22,,,,,
+chat142,date,3000,own answers,250,7.15,,,,,
+chat142,date,3000,I as fixed,250,4.06,95.01,7.39,5.41,6.22,1.13
+chat142,date,3000,slope chosen by the data,250,4.06,94.87,7.39,5.38,6.22,1.15
+chat142,date,3000,wider interval,250,4.06,95.5,7.64,5.41,6.22,1.13
+chat142,date,3000,both,250,4.06,95.43,7.64,5.38,6.22,1.15
+chat142,family,300,one shift,250,5.26,,,,,
+chat142,family,300,own answers,250,23.25,,,,,
+chat142,family,300,I as fixed,250,5.07,94.98,8.07,3,4.73,2.1
+chat142,family,300,slope chosen by the data,250,5.16,95.06,8.35,2.98,4.73,2.12
+chat142,family,300,wider interval,250,5.07,98.3,14.01,3,4.73,2.1
+chat142,family,300,both,250,5.16,98.25,14.08,2.98,4.73,2.12
+chat142,family,1000,one shift,250,4.97,,,,,
+chat142,family,1000,own answers,250,12.67,,,,,
+chat142,family,1000,I as fixed,250,4.48,95.62,7.94,4.09,4.73,1.73
+chat142,family,1000,slope chosen by the data,250,4.49,95.35,7.97,4.06,4.73,1.76
+chat142,family,1000,wider interval,250,4.48,97.62,9.68,4.09,4.73,1.73
+chat142,family,1000,both,250,4.49,97.48,9.69,4.06,4.73,1.76
+chat142,family,3000,one shift,250,4.86,,,,,
+chat142,family,3000,own answers,250,7.22,,,,,
+chat142,family,3000,I as fixed,250,3.59,95.33,6.51,4.32,4.73,1.07
+chat142,family,3000,slope chosen by the data,250,3.6,95.28,6.51,4.31,4.73,1.08
+chat142,family,3000,wider interval,250,3.59,96.08,6.83,4.32,4.73,1.07
+chat142,family,3000,both,250,3.6,96.07,6.83,4.31,4.73,1.08
+gsm_direct,date,300,one shift,250,6.13,,,,,
+gsm_direct,date,300,own answers,250,10.26,,,,,
+gsm_direct,date,300,I as fixed,250,4.58,90.48,7.91,2.74,5,2.28
+gsm_direct,date,300,slope chosen by the data,250,3.83,96.67,8.3,2.65,5,2.36
+gsm_direct,date,300,wider interval,250,4.58,94.72,9.56,2.74,5,2.28
+gsm_direct,date,300,both,250,3.83,97.83,9.4,2.65,5,2.36
+gsm_direct,date,1000,one shift,250,5.83,,,,,
+gsm_direct,date,1000,own answers,250,4.41,,,,,
+gsm_direct,date,1000,I as fixed,250,2.7,93.31,5.07,2.63,5,2.39
+gsm_direct,date,1000,slope chosen by the data,250,2.49,95.64,5.1,2.36,5,2.64
+gsm_direct,date,1000,wider interval,250,2.7,94.36,5.29,2.63,5,2.39
+gsm_direct,date,1000,both,250,2.49,95.94,5.19,2.36,5,2.64
+gsm_direct,family,300,one shift,250,5.89,,,,,
+gsm_direct,family,300,own answers,250,9.8,,,,,
+gsm_direct,family,300,I as fixed,250,4.45,90.75,7.63,2.71,4.57,2.32
+gsm_direct,family,300,slope chosen by the data,250,3.71,96.48,7.94,2.6,4.57,2.44
+gsm_direct,family,300,wider interval,250,4.45,94.29,9.24,2.71,4.57,2.32
+gsm_direct,family,300,both,250,3.71,97.91,9.03,2.6,4.57,2.44
+gsm_direct,family,1000,one shift,250,5.69,,,,,
+gsm_direct,family,1000,own answers,250,4.36,,,,,
+gsm_direct,family,1000,I as fixed,250,2.7,92.84,4.99,2.58,4.57,2.37
+gsm_direct,family,1000,slope chosen by the data,250,2.45,95.39,5.01,2.33,4.57,2.67
+gsm_direct,family,1000,wider interval,250,2.7,93.63,5.2,2.58,4.57,2.37
+gsm_direct,family,1000,both,250,2.45,95.78,5.1,2.33,4.57,2.67
+gsm_steps,date,300,one shift,250,6.74,,,,,
+gsm_steps,date,300,own answers,250,6.58,,,,,
+gsm_steps,date,300,I as fixed,250,4.9,84.05,3.95,1.02,6.73,5.71
+gsm_steps,date,300,slope chosen by the data,250,2.95,95.15,4.63,1.11,6.73,5.62
+gsm_steps,date,300,wider interval,250,4.9,91.22,5.66,1.02,6.73,5.71
+gsm_steps,date,300,both,250,2.95,96.57,5.21,1.11,6.73,5.62
+gsm_steps,date,1000,one shift,250,6.77,,,,,
+gsm_steps,date,1000,own answers,250,2.92,,,,,
+gsm_steps,date,1000,I as fixed,250,2.34,91.9,3.14,1.57,6.73,5.16
+gsm_steps,date,1000,slope chosen by the data,250,1.68,96.64,3.19,1.14,6.73,5.59
+gsm_steps,date,1000,wider interval,250,2.34,94,3.65,1.57,6.73,5.16
+gsm_steps,date,1000,both,250,1.68,97.15,3.28,1.14,6.73,5.59
+gsm_steps,family,300,one shift,250,4.45,,,,,
+gsm_steps,family,300,own answers,250,7.1,,,,,
+gsm_steps,family,300,I as fixed,250,3.54,92.13,4.74,1.31,3.02,2.69
+gsm_steps,family,300,slope chosen by the data,250,3.05,95.59,5.1,1.35,3.02,2.65
+gsm_steps,family,300,wider interval,250,3.54,95.24,5.82,1.31,3.02,2.69
+gsm_steps,family,300,both,250,3.05,96.94,5.85,1.35,3.02,2.65
+gsm_steps,family,1000,one shift,250,4.19,,,,,
+gsm_steps,family,1000,own answers,250,3.12,,,,,
+gsm_steps,family,1000,I as fixed,250,2.09,94.11,3.35,1.42,3.02,2.53
+gsm_steps,family,1000,slope chosen by the data,250,1.93,95.71,3.44,1.34,3.02,2.67
+gsm_steps,family,1000,wider interval,250,2.09,95,3.59,1.42,3.02,2.53
+gsm_steps,family,1000,both,250,1.93,96.07,3.58,1.34,3.02,2.67
+hosted42,date,300,one shift,250,2.34,,,,,
+hosted42,date,300,own answers,250,10.77,,,,,
+hosted42,date,300,I as fixed,250,2.43,98.72,5.84,1.94,0.87,1.08
+hosted42,date,300,slope chosen by the data,250,2.64,98.65,6.09,1.94,0.87,1.08
+hosted42,date,300,wider interval,250,2.43,99.71,7.5,1.94,0.87,1.08
+hosted42,date,300,both,250,2.64,99.7,7.68,1.94,0.87,1.08
+hosted42,date,1000,one shift,250,1.79,,,,,
+hosted42,date,1000,own answers,250,5.67,,,,,
+hosted42,date,1000,I as fixed,250,1.9,98.23,4.4,1.82,0.87,0.99
+hosted42,date,1000,slope chosen by the data,250,1.97,98.17,4.45,1.82,0.87,0.99
+hosted42,date,1000,wider interval,250,1.9,98.9,4.88,1.82,0.87,0.99
+hosted42,date,1000,both,250,1.97,98.91,4.94,1.82,0.87,0.99
+hosted42,date,3000,one shift,250,1.58,,,,,
+hosted42,date,3000,own answers,250,2.94,,,,,
+hosted42,date,3000,I as fixed,250,1.44,97.07,3.1,1.6,0.87,0.74
+hosted42,date,3000,slope chosen by the data,250,1.45,97.1,3.1,1.6,0.87,0.75
+hosted42,date,3000,wider interval,250,1.44,97.56,3.17,1.6,0.87,0.74
+hosted42,date,3000,both,250,1.45,97.56,3.18,1.6,0.87,0.75
+hosted42,family,300,one shift,250,2.92,,,,,
+hosted42,family,300,own answers,250,11.27,,,,,
+hosted42,family,300,I as fixed,250,2.9,98.01,6.47,2.31,1.87,0.61
+hosted42,family,300,slope chosen by the data,250,3.06,98.16,6.72,2.31,1.87,0.6
+hosted42,family,300,wider interval,250,2.9,99.43,8.36,2.31,1.87,0.61
+hosted42,family,300,both,250,3.06,99.34,8.53,2.31,1.87,0.6
+hosted42,family,1000,one shift,250,2.5,,,,,
+hosted42,family,1000,own answers,250,6.03,,,,,
+hosted42,family,1000,I as fixed,250,2.36,97.29,4.86,2.21,1.87,0.62
+hosted42,family,1000,slope chosen by the data,250,2.41,97.22,4.91,2.21,1.87,0.62
+hosted42,family,1000,wider interval,250,2.36,98.34,5.37,2.21,1.87,0.62
+hosted42,family,1000,both,250,2.41,98.29,5.42,2.21,1.87,0.62
+hosted42,family,3000,one shift,250,2.33,,,,,
+hosted42,family,3000,own answers,250,3.11,,,,,
+hosted42,family,3000,I as fixed,250,1.74,95.93,3.36,1.96,1.87,0.41
+hosted42,family,3000,slope chosen by the data,250,1.74,95.86,3.37,1.96,1.87,0.41
+hosted42,family,3000,wider interval,250,1.74,96.43,3.45,1.96,1.87,0.41
+hosted42,family,3000,both,250,1.74,96.39,3.45,1.96,1.87,0.41
+livebench,date,300,one shift,250,6.78,,,,,
+livebench,date,300,own answers,250,9.14,,,,,
+livebench,date,300,I as fixed,250,5.13,91.07,9.84,3.36,5.18,1.83
+livebench,date,300,slope chosen by the data,250,5.13,91.96,9.98,3.34,5.18,1.85
+livebench,date,300,wider interval,250,5.13,92.82,10.7,3.36,5.18,1.83
+livebench,date,300,both,250,5.13,93.68,10.81,3.34,5.18,1.85
+livebench,date,1000,one shift,250,6.66,,,,,
+livebench,date,1000,own answers,250,4.71,,,,,
+livebench,date,1000,I as fixed,250,3.21,95.14,6.98,3.63,5.18,1.59
+livebench,date,1000,slope chosen by the data,250,3.22,95.45,7,3.62,5.18,1.6
+livebench,date,1000,wider interval,250,3.21,95.94,7.3,3.63,5.18,1.59
+livebench,date,1000,both,250,3.22,96.08,7.31,3.62,5.18,1.6
+livebench,family,300,one shift,250,7.31,,,,,
+livebench,family,300,own answers,250,9.24,,,,,
+livebench,family,300,I as fixed,250,5.46,91.16,9.77,3.48,5.89,2.59
+livebench,family,300,slope chosen by the data,250,5.43,91.83,9.95,3.48,5.89,2.6
+livebench,family,300,wider interval,250,5.46,93.39,10.83,3.48,5.89,2.59
+livebench,family,300,both,250,5.43,94.09,10.96,3.48,5.89,2.6
+livebench,family,1000,one shift,250,7.22,,,,,
+livebench,family,1000,own answers,250,4.76,,,,,
+livebench,family,1000,I as fixed,250,3.45,94.56,6.97,3.91,5.89,2.14
+livebench,family,1000,slope chosen by the data,250,3.44,94.99,7.01,3.89,5.89,2.16
+livebench,family,1000,wider interval,250,3.45,95.54,7.31,3.91,5.89,2.14
+livebench,family,1000,both,250,3.44,95.74,7.33,3.89,5.89,2.16
+open134,date,300,one shift,250,2.62,,,,,
+open134,date,300,own answers,250,22.27,,,,,
+open134,date,300,I as fixed,250,2.55,99.12,6.94,2.18,1.79,0.46
+open134,date,300,slope chosen by the data,250,2.77,99.07,7.3,2.18,1.79,0.45
+open134,date,300,wider interval,250,2.55,99.86,9.83,2.18,1.79,0.46
+open134,date,300,both,250,2.77,99.8,10.05,2.18,1.79,0.45
+open134,date,1000,one shift,250,2.11,,,,,
+open134,date,1000,own answers,250,12.12,,,,,
+open134,date,1000,I as fixed,250,1.89,98.67,5.08,1.87,1.79,0.49
+open134,date,1000,slope chosen by the data,250,1.97,98.72,5.17,1.86,1.79,0.48
+open134,date,1000,wider interval,250,1.89,99.38,6.04,1.87,1.79,0.49
+open134,date,1000,both,250,1.97,99.34,6.11,1.86,1.79,0.48
+open134,date,3000,one shift,250,1.93,,,,,
+open134,date,3000,own answers,250,7.05,,,,,
+open134,date,3000,I as fixed,250,1.55,96.55,3.51,1.41,1.79,0.59
+open134,date,3000,slope chosen by the data,250,1.57,96.52,3.53,1.41,1.79,0.59
+open134,date,3000,wider interval,250,1.55,97.23,3.76,1.41,1.79,0.59
+open134,date,3000,both,250,1.57,97.21,3.77,1.41,1.79,0.59
+open134,family,300,one shift,250,3.64,,,,,
+open134,family,300,own answers,250,22.51,,,,,
+open134,family,300,I as fixed,250,3.65,98.15,8.76,3.41,2.72,1.36
+open134,family,300,slope chosen by the data,250,3.65,98.62,8.99,3.34,2.72,1.32
+open134,family,300,wider interval,250,3.65,99.75,13.69,3.41,2.72,1.36
+open134,family,300,both,250,3.65,99.75,13.73,3.34,2.72,1.32
+open134,family,1000,one shift,250,3.15,,,,,
+open134,family,1000,own answers,250,12.39,,,,,
+open134,family,1000,I as fixed,250,3.12,97.85,7.02,3.41,2.72,1.41
+open134,family,1000,slope chosen by the data,250,3.04,98.13,6.99,3.31,2.72,1.35
+open134,family,1000,wider interval,250,3.12,98.9,8.24,3.41,2.72,1.41
+open134,family,1000,both,250,3.04,99.1,8.19,3.31,2.72,1.35
+open134,family,3000,one shift,250,2.94,,,,,
+open134,family,3000,own answers,250,7.05,,,,,
+open134,family,3000,I as fixed,250,2.31,96,4.71,2.51,2.72,0.94
+open134,family,3000,slope chosen by the data,250,2.27,96.26,4.68,2.45,2.72,0.96
+open134,family,3000,wider interval,250,2.31,96.77,4.97,2.51,2.72,0.94
+open134,family,3000,both,250,2.27,96.94,4.94,2.45,2.72,0.96

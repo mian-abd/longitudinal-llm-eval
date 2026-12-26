@@ -1,0 +1,415 @@
+set,split,answers,way,draws,error,mean_error,covers,half_width
+open134,date,100,G random answers,2000,4.9,-0.11,94.35,9.47
+open134,date,100,H prediction corrected,2000,3.58,0.09,94.05,7
+open134,date,100,I average,2000,3.58,0.1,94.8,7.12
+open134,date,100,"H prediction corrected, by subject",2000,3.58,0.09,94.1,7
+open134,date,100,"I average, by subject",2000,3.57,0.1,94.8,7.12
+open134,date,100,"J average, by subject",2000,3.06,-0.58,96.4,6.3
+open134,date,100,F old models rerun,2000,4.76,0.97,94.6,8.94
+open134,date,100,F with family differences,2000,4.74,0.97,94.6,8.94
+open134,date,100,"B 10 old models, same questions",2000,5.55,0.4,,
+open134,date,100,E kept questions,2000,16.02,-16.02,,
+open134,date,100,E unchanged questions,2000,2.04,-2.04,,
+open134,date,300,G random answers,2000,2.7,-0.05,95.95,5.42
+open134,date,300,H prediction corrected,2000,2.01,-0.02,95.2,4
+open134,date,300,I average,2000,2.01,-0.01,95.35,4.12
+open134,date,300,"H prediction corrected, by subject",2000,2.01,-0.03,95.25,4
+open134,date,300,"I average, by subject",2000,2.01,-0.02,95.55,4.12
+open134,date,300,"J average, by subject",2000,1.95,-1.1,93.75,3.51
+open134,date,300,F old models rerun,2000,2.58,0.78,97.35,5.53
+open134,date,300,F with family differences,2000,2.6,0.86,97.35,5.53
+open134,date,300,"B 10 old models, same questions",2000,3.34,0.7,,
+open134,date,300,E kept questions,2000,16.02,-16.02,,
+open134,date,300,E unchanged questions,2000,2.04,-2.04,,
+open134,date,1000,G random answers,2000,1.51,0.04,95,2.96
+open134,date,1000,H prediction corrected,2000,1.14,0.03,94.45,2.19
+open134,date,1000,I average,2000,1.14,0.03,95,2.26
+open134,date,1000,"H prediction corrected, by subject",2000,1.14,0.03,94.4,2.18
+open134,date,1000,"I average, by subject",2000,1.14,0.03,95.15,2.25
+open134,date,1000,"J average, by subject",2000,1.47,-1.19,80.15,1.91
+open134,date,1000,F old models rerun,2000,1.7,0.87,95.5,3.47
+open134,date,1000,F with family differences,2000,1.77,0.98,95.5,3.47
+open134,date,1000,"B 10 old models, same questions",2000,1.95,0.7,,
+open134,date,1000,E kept questions,2000,16.02,-16.02,,
+open134,date,1000,E unchanged questions,2000,2.04,-2.04,,
+open134,date,3000,G random answers,2000,0.88,0,95.25,1.71
+open134,date,3000,H prediction corrected,2000,0.66,0.01,94.2,1.26
+open134,date,3000,I average,2000,0.66,0.01,95.2,1.3
+open134,date,3000,"H prediction corrected, by subject",2000,0.65,0.01,94.4,1.26
+open134,date,3000,"I average, by subject",2000,0.66,0.01,95.25,1.3
+open134,date,3000,"J average, by subject",2000,1.34,-1.24,37.85,1.09
+open134,date,3000,F old models rerun,2000,1.17,0.79,92.65,2.29
+open134,date,3000,F with family differences,2000,1.27,0.92,92.65,2.29
+open134,date,3000,"B 10 old models, same questions",2000,1.35,0.71,,
+open134,date,3000,E kept questions,2000,16.02,-16.02,,
+open134,date,3000,E unchanged questions,2000,2.04,-2.04,,
+open134,family,100,G random answers,2000,4.77,0.08,95.45,9.68
+open134,family,100,H prediction corrected,2000,3.96,0.13,94.6,7.83
+open134,family,100,I average,2000,3.95,0.14,91.05,6.8
+open134,family,100,"H prediction corrected, by subject",2000,3.95,0.13,94.45,7.81
+open134,family,100,"I average, by subject",2000,3.93,0.14,91.1,6.8
+open134,family,100,"J average, by subject",2000,4.29,-0.57,81.3,5.87
+open134,family,100,F old models rerun,2000,4.76,0.38,96.25,9.86
+open134,family,100,F with family differences,2000,4.88,0.22,96.25,9.86
+open134,family,100,"B 10 old models, same questions",2000,6.26,0.34,,
+open134,family,100,E kept questions,2000,15.73,-15.14,,
+open134,family,100,E unchanged questions,2000,2.09,-1.63,,
+open134,family,300,G random answers,2000,2.67,0,95.7,5.54
+open134,family,300,H prediction corrected,2000,2.19,-0.02,95.7,4.48
+open134,family,300,I average,2000,2.19,-0.01,92,3.93
+open134,family,300,"H prediction corrected, by subject",2000,2.19,-0.02,95.55,4.47
+open134,family,300,"I average, by subject",2000,2.18,0,92.1,3.93
+open134,family,300,"J average, by subject",2000,2.74,-0.91,76.65,3.25
+open134,family,300,F old models rerun,2000,2.91,0.47,97.85,7.24
+open134,family,300,F with family differences,2000,3,0.29,97.85,7.24
+open134,family,300,"B 10 old models, same questions",2000,4.03,0.21,,
+open134,family,300,E kept questions,2000,15.73,-15.14,,
+open134,family,300,E unchanged questions,2000,2.09,-1.63,,
+open134,family,1000,G random answers,2000,1.52,0.02,95.25,3.03
+open134,family,1000,H prediction corrected,2000,1.26,0.02,94.6,2.44
+open134,family,1000,I average,2000,1.25,0.04,91.3,2.15
+open134,family,1000,"H prediction corrected, by subject",2000,1.26,0.02,94.6,2.44
+open134,family,1000,"I average, by subject",2000,1.25,0.04,91.15,2.15
+open134,family,1000,"J average, by subject",2000,1.79,-0.99,65.4,1.76
+open134,family,1000,F old models rerun,2000,2.04,0.42,98.3,5.53
+open134,family,1000,F with family differences,2000,2.01,0.1,98.3,5.53
+open134,family,1000,"B 10 old models, same questions",2000,2.55,0.31,,
+open134,family,1000,E kept questions,2000,15.73,-15.14,,
+open134,family,1000,E unchanged questions,2000,2.09,-1.63,,
+open134,family,3000,G random answers,2000,0.86,-0.02,95.6,1.74
+open134,family,3000,H prediction corrected,2000,0.73,-0.01,94.7,1.41
+open134,family,3000,I average,2000,0.72,0,91.1,1.24
+open134,family,3000,"H prediction corrected, by subject",2000,0.73,-0.01,94.65,1.41
+open134,family,3000,"I average, by subject",2000,0.72,0,91.3,1.24
+open134,family,3000,"J average, by subject",2000,1.36,-1.07,44.25,1.01
+open134,family,3000,F old models rerun,2000,1.74,0.39,97.8,4.62
+open134,family,3000,F with family differences,2000,1.6,-0.16,97.8,4.62
+open134,family,3000,"B 10 old models, same questions",2000,1.94,0.33,,
+open134,family,3000,E kept questions,2000,15.73,-15.14,,
+open134,family,3000,E unchanged questions,2000,2.09,-1.63,,
+hosted42,date,100,G random answers,2000,4.11,0.12,94.2,8.34
+hosted42,date,100,H prediction corrected,2000,3.18,0.03,94.6,6.25
+hosted42,date,100,I average,2000,3.18,0.04,93.45,6.03
+hosted42,date,100,"H prediction corrected, by subject",2000,3.18,0.03,94.65,6.24
+hosted42,date,100,"I average, by subject",2000,3.18,0.03,93.3,6.03
+hosted42,date,100,"J average, by subject",2000,2.35,-0.33,95.8,4.72
+hosted42,date,100,F old models rerun,2000,2.99,0.51,95.05,5.96
+hosted42,date,100,F with family differences,2000,2.98,0.52,95.05,5.96
+hosted42,date,100,"B 10 old models, same questions",2000,4.14,0.53,,
+hosted42,date,100,E kept questions,2000,8.77,-8.77,,
+hosted42,date,100,E unchanged questions,2000,0.22,-0.22,,
+hosted42,date,300,G random answers,2000,2.33,0,96.25,4.75
+hosted42,date,300,H prediction corrected,2000,1.83,0.01,94.75,3.55
+hosted42,date,300,I average,2000,1.83,0.01,94,3.45
+hosted42,date,300,"H prediction corrected, by subject",2000,1.83,0.01,94.65,3.55
+hosted42,date,300,"I average, by subject",2000,1.83,0.01,93.65,3.45
+hosted42,date,300,"J average, by subject",2000,1.14,0.27,97.65,2.56
+hosted42,date,300,F old models rerun,2000,1.87,0.69,95.85,3.92
+hosted42,date,300,F with family differences,2000,1.9,0.72,95.85,3.92
+hosted42,date,300,"B 10 old models, same questions",2000,2.37,0.6,,
+hosted42,date,300,E kept questions,2000,8.77,-8.77,,
+hosted42,date,300,E unchanged questions,2000,0.22,-0.22,,
+hosted42,date,1000,G random answers,2000,1.27,-0.02,94.55,2.52
+hosted42,date,1000,H prediction corrected,2000,0.98,-0.01,94.4,1.88
+hosted42,date,1000,I average,2000,0.98,-0.01,93.8,1.84
+hosted42,date,1000,"H prediction corrected, by subject",2000,0.97,-0.01,94.4,1.88
+hosted42,date,1000,"I average, by subject",2000,0.97,-0.01,93.9,1.84
+hosted42,date,1000,"J average, by subject",2000,0.56,0.34,99.55,1.32
+hosted42,date,1000,F old models rerun,2000,1.19,0.73,94.85,2.38
+hosted42,date,1000,F with family differences,2000,1.25,0.81,94.85,2.38
+hosted42,date,1000,"B 10 old models, same questions",2000,1.45,0.7,,
+hosted42,date,1000,E kept questions,2000,8.77,-8.77,,
+hosted42,date,1000,E unchanged questions,2000,0.22,-0.22,,
+hosted42,date,3000,G random answers,2000,0.65,0.02,95.35,1.32
+hosted42,date,3000,H prediction corrected,2000,0.5,0.02,94.95,0.99
+hosted42,date,3000,I average,2000,0.5,0.02,94.2,0.96
+hosted42,date,3000,"H prediction corrected, by subject",2000,0.5,0.02,95.1,0.99
+hosted42,date,3000,"I average, by subject",2000,0.5,0.02,94.65,0.96
+hosted42,date,3000,"J average, by subject",2000,0.24,-0.02,98.8,0.65
+hosted42,date,3000,F old models rerun,2000,0.9,0.76,90.35,1.56
+hosted42,date,3000,F with family differences,2000,0.98,0.85,90.35,1.56
+hosted42,date,3000,"B 10 old models, same questions",2000,0.99,0.7,,
+hosted42,date,3000,E kept questions,2000,8.77,-8.77,,
+hosted42,date,3000,E unchanged questions,2000,0.22,-0.22,,
+hosted42,family,100,G random answers,2000,4.18,-0.02,96.5,8.85
+hosted42,family,100,H prediction corrected,2000,3.37,0.01,94.7,6.69
+hosted42,family,100,I average,2000,3.37,0.02,93.4,6.22
+hosted42,family,100,"H prediction corrected, by subject",2000,3.36,0.01,94.9,6.68
+hosted42,family,100,"I average, by subject",2000,3.35,0.02,93.3,6.22
+hosted42,family,100,"J average, by subject",2000,3,-0.46,90.2,4.9
+hosted42,family,100,F old models rerun,2000,3.38,-0.31,98.45,8.3
+hosted42,family,100,F with family differences,2000,3.44,-0.39,98.45,8.3
+hosted42,family,100,"B 10 old models, same questions",2000,4.27,-0.4,,
+hosted42,family,100,E kept questions,2000,9.91,-9.89,,
+hosted42,family,100,E unchanged questions,2000,0.6,0.25,,
+hosted42,family,300,G random answers,2000,2.49,0.02,94.85,5.02
+hosted42,family,300,H prediction corrected,2000,1.92,0.04,95.2,3.81
+hosted42,family,300,I average,2000,1.92,0.05,93.3,3.57
+hosted42,family,300,"H prediction corrected, by subject",2000,1.92,0.04,95.3,3.8
+hosted42,family,300,"I average, by subject",2000,1.92,0.04,93.5,3.57
+hosted42,family,300,"J average, by subject",2000,1.82,-0.37,88,2.75
+hosted42,family,300,F old models rerun,2000,1.91,-0.15,99.9,6.2
+hosted42,family,300,F with family differences,2000,1.98,-0.25,99.9,6.2
+hosted42,family,300,"B 10 old models, same questions",2000,2.5,-0.42,,
+hosted42,family,300,E kept questions,2000,9.91,-9.89,,
+hosted42,family,300,E unchanged questions,2000,0.6,0.25,,
+hosted42,family,1000,G random answers,2000,1.33,-0.05,95.1,2.66
+hosted42,family,1000,H prediction corrected,2000,1.06,-0.01,94.05,2.02
+hosted42,family,1000,I average,2000,1.07,0,92.25,1.9
+hosted42,family,1000,"H prediction corrected, by subject",2000,1.06,-0.01,94.1,2.02
+hosted42,family,1000,"I average, by subject",2000,1.06,0,92.05,1.9
+hosted42,family,1000,"J average, by subject",2000,1.04,-0.43,84.05,1.43
+hosted42,family,1000,F old models rerun,2000,1.09,-0.1,100,4.6
+hosted42,family,1000,F with family differences,2000,1.17,-0.19,100,4.6
+hosted42,family,1000,"B 10 old models, same questions",2000,1.4,-0.3,,
+hosted42,family,1000,E kept questions,2000,9.91,-9.89,,
+hosted42,family,1000,E unchanged questions,2000,0.6,0.25,,
+hosted42,family,3000,G random answers,2000,0.67,0.02,95.9,1.39
+hosted42,family,3000,H prediction corrected,2000,0.54,0.03,96.1,1.06
+hosted42,family,3000,I average,2000,0.54,0.03,94.75,0.99
+hosted42,family,3000,"H prediction corrected, by subject",2000,0.54,0.03,96.15,1.05
+hosted42,family,3000,"I average, by subject",2000,0.54,0.03,94.9,0.99
+hosted42,family,3000,"J average, by subject",2000,0.74,-0.5,63.25,0.7
+hosted42,family,3000,F old models rerun,2000,0.68,-0.08,100,3.5
+hosted42,family,3000,F with family differences,2000,0.78,-0.17,100,3.5
+hosted42,family,3000,"B 10 old models, same questions",2000,0.92,-0.29,,
+hosted42,family,3000,E kept questions,2000,9.91,-9.89,,
+hosted42,family,3000,E unchanged questions,2000,0.6,0.25,,
+chat142,date,100,G random answers,2000,4.65,-0.05,94.95,9.38
+chat142,date,100,H prediction corrected,2000,3.59,-0.02,95,7.26
+chat142,date,100,I average,2000,3.59,-0.02,92.85,6.58
+chat142,date,100,"H prediction corrected, by subject",2000,3.58,-0.03,95.3,7.25
+chat142,date,100,"I average, by subject",2000,3.57,-0.03,93.3,6.58
+chat142,date,100,"J average, by subject",2000,3.44,-0.09,89.65,5.68
+chat142,date,100,F old models rerun,2000,3.63,-0.65,96.95,7.99
+chat142,date,100,F with family differences,2000,3.69,-0.72,96.95,7.99
+chat142,date,100,"B 10 old models, same questions",2000,4.35,-0.89,,
+chat142,date,100,E kept questions,2000,15.81,-15.81,,
+chat142,date,100,E unchanged questions,2000,4.63,-4.63,,
+chat142,date,300,G random answers,2000,2.74,-0.01,94.65,5.37
+chat142,date,300,H prediction corrected,2000,2.12,-0.04,94.4,4.16
+chat142,date,300,I average,2000,2.12,-0.03,92.6,3.81
+chat142,date,300,"H prediction corrected, by subject",2000,2.12,-0.04,94.3,4.15
+chat142,date,300,"I average, by subject",2000,2.12,-0.03,92.7,3.81
+chat142,date,300,"J average, by subject",2000,1.94,-0.06,88,3.04
+chat142,date,300,F old models rerun,2000,2.03,-0.66,98.7,5.38
+chat142,date,300,F with family differences,2000,2.16,-0.81,98.7,5.38
+chat142,date,300,"B 10 old models, same questions",2000,2.61,-0.77,,
+chat142,date,300,E kept questions,2000,15.81,-15.81,,
+chat142,date,300,E unchanged questions,2000,4.63,-4.63,,
+chat142,date,1000,G random answers,2000,1.48,0.01,94.75,2.93
+chat142,date,1000,H prediction corrected,2000,1.13,0.01,94.75,2.27
+chat142,date,1000,I average,2000,1.13,0.01,93,2.09
+chat142,date,1000,"H prediction corrected, by subject",2000,1.13,0.01,94.5,2.27
+chat142,date,1000,"I average, by subject",2000,1.13,0.01,93.05,2.09
+chat142,date,1000,"J average, by subject",2000,1.08,0.02,87.65,1.65
+chat142,date,1000,F old models rerun,2000,1.25,-0.65,99.35,3.79
+chat142,date,1000,F with family differences,2000,1.48,-0.93,99.35,3.79
+chat142,date,1000,"B 10 old models, same questions",2000,1.63,-0.84,,
+chat142,date,1000,E kept questions,2000,15.81,-15.81,,
+chat142,date,1000,E unchanged questions,2000,4.63,-4.63,,
+chat142,date,3000,G random answers,2000,0.84,-0.01,95.15,1.69
+chat142,date,3000,H prediction corrected,2000,0.65,-0.01,95.8,1.31
+chat142,date,3000,I average,2000,0.65,0,93.85,1.2
+chat142,date,3000,"H prediction corrected, by subject",2000,0.65,0,95.5,1.31
+chat142,date,3000,"I average, by subject",2000,0.65,0,93.75,1.2
+chat142,date,3000,"J average, by subject",2000,0.63,-0.05,86.4,0.95
+chat142,date,3000,F old models rerun,2000,0.95,-0.68,99.15,2.96
+chat142,date,3000,F with family differences,2000,1.35,-1.09,99.15,2.96
+chat142,date,3000,"B 10 old models, same questions",2000,1.21,-0.8,,
+chat142,date,3000,E kept questions,2000,15.81,-15.81,,
+chat142,date,3000,E unchanged questions,2000,4.63,-4.63,,
+chat142,family,100,G random answers,2000,4.6,0.02,96.3,9.5
+chat142,family,100,H prediction corrected,2000,3.58,0.02,95.3,7.45
+chat142,family,100,I average,2000,3.57,0.02,92.7,6.6
+chat142,family,100,"H prediction corrected, by subject",2000,3.57,0.02,95.4,7.44
+chat142,family,100,"I average, by subject",2000,3.57,0.03,93,6.6
+chat142,family,100,"J average, by subject",2000,3.59,-0.19,88.55,5.7
+chat142,family,100,F old models rerun,2000,3.85,0.19,97.85,8.8
+chat142,family,100,F with family differences,2000,3.91,0.06,97.85,8.8
+chat142,family,100,"B 10 old models, same questions",2000,4.9,-0.11,,
+chat142,family,100,E kept questions,2000,16.02,-15.9,,
+chat142,family,100,E unchanged questions,2000,3.32,-3.1,,
+chat142,family,300,G random answers,2000,2.72,-0.02,95.4,5.44
+chat142,family,300,H prediction corrected,2000,2.14,0,95.2,4.26
+chat142,family,300,I average,2000,2.14,0,91.95,3.81
+chat142,family,300,"H prediction corrected, by subject",2000,2.14,-0.01,95.2,4.26
+chat142,family,300,"I average, by subject",2000,2.13,0,91.95,3.82
+chat142,family,300,"J average, by subject",2000,2.17,-0.16,84.2,3.07
+chat142,family,300,F old models rerun,2000,2.3,0.1,99.4,6.31
+chat142,family,300,F with family differences,2000,2.37,-0.08,99.4,6.31
+chat142,family,300,"B 10 old models, same questions",2000,3.12,-0.11,,
+chat142,family,300,E kept questions,2000,16.02,-15.9,,
+chat142,family,300,E unchanged questions,2000,3.32,-3.1,,
+chat142,family,1000,G random answers,2000,1.45,0,96.1,2.97
+chat142,family,1000,H prediction corrected,2000,1.15,0,95.25,2.33
+chat142,family,1000,I average,2000,1.15,0.01,92.7,2.09
+chat142,family,1000,"H prediction corrected, by subject",2000,1.15,0,95.7,2.32
+chat142,family,1000,"I average, by subject",2000,1.15,0.01,92.85,2.09
+chat142,family,1000,"J average, by subject",2000,1.3,-0.22,79.8,1.66
+chat142,family,1000,F old models rerun,2000,1.51,0.1,99.5,4.68
+chat142,family,1000,F with family differences,2000,1.57,-0.16,99.5,4.68
+chat142,family,1000,"B 10 old models, same questions",2000,2.08,0.1,,
+chat142,family,1000,E kept questions,2000,16.02,-15.9,,
+chat142,family,1000,E unchanged questions,2000,3.32,-3.1,,
+chat142,family,3000,G random answers,2000,0.86,0.01,95.25,1.71
+chat142,family,3000,H prediction corrected,2000,0.67,0.02,96.05,1.34
+chat142,family,3000,I average,2000,0.66,0.02,93.6,1.2
+chat142,family,3000,"H prediction corrected, by subject",2000,0.66,0.02,95.95,1.34
+chat142,family,3000,"I average, by subject",2000,0.66,0.02,93.5,1.2
+chat142,family,3000,"J average, by subject",2000,0.85,-0.27,73.05,0.95
+chat142,family,3000,F old models rerun,2000,1.2,0.08,99.2,3.78
+chat142,family,3000,F with family differences,2000,1.28,-0.25,99.2,3.78
+chat142,family,3000,"B 10 old models, same questions",2000,1.61,0.01,,
+chat142,family,3000,E kept questions,2000,16.02,-15.9,,
+chat142,family,3000,E unchanged questions,2000,3.32,-3.1,,
+livebench,date,100,G random answers,2000,3.99,0.08,95.65,8.13
+livebench,date,100,H prediction corrected,2000,2.81,0.03,95.1,5.67
+livebench,date,100,I average,2000,2.81,0.02,99.15,7.23
+livebench,date,100,"H prediction corrected, by subject",2000,2.8,0.03,95,5.6
+livebench,date,100,"I average, by subject",2000,2.79,0.02,99.15,7.21
+livebench,date,100,"J average, by subject",2000,2.49,-0.14,98.75,6.23
+livebench,date,100,F old models rerun,2000,3.36,-1.18,99.6,9.36
+livebench,date,100,F with family differences,2000,3.35,-1.19,99.6,9.36
+livebench,date,100,"B 10 old models, same questions",2000,4.03,-0.19,,
+livebench,date,100,E kept questions,2000,2.43,-2.43,,
+livebench,date,300,G random answers,2000,2.05,-0.05,96.25,4.29
+livebench,date,300,H prediction corrected,2000,1.46,-0.03,96.35,2.98
+livebench,date,300,I average,2000,1.46,-0.03,99.1,3.84
+livebench,date,300,"H prediction corrected, by subject",2000,1.46,-0.02,96.05,2.94
+livebench,date,300,"I average, by subject",2000,1.46,-0.03,99,3.83
+livebench,date,300,"J average, by subject",2000,1,-0.21,99.75,3.13
+livebench,date,300,F old models rerun,2000,1.92,-1.23,99.9,5.6
+livebench,date,300,F with family differences,2000,1.93,-1.24,99.9,5.6
+livebench,date,300,"B 10 old models, same questions",2000,1.88,-0.32,,
+livebench,date,300,E kept questions,2000,2.43,-2.43,,
+livebench,family,100,G random answers,2000,4.05,0.1,95.9,8.26
+livebench,family,100,H prediction corrected,2000,2.91,0.05,95.2,5.95
+livebench,family,100,I average,2000,2.91,0.04,98.25,7.06
+livebench,family,100,"H prediction corrected, by subject",2000,2.92,0.04,95.3,5.94
+livebench,family,100,"I average, by subject",2000,2.92,0.03,98.2,7.09
+livebench,family,100,"J average, by subject",2000,2.79,0.9,97.25,6.05
+livebench,family,100,F old models rerun,2000,3.23,-0.67,99.9,10.07
+livebench,family,100,F with family differences,2000,3.21,-0.51,99.9,10.07
+livebench,family,100,"B 10 old models, same questions",2000,4.34,-0.66,,
+livebench,family,100,E kept questions,2000,4.66,-0.39,,
+livebench,family,300,G random answers,2000,2.13,0.04,96,4.35
+livebench,family,300,H prediction corrected,2000,1.57,-0.05,95.45,3.13
+livebench,family,300,I average,2000,1.57,-0.06,98.15,3.76
+livebench,family,300,"H prediction corrected, by subject",2000,1.57,-0.05,95.4,3.13
+livebench,family,300,"I average, by subject",2000,1.57,-0.06,98.15,3.77
+livebench,family,300,"J average, by subject",2000,1.63,0.88,94.05,3.07
+livebench,family,300,F old models rerun,2000,2.27,-0.81,100,7.71
+livebench,family,300,F with family differences,2000,2.26,-0.54,100,7.71
+livebench,family,300,"B 10 old models, same questions",2000,3.01,-0.75,,
+livebench,family,300,E kept questions,2000,4.66,-0.39,,
+gsm_direct,date,100,G random answers,2000,4.29,0.08,94.9,8.67
+gsm_direct,date,100,H prediction corrected,2000,3.38,0.03,94.2,6.72
+gsm_direct,date,100,I average,2000,3.37,0.03,92.6,6.1
+gsm_direct,date,100,"H prediction corrected, by subject",2000,3.38,0.03,94.2,6.72
+gsm_direct,date,100,"I average, by subject",2000,3.37,0.03,92.6,6.1
+gsm_direct,date,100,"J average, by subject",2000,3.02,-0.2,87.1,4.73
+gsm_direct,date,100,F old models rerun,2000,6.84,5.12,82.95,9.26
+gsm_direct,date,100,F with family differences,2000,7,5.31,82.95,9.26
+gsm_direct,date,100,"B 10 old models, same questions",2000,8.32,5.05,,
+gsm_direct,date,100,E kept questions,2000,9.99,-9.99,,
+gsm_direct,date,300,G random answers,2000,2.28,-0.05,95.75,4.68
+gsm_direct,date,300,H prediction corrected,2000,1.81,0.02,95.2,3.63
+gsm_direct,date,300,I average,2000,1.81,0.02,93.8,3.34
+gsm_direct,date,300,"H prediction corrected, by subject",2000,1.81,0.02,95.2,3.63
+gsm_direct,date,300,"I average, by subject",2000,1.81,0.02,93.8,3.34
+gsm_direct,date,300,"J average, by subject",2000,1.17,-0.22,95.45,2.44
+gsm_direct,date,300,F old models rerun,2000,5.52,4.89,60.1,6.11
+gsm_direct,date,300,F with family differences,2000,5.94,5.34,60.1,6.11
+gsm_direct,date,300,"B 10 old models, same questions",2000,5.38,4.33,,
+gsm_direct,date,300,E kept questions,2000,9.99,-9.99,,
+gsm_direct,family,100,G random answers,2000,4.15,-0.08,95.65,8.46
+gsm_direct,family,100,H prediction corrected,2000,3.36,-0.05,94.9,6.74
+gsm_direct,family,100,I average,2000,3.36,-0.05,91.5,5.95
+gsm_direct,family,100,"H prediction corrected, by subject",2000,3.36,-0.05,94.9,6.74
+gsm_direct,family,100,"I average, by subject",2000,3.36,-0.05,91.5,5.95
+gsm_direct,family,100,"J average, by subject",2000,2.72,-0.67,88.8,4.5
+gsm_direct,family,100,F old models rerun,2000,6.94,4.32,92.2,10.08
+gsm_direct,family,100,F with family differences,2000,6.89,4.26,92.2,10.08
+gsm_direct,family,100,"B 10 old models, same questions",2000,9.44,4.98,,
+gsm_direct,family,100,E kept questions,2000,9.76,-9.43,,
+gsm_direct,family,300,G random answers,2000,2.29,0.09,95.45,4.57
+gsm_direct,family,300,H prediction corrected,2000,1.89,0.07,94.05,3.64
+gsm_direct,family,300,I average,2000,1.89,0.08,90.9,3.25
+gsm_direct,family,300,"H prediction corrected, by subject",2000,1.89,0.07,94.05,3.64
+gsm_direct,family,300,"I average, by subject",2000,1.89,0.08,90.9,3.25
+gsm_direct,family,300,"J average, by subject",2000,1.66,-0.8,75.75,2.3
+gsm_direct,family,300,F old models rerun,2000,5.66,4.03,88.5,7.48
+gsm_direct,family,300,F with family differences,2000,5.71,4.02,88.5,7.48
+gsm_direct,family,300,"B 10 old models, same questions",2000,6.75,4.43,,
+gsm_direct,family,300,E kept questions,2000,9.76,-9.43,,
+gsm_direct,family,1000,G random answers,670,0.95,0.01,95.52,1.96
+gsm_direct,family,1000,H prediction corrected,670,0.79,0.02,96.57,1.58
+gsm_direct,family,1000,I average,670,0.8,0.02,91.34,1.39
+gsm_direct,family,1000,"H prediction corrected, by subject",670,0.79,0.02,96.57,1.58
+gsm_direct,family,1000,"I average, by subject",670,0.8,0.02,91.34,1.39
+gsm_direct,family,1000,"J average, by subject",670,1.23,-0.85,44.48,0.81
+gsm_direct,family,1000,F old models rerun,670,5.34,3.78,81.04,5.74
+gsm_direct,family,1000,F with family differences,670,5.61,3.9,81.04,5.74
+gsm_direct,family,1000,"B 10 old models, same questions",670,6.01,4.06,,
+gsm_direct,family,1000,E kept questions,670,9.35,-9.06,,
+gsm_steps,date,100,G random answers,2000,2.52,-0.02,95.4,5.39
+gsm_steps,date,100,H prediction corrected,2000,2.1,0.02,92.9,4.15
+gsm_steps,date,100,I average,2000,2.09,0.02,87.9,3.21
+gsm_steps,date,100,"H prediction corrected, by subject",2000,2.1,0.02,92.9,4.15
+gsm_steps,date,100,"I average, by subject",2000,2.09,0.02,87.9,3.21
+gsm_steps,date,100,"J average, by subject",2000,2.66,-1.87,35.8,2.13
+gsm_steps,date,100,F old models rerun,2000,1.44,0.17,91.65,2.65
+gsm_steps,date,100,F with family differences,2000,1.5,-0.1,91.65,2.65
+gsm_steps,date,100,"B 10 old models, same questions",2000,2.71,-0.57,,
+gsm_steps,date,100,E kept questions,2000,0.9,-0.9,,
+gsm_steps,date,300,G random answers,2000,1.33,-0.02,96.65,2.96
+gsm_steps,date,300,H prediction corrected,2000,1.14,-0.03,95.35,2.32
+gsm_steps,date,300,I average,2000,1.13,-0.02,90.45,1.83
+gsm_steps,date,300,"H prediction corrected, by subject",2000,1.14,-0.03,95.35,2.32
+gsm_steps,date,300,"I average, by subject",2000,1.13,-0.02,90.45,1.83
+gsm_steps,date,300,"J average, by subject",2000,1.51,-1.48,10,1.08
+gsm_steps,date,300,F old models rerun,2000,0.83,0.31,95.15,1.96
+gsm_steps,date,300,F with family differences,2000,1.02,-0.33,95.15,1.96
+gsm_steps,date,300,"B 10 old models, same questions",2000,1.41,-0.36,,
+gsm_steps,date,300,E kept questions,2000,0.9,-0.9,,
+gsm_steps,date,1000,G random answers,2000,0.61,0,96.1,1.31
+gsm_steps,date,1000,H prediction corrected,2000,0.5,0,95.7,1.03
+gsm_steps,date,1000,I average,2000,0.49,0,92.15,0.87
+gsm_steps,date,1000,"H prediction corrected, by subject",2000,0.5,0,95.7,1.03
+gsm_steps,date,1000,"I average, by subject",2000,0.49,0,92.15,0.87
+gsm_steps,date,1000,"J average, by subject",2000,0.19,-0.05,94.95,0.37
+gsm_steps,date,1000,F old models rerun,2000,0.55,0.34,93.7,1.6
+gsm_steps,date,1000,F with family differences,2000,0.88,-0.62,93.7,1.6
+gsm_steps,date,1000,"B 10 old models, same questions",2000,0.75,-0.34,,
+gsm_steps,date,1000,E kept questions,2000,0.9,-0.9,,
+gsm_steps,family,100,G random answers,2000,2.72,-0.08,94.85,5.97
+gsm_steps,family,100,H prediction corrected,2000,2.31,-0.03,94,4.58
+gsm_steps,family,100,I average,2000,2.3,-0.02,90.9,3.98
+gsm_steps,family,100,"H prediction corrected, by subject",2000,2.31,-0.03,94,4.58
+gsm_steps,family,100,"I average, by subject",2000,2.3,-0.02,90.9,3.98
+gsm_steps,family,100,"J average, by subject",2000,2.63,-1.17,66.55,2.52
+gsm_steps,family,100,F old models rerun,2000,4.32,-2.3,87.5,5.55
+gsm_steps,family,100,F with family differences,2000,4.34,-2.38,87.5,5.55
+gsm_steps,family,100,"B 10 old models, same questions",2000,5.6,-3.02,,
+gsm_steps,family,100,E kept questions,2000,3.23,-2.87,,
+gsm_steps,family,300,G random answers,2000,1.48,-0.02,96.6,3.26
+gsm_steps,family,300,H prediction corrected,2000,1.22,-0.01,95.55,2.54
+gsm_steps,family,300,I average,2000,1.22,0,93.1,2.21
+gsm_steps,family,300,"H prediction corrected, by subject",2000,1.22,-0.01,95.55,2.54
+gsm_steps,family,300,"I average, by subject",2000,1.22,0,93.1,2.21
+gsm_steps,family,300,"J average, by subject",2000,1.5,-0.8,62.4,1.34
+gsm_steps,family,300,F old models rerun,2000,3.29,-1.94,79.7,3.97
+gsm_steps,family,300,F with family differences,2000,3.36,-2.11,79.7,3.97
+gsm_steps,family,300,"B 10 old models, same questions",2000,4,-2.48,,
+gsm_steps,family,300,E kept questions,2000,3.23,-2.87,,
+gsm_steps,family,1000,G random answers,1550,0.67,0,97.23,1.44
+gsm_steps,family,1000,H prediction corrected,1550,0.59,0.01,94.84,1.13
+gsm_steps,family,1000,I average,1550,0.58,0.01,90.97,1
+gsm_steps,family,1000,"H prediction corrected, by subject",1550,0.59,0.01,94.84,1.13
+gsm_steps,family,1000,"I average, by subject",1550,0.58,0.01,90.97,1
+gsm_steps,family,1000,"J average, by subject",1550,0.65,0.03,67.94,0.51
+gsm_steps,family,1000,F old models rerun,1550,2.95,-1.84,77.68,3.33
+gsm_steps,family,1000,F with family differences,1550,3.02,-2.04,77.68,3.33
+gsm_steps,family,1000,"B 10 old models, same questions",1550,3.48,-2.44,,
+gsm_steps,family,1000,E kept questions,1550,3.14,-2.83,,

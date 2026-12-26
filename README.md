@@ -102,12 +102,28 @@ Another prediction failed: we expected a light revision (MMLU to MMLU-Redux) to 
 off by 0.19 between older and newer models, and most of that (0.13) appears even when nothing changes. All outcomes,
 including the ones that went against us, are in [`log.md`](log.md).
 
-## Next: predict, then correct (draft plan)
+## Latest: predict, then correct (exploratory)
 
-Tests on data we already hold suggest that nobody needs to ask every model everything. About 300 randomly scattered answers repair the average wherever the kept questions fail. Single models remain off by 2 to 8 points,
-and that is what we want to understand next. Exploratory so far; the plan with the system design is in [`notes/research_plan_v4.md`](notes/research_plan_v4.md).
+Instead of asking every model everything, predict its answers, ask a few old questions, and correct. We tested this on six sets of data we already had, with
+[rules written first](notes/s0_rules.md). **It did not pass our own gate**, so no new models were asked, and the plan is being revised. Full results: [`notes/results_s0.md`](notes/results_s0.md).
 
-![Error of three ways to link](figures/v4_two_way.png)
+```mermaid
+flowchart LR
+    N["New models' results<br/>on the new version"] --> P["Predict their answers<br/>to the old version"]
+    O["Old models' results<br/>on the old version"] --> P
+    P --> S["Ask each new model<br/>a few old questions"]
+    S --> A["Average of all new models<br/><b>passed</b>, but a plain, well-spread<br/>sample does about as well"]
+    S --> M["Each single model<br/><b>failed</b>: error bars too narrow<br/>on 4 of 6 sets"]
+    M -.-> R["Repaired afterwards.<br/>Needs a test on new data"]
+```
+
+**The average is the easy part.** About 300 answers of new models to old questions put it within 1.2 to 2.2 points on all six sets, where all kept questions together were off by 3 to 16.
+
+![Error of the average with 300 answers](figures/s0_average.png)
+
+**Single models are the open problem, and the new version's results help most there.** With 5 old questions per model they give the error that would otherwise take 14 to 121 questions. The gain shrinks as more questions are asked, and a few models break the pattern.
+
+![Error for single models, with and without the new version's results](figures/s0_worth.png)
 
 ## Use it on your own benchmark
 
@@ -126,6 +142,7 @@ and whether the kept questions changed, or that there are too few shared models 
 | Plan and frozen rules | [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/analysis_rules_v3.md`](notes/analysis_rules_v3.md) |
 | First two benchmark pairs | [`notes/results_v2.md`](notes/results_v2.md) |
 | Charts above | `Rscript R/figures_v3.R` |
+| Predict, then correct | [`notes/results_s0.md`](notes/results_s0.md), method in [`notes/s0_method.md`](notes/s0_method.md) |
 | Question text | Never stored here; result tables hold IDs and counts only |
 
 ---

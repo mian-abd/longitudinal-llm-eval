@@ -971,14 +971,36 @@ All data had been opened before. Not yet repeated by a second program.
 - *Text* (`python/plan_text.py`): question text explains about 1% of which questions got harder, 13% with old difficulty.
 - *Study G with a fifth of the answers* (`R/plan_sparse_maths.R`): true effects of change and set-up found in 16 of 16 simulated studies, but the control passed in only 14 of 16.
 
-**D-040. Draft plan, version 4: predict, then correct.** `waiting for the owner`
+**D-040. Draft plan, version 4: predict, then correct.** `S0 done, rest under revision, see D-042`
 `notes/research_plan_v4.md`. Two critical reviews changed it. The first: rerunning old models does not sample what we want to know, so its intervals were too narrow; a back bridge was added. The second: the kept questions do nothing in the corrected method, and the forward bridge had been treated unfairly on LiveBench. Both were true. Thesis now: shared questions are neither enough nor necessary for the average, and single models need their own answers.
+
+**D-041. Plan v4: step S0 agreed and started.** `done`
+The owner agreed to S0, the free study on owned data. S1 and S2 are not approved.
+
+**R-067. S0: predict, then correct, on six owned sets.** `done, exploratory`
+`notes/results_s0.md`; tables `results/s0_*.csv`. Rules were written first (`notes/s0_rules.md`).
+- *Gate 1:* A1 and A6 pass. A2 fails in 9 of 27 cases (lowest coverage 84.7%), A3 in 2 of 27 (by 0.03 and 0.04 points), A4 in 10 for single models only, A5 in 2 of 18. T3 misses in 13 of 27.
+- *Averages, 300 answers:* 1.2 to 2.2 points against 1.5 to 2.7 for a plain sample and 3.2 to 16.0 for all kept questions. A plain sample spread over difficulty does about as well as the corrected prediction.
+- *Single models:* 5 old questions per model plus the new version's results give the error of 14 to 121 questions without them; at 15, a factor of 1.6 to 14. On the open and hosted models one shift for all is already as good as using a model's own 15 answers.
+- *Repairs made afterwards:* I2 (slope chosen by the data, wider interval) and I3 (2% chance that a model is odd). I3 covers 93.7% or more with 5 to 50 questions per model, but 89.8% and 91.5% with 150 on the open models.
+- *Causes:* the failure on the open models comes largely from 47 near-copies of Mistral 7B.
+
+**A-023. Second program and critical review of S0.** `done`
+`python/s0_check.py` was written from the description alone and agrees within 0.0002 points on 1,340 numbers. A critical review found that A3 had passed only through rounding (corrected: it fails), that a sample spread over difficulty had not been compared, and two probably broken runs among the chat models. Main points checked by us.
+
+**X-023. Mistakes made and corrected during S0.** `fixed`
+A3 judged from rounded numbers. A comparison without the new version still used real abilities, so its error grew with more answers; rebuilt and tests added. The Python comparison first read only 1 of 18 cases because of our file names. The fit broke when every sampled answer was right.
+
+**D-042. Gate 1 not passed: no spending, plan under revision.** `active`
+As the rules demand. S1 and S2 do not start. Proposal: move the main question from averages to single models (how few old questions each new model must answer, and which models cannot be linked), drop T3, restate T1 and T2.
+
+**Q-005. Move the main question to single models?** `waiting for the owner`
 
 ### Next
 
 | | Needs |
 |---|---|
-| Agree on plan v4 (D-040), then its step S0 on owned data | The owner: reading the plan |
+| Decide on the new focus (Q-005), then literature search and a new plan | The owner |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

@@ -58,7 +58,13 @@ what was removed. Each failed in at least one real case here. Rerunning older mo
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
-**What is next.** The paper waits: nearly all evidence is MMLU. A second benchmark comes first (`log.md`, D-034). LiveBench is done. Next is study G: hard maths problems with working shown (MATH-Perturb), which tests all three conditions with rules fixed first ([`notes/analysis_rules_v5.md`](notes/analysis_rules_v5.md)). The pilot passed. The full run was stopped before it began: a deeper plan comes first, [`notes/research_plan_v4.md`](notes/research_plan_v4.md), a draft waiting for agreement. Its idea: predict the answers from known abilities and difficulties, ask about 300 at random, and correct. In tests on owned data this fixes the average wherever kept questions fail; single models remain off by 2 to 8 points. The conditions in plan v3, section 7, are met except where noted in `log.md`, R-061.
+**S0: predict, then correct, on six sets we already own** (0 dollars, exploratory; [`notes/results_s0.md`](notes/results_s0.md)). Gate 1 **not passed**.
+- *Averages pass.* 300 answers of new models to old questions: 1.2 to 2.2 points. But a plain sample spread evenly over difficulty does about as well, so the prediction adds little.
+- *Single models fail.* The 95% intervals held for as few as 85% of the models, and were too narrow on four of six sets. A repair (I3) looks good but was designed on the same data, and is still too narrow with 150 questions per model on the open models.
+- *What looks worth pursuing.* With 5 old questions per model, the new version's results replace 14 to 121 questions. A few odd models (two probably broken runs, o1-preview) break the pattern.
+- *Causes of the kept-question error.* The explanation holds in five of six sets. In the open models 47 near-copies of Mistral 7B distort the scale.
+
+**What is next.** The owner decides whether the question moves from averages to single models. Then: literature search on that question, a new plan and frozen rules, and only then S1 (MATH-Perturb) and S2 (TruthfulQA), at most 27 dollars, not yet approved. The paper waits.
 Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
 
 **Main risks**

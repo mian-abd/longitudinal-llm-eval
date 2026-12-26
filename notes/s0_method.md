@@ -39,3 +39,18 @@ inverse of the second-derivative matrix. Average both over τ, and add the varia
 
 ## 5. Sampling
 Back bridge: *Q* pairs, at most half of all; each new model gets ⌊Q/G⌋ or one more, on different target questions drawn at random.
+
+## 6. Added after the first full run
+
+*Sections 1 to 5 are the method that was judged. The parts below are exploratory, except the fallback.*
+
+**Why K/(K − 1) in section 2.** The subject deviations are measured around the model's own ability, which is estimated from the same answers. That makes them look smaller by about (K − 1)/K.
+
+**Fallback.** If all sampled answers are right, or all wrong, the shift of section 3 has no solution. The total is then moved half an answer away from the end, as in the fits of section 1. In section 4 the flat prior of α becomes normal(0, 5²).
+
+**Spread sample.** Sort the old questions by difficulty *b*. A model with *k* questions gets those at places ⌊(u + i)·J/k⌋ + 1 for i = 0 to k − 1, with one random start *u* between 0 and 1. Every question keeps the same chance of being asked.
+
+**I2.** Run section 4 with sd 0.1 and with sd 0.4 for the slope *c*, and weight the two by their marginal likelihoods. Do it again with *h* multiplied by 2.5. The estimate comes from the first run; its variance is the variance of the second run plus the squared difference of the two estimates.
+
+**I3.** As I2, but each model's deviation comes from a mixture: with chance 0.98 as before, with chance 0.02 from normal(0, 2²). The model's score is averaged over a grid of deviations from −6 to 6 in steps of 0.1, weighted by the likelihood of its own answers and the mixture. A model
+whose chance of being odd passes 0.5 no longer influences τ for the others (two rounds). The interval is formed as in I2.

@@ -1,0 +1,9 @@
+rule,cells,failed,verdict,where
+A1 averages,27,0,PASS,""
+A2 single models,27,9,FAIL,chat142 date 300; livebench date 300; livebench family 300; gsm_direct date 300; gsm_direct family 300; gsm_direct family 1000; gsm_steps date 300; gsm_steps date 1000; gsm_steps family 300
+A3 one method,27,2,FAIL,hosted42 date 300; hosted42 date 1000
+"A4 half missing, averages",27,0,PASS,""
+"A4 half missing, single models",27,10,FAIL,chat142 date 300; livebench date 300; livebench family 300; gsm_direct date 300; gsm_direct family 300; gsm_direct family 1000; gsm_steps date 300; gsm_steps date 1000; gsm_steps family 300; gsm_steps family 1000
+A5 causes,18,2,FAIL,open134 family 0; open134 family 0
+A6 second program,30,0,PASS,""
+T3 size of deviations within 1.5 (no gate rule),27,13,FAIL,chat142 date 300; chat142 date 1000; chat142 family 300; chat142 family 1000; livebench date 300; livebench family 300; gsm_direct date 300; gsm_direct family 300; gsm_direct family 1000; gsm_steps date 300; gsm_steps date 1000; gsm_steps family 300; gsm_steps family 1000

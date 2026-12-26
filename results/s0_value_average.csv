@@ -1,0 +1,161 @@
+set,split,per_model,way,error
+livebench,date,5,"random, plain",3.77
+livebench,date,5,"random, corrected (H)",2.649
+livebench,date,5,"spread, plain",3.292
+livebench,date,5,"spread, corrected",2.77
+livebench,date,15,"random, plain",1.939
+livebench,date,15,"random, corrected (H)",1.397
+livebench,date,15,"spread, plain",1.407
+livebench,date,15,"spread, corrected",1.301
+gsm_steps,family,5,"random, plain",2.268
+gsm_steps,family,5,"random, corrected (H)",2.232
+gsm_steps,family,5,"spread, plain",2.673
+gsm_steps,family,5,"spread, corrected",2.004
+gsm_steps,family,15,"random, plain",1.312
+gsm_steps,family,15,"random, corrected (H)",1.018
+gsm_steps,family,15,"spread, plain",1.474
+gsm_steps,family,15,"spread, corrected",1.29
+gsm_steps,family,50,"random, plain",0.589
+gsm_steps,family,50,"random, corrected (H)",0.537
+gsm_steps,family,50,"spread, plain",0.552
+gsm_steps,family,50,"spread, corrected",0.555
+livebench,family,5,"random, plain",3.843
+livebench,family,5,"random, corrected (H)",2.788
+livebench,family,5,"spread, plain",2.604
+livebench,family,5,"spread, corrected",2.382
+livebench,family,15,"random, plain",2.521
+livebench,family,15,"random, corrected (H)",1.643
+livebench,family,15,"spread, plain",1.843
+livebench,family,15,"spread, corrected",1.81
+gsm_steps,date,5,"random, plain",2.243
+gsm_steps,date,5,"random, corrected (H)",1.834
+gsm_steps,date,5,"spread, plain",2.119
+gsm_steps,date,5,"spread, corrected",1.757
+gsm_steps,date,15,"random, plain",1.176
+gsm_steps,date,15,"random, corrected (H)",0.985
+gsm_steps,date,15,"spread, plain",1.043
+gsm_steps,date,15,"spread, corrected",0.998
+gsm_steps,date,50,"random, plain",0.556
+gsm_steps,date,50,"random, corrected (H)",0.496
+gsm_steps,date,50,"spread, plain",0.431
+gsm_steps,date,50,"spread, corrected",0.43
+hosted42,date,5,"random, plain",3.711
+hosted42,date,5,"random, corrected (H)",2.732
+hosted42,date,5,"spread, plain",3.534
+hosted42,date,5,"spread, corrected",3.27
+hosted42,date,15,"random, plain",2.123
+hosted42,date,15,"random, corrected (H)",1.719
+hosted42,date,15,"spread, plain",1.509
+hosted42,date,15,"spread, corrected",1.501
+hosted42,date,50,"random, plain",1.232
+hosted42,date,50,"random, corrected (H)",0.843
+hosted42,date,50,"spread, plain",1.018
+hosted42,date,50,"spread, corrected",1.03
+hosted42,date,150,"random, plain",0.662
+hosted42,date,150,"random, corrected (H)",0.496
+hosted42,date,150,"spread, plain",0.436
+hosted42,date,150,"spread, corrected",0.429
+chat142,date,5,"random, plain",2.608
+chat142,date,5,"random, corrected (H)",2.141
+chat142,date,5,"spread, plain",1.991
+chat142,date,5,"spread, corrected",1.862
+chat142,date,15,"random, plain",1.639
+chat142,date,15,"random, corrected (H)",1.075
+chat142,date,15,"spread, plain",0.99
+chat142,date,15,"spread, corrected",0.961
+chat142,date,50,"random, plain",0.839
+chat142,date,50,"random, corrected (H)",0.628
+chat142,date,50,"spread, plain",0.589
+chat142,date,50,"spread, corrected",0.574
+chat142,date,150,"random, plain",0.462
+chat142,date,150,"random, corrected (H)",0.346
+chat142,date,150,"spread, plain",0.333
+chat142,date,150,"spread, corrected",0.339
+gsm_direct,family,5,"random, plain",3.989
+gsm_direct,family,5,"random, corrected (H)",3.459
+gsm_direct,family,5,"spread, plain",4.049
+gsm_direct,family,5,"spread, corrected",3.76
+gsm_direct,family,15,"random, plain",2.167
+gsm_direct,family,15,"random, corrected (H)",1.711
+gsm_direct,family,15,"spread, plain",1.757
+gsm_direct,family,15,"spread, corrected",1.684
+gsm_direct,family,50,"random, plain",0.929
+gsm_direct,family,50,"random, corrected (H)",0.789
+gsm_direct,family,50,"spread, plain",0.831
+gsm_direct,family,50,"spread, corrected",0.817
+open134,date,5,"random, plain",2.481
+open134,date,5,"random, corrected (H)",1.791
+open134,date,5,"spread, plain",1.966
+open134,date,5,"spread, corrected",1.721
+open134,date,15,"random, plain",1.257
+open134,date,15,"random, corrected (H)",1.003
+open134,date,15,"spread, plain",0.962
+open134,date,15,"spread, corrected",0.972
+open134,date,50,"random, plain",0.749
+open134,date,50,"random, corrected (H)",0.554
+open134,date,50,"spread, plain",0.606
+open134,date,50,"spread, corrected",0.621
+open134,date,150,"random, plain",0.435
+open134,date,150,"random, corrected (H)",0.342
+open134,date,150,"spread, plain",0.339
+open134,date,150,"spread, corrected",0.338
+hosted42,family,5,"random, plain",4.158
+hosted42,family,5,"random, corrected (H)",3.131
+hosted42,family,5,"spread, plain",3.444
+hosted42,family,5,"spread, corrected",3.232
+hosted42,family,15,"random, plain",2.233
+hosted42,family,15,"random, corrected (H)",2.04
+hosted42,family,15,"spread, plain",1.792
+hosted42,family,15,"spread, corrected",1.675
+hosted42,family,50,"random, plain",1.285
+hosted42,family,50,"random, corrected (H)",1.012
+hosted42,family,50,"spread, plain",0.946
+hosted42,family,50,"spread, corrected",0.909
+hosted42,family,150,"random, plain",0.702
+hosted42,family,150,"random, corrected (H)",0.495
+hosted42,family,150,"spread, plain",0.513
+hosted42,family,150,"spread, corrected",0.51
+chat142,family,5,"random, plain",2.723
+chat142,family,5,"random, corrected (H)",1.943
+chat142,family,5,"spread, plain",1.954
+chat142,family,5,"spread, corrected",1.949
+chat142,family,15,"random, plain",1.334
+chat142,family,15,"random, corrected (H)",1.016
+chat142,family,15,"spread, plain",1.179
+chat142,family,15,"spread, corrected",1.072
+chat142,family,50,"random, plain",0.868
+chat142,family,50,"random, corrected (H)",0.63
+chat142,family,50,"spread, plain",0.667
+chat142,family,50,"spread, corrected",0.665
+chat142,family,150,"random, plain",0.455
+chat142,family,150,"random, corrected (H)",0.385
+chat142,family,150,"spread, plain",0.38
+chat142,family,150,"spread, corrected",0.376
+gsm_direct,date,5,"random, plain",4.367
+gsm_direct,date,5,"random, corrected (H)",3.392
+gsm_direct,date,5,"spread, plain",3.157
+gsm_direct,date,5,"spread, corrected",3.01
+gsm_direct,date,15,"random, plain",1.828
+gsm_direct,date,15,"random, corrected (H)",1.575
+gsm_direct,date,15,"spread, plain",1.855
+gsm_direct,date,15,"spread, corrected",1.813
+gsm_direct,date,50,"random, plain",0.892
+gsm_direct,date,50,"random, corrected (H)",0.861
+gsm_direct,date,50,"spread, plain",0.844
+gsm_direct,date,50,"spread, corrected",0.81
+open134,family,5,"random, plain",2.747
+open134,family,5,"random, corrected (H)",2.178
+open134,family,5,"spread, plain",2.286
+open134,family,5,"spread, corrected",2.215
+open134,family,15,"random, plain",1.359
+open134,family,15,"random, corrected (H)",1.244
+open134,family,15,"spread, plain",1.195
+open134,family,15,"spread, corrected",1.198
+open134,family,50,"random, plain",0.864
+open134,family,50,"random, corrected (H)",0.745
+open134,family,50,"spread, plain",0.669
+open134,family,50,"spread, corrected",0.657
+open134,family,150,"random, plain",0.498
+open134,family,150,"random, corrected (H)",0.392
+open134,family,150,"spread, plain",0.397
+open134,family,150,"spread, corrected",0.406

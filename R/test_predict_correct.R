@@ -17,6 +17,12 @@ ok("the average of single scores agrees with the average", abs(I$average - H$est
 whole <- CJ(j = seq_len(P$J), g = seq_len(P$G))[, .(g, j)]; whole[, y := D$X1new[cbind(g, j)]]; I2 <- correct_models(P, whole); cat("     largest difference:", max(abs(I2$est - rowMeans(D$X1new))), "\n"); ok("all answers asked: the exact scores come back (up to the curve lookup)", max(abs(I2$est - rowMeans(D$X1new))) < 5e-5)
 one <- a[g != 3]; I3 <- correct_models(P, one); ok("a model without answers is still scored, with a wider interval", is.finite(I3$est[3]) && I3$se[3] > I$se[3])
 
+b <- plan_back(P$G, P$J, 60); b[, y := 1]; I5 <- correct_models(P, b); ok("every asked answer right: still a finite result", all(is.finite(I5$est)) && all(I5$est <= 1))
+
+B <- blind(A, P$G, 1:400); L <- list(theta = rep(0, P$G)); z1 <- rnorm(P$G); ok("without the new version: abilities really are hidden", max(abs(B$sum(z1) - rowSums(plogis(outer(z1, A$b, "-"))))) < .05)
+big <- plan_even(P$G, A$b, 200 * P$G); big[, y := D$X1new[cbind(g, j)]]; ok("and with half of all answers its scores are close", sqrt(mean((correct_models(B, big, 0, 1)$est - rowMeans(D$X1new))^2)) < .03)
+ok("even plan: no pair twice", !anyDuplicated(big[, .(g, j)]))
+
 # Second route to the same numbers: posterior by brute force on a tiny case, slope off.
 D2 <- make(4, 30, .5, 0); A2 <- rasch(D2$X1old, edge = TRUE); N2 <- rasch(D2$X2new, edge = TRUE); P2 <- predictor(A2, N2, D2$X2new, 1:30, rep(1, 30), rep(1, 30)); a2 <- plan_back(4, 30, 56); a2[, y := D2$X1new[cbind(g, j)]]
 I4 <- correct_models(P2, a2, slope_sd = 0); e <- eta(P2, a2$g, a2$j); al <- seq(-3, 3, .05); us <- seq(-3.5, 3.5, .05); num <- den <- 0; taus <- TAU; w <- exp(-taus^2 / (2 * .2^2)) * c(diff(taus), diff(taus)[length(taus) - 1])
