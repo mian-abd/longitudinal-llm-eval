@@ -61,4 +61,22 @@ if (WHAT == "modern") {
     rbindlist(c(lapply(if (z == 1) 1:100 else 1:3, function(i) { b <- bridges(P, pick_models(10, "families", P$s1[o], P$fam), sample(J, 300)); data.table(method = names(b), do.call(rbind, lapply(b, score, P = P))) }),
       list({ b <- anchor_bridges(P); data.table(method = names(b), do.call(rbind, lapply(b, score, P = P))) })))[, split := if (z == 1) "date" else "family"] }, future.seed = 8L))
   R <- R[, .(group_rmse = rms(group), model_rmse = rms(model), order_near = mean(order_near, na.rm = TRUE)), by = .(split, method)][order(split, group_rmse)]; fwrite(rd(R), "results/review_modern_target.csv"); print(R, digits = 2)
+  # d. Is the shift as large as in the other sets? Three estimates of O minus U, the same way in each set (asked for by the third review).
+  # paired: log odds of losing against gaining a question between forms; points: drop in points; logits of scores: averaged over models.
+  size <- function(A, B, z, fam, keep) { g <- function(w, q) { a <- function(X, k) colSums(w * t(X[, q][, k])) ; o <- !z[q]
+      pr <- function(k) { x <- A[, q][, k]; y <- B[, q][, k]; log(sum(w * rowSums(x == 1 & y == 0)) / sum(w * rowSums(x == 0 & y == 1))) }
+      lg <- function(k) { x <- rowMeans(A[, q][, k]); y <- rowMeans(B[, q][, k]); sum(w * (qlogis(pmin(pmax(x, .01), .99)) - qlogis(pmin(pmax(y, .01), .99)))) / sum(w) }; dp <- function(k) 100 * sum(w * (rowMeans(A[, q][, k]) - rowMeans(B[, q][, k]))) / sum(w)
+      c("paired log odds" = pr(o) - pr(!o), "logits of scores" = lg(o) - lg(!o), "points" = dp(o) - dp(!o)) }
+    fs <- unique(fam); R <- do.call(rbind, future_lapply(1:500, function(i) { w <- tabulate(sample(length(fs), replace = TRUE), length(fs))[match(fam, fs)]; g(w, c(sample(which(!z), replace = TRUE), sample(which(z), replace = TRUE))) }, future.seed = 9L))
+    e <- g(rep(1, nrow(A)), seq_along(z)); data.table(set = keep, estimate = names(e), value = e, low = apply(R, 2, quantile, .025), high = apply(R, 2, quantile, .975)) }
+  other <- function(f, main) { D <- readRDS(f); w <- if (main) which(D$models$main_set) else seq_len(nrow(D$models)); m <- which(D$map$group %in% c("O", "U")); list(D$X1[w, D$map$i1[m]], D$X2[w, D$map$i2[m]], D$map$group[m] == "U", D$models$family[w]) }
+  a <- other("data/derived/pair.rds", TRUE); b <- other("data/derived/template.rds", FALSE)
+  Y <- rbind(size(a[[1]], a[[2]], a[[3]], a[[4]], "development, 134 models"), size(b[[1]], b[[2]], b[[3]], b[[4]], "142 chat models"), size(X1, X2, isU, f, "42 hosted models")); fwrite(rd(Y), "results/review_modern_size.csv"); print(Y, digits = 2)
+  # e. Unchanged questions against the recipe: how often is each closer, and does the difference survive resampling questions and models?
+  err <- function(o, X1, X2, z, f) { P <- prepare(X1, X2, which(o), which(!o), f, seq_len(J), seq_len(J), which(z), TRUE, c(15, 25)); u <- score(P, anchor_bridges(P)[["anchors: unchanged only"]])[["group"]]
+    r <- vapply(1:20, function(i) score(P, bridges(P, pick_models(10, "families", P$s1[P$old], P$fam), sample(J, 300))[["points: equipercentile"]])[["group"]], 0); c(unchanged = u, recipe = rms(r)) }
+  V <- do.call(rbind, future_lapply(S[-1], function(o) err(o, X1, X2, isU, f), future.seed = 10L)); cat("family divisions where unchanged questions were closer:", sum(abs(V[, 1]) < V[, 2]), "of", nrow(V), "\n")
+  G <- do.call(rbind, future_lapply(1:300, function(i) { q <- c(sample(which(!isU), replace = TRUE), sample(which(isU), replace = TRUE)); i1 <- c(sample(which(old), replace = TRUE), sample(which(!old), replace = TRUE)); tryCatch(err(old[i1], X1[i1, q], X2[i1, q], isU[q], f[i1]), error = function(e) c(NA, NA)) }, future.seed = 11L))
+  cat("date split, models and questions resampled:", sum(!is.na(G[, 1])), "used\n"); print(round(apply(G, 2, function(x) c(rms = rms(x[!is.na(x)]), quantile(x, c(.025, .975), na.rm = TRUE))), 2)); cat("unchanged closer in", round(100 * mean(abs(G[, 1]) < G[, 2], na.rm = TRUE)), "%\n")
+  fwrite(rd(data.table(split = rep(c("family divisions", "date, resampled"), c(nrow(V), nrow(G))), rbind(V, G))), "results/review_modern_duel.csv")
 }

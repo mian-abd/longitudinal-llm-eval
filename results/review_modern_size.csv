@@ -1,0 +1,10 @@
+set,estimate,value,low,high
+"development, 134 models",paired log odds,1.04,0.84,1.26
+"development, 134 models",logits of scores,0.789,0.699,0.889
+"development, 134 models",points,16.487,14.62,18.53
+142 chat models,paired log odds,1.067,0.904,1.256
+142 chat models,logits of scores,0.797,0.721,0.871
+142 chat models,points,17.323,15.372,19.291
+42 hosted models,paired log odds,1.516,1.112,1.985
+42 hosted models,logits of scores,0.788,0.641,0.937
+42 hosted models,points,15.01,12.345,17.449

@@ -855,18 +855,31 @@ A separate Python program gives 1.217, −0.821 and −0.016 logits, and 0.99 an
   with a true shift of 1.0 read 0.53 to 0.88 in the small groups and 0.95 to 0.99 with all 42. The headline number stands.
 - *179 of 1,000 resamples were lost* because the outlier screen failed in them. With all of them: 1.01 to 1.44, and −1.22 to −0.62. Same verdicts.
 - *Are unchanged questions favoured?* They are a third of the old test. Scored on the other two thirds, they still lead: 0.5 and 0.9 against 1.2 and 1.7.
-- *Replies without a letter* (4.0% with 10 options, 2.7% with 4) do not explain the shift: 1.21 with the 29 models under 3%.
+- *Replies without a letter* (changed questions: 4.0% with 10 options, 2.7% with 4) do not explain the shift: 1.21 with the 29 models under 3%.
 
 **D-033. What we recommend now.** `active`
 The rules (section 6) say: passes in C only, so recommend the recipe there and say where it falls short. In words: rerunning 10
 older models was never off by more than 2.3 points for a group average. Questions known to be unchanged, asked the same way, can do better without reruns, but were off
 by up to 4.6 in another set. Neither orders close models reliably.
 
+**R-061. Third critical review, of study D.** `done`
+A reviewer who had not written the analysis recomputed the accuracies from the raw replies, checked 180 replies by eye against the letter reader (no
+disagreement) and confirmed the frozen verdicts. Corrected after it:
+- *"1.22 against 1.24, as much as before" was too exact.* The size in logits depends on the method. Measured the same three ways in each set, the
+  options cost 16.5, 17.3 and 15.0 points; the intervals overlap for all three measures (`results/review_modern_size.csv`).
+- *"Unchanged questions were the better link" had no uncertainty.* They win 88 of 100 family divisions and 71% of redraws of models and
+  questions (`results/review_modern_duel.csv`). Likely, not established.
+- *The advice in the README went beyond the frozen rule.* It is now marked exploratory.
+
+Our own correction: "never off by more than 2.3 points" (README, D-033) was wrong. 2.3 is the typical error, not the largest.
+
+*Conditions for a paper (plan v3, section 7).* 1, 2, 4 and 5 are met. 3 is met in part: anchors were shown failing when most changed, but
+in the real light revision they missed our 0.10 limit, mostly for reasons that have nothing to do with the revision.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Critical review of study D | In progress |
-| Paper draft | The owner, once that review is answered |
+| Paper draft | The owner |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

@@ -23,8 +23,8 @@ flowchart TD
     A -->|"Models that take both"| R["Rerun 10 older models<br/>on 300 new questions"]
     K -->|"Very few"| K1["Usable, but still off by<br/>1 to 2 points"]
     K -->|"Most of them"| K2["Off by 9 to 15 points.<br/>No screen we tried helps"]
-    K -->|"Known which did not"| K3["Link through those only:<br/>off by 0.2 to 4.6 points"]
-    R --> R1["Off by 0.9 to 2.3 points<br/>for a group average"]
+    K -->|"Known which did not"| K3["Link through those only:<br/>typical error 0.2 to 4.6 points"]
+    R --> R1["Typical error 0.9 to 2.3 points<br/>for a group average"]
     K2 -.->|"use this instead"| R
 ```
 
@@ -68,16 +68,18 @@ the changed questions look like the unchanged ones.
 
 ![Accuracy on the same questions in three scorings](figures/anchor_shift_accuracy.png)
 
-**6. Hosted models that show their working lose just as much.** 42 models, from GPT-4.1 mini to Qwen3 235B, answered the same
-questions with 4 and with 10 options. Accuracy fell from 75% to 61%, a shift of 1.22 logits (1.03 to 1.46), while unchanged
-questions asked twice stayed at 65%. Linking through all kept questions was off by about 9 to 10 points. Rerunning 10 models was off by 0.9 and
+**6. Hosted models that show their working lose about as much.** 42 models, from GPT-4.1 mini to Qwen3 235B, answered the same
+questions with 4 and with 10 options. Accuracy fell from 75% to 61%, a shift of 1.22 logits (1.01 to 1.44), while unchanged
+questions asked twice stayed at 65%. Measured the same way in every set, the added options cost 16 and 17 points in the two earlier sets and 15 here. Linking through all kept questions was off by about 9 to 10 points. Rerunning 10 models was off by 0.9 and
 1.5 points, but **our prediction that it would also order close models better than unchanged questions failed**. Here the
-unchanged questions were the better link (0.2 and 0.7 points).
+unchanged questions came closer (0.2 and 0.7 points), though not beyond doubt: when models and questions are drawn again they win 71% of the time.
 
 ![Accuracy of 42 hosted models before and after options were added](figures/v3_modern_models.png)
 
-**So which link should you use?** Questions known to be unchanged and asked in exactly the same way can be enough. In our three sets
-they were off by anything from 0.2 to 4.6 points, though, and rerunning 10 older models was never off by more than 2.3.
+**So which link should you use?** By our frozen rules the recipe is recommended for settings like the 142 chat models, for group averages only.
+Comparing across our three MMLU sets is exploratory: the typical error was 0.9 to 2.3 points for rerunning 10 older models and 0.2 to 4.6 for
+unchanged questions. Single draws can be worse. Unchanged questions did well where both versions were asked in exactly the same
+way; whether that is the reason has not been tested.
 
 **How big must the bridge be?** From the development data:
 
