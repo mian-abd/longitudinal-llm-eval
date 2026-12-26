@@ -25,13 +25,16 @@ flowchart TD
     K -->|"Most of them"| K2["Off by about 15 points.<br/>Screening does not help"]
     R --> R1["Off by 1 to 2.3 points<br/>for a group average"]
     K2 -.->|"use this instead"| R
+```
 
-    subgraph how["How it is tested"]
-        direction LR
-        D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"] --> C1["142 unseen<br/>chat models"]
-        F --> C2["MMLU-Redux,<br/>a light revision"]
-        F --> C3["Modern models,<br/>4 or 10 options"]
-    end
+How it is tested:
+
+```mermaid
+flowchart LR
+    D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"]
+    F --> C1["142 unseen chat models<br/><b>recipe passed</b>"]
+    F --> C2["MMLU-Redux, a light revision<br/><b>prediction failed</b>"]
+    F --> C3["Modern models, 4 or 10 options<br/><b>running</b>"]
 ```
 
 ## Results so far
