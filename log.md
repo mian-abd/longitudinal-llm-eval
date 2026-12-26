@@ -934,6 +934,13 @@ Without the two o1 models: 0.1 and 3.4. Separate Python program: −2.35 on the 
 Kept questions link two versions only if they (1) did not change, (2) are asked the same way, (3) measure the same skills as what was removed. Broken in MMLU-Pro (1), the leaderboard set-ups (2) and LiveBench (3). Human testing
 has long required all three; what is new is showing that each fails in real LLM benchmarks, and by how much. Conditions 2 and 3 rest on exploratory analyses. They need a test with rules fixed first.
 
+**X-022. MATH-Perturb downloaded; checker and runner written.** `done`
+Official simple and hard forms (GitHub, commit df4840f, Apache-2.0); originals from a combined copy on Hugging Face (adriansanz/math-perturb-complete, 44fed98). They agree on every changed problem, except one key stored with a
+rounding error. `python/math_check.py` compares answers by value, with no outside packages, and never executes text from a reply. `python/math_run.py` reuses the runner of study D.
+
+**D-037. Pilot of study G: at most 3 dollars, original forms only.** `active`
+Rules in `notes/analysis_rules_v5.md`, part 1. Spending approved by the owner.
+
 ### Next
 
 | | Needs |
