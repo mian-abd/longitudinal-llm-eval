@@ -116,6 +116,7 @@ renv/python/
 !results/why_*.csv
 !results/livebench_*.csv
 !results/plan_*.csv
+!results/s0_*.csv
 !results/maths_*.csv
 !results/review_*.csv
 !results/design_*.csv
