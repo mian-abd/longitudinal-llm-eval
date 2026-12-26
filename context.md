@@ -40,9 +40,10 @@ From August: a Rasch fit audit of six benchmarks and a corrected simulation grid
 
 **Tested on data nobody had opened** ([`notes/results_v3.md`](notes/results_v3.md), rules frozen first)
 - *142 unseen chat models.* The recipe (rerun 10 older models on 300 questions) is off by 1.2 and 2.3 points for a group
-  average, inside the 2.5 limit. For one model it is 6 to 8 points, more than we had stated. The main finding repeats (1.24 logits).
+  average, inside the 2.5 limit. A plain shift through the same reruns did slightly better. For one model the error is 6 to 8 points, more than
+  we had stated, and close pairs are not reliably ordered better. Most of these models come from known families. The main finding repeats (1.24 logits).
 - *A light revision, MMLU-Redux.* We predicted a link within 0.10 logits through the kept questions. It was 0.19, and 0.13 of that
-  is there even when nothing changes. Dropping outliers makes it much worse.
+  is there even when nothing changes. A strict, repeated outlier screen makes it much worse; milder ones do not.
 - *Modern models with working shown, 4 against 10 options.* Running.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.

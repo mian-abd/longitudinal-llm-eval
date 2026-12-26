@@ -7,7 +7,7 @@ base <- theme_minimal(base_size = 12) + theme(text = element_text(colour = ink),
 save <- function(p, f, w, h) { ggsave(file.path("figures", f), p, width = w, height = h, dpi = 200); cat("wrote", f, "\n") }
 
 # 1. Error of three ways to link, on the models used to choose the recipe and on data never used for that.
-sets <- c(dev = "Development: 134 models", template = "Unseen: 142 chat models", modern = "Unseen: modern models, with working")
+sets <- c(dev = "Development: 134 models", template = "Unseen answers: 142 chat models", modern = "Unseen answers: modern models, with working")
 d <- rbindlist(lapply(names(sets), function(s) { f <- sprintf("results/confirm_%s.csv", s); if (file.exists(f)) fread(f)[, set := sets[[s]]] }))
 way <- c("anchors: all kept" = "All kept questions", "anchors: unchanged only" = "Unchanged questions only", "points: equipercentile" = "Rerun 10 older models")
 d <- d[method %in% names(way) & k %in% c(0, 10)][, `:=`(way = factor(way[method], rev(way)), set = factor(set, sets), split = factor(split, c("date", "family"), c("Older against newer models", "Different model families")))]
@@ -20,11 +20,11 @@ save(p, "v3_link_error.png", 7.4, 2 + 1.5 * uniqueN(d$set))
 
 # 2. How many changed anchors can each screen take?
 a <- fread("results/anchor_grid.csv")[type == "O" & n == 300 & split == "family" & method %in% c("all anchors", "drop outliers", "trimmed 20%")]
-a[, m := factor(method, c("all anchors", "trimmed 20%", "drop outliers"), c("Use all", "Trim the 20% most extreme", "Drop outliers"))]
+a[, m := factor(method, c("all anchors", "trimmed 20%", "drop outliers"), c("Use all", "Trim the 20% most extreme", "Drop outliers, strict and repeated"))]
 p <- ggplot(a, aes(share, rmse, colour = m)) + annotate("rect", xmin = -Inf, xmax = Inf, ymin = 0, ymax = .1, fill = "#f0f0f0") + annotate("text", x = 1, y = .05, label = "error under 0.10", colour = soft, size = 3.2, hjust = 1) +
   geom_line(linewidth = .8) + geom_point(size = 2.4) + scale_colour_manual(values = c(blue, orange, aqua)) + scale_x_continuous(labels = function(v) paste0(100 * v, "%")) + scale_y_continuous(limits = c(0, NA), expand = expansion(c(0, .05))) +
-  labs(title = "Kept questions stop working once about one in ten has changed", subtitle = "Extra link error in logits, by share of the 300 kept questions that went from 4 to 10 options", x = "Share of kept questions that changed", y = NULL,
-    caption = "134 models, 100 random divisions of model families. Dropping outliers adds error when nothing changed.") + base
+  labs(title = "The error from changed questions grows with their share", subtitle = "Extra link error in logits, by share of the 300 kept questions that went from 4 to 10 options", x = "Share of kept questions that changed", y = NULL,
+    caption = "134 models, 100 random divisions of model families. Measured against a link through unchanged questions only,\nwhich is itself off by about 2 points.") + base
 save(p, "v3_changed_share.png", 7.4, 4.4)
 
 # 3. Size of the bridge.
@@ -36,9 +36,9 @@ save(p, "v3_bridge_size.png", 7.4, 4.4); print(dcast(b, k ~ q, value.var = "err"
 
 # 4. A light revision against no revision at all.
 z <- rbind(fread("results/redux_links.csv")[, .(method, err = family_points_rmse, what = "MMLU to MMLU-Redux (2% of keys corrected)")], fread("results/redux_control.csv")[what == "nothing changed" & extremes == "left out", .(method, err = family_points_rmse, what = "Nothing changed")])
-z <- z[method %in% c("all kept", "outliers dropped", "trimmed 20%")][, m := factor(method, c("outliers dropped", "trimmed 20%", "all kept"), c("Drop outliers", "Trim the 20% most extreme", "Use all kept questions"))]
+z <- z[method %in% c("all kept", "outliers dropped", "trimmed 20%")][, m := factor(method, c("outliers dropped", "trimmed 20%", "all kept"), c("Drop outliers, strict\nand repeated", "Trim the 20% most extreme", "Use all kept questions"))]
 p <- ggplot(z, aes(err, m, colour = what)) + geom_point(size = 3.2, position = position_dodge(width = .7)) + geom_text(aes(label = sprintf("%.1f", err), group = what), colour = ink, size = 3.3, hjust = -.6, position = position_dodge(width = .7), show.legend = FALSE) +
-  scale_colour_manual(values = c(blue, orange)) + scale_x_continuous(limits = c(0, 7), expand = c(0, .1)) + labs(title = "Dropping outliers hurts even when no question changed", subtitle = "Typical error of a group average in points, 100 divisions of model families", x = NULL, y = NULL,
+  scale_colour_manual(values = c(blue, orange)) + scale_x_continuous(limits = c(0, 7), expand = c(0, .1)) + labs(title = "A strict outlier screen hurts even when no question changed", subtitle = "Typical error of a group average in points, 100 divisions of model families", x = NULL, y = NULL,
     caption = "134 models, stored answers graded with the old and the corrected keys.") + base
 save(p, "v3_light_revision.png", 7.4, 3.4)
 

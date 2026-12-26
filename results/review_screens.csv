@@ -1,0 +1,16 @@
+data,method,date_error,family_rmse,family_mean,share_kept
+nothing changed,all kept,0.134,0.087,0.029,1
+nothing changed,"1.645 robust SD, repeated (our rule)",0.197,0.599,0.046,0.698
+nothing changed,"1.645 robust SD, once",0.165,0.245,0.043,0.909
+nothing changed,"2.7 robust SD, repeated",0.143,0.1,0.029,0.994
+nothing changed,Mantel-Haenszel,0.07,0.091,0.025,0.5
+"MMLU to Redux, 2% changed",all kept,0.192,0.108,0.071,1
+"MMLU to Redux, 2% changed","1.645 robust SD, repeated (our rule)",0.219,0.604,0.064,0.69
+"MMLU to Redux, 2% changed","1.645 robust SD, once",0.191,0.24,0.055,0.905
+"MMLU to Redux, 2% changed","2.7 robust SD, repeated",0.168,0.103,0.037,0.987
+"MMLU to Redux, 2% changed",Mantel-Haenszel,0.115,0.105,0.069,0.491
+"MMLU to MMLU-Pro, 94% changed",all kept,-1.059,1.136,-1.129,1
+"MMLU to MMLU-Pro, 94% changed","1.645 robust SD, repeated (our rule)",-0.928,1.178,-1.17,0.831
+"MMLU to MMLU-Pro, 94% changed","1.645 robust SD, once",-0.988,1.142,-1.133,0.911
+"MMLU to MMLU-Pro, 94% changed","2.7 robust SD, repeated",-1.038,1.139,-1.131,0.993
+"MMLU to MMLU-Pro, 94% changed",Mantel-Haenszel,-0.878,0.925,-0.916,0.298

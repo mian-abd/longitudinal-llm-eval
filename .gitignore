@@ -113,6 +113,7 @@ renv/python/
 !results/confirm_*.csv
 !results/modern_*.csv
 !results/tool_*.csv
+!results/review_*.csv
 !results/design_*.csv
 !figures/anchor_shift*.png
 !figures/link_*.png

@@ -1,5 +1,9 @@
-case,real_error,stated_error,inside_2x,one_model_real,one_model_stated,warned
-development models date,1.141,2.381,0.99,3.455,4.916,1
-development models family,1.753,2.137,0.99,4.304,4.382,1
-unseen models date,1.197,1.901,0.99,7.777,4.515,1
-unseen models family,2.578,2.255,0.97,6.912,6.209,1
+case,real_error,stated_error,inside_2x,one_model_real,one_model_stated,warned,cannot_tell
+"development models, date, 10 shared",1.126,1.974,0.99,3.418,4.734,1,0
+"development models, family, 10 shared",1.734,2.078,0.99,4.236,4.359,1,0
+"unseen models, date, 10 shared",1.197,1.752,0.99,7.777,4.515,1,0
+"unseen models, family, 10 shared",2.329,2.075,0.96,6.669,6.199,1,0
+"development models, date, 5 shared",1.782,2.177,1,3.467,4.766,1,0
+"development models, family, 5 shared",2.228,2.012,0.89,4.109,4.022,1,0
+"unseen models, date, 5 shared",1.536,1.908,0.99,6.587,3.936,1,0
+"unseen models, family, 5 shared",2.227,2.376,0.99,5.662,5.338,1,0

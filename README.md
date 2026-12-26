@@ -21,8 +21,8 @@ flowchart TD
     Q["A benchmark gets a new version.<br/>Old and new models never took the same test."] --> A{"Link through what?"}
     A -->|"Kept questions"| K["Did the kept questions change?"]
     A -->|"Models that take both"| R["Rerun 10 older models<br/>on 300 new questions"]
-    K -->|"About 1 in 10 or fewer"| K1["Usable. Do not drop outliers:<br/>it adds error"]
-    K -->|"Most of them"| K2["Off by about 15 points.<br/>Screening does not help"]
+    K -->|"Very few"| K1["Usable, but still off by<br/>1 to 2 points"]
+    K -->|"Most of them"| K2["Off by about 15 points.<br/>No screen we tried helps"]
     R --> R1["Off by 1 to 2.3 points<br/>for a group average"]
     K2 -.->|"use this instead"| R
 ```
@@ -32,7 +32,7 @@ How it is tested:
 ```mermaid
 flowchart LR
     D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"]
-    F --> C1["142 unseen chat models<br/><b>recipe passed</b>"]
+    F --> C1["142 unseen chat models<br/><b>recipe passed for groups</b>"]
     F --> C2["MMLU-Redux, a light revision<br/><b>prediction failed</b>"]
     F --> C3["Modern models, 4 or 10 options<br/><b>running</b>"]
 ```
@@ -41,22 +41,24 @@ flowchart LR
 
 **1. Kept questions that changed cannot link two versions.** Most questions reused in MMLU-Pro went from 4 to 10
 options, which makes them 1.24 logits harder. Linking through them makes newer models look about 15 points worse than
-they are. The same happens in 142 models that were never used to build the method.
+they are. The same happens in 142 more models whose answers were not opened until the rules were fixed.
 
 **2. Rerunning 10 older models on 300 questions works.** The recipe and its limit of 2.5 points were
-[frozen in public](notes/analysis_rules_v3.md) first, then tested on the unseen models. It passed: 1.2 points between older
-and newer models, 2.3 between model families. For a single model the error is larger, 6 to 8 points there, mostly
-because some models break under a chat template.
+[frozen in public](notes/analysis_rules_v3.md) first, then tested on those 142 models. It passed for group averages: off by 1.2 points
+between older and newer models and 2.3 between model families. Even simpler links through the same reruns did as well. Three limits: most of the 142 belong to
+families we had seen before, the error for a single model is 6 to 8 points, and it was not reliably better than unchanged questions at
+ordering close pairs.
 
 ![Typical link error by method, development and unseen models](figures/v3_link_error.png)
 
-**3. Kept questions work only while few of them changed.** Beyond about one in ten, the error passes 0.10 logits whatever
-the screen.
+**3. Kept questions work only while very few of them changed.** The chart shows the *extra* error, on top of the 1 to 2 points that
+a link through kept questions has anyway. It passes 0.10 logits when about one question in ten has changed.
 
 ![Link error by share of kept questions that changed](figures/v3_changed_share.png)
 
-**4. Dropping outliers can hurt.** With no question changed at all, the usual outlier screen still puts the link off by
-about 6 points on average across model families.
+**4. A strict outlier screen can hurt.** With no question changed at all, repeatedly dropping questions beyond 1.645 robust standard
+deviations puts the link off by about 6 points between model families. Milder screens do no harm, but none of the five we
+tried rescues the link once most questions have changed.
 
 ![Error after a light revision and with no change](figures/v3_light_revision.png)
 
@@ -82,8 +84,8 @@ Rscript R/link_versions.R old.csv new.csv 2
 ```
 
 Two files with columns `model, question, correct`. Models in both files form the bridge. It prints old-version scores
-for the new models, the likely error, how many more models to rerun for the target (here 2 points), and a warning if the kept
-questions moved.
+for the new models, the likely error of the group average, roughly how many more models to rerun for the target (here 2 points),
+and whether the kept questions changed, or that there are too few shared models to tell.
 
 ## Where things are
 

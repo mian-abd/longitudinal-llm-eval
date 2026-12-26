@@ -801,6 +801,33 @@ listed it as optional.
 **D-032. README carries the charts and a flowchart, and work is pushed as it is done.** `active`
 Asked for by the project owner. `R/figures_v3.R` draws the charts from `results/`. Findings so far: `notes/results_v3.md`.
 
+**R-056. Second critical review, and what it changed.** `done`
+A reviewer who had not written the analysis recomputed R-050 to R-055. The frozen outcomes stand. We checked the main points with our own
+script, `R/review_checks.R`. Corrected in `results_v3.md`, `README.md` and the charts:
+- *We left out that a simpler link did better.* One shift in points, same reruns: 1.0 and 1.8 against 1.2 and 2.3 for E10. All methods are now shown.
+- *R2 passes but is not robust.* It fails without Mistral 7B and without models that answer nearly like a development model.
+- *"Unseen" said too much.* 131 of 142 models belong to known families, 25 are close to a development model on MMLU.
+- *"Dropping outliers hurts" was too general.* It holds for our strict, repeated screen (0.60), not for a cut at 2.7 (0.10) or
+  Mantel-Haenszel (0.09). None of the five rescues MMLU to MMLU-Pro (0.93 to 1.18).
+- *"No link is better than a link" was wrong for one case:* unchanged keys only give 1.1 points on families against 1.3 raw.
+- *"About 1 in 10 changed is usable"* ignored that the chart shows extra error only.
+- *Two, not six, models had collapsed.* Without them the one-model error is 4.9 and 4.8.
+
+**R-057. How firm is R1?** `done, exploratory`
+With 1,200 family draws E10 gives 2.0 points. Leaving out any one large family, or close copies of development models, gives at most 2.3
+(`results/review_recipe.csv`). It is not established for new kinds of model: the reviewer's resampling of whole families went above 2.5 in 40% of cases.
+
+**X-019. Tool repaired.** `done`
+It crashed in some draws with 5 or 6 shared models, could predict above 100%, and called a large move "no sign of a change" with two shared
+models. Now: scores stay in 0 to 100, one shift is used below 10 shared models (better on the development data), uneven changes are
+detected, and it says "cannot tell" when it cannot. The self-test covers each case.
+
+**R-058. Novelty checked again.** `done`
+Nine web searches and eleven arXiv queries for August to December 2026. Nothing found that measures how many models a bridge between two versions needs, or
+that tests changed questions as anchors. Closest new work: *Rethinking IRT for LLM Evaluation* (arXiv 2612.29610), on
+estimation with few models, and a psychometric audit of MMLU (2609.09372); both seen as abstracts only. Not searched: Google Scholar, ACL Anthology
+and OpenReview directly. Confidence that the bridge question is open: moderate. For human tests, drifting anchors are well studied and must be cited.
+
 ### Next
 
 | | Needs |

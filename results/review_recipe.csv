@@ -1,0 +1,27 @@
+check,models,split,group_points: equipercentile,group_points: shift,group_unchanged questions,model_points: equipercentile,model_points: shift,model_unchanged questions,near_points: equipercentile,near_points: shift,near_unchanged questions
+all unseen models,142,date,1.306,1.133,4.616,7.776,6.542,7.818,0.635,0.623,0.531
+all unseen models,142,family,2.038,1.757,3.29,6.367,5.476,5.984,0.623,0.637,0.575
+none above 0.9 with a development model,117,date,1.333,1.35,4.297,8.059,6.733,7.929,0.614,0.607,0.48
+none above 0.9 with a development model,117,family,2.272,1.864,3.021,6.585,5.558,5.988,0.592,0.618,0.589
+none above 0.8,98,date,1.569,1.651,4.349,8.919,7.284,8.711,0.587,0.584,0.52
+none above 0.8,98,family,2.297,1.967,2.913,7.052,5.941,6.375,0.586,0.605,0.615
+without the two collapsed runs,140,date,1.362,1.167,3.801,4.938,4.449,5.056,0.631,0.614,0.51
+without the two collapsed runs,140,family,1.751,1.527,2.916,4.816,4.196,4.303,0.624,0.637,0.58
+without family mistral-7b,106,date,1.457,1.186,4.66,8.331,6.803,8.555,0.641,0.679,0.695
+without family mistral-7b,106,family,2.335,2.187,3.38,6.583,5.629,6.255,0.641,0.633,0.649
+without family yi,128,date,1.477,1.317,4.908,8.726,6.828,8.214,0.637,0.62,0.521
+without family yi,128,family,2.035,1.842,3.348,6.658,5.666,6.157,0.629,0.637,0.564
+without family qwen-1.5,132,date,1.198,1.131,4.937,7.902,6.591,8.017,0.638,0.627,0.526
+without family qwen-1.5,132,family,2.123,1.824,3.48,6.398,5.479,6.094,0.623,0.638,0.581
+without family llama-3,109,date,0.964,0.815,3.119,5.223,4.592,5.103,0.61,0.625,0.563
+without family llama-3,109,family,2.231,2.198,3.582,5.268,4.501,5.236,0.617,0.666,0.586
+without family phi-3,137,date,1.181,1.11,4.508,7.706,6.628,7.768,0.635,0.617,0.518
+without family phi-3,137,family,2.095,1.807,3.313,6.479,5.475,5.962,0.623,0.637,0.584
+without family gemma,135,date,1.235,1.118,4.672,7.673,6.615,7.823,0.628,0.625,0.53
+without family gemma,135,family,2.056,1.82,3.418,6.232,5.401,5.965,0.625,0.641,0.589
+without family mixtral,136,date,1.309,1.156,4.627,7.934,6.663,7.943,0.64,0.632,0.527
+without family mixtral,136,family,2.077,1.842,3.319,6.365,5.521,6.021,0.632,0.638,0.583
+without family solar,129,date,1.227,1.126,4.326,8.026,6.744,7.911,0.587,0.563,0.397
+without family solar,129,family,2.087,1.833,3.396,6.581,5.677,6.197,0.595,0.612,0.572
+without family stablelm,137,date,1.102,1.04,4.735,7.468,6.521,7.888,0.637,0.624,0.514
+without family stablelm,137,family,2.029,1.891,3.449,6.155,5.441,6,0.622,0.635,0.577
