@@ -30,7 +30,8 @@ against the truth, which we know because every model took both.
 - Exploratory: counting only the original four options removes about 87% of the shift.
 - **Second pair** (GSM8K to GSM-Symbolic, 37 models, answers without working): new names and
   numbers make a problem 1.01 logits harder and put the link off by 1.25. We had predicted much
-  less. Larger numbers explain about a third.
+  less. Larger numbers explain about a third. With working shown the drop is only 3 points
+  (89% to 86%), and scores are too high there to test a link.
 - Rerunning older models and fitting a straight line through total scores stayed within about
   2.3 points in both pairs. A single logit shift did not (about 5 points in the second).
 
@@ -38,9 +39,8 @@ against the truth, which we know because every model took both.
 1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
 From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
 
-**Where we are.** Phases 0 to 4 and 6 are done, except chat-template models. Phase 5's main mode
-is done; its step-by-step mode is a quarter done and waits for credit. Next: the
-write-up.
+**Where we are.** Phases 0 to 4 and 6 are done, except chat-template models. Phase 5 is
+done too. Next: the write-up.
 
 **Main risks**
 1. The two tests used different prompts: MMLU gave examples from the question's own

@@ -1,0 +1,21 @@
+mode,set,models,families,measure,points,low,high
+direct,all complete models,44,10,original,23.05,16.3,32.1
+direct,all complete models,44,10,again,22.89,16.04,31.62
+direct,all complete models,44,10,copies,13.94,8.8,21.29
+direct,all complete models,44,10,drop,9.1,5.92,12.64
+direct,all complete models,44,10,control,0.16,-0.38,0.71
+direct,models used in the main analysis,37,9,original,26.24,18.82,35.42
+direct,models used in the main analysis,37,9,again,26.11,18.59,35.31
+direct,models used in the main analysis,37,9,copies,15.97,10.21,23.17
+direct,models used in the main analysis,37,9,drop,10.28,6.86,13.81
+direct,models used in the main analysis,37,9,control,0.14,-0.52,0.74
+steps,all complete models,45,10,original,89.09,81.56,94.77
+steps,all complete models,45,10,again,88.93,81.5,94.58
+steps,all complete models,45,10,copies,85.88,77.1,92.74
+steps,all complete models,45,10,drop,3.21,0.77,5.96
+steps,all complete models,45,10,control,0.16,-0.55,0.79
+steps,models used in the main analysis,37,9,original,93.35,89.83,96.2
+steps,models used in the main analysis,37,9,again,93.32,89.86,96.15
+steps,models used in the main analysis,37,9,copies,91.32,87.81,94.55
+steps,models used in the main analysis,37,9,drop,2.03,-0.2,4.51
+steps,models used in the main analysis,37,9,control,0.03,-0.79,0.73

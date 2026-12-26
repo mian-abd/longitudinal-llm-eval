@@ -621,7 +621,7 @@ copies have a larger answer than their original (median 90 against 37).
 
 **R-041. What explains the shift?** `done, exploratory`
 `R/pair2_checks.R`, `python/pair2_sizes.py`.
-- Answer key: fine. With working shown, the ten models with at least 50 problems answered in both forms get 91% of originals and 88% of copies.
+- Answer key: fine. With working shown, models get most copies right (partial data then; see R-043).
 - Number size: holding it fixed lowers the shift from 1.12 to 0.77 (0.40 to 1.16).
 - Recall of the original answer: no sign. Wrong replies match it 1.5% of the time, and another
   copy's answer 1.4%.
@@ -645,11 +645,22 @@ within about 2.3 points on both splits of both. This was chosen after seeing the
 - The step-by-step run was stopped at 8,476 of 31,500 answers (0.97 dollars) to stay within
   the credit available. Before a run, check the credit as well as the key's own limit.
 
+**A-014. Step-by-step mode finished.** `done`
+45 models, 31,500 answers. Both modes together cost 5.68 dollars.
+
+**R-043. With working shown, new names and numbers cost only about 3 points.** `done`
+`R/pair2_accuracy.R` (accuracy only, as the frozen rules say). All 45 models: 89.1% to 85.9%, a
+drop of 3.2 points (0.8 to 6.0). The 37 models of the main analysis: 2.0 points (−0.2 to 4.5).
+Without working the drops are 9.1 and 10.3. Asking the originals again moves accuracy by under
+0.2. Leaving out replies that hit the length limit gives 2.6 instead of 3.2. A separate Python
+version gives the same accuracies.
+*Consequence:* the broken link in R-039 is claimed only for answers without working. 34 of the
+45 models score over 90% with working shown, too high for the link test.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Phase 5: finish step-by-step mode (accuracy only) | About 5 dollars of OpenRouter credit |
 | Paper draft (Phase 7) | In progress |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

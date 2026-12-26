@@ -18,7 +18,8 @@ drops the exceptions.
 
 **A second pair agrees on the main point.** GSM8K problems with new names and numbers were 1.01
 logits harder when models had to answer without working, and linking through them is off by 1.25
-logits. We had predicted a much smaller shift. See "Second pair" below.
+logits. We had predicted a much smaller shift. When models show their working, accuracy falls by
+only 3 points, and the link cannot be tested there. See "Second pair" below.
 
 **What comes close:** using only unchanged questions, or rerunning about 10 older models on
 the new version. Both land within about 1.2 to 2.4 MMLU points. Neither meets our 0.10
@@ -169,12 +170,28 @@ Over family splits the typical sizes are 1.21 (M1), 0.88 (M2), 0.44 (M8) and 1.6
 - Seven other ways of computing the link give −1.05 to −1.49. No model solved 18 of the
   originals or 162 of the 500 copies, so the exact size depends on how those are treated.
 - A separate Python version gives a shift of 1.09 and an M1 error of −1.18.
-- **With working shown, the drop looks small:** 91% to 88% for the ten models with at least 50
-  problems answered in both forms. That run is unfinished, and near 90% our link test does not work.
+
+**With working shown, the drop is small** (`R/pair2_accuracy.R`; the frozen rules allow accuracy
+only in this mode):
+
+| Models | Mode | Originals | Copies | Drop, points | 95% interval |
+|---|---|---|---|---|---|
+| All that answered everything (44, 45) | Direct | 23.1% | 13.9% | 9.1 | 5.9 to 12.6 |
+| | Step by step | 89.1% | 85.9% | 3.2 | 0.8 to 6.0 |
+| The 37 in the main analysis | Direct | 26.2% | 16.0% | 10.3 | 6.9 to 13.8 |
+| | Step by step | 93.3% | 91.3% | 2.0 | −0.2 to 4.5 |
+
+- Asking the originals again moves accuracy by under 0.2 points in every row.
+- 34 of the 45 models score over 90% on the originals here, too high for our link test to work.
+  The 11 below that lose 6.8 points on average, the others 2.1.
+- Leaving out replies that hit the length limit lowers the drop from 3.2 to 2.6.
+- So the second pair shows a broken link **for answers without working**. It does not show one
+  for normal use of these problems.
 
 ## Working rule
 
-1. **Do not link through changed questions**, screened or not. Both pairs support this.
+1. **Do not link through changed questions**, screened or not. Both pairs support this, the
+   second only for answers without working.
 2. **If the revision keeps a few hundred questions truly unchanged**, and both versions are
    run with the same prompt, link through those. Expect an error near 2 MMLU points here.
 3. **Otherwise rerun at least 10 older models on the new version**, from several families, and

@@ -127,7 +127,7 @@ def main(what, limit=9.0, url=URL, k=None):
         modes = (what,)
     for mode in modes:
         os.makedirs(f"{DIR}/{mode}", exist_ok=True)
-        with ThreadPoolExecutor(6 if mode == "steps" else 16) as ex:   # steps reserve more credit
+        with ThreadPoolExecutor(12 if mode == "steps" else 16) as ex:   # steps reserve more credit
             list(ex.map(lambda m: run_model(m, mode, items, url, k, limit), models))
         with open(f"{DIR}/{mode}.csv", "w", newline="") as f:
             w = csv.writer(f); w.writerow(["model", "id", "correct", "number", "finish", "provider", "cost", "out"])
