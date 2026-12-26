@@ -1,0 +1,59 @@
+split,method,k,group_rmse,group_mean,model_rmse,order_all,order_near,draws
+date,raw score,5,32.053,-32.002,32.33,0.369,0.429,200
+date,points: shift,5,1.463,0.545,4.472,0.885,0.617,200
+date,points: line,5,2.07,1.011,5.435,0.881,0.616,200
+date,points: circle-arc,5,2.202,1.134,6.33,0.867,0.604,200
+date,logits: shift,5,1.203,0.023,3.533,0.904,0.649,200
+date,logits: slope,5,1.571,0.704,4.351,0.895,0.642,200
+date,"logits: slope, pulled to 1",5,1.247,0.342,3.732,0.901,0.647,200
+date,points: equipercentile,5,2.37,1.294,5.865,0.881,0.629,200
+date,unchanged questions + reruns,5,1.992,-1.896,3.877,0.891,0.603,200
+date,raw score,10,32.021,-31.971,32.296,0.369,0.429,200
+date,points: shift,10,1,0.377,4.324,0.888,0.619,200
+date,points: line,10,1.237,0.63,4.717,0.885,0.617,200
+date,points: circle-arc,10,1.536,0.847,6.063,0.87,0.603,200
+date,logits: shift,10,0.859,-0.143,3.431,0.909,0.662,200
+date,logits: slope,10,1.028,0.444,3.969,0.903,0.659,200
+date,"logits: slope, pulled to 1",10,0.908,0.254,3.69,0.906,0.661,200
+date,points: equipercentile,10,1.371,0.754,5.023,0.886,0.633,200
+date,unchanged questions + reruns,10,1.48,-1.365,3.639,0.901,0.632,200
+date,raw score,15,32.148,-32.094,32.424,0.369,0.429,200
+date,points: shift,15,1.041,0.529,4.348,0.89,0.623,200
+date,points: line,15,1.124,0.694,4.581,0.888,0.623,200
+date,points: circle-arc,15,1.614,1.04,6.161,0.871,0.607,200
+date,logits: shift,15,0.83,0.038,3.423,0.909,0.665,200
+date,logits: slope,15,1.056,0.578,3.867,0.904,0.661,200
+date,"logits: slope, pulled to 1",15,0.967,0.452,3.699,0.905,0.663,200
+date,points: equipercentile,15,1.174,0.718,4.746,0.886,0.631,200
+date,unchanged questions + reruns,15,1.114,-0.921,3.505,0.908,0.651,200
+date,anchors: all kept,0,14.127,-14.127,14.525,0.541,0.429,8
+date,anchors: unchanged only,0,3.849,-3.849,5.094,0.843,0.509,8
+family,raw score,5,32.444,-32.399,32.668,0.488,0.497,300
+family,points: shift,5,1.844,-0.099,4.241,0.899,0.63,300
+family,points: line,5,1.957,-0.014,4.814,0.895,0.626,300
+family,points: circle-arc,5,2.826,-0.817,6.038,0.884,0.617,300
+family,logits: shift,5,1.573,-0.08,3.457,0.918,0.666,300
+family,logits: slope,5,1.954,-0.138,4.096,0.912,0.657,300
+family,"logits: slope, pulled to 1",5,1.675,-0.102,3.598,0.917,0.665,300
+family,points: equipercentile,5,2.218,0.147,5.296,0.89,0.617,300
+family,unchanged questions + reruns,5,1.839,-1.539,3.584,0.914,0.638,300
+family,raw score,10,32.483,-32.439,32.701,0.488,0.497,300
+family,points: shift,10,1.536,-0.054,4.067,0.904,0.641,300
+family,points: line,10,1.548,0.045,4.353,0.904,0.644,300
+family,points: circle-arc,10,2.574,-0.74,5.892,0.889,0.629,300
+family,logits: shift,10,1.285,0.023,3.334,0.923,0.674,300
+family,logits: slope,10,1.499,0.107,3.729,0.92,0.673,300
+family,"logits: slope, pulled to 1",10,1.369,0.082,3.49,0.922,0.675,300
+family,points: equipercentile,10,1.759,0.178,4.736,0.894,0.619,300
+family,unchanged questions + reruns,10,1.397,-0.982,3.378,0.924,0.668,300
+family,raw score,15,32.265,-32.222,32.484,0.488,0.497,300
+family,points: shift,15,1.392,-0.025,4.017,0.908,0.653,300
+family,points: line,15,1.396,0.086,4.182,0.908,0.653,300
+family,points: circle-arc,15,2.464,-0.687,5.823,0.893,0.638,300
+family,logits: shift,15,1.103,0.046,3.267,0.929,0.699,300
+family,logits: slope,15,1.316,0.195,3.523,0.927,0.696,300
+family,"logits: slope, pulled to 1",15,1.234,0.161,3.399,0.928,0.698,300
+family,points: equipercentile,15,1.458,0.073,4.569,0.9,0.638,300
+family,unchanged questions + reruns,15,1.18,-0.713,3.294,0.929,0.691,300
+family,anchors: all kept,0,14.257,-14.202,14.598,0.601,0.497,100
+family,anchors: unchanged only,0,3.158,-3.019,4.41,0.878,0.573,100

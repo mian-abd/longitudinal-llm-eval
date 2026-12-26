@@ -762,6 +762,38 @@ about 7 dollars. One provider refused one question.
 **D-030. Two details of study D fixed before its answers were compared.** `active`
 Questions a provider refuses are dropped for everyone; the shift is O minus U in one joint fit.
 
+**R-052. The recipe passes on 142 unseen models.** `done, frozen test`
+`R/confirm_bridges.R template`. Recipe E10 is off by 1.2 points for the group average on the date split and 2.3 on
+families. **R1 passes** (limit 2.5, so the family result is close). **R2 passes:** it orders pairs under 2 points
+apart correctly 63% of the time on both splits, unchanged questions 53% and 59%. **R3:** the stated errors
+were 1.3 and 1.7, so observed over stated is 0.89 and 1.34, inside the allowed 0.5 to 1.5.
+Unchanged questions alone do badly here: 4.6 and 3.4 points. Other methods did a little better on families (shift in points 1.8), but
+the recipe was fixed beforehand and stays.
+
+**R-053. The stated error for one model was too small.** `done, frozen test`
+We stated 3.6 and 4.0 points; it was 7.7 and 6.4. No rule covered this, so it is said here. The cause is a few models whose
+scores collapse under the chat template: one falls from 80% on MMLU to 11% on MMLU-Pro, which is chance. No link can repair
+a failed run. Leaving out the 6 models at or below 15% on MMLU-Pro (exploratory) gives 5.0 and 4.7, and
+1.4 and 1.8 for the group.
+
+**R-054. Checks of R-052.** `done, exploratory`
+Without the 7 models that also had a template in the first test: same result. With only the 49 models tested on the June 2024
+questions: R1 passes (1.2 and 1.7), R2 does not hold on families (59% against 60%).
+
+**R-055. The main finding repeats on the unseen models.** `done, exploratory`
+`R/replicate_template.R`. Options 4 to 10: 1.24 logits harder (1.20 to 1.35), against 1.24 before. All kept questions: off by
+−1.29 logits, −15.2 points. Outliers dropped: −1.16. Unchanged only: −0.41 (−0.61 to −0.13), worse than the −0.14 before.
+With `dev` as argument the script gives back the published numbers.
+
+**A-018. Separate check of R-052 and R-055.** `done`
+Own Python code: 1.25 and 2.19 points for the group, 7.6 and 6.6 for one model, near pairs 64% and 61%, shift 1.25.
+
+**X-018. Tool written (study F).** `done`
+`R/link_versions.R`: two answer tables in; predicted old scores, likely error, reruns needed and a warning out. On simulated data
+it warns in 3 to 7% of cases without a change and 84% (3 shared models) or 100% (10) with one. On both real model sets the
+group error stayed inside twice the stated error in 97 to 99% of 100 draws each (`results/tool_calibration.csv`). It mostly
+overstates the group error, by up to a factor of two.
+
 ### Next
 
 | | Needs |

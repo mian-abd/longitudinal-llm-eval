@@ -1,0 +1,5 @@
+quantity,estimate,low,high,family_rmse,points,true_gap,resamples
+"O minus U shift, logits",1.2381,1.1959,1.3479,,,0.3573,500
+link error: M1 all kept questions,-1.2941,-1.464,-0.9409,1.2824,-15.1684,0.3573,500
+link error: M2 drop outliers,-1.1621,-1.4652,-0.8042,1.2069,-13.583,0.3573,500
+link error: M5 unchanged questions only,-0.4065,-0.6067,-0.1256,0.2943,-4.6163,0.3573,500
