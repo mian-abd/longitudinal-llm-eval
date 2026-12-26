@@ -906,6 +906,20 @@ refitted under several anchor choices.
 
 Choice: LiveBench first, then MATH-Perturb. Rules are frozen before either is opened.
 
+**X-021. LiveBench downloaded.** `done`
+Seven public Hugging Face datasets at pinned revisions, `python/fetch_livebench.py`. One question file was 245 MB because it holds test cases; it was deleted once the question IDs were
+taken from it. Question text stays in `data/`, outside Git.
+
+| Dataset | Revision |
+|---|---|
+| livebench/model_judgment | 9704e5da7bfbefe75ac1482a13de827127295993 |
+| livebench/language | 3ada32a2e53d5e04e57fa503384cb85ce9116c40 |
+| livebench/instruction_following | 0868379c4b5cf62aeacaf8be4f08fced815c81bb |
+| livebench/coding | a958549fdd8aa57be0a3fafe7b205ffc160ed5f4 |
+
+**D-035. Rules for LiveBench frozen.** `active`
+`notes/analysis_rules_v4.md`. The limit is 4 points, because simulation shows that 38 models and 76 target questions cannot support 2.5. Only coverage was looked at.
+
 ### Next
 
 | | Needs |
