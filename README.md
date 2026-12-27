@@ -3,15 +3,14 @@
 Linking benchmark variants with validated anchor items.
 
 When a benchmark ships a "v2," scores on v1 and v2 are not on the same scale,
-yet they are routinely compared as if they were. This project applies the test
-equating machinery developed for educational measurement to that problem: it
-(1) audits benchmark items with Rasch fit statistics to identify which shared
-items are trustworthy enough to serve as anchors, and (2) uses those anchors to
-estimate a scale transformation placing two benchmark versions on a common
-latent ability scale.
+yet they are routinely compared as if they were. This project tests whether the
+questions kept across a revision (the anchors) can link old and new scores, with the
+linking methods of educational measurement. In the cases studied so far they mostly
+cannot, and fit audits do not rescue them.
 
-> **Status, 2026-12-26.** The question is now: *when can kept questions link two versions of a
-> benchmark, and when they cannot, what is the cheapest bridge that can be trusted?*
+> **Status, 2026-12-26.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench), almost all short right-or-wrong questions,
+> about 80 to 90 independent models. One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below
+> worked in some cases and failed in others. A new plan is a draft waiting for agreement: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
 ## The research in one picture
@@ -24,8 +23,8 @@ flowchart TD
     K -->|"Very few"| K1["Usable, but still off by<br/>1 to 2 points"]
     K -->|"Most of them"| K2["Off by 9 to 15 points.<br/>No screen we tried helps"]
     K -->|"Known which did not"| K3["Link through those only:<br/>typical error 0.2 to 4.6 points"]
-    R --> R1["Typical error 0.9 to 2.3 points<br/>for a group average"]
-    K2 -.->|"use this instead"| R
+    R --> R1["Group average off by 0.9 to 2.3 points<br/>on three MMLU sets, 3.5 and 5.2 on LiveBench"]
+    K2 -.->|"often better"| R
 ```
 
 How it is tested:
@@ -33,7 +32,7 @@ How it is tested:
 ```mermaid
 flowchart LR
     D["Development data<br/>134 models"] --> F["Rules frozen<br/>and pushed"]
-    F --> C1["142 unseen chat models<br/><b>recipe passed for groups</b>"]
+    F --> C1["142 further chat models,<br/>most from known families<br/><b>recipe passed for groups</b>"]
     F --> C2["MMLU-Redux, a light revision<br/><b>prediction failed</b>"]
     F --> C4["LiveBench, outside MMLU<br/><b>both links missed the limit<br/>on one of two splits</b>"]
     F --> C3["42 hosted models, showing working<br/><b>shift confirmed; recipe passed<br/>for groups, failed on close pairs</b>"]
@@ -41,35 +40,35 @@ flowchart LR
 
 ## Results so far
 
-**1. Kept questions that changed cannot link two versions.** Most questions reused in MMLU-Pro went from 4 to 10
+**1. When most kept questions changed in the same direction, a link through them is off by about that change.** Most questions reused in MMLU-Pro went from 4 to 10
 options, which makes them 1.24 logits harder. Linking through them makes newer models look about 15 points worse than
 they are. The same happens in 142 more models whose answers were not opened until the rules were fixed.
 
-**2. Rerunning 10 older models on 300 questions works.** The recipe and its limit of 2.5 points were
+**2. Rerunning 10 older models on 300 questions worked for group averages on the MMLU sets.** The recipe and its limit of 2.5 points were
 [frozen in public](notes/analysis_rules_v3.md) first, then tested on those 142 models. It passed for group averages: off by 1.2 points
-between older and newer models and 2.3 between model families. Even simpler links through the same reruns did as well. Three limits: most of the 142 belong to
+between older and newer models and 2.3 between model families. Even simpler links through the same reruns did as well. It later missed its limit on LiveBench (result 8), and one shift was off by 5.7 points on GSM8K without working. Three more limits: most of the 142 belong to
 families we had seen before, the error for a single model is 6 to 8 points, and it was not reliably better than unchanged questions at
 ordering close pairs.
 
 ![Typical link error by method, development and unseen models](figures/v3_link_error.png)
 
-**3. Kept questions work only while very few of them changed.** The chart shows the *extra* error, on top of the 1 to 2 points that
+**3. Kept questions work only while very few of them changed.** This comes from a resampling exercise on MMLU and is exploratory. The chart shows the *extra* error, on top of the 1 to 2 points that
 a link through kept questions has anyway. It passes 0.10 logits when about one question in ten has changed.
 
 ![Link error by share of kept questions that changed](figures/v3_changed_share.png)
 
 **4. A strict outlier screen can hurt.** With no question changed at all, repeatedly dropping questions beyond 1.645 robust standard
-deviations puts the link off by about 6 points between model families. Milder screens do no harm, but none of the five we
+deviations puts the link off by about 6 points (0.56 logits) between model families. Milder screens do no harm, but none of the five we
 tried rescues the link once most questions have changed.
 
 ![Error after a light revision and with no change](figures/v3_light_revision.png)
 
 **5. The harder part is the added options, not the questions.** Counting only the original four options,
-the changed questions look like the unchanged ones.
+the changed questions look like the unchanged ones. Exploratory: this removes about 87% of the shift, in models scored by likelihood only.
 
 ![Accuracy on the same questions in three scorings](figures/anchor_shift_accuracy.png)
 
-**6. Hosted models that show their working lose about as much.** 42 models, from GPT-4.1 mini to Qwen3 235B, answered the same
+**6. Hosted models that show their working lose about as much.** 42 low-cost hosted models (none of them a frontier model) answered the same
 questions with 4 and with 10 options. Accuracy fell from 75% to 61%, a shift of 1.22 logits (1.01 to 1.44), while unchanged
 questions asked twice stayed at 65%. Measured the same way in every set, the added options cost 16 and 17 points in the two earlier sets and 15 here. Linking through all kept questions was off by about 9 to 10 points. Rerunning 10 models was off by 0.9 and
 1.5 points, but **our prediction that it would also order close models better than unchanged questions failed**. Here the
@@ -104,8 +103,9 @@ including the ones that went against us, are in [`log.md`](log.md).
 
 ## Latest: predict, then correct (exploratory)
 
-Instead of asking every model everything, predict its answers, ask a few old questions, and correct. We tested this on six sets of data we already had, with
-[rules written first](notes/s0_rules.md). **It did not pass our own gate**, so no new models were asked, and the plan is being revised. Full results: [`notes/results_s0.md`](notes/results_s0.md).
+Instead of asking every model everything, predict its answers, ask a few old questions, and correct. We tested this on six sets of data we already had (three benchmarks, three pools of models), with
+[rules written first](notes/s0_rules.md), on data already analysed. **It did not pass our own gate**, so no new models were asked. Three later checks of our own and an independent review also went against
+our conclusions. Full results: [`notes/results_s0.md`](notes/results_s0.md). The new plan, a draft: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 
 ```mermaid
 flowchart LR
@@ -114,14 +114,14 @@ flowchart LR
     P --> S["Ask each new model<br/>a few old questions"]
     S --> A["Average of all new models<br/><b>passed</b>, but a plain, well-spread<br/>sample does about as well"]
     S --> M["Each single model<br/><b>failed</b>: error bars too narrow<br/>on 4 of 6 sets"]
-    M -.-> R["Repaired afterwards.<br/>Needs a test on new data"]
+    M -.-> R["Repair tuned on the same data:<br/>not a result"]
 ```
 
-**The average is the easy part.** About 300 answers of new models to old questions put it within 1.2 to 2.2 points on all six sets, where all kept questions together were off by 3 to 16.
+**The average.** A random sample of 300 old answers has a typical error of 1.2 to 2.2 points for the group average, as sampling theory predicts. All kept questions together were off by 3 to 16.
 
 ![Error of the average with 300 answers](figures/s0_average.png)
 
-**Single models are the open problem, and the new version's results help most there.** With 5 old questions per model they give the error that would otherwise take 14 to 121 questions. The gain shrinks as more questions are asked, and a few models break the pattern.
+**Single models.** Once the common shift is known, a model's new-version score predicts its old-version score with a typical error of 2 to 8 points. A plain line through the scores does about as well as our method, and that line has been known since 2019 for image benchmarks. On two of six sets a model's own 5 to 15 answers do not improve on it. Exploratory.
 
 ![Error for single models, with and without the new version's results](figures/s0_worth.png)
 
@@ -133,13 +133,14 @@ Rscript R/link_versions.R old.csv new.csv 2
 
 Two files with columns `model, question, correct`. Models in both files form the bridge. It prints old-version scores
 for the new models, the likely error of the group average, roughly how many more models to rerun for the target (here 2 points),
-and whether the kept questions changed, or that there are too few shared models to tell.
+and whether the kept questions changed, or that there are too few shared models to tell. Tested on multiple-choice data only; do not rely on its output for single models.
 
 ## Where things are
 
 | | |
 |---|---|
-| Plan and frozen rules | [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/analysis_rules_v3.md`](notes/analysis_rules_v3.md) |
+| Current plan (draft) | [`notes/research_plan_v5.md`](notes/research_plan_v5.md) |
+| Earlier plan and frozen rules | [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/analysis_rules_v3.md`](notes/analysis_rules_v3.md) |
 | First two benchmark pairs | [`notes/results_v2.md`](notes/results_v2.md) |
 | Charts above | `Rscript R/figures_v3.R` |
 | Predict, then correct | [`notes/results_s0.md`](notes/results_s0.md), method in [`notes/s0_method.md`](notes/s0_method.md) |

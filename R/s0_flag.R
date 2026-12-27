@@ -1,0 +1,17 @@
+# S0, exploratory: can models that will not link be flagged? All models, both versions in full (this is the truth we normally do not have).
+# Deviation of a model = its old-version score minus the logit line through all models' new-version scores.
+# Flags from the new version alone: person fit (outfit, infit of a Rasch fit), how unusual its profile over subjects is, and how low its score is.
+# Flag from a few own old answers: z of k sampled answers against the line (2,000 draws), at a 1% false-alarm rate among ordinary models.
+#   Rscript R/s0_flag.R     Output: results/s0_flag.csv, results/s0_flag_models.csv
+source("R/predict_correct.R"); suppressPackageStartupMessages(library(data.table)); set.seed(7); out <- list(); mods <- list()
+auc <- function(score, odd) { if (!any(odd) || all(odd)) return(NA_real_); r <- rank(score); (sum(r[odd]) - sum(odd) * (sum(odd) + 1) / 2) / (sum(odd) * sum(!odd)) }
+for (n in c("open134", "chat142", "hosted42", "livebench", "gsm_direct", "gsm_steps")) { s <- readRDS(sprintf("data/store/%s.rds", n)); old <- rowMeans(s$old[, s$target, drop = FALSE]); nw <- rowMeans(s$new); x <- qlogis(pmin(pmax(nw, .005), .995)); G <- length(old)
+  f <- glm(cbind(round(old * length(s$target)), length(s$target) - round(old * length(s$target))) ~ x, family = quasibinomial); p <- fitted(f); dev <- 100 * (old - p); sdr <- mad(dev); odd <- abs(dev) > max(8, 3 * sdr)
+  N <- rasch(s$new, edge = TRUE); P <- plogis(outer(N$theta, N$b, "-")); Z2 <- (s$new - P)^2 / (P * (1 - P)); outfit <- rowMeans(Z2); infit <- rowSums((s$new - P)^2) / rowSums(P * (1 - P))
+  sb <- s$qn$subject; prof <- if (length(unique(sb)) > 1) { m <- sapply(split(seq_along(sb), sb), function(j) rowMeans(s$new[, j, drop = FALSE] - P[, j, drop = FALSE])); sqrt(rowMeans(m^2)) } else rep(NA_real_, G)
+  fl <- list(outfit = outfit, infit = infit, infit_low = -infit, profile = prof, low_score = -nw); a <- vapply(fl, function(v) if (anyNA(v)) NA_real_ else auc(v, odd), 0); rho <- vapply(fl, function(v) if (anyNA(v)) NA_real_ else cor(v, abs(dev), method = "spearman"), 0)
+  own <- sapply(c(5, 15, 50, 150), function(k) { if (k > length(s$target) / 2) return(c(NA, NA)); z <- replicate(400, { j <- sample(s$target, k); r <- rowSums(s$old[, j, drop = FALSE]); abs(r - k * p) / sqrt(k * p * (1 - p)) }); cut <- quantile(z[!odd, ], .99); c(mean(z[odd, ] > cut), cut) })
+  out[[n]] <- data.table(set = n, models = G, odd = sum(odd), sd_dev = round(sd(dev), 2), robust_sd = round(sdr, 2), largest = round(max(abs(dev)), 1), flag = c(names(fl), paste("own answers:", c(5, 15, 50, 150))), auc = round(c(a, rep(NA, 4)), 2), spearman = round(c(rho, rep(NA, 4)), 2), caught_at_1pct = round(c(rep(NA, length(fl)), own[1, ]), 2))
+  mods[[n]] <- data.table(set = n, model = s$models$model, family = s$models$family, old = round(100 * old, 1), new = round(100 * nw, 1), deviation = round(dev, 1), odd = odd, outfit = round(outfit, 2), infit = round(infit, 2), profile = round(100 * prof, 1)) }
+Z <- rbindlist(out); M <- rbindlist(mods); fwrite(Z, "results/s0_flag.csv"); fwrite(M, "results/s0_flag_models.csv"); options(width = 200); print(dcast(Z, set + models + odd + sd_dev + robust_sd + largest ~ flag, value.var = "auc")[, .SD, .SDcols = c("set", "models", "odd", "sd_dev", "robust_sd", "largest", "outfit", "infit", "infit_low", "profile", "low_score")])
+print(dcast(Z[grepl("own", flag)], set ~ flag, value.var = "caught_at_1pct")); print(dcast(Z[!grepl("own", flag)], set ~ flag, value.var = "spearman")); print(M[odd == TRUE][order(set, -abs(deviation))], nrows = 60)

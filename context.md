@@ -1,12 +1,28 @@
 # Context
 
-*One page. Details: [`log.md`](log.md) (everything done) and
-[`notes/research_plan_v2.md`](notes/research_plan_v2.md) (the plan).*
+*One page. Details: [`log.md`](log.md) (everything done). Current plan, a draft waiting for agreement:
+[`notes/research_plan_v5.md`](notes/research_plan_v5.md).*
 Last updated: 2026-12-26.
 
-**Question.** When a benchmark is revised and keeps some old questions but changes
-them, can those questions still put the two versions on one scale? How wrong is the
-result, and what fixes it?
+**How much evidence there is.** Three benchmarks (MMLU, GSM8K, LiveBench), three pools of models, about 80 to 90 independent models, almost all short right-or-wrong questions.
+Six "sets" below are these three benchmarks seen in different ways.
+
+**Claims and their status**
+
+| Claim | Status |
+|---|---|
+| Kept questions that changed break a link (about 15 points on MMLU to MMLU-Pro; 1.24 logits per question) | **Passed** frozen tests, twice, on MMLU |
+| Ten options cost hosted models about as much (1.22 logits) | **Passed** a frozen test |
+| Rerunning 10 older models links group averages within 2.5 points | **Passed** on MMLU (1.2 and 2.3; not robust when whole families are resampled). **Failed** its limit on LiveBench |
+| Reruns order close pairs of models better than unchanged questions | **Failed** |
+| A light revision (MMLU-Redux) links within 0.10 logits through kept questions | **Failed** (0.19) |
+| Kept questions link LiveBench within 4 points | **Failed** on one of two splits |
+| Predict-then-correct gives honest intervals for single models | **Failed** (S0, rules A2 to A4) |
+| Set-up differences explain the error of unchanged questions; kept questions speak only for their own kind | Exploratory, one case each |
+| A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
+
+**Question** (proposed in plan v5, not yet agreed). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
+allow a link between old and new scores to do? Until now the question was: can kept questions that changed still put two versions on one scale, how wrong is the result, and what fixes it?
 
 **Why it matters.** Versions get compared as if their scores meant the same thing. If
 the questions meant to connect them have shifted, the comparison is wrong and nobody
@@ -20,25 +36,24 @@ against the truth, which we know because every model took both.
 [`notes/results_v2.md`](notes/results_v2.md))
 - Going from 4 to 10 options makes a question 1.24 logits harder than leaving it alone.
 - Linking through all kept questions makes newer models look 14.7 MMLU points worse than
-  they are. The true gap favours them, so even the direction is wrong.
+  they are. In our split the true gap is small, so the sign flips; with a larger gap the link would understate it.
 - Dropping outliers, fit audits and a guessing correction do not fix it.
 - Using only unchanged questions, or rerunning 10 older models, comes within about 1.2 to
   2.4 points for a group average. Neither meets our 0.10-logit standard on both splits.
-- It is the options, not the prompt: three small models run by us with one fixed prompt lose
-  0.92 to 0.98 logits when the options go from 4 to 10.
+- In three small models run by us with one fixed prompt, the options carry the effect (0.92 to 0.98 logits). Not tested in large models.
 - Exploratory: counting only the original four options removes about 87% of the shift.
 - **Second pair** (GSM8K to GSM-Symbolic, 37 models, answers without working): new names and
   numbers make a problem 1.01 logits harder and put the link off by 1.25. We had predicted much
   less. Larger numbers explain about a third. With working shown the drop is only 3 points
   (89% to 86%), and scores are too high there to test a link.
-- Rerunning older models works in both pairs if the link has a slope (1 to 3 points for a group
-  average). It also orders close models far better than unchanged questions do (78% against 55%).
+- On the development data, rerunning older models worked in both pairs if the link has a slope (1 to 3 points for a group
+  average) and ordered close models better than unchanged questions (78% against 55%). Neither held up later (see the table above).
 
 **Data.** 6,482 MMLU questions reused in MMLU-Pro (388 unchanged, 4,798 with 10 options,
 1,296 other). 179 models with verified runs on both tests; 134 score at least 35 on MMLU.
 From August: a Rasch fit audit of six benchmarks and a corrected simulation grid.
 
-**Tested on data nobody had opened** ([`notes/results_v3.md`](notes/results_v3.md), rules frozen first)
+**Tested with rules frozen first, mostly on the same benchmark and model families** ([`notes/results_v3.md`](notes/results_v3.md), rules frozen first)
 - *142 unseen chat models.* The recipe (rerun 10 older models on 300 questions) is off by 1.2 and 2.3 points for a group
   average, inside the 2.5 limit. A plain shift through the same reruns did slightly better. For one model the error is 6 to 8 points, more than
   we had stated, and close pairs are not reliably ordered better. Most of these models come from known families. The main finding repeats (1.24 logits).
@@ -54,18 +69,23 @@ From August: a Rasch fit audit of six benchmarks and a corrected simulation grid
   the frozen limit of 4. The kept tasks measure something else than the removed ones; for questions of their own kind the error is 1.4 and 1.6.
 
 **Working thesis** (not proven). Kept questions can link two versions only if three things hold: the questions did not change, they are asked the same way, and they measure the same skills as
-what was removed. Each failed in at least one real case here. Rerunning older models covers the first two, but not the third when the skills differ between models.
+what was removed. The first failed in frozen tests. The second and third each rest on one exploratory case. Rerunning older models covers the first two, but not the third when the skills differ between models.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) does the recipe on two answer tables and states its own error.
 
 **S0: predict, then correct, on six sets we already own** (0 dollars, exploratory; [`notes/results_s0.md`](notes/results_s0.md)). Gate 1 **not passed**.
-- *Averages pass.* 300 answers of new models to old questions: 1.2 to 2.2 points. But a plain sample spread evenly over difficulty does about as well, so the prediction adds little.
-- *Single models fail.* The 95% intervals held for as few as 85% of the models, and were too narrow on four of six sets. A repair (I3) looks good but was designed on the same data, and is still too narrow with 150 questions per model on the open models.
-- *What looks worth pursuing.* With 5 old questions per model, the new version's results replace 14 to 121 questions. A few odd models (two probably broken runs, o1-preview) break the pattern.
-- *Causes of the kept-question error.* The explanation holds in five of six sets. In the open models 47 near-copies of Mistral 7B distort the scale.
+- *Averages.* A random sample of 300 old answers has a typical error of 1.2 to 2.2 points, as sampling theory predicts. A sample spread over difficulty does as well as correcting a prediction.
+- *Single models failed.* The 95% intervals held for as few as 85% of the models. The repairs were tuned on the same data and are not results.
+- *Three checks of our own* went against us: a plain line through the scores does about as well as our method; errors nearly double with only 8 to 17 new models; only six models in all our data are clearly odd, too few for any warning.
+- *Withdrawn:* "5 old questions replace 14 to 121" (an unfair comparison) and the proposal to make single models the main question.
 
-**What is next.** The owner decides whether the question moves from averages to single models. Then: literature search on that question, a new plan and frozen rules, and only then S1 (MATH-Perturb) and S2 (TruthfulQA), at most 27 dollars, not yet approved. The paper waits.
-Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
+**Research and review, 2026-12-26** (`research_notes/Single model score linking evidence/`, outside this repository). The straight line between scores on two versions of a test has been known since 2019 for image benchmarks. Our kind of estimate has a textbook
+name (small area estimation), and theory says a cheap error bar can hold on average over models but not for a named model. Nobody publishes a conversion between versions with an error bar. Free per-question results exist for agents, code, images and
+judged answers (16 to 220 models each). An independent review advised: keep "why kept questions fail" as the spine, measure, and stop building methods.
+
+**What is next.** Plan v5, a draft: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). For each revision measure four things: noise, the common shift, how unevenly questions moved, and how differently models react. First on our data, then on free public
+results of other kinds of tasks, held out by benchmark, then one paid test (at most 27 dollars, not approved). Waiting for the owner on four points: the question, downloads, outside registration, and a page for collaborators. The paper waits.
+Earlier plans: [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/research_plan_v4.md`](notes/research_plan_v4.md).
 
 **Main risks**
 1. The two tests used different prompts: MMLU gave examples from the question's own
@@ -73,7 +93,7 @@ Plan: [`notes/research_plan_v3.md`](notes/research_plan_v3.md).
    difference in three small models; larger ones were not tested.
 2. The unchanged questions are not a random sample.
 3. Only nine model families in the hosted set, and two of our own predictions failed (light revision, close pairs).
-4. Two pairs of benchmarks so far, and the second is small and tested without working shown.
+4. Three benchmarks, three pools of models, almost all short right-or-wrong questions. Many models are close relatives.
 5. Someone may publish this first; recheck before writing.
 6. "Why not just rerun the models?" So rerunning is one of the methods we compare.
 

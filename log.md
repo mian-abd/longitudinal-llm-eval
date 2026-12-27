@@ -994,13 +994,43 @@ A3 judged from rounded numbers. A comparison without the new version still used 
 **D-042. Gate 1 not passed: no spending, plan under revision.** `active`
 As the rules demand. S1 and S2 do not start. Proposal: move the main question from averages to single models (how few old questions each new model must answer, and which models cannot be linked), drop T3, restate T1 and T2.
 
-**Q-005. Move the main question to single models?** `waiting for the owner`
+**Q-005. Move the main question to single models?** `closed: no, see D-043`
+
+**R-068. Three checks against our own S0 conclusions.** `done, exploratory`
+After the owner objected that all evidence is one kind of data. `notes/results_s0.md`, section "Three checks".
+- *Plain line* (`R/s0_simple.R`): a logit line from the new-version score, with no model of questions, is within about 0 to 1.5 points of method I3 and ties it on GSM8K. Its crude intervals are not usable.
+- *Few models* (`thin=2`, and a random control): with 8 to 17 new models the error at 5 questions per model nearly doubles. What counts is the number of pooled answers. One thinning per set.
+- *Odd models* (`R/s0_flag.R`): six in all our data (3, 1, 1, 1, 0, 0). Too few to build or test a warning.
+
+**A-024. Research on linking a single model's score.** `done`
+Five notes and a report, outside the repository (`research_notes/Single model score linking evidence/`, `reports/`). Many sources read only in part; the notes say which.
+- The line between scores on an original and a rebuilt test is known since 2019 (image benchmarks), with a name for a model's distance from it. For language models only gap charts exist.
+- Our estimate is small area estimation. Its intervals hold on average over units, not for a named unit; intervals valid for every unit gain at most about 15% in width.
+- Correcting a prediction ties with a well-spread sample (known). Learned predictors fail when new models are stronger than the old ones (13 to 17 points against 4.6 for a random sample).
+- Closest work: ConStat (2024). Not found: a conversion for one model between versions with a checked interval.
+- Practice: nobody publishes conversions; labs rerun; outside trackers cannot.
+- Free per-question results exist for other kinds of tasks: CIFAR-10.1 (30 models), ImageNetV2 (67), LiveCodeBench (28 to 35), SWE-bench (24 systems), tau to tau2 (30), METR 1.0 to 1.1 (16), MMBench (220), AlpacaEval (51). The earlier note that none exist was wrong.
+
+**A-025. Independent review of the direction.** `done`
+Verdict: do not make single models the main question. Keep "when and why do kept questions fail" as the spine and measure the spread of models as one part of it. Counts: 7 of 7 "it breaks" predictions held, 8 of 13 "it works" predictions failed. Three benchmarks, three pools, about 80 to 90 independent models.
+The pretend split hides extrapolation (weak to strong is off by 6 to 9 points on GSM8K without working). Process: the question changed three times since August; rules were tested on the day they were written.
+
+**X-024. Mistakes of direction and wording.** `corrected`
+"Six datasets" for three benchmarks. Sampling theory reported as a finding ("300 answers within 1.2 to 2.2 points"). "5 questions do the work of 14 to 121" compared with a method that ignores a free score. A warning for odd models proposed from six cases. A recommendation made before the literature was read.
+The earlier data search missed free data. README, `context.md` and `results_s0.md` corrected; `context.md` now starts with a table of claims and their status.
+
+**D-043. The proposal to make single models the main question is withdrawn. Plan v5 drafted.** `waiting for the owner`
+`notes/research_plan_v5.md`. One question: what a revision changes in scores (all models together, question by question, model by model) and what each change allows a link to do. Measure, no new methods; held out by benchmark; free public data of other kinds of tasks; one paid test last (at most 27 dollars, not approved). MATH-Perturb withdrawn.
+Q-005 is closed by this.
+
+**Q-006. Four decisions on plan v5.** `waiting for the owner`
+The question; downloading the free sets; registering tests outside; a page for collaborators and signing up for a gated public data bank.
 
 ### Next
 
 | | Needs |
 |---|---|
-| Decide on the new focus (Q-005), then literature search and a new plan | The owner |
+| Decide on plan v5 (Q-006), then its steps 0 to 2 | The owner |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

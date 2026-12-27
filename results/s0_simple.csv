@@ -1,0 +1,201 @@
+set,split,per_model,way,models,error,covers,strength
+chat142,date,5,"own answers, spread",71,17.05,,
+chat142,date,5,line through new scores,71,6.65,,
+chat142,date,5,line + own answers,71,6.64,32.32,3000
+chat142,date,5,new version + one shift,71,6.47,,
+chat142,date,5,old difficulty + own answers,71,8.55,93.82,
+chat142,date,15,"own answers, spread",71,9.42,,
+chat142,date,15,line through new scores,71,6.24,,
+chat142,date,15,line + own answers,71,6.17,35.69,3000
+chat142,date,15,new version + one shift,71,6.26,,
+chat142,date,15,old difficulty + own answers,71,6.74,94.07,
+chat142,date,50,"own answers, spread",71,5.02,,
+chat142,date,50,line through new scores,71,6.1,,
+chat142,date,50,line + own answers,71,4.87,87.14,155.32
+chat142,date,50,new version + one shift,71,6.21,,
+chat142,date,50,old difficulty + own answers,71,4.45,93.93,
+chat142,date,150,"own answers, spread",71,2.91,,
+chat142,date,150,line through new scores,71,6.07,,
+chat142,date,150,line + own answers,71,2.85,96.46,77.48
+chat142,date,150,new version + one shift,71,6.2,,
+chat142,date,150,old difficulty + own answers,71,2.77,93.52,
+chat142,family,5,"own answers, spread",70,17.32,,
+chat142,family,5,line through new scores,70,5.6,,
+chat142,family,5,line + own answers,70,5.59,34.93,3000
+chat142,family,5,new version + one shift,70,5.14,,
+chat142,family,5,old difficulty + own answers,70,8.55,93.83,
+chat142,family,15,"own answers, spread",70,9.53,,
+chat142,family,15,line through new scores,70,5.11,,
+chat142,family,15,line + own answers,70,5.06,40.41,3000
+chat142,family,15,new version + one shift,70,4.91,,
+chat142,family,15,old difficulty + own answers,70,6.67,93.68,
+chat142,family,50,"own answers, spread",70,5.15,,
+chat142,family,50,line through new scores,70,4.84,,
+chat142,family,50,line + own answers,70,4.29,64.66,3000
+chat142,family,50,new version + one shift,70,4.83,,
+chat142,family,50,old difficulty + own answers,70,4.48,93.55,
+chat142,family,150,"own answers, spread",70,2.94,,
+chat142,family,150,line through new scores,70,4.78,,
+chat142,family,150,line + own answers,70,2.82,91.35,176.19
+chat142,family,150,new version + one shift,70,4.8,,
+chat142,family,150,old difficulty + own answers,70,2.8,92.93,
+gsm_direct,date,5,"own answers, spread",19,15.79,,
+gsm_direct,date,5,line through new scores,19,5.85,,
+gsm_direct,date,5,line + own answers,19,5.83,20.47,3000
+gsm_direct,date,5,new version + one shift,19,6.65,,
+gsm_direct,date,5,old difficulty + own answers,19,9.61,93.32,
+gsm_direct,date,15,"own answers, spread",19,8.36,,
+gsm_direct,date,15,line through new scores,19,3.78,,
+gsm_direct,date,15,line + own answers,19,3.73,28.16,3000
+gsm_direct,date,15,new version + one shift,19,6.1,,
+gsm_direct,date,15,old difficulty + own answers,19,7.14,91.74,
+gsm_direct,date,50,"own answers, spread",19,3.49,,
+gsm_direct,date,50,line through new scores,19,2.88,,
+gsm_direct,date,50,line + own answers,19,2.41,25.16,3000
+gsm_direct,date,50,new version + one shift,19,5.85,,
+gsm_direct,date,50,old difficulty + own answers,19,3.34,93.16,
+gsm_direct,family,5,"own answers, spread",19,15.45,,
+gsm_direct,family,5,line through new scores,19,5.83,,
+gsm_direct,family,5,line + own answers,19,5.84,20.55,3000
+gsm_direct,family,5,new version + one shift,19,6.78,,
+gsm_direct,family,5,old difficulty + own answers,19,9.13,92.31,
+gsm_direct,family,15,"own answers, spread",19,8.2,,
+gsm_direct,family,15,line through new scores,19,3.6,,
+gsm_direct,family,15,line + own answers,19,3.59,28.29,3000
+gsm_direct,family,15,new version + one shift,19,5.89,,
+gsm_direct,family,15,old difficulty + own answers,19,6.56,93.17,
+gsm_direct,family,50,"own answers, spread",19,3.49,,
+gsm_direct,family,50,line through new scores,19,2.64,,
+gsm_direct,family,50,line + own answers,19,2.36,24.21,3000
+gsm_direct,family,50,new version + one shift,19,5.68,,
+gsm_direct,family,50,old difficulty + own answers,19,3.27,92.95,
+gsm_steps,date,5,"own answers, spread",23,10.33,,
+gsm_steps,date,5,line through new scores,23,4.72,,
+gsm_steps,date,5,line + own answers,23,4.82,32.83,3000
+gsm_steps,date,5,new version + one shift,23,6.64,,
+gsm_steps,date,5,old difficulty + own answers,23,7.68,96.39,
+gsm_steps,date,15,"own answers, spread",23,4.92,,
+gsm_steps,date,15,line through new scores,23,2.66,,
+gsm_steps,date,15,line + own answers,23,2.61,30.7,3000
+gsm_steps,date,15,new version + one shift,23,6.77,,
+gsm_steps,date,15,old difficulty + own answers,23,4.35,96.39,
+gsm_steps,date,50,"own answers, spread",23,2.13,,
+gsm_steps,date,50,line through new scores,23,1.83,,
+gsm_steps,date,50,line + own answers,23,1.53,26.74,3000
+gsm_steps,date,50,new version + one shift,23,6.77,,
+gsm_steps,date,50,old difficulty + own answers,23,1.92,94.17,
+gsm_steps,family,5,"own answers, spread",23,10.97,,
+gsm_steps,family,5,line through new scores,23,4.98,,
+gsm_steps,family,5,line + own answers,23,5.05,24.08,3000
+gsm_steps,family,5,new version + one shift,23,4.78,,
+gsm_steps,family,5,old difficulty + own answers,23,8.31,93.65,
+gsm_steps,family,15,"own answers, spread",23,6.04,,
+gsm_steps,family,15,line through new scores,23,3.2,,
+gsm_steps,family,15,line + own answers,23,3.14,31.72,3000
+gsm_steps,family,15,new version + one shift,23,4.42,,
+gsm_steps,family,15,old difficulty + own answers,23,4.9,95.11,
+gsm_steps,family,50,"own answers, spread",23,2.45,,
+gsm_steps,family,50,line through new scores,23,2.26,,
+gsm_steps,family,50,line + own answers,23,1.83,25.68,3000
+gsm_steps,family,50,new version + one shift,23,4.27,,
+gsm_steps,family,50,old difficulty + own answers,23,2.29,93.47,
+hosted42,date,5,"own answers, spread",21,15.33,,
+hosted42,date,5,line through new scores,21,5.22,,
+hosted42,date,5,line + own answers,21,5.24,26.14,3000
+hosted42,date,5,new version + one shift,21,3.62,,
+hosted42,date,5,old difficulty + own answers,21,8.57,93.81,
+hosted42,date,15,"own answers, spread",21,8.23,,
+hosted42,date,15,line through new scores,21,3.23,,
+hosted42,date,15,line + own answers,21,3.22,39.81,3000
+hosted42,date,15,new version + one shift,21,2.38,,
+hosted42,date,15,old difficulty + own answers,21,6.44,94.43,
+hosted42,date,50,"own answers, spread",21,4.31,,
+hosted42,date,50,line through new scores,21,1.98,,
+hosted42,date,50,line + own answers,21,1.93,54.95,3000
+hosted42,date,50,new version + one shift,21,1.84,,
+hosted42,date,50,old difficulty + own answers,21,3.88,95.9,
+hosted42,date,150,"own answers, spread",21,2.15,,
+hosted42,date,150,line through new scores,21,1.47,,
+hosted42,date,150,line + own answers,21,1.28,60.67,3000
+hosted42,date,150,new version + one shift,21,1.57,,
+hosted42,date,150,old difficulty + own answers,21,2.07,95.67,
+hosted42,family,5,"own answers, spread",21,15.89,,
+hosted42,family,5,line through new scores,21,5.48,,
+hosted42,family,5,line + own answers,21,5.49,26.81,3000
+hosted42,family,5,new version + one shift,21,4.22,,
+hosted42,family,5,old difficulty + own answers,21,9.97,92.22,
+hosted42,family,15,"own answers, spread",21,8.96,,
+hosted42,family,15,line through new scores,21,3.53,,
+hosted42,family,15,line + own answers,21,3.54,44.72,3000
+hosted42,family,15,new version + one shift,21,2.8,,
+hosted42,family,15,old difficulty + own answers,21,7.41,93.07,
+hosted42,family,50,"own answers, spread",21,4.58,,
+hosted42,family,50,line through new scores,21,2.46,,
+hosted42,family,50,line + own answers,21,2.34,51.7,3000
+hosted42,family,50,new version + one shift,21,2.4,,
+hosted42,family,50,old difficulty + own answers,21,4.33,93.97,
+hosted42,family,150,"own answers, spread",21,2.36,,
+hosted42,family,150,line through new scores,21,2.15,,
+hosted42,family,150,line + own answers,21,1.73,53.86,3000
+hosted42,family,150,new version + one shift,21,2.29,,
+hosted42,family,150,old difficulty + own answers,21,2.3,94.91,
+livebench,date,5,"own answers, spread",19,12.89,,
+livebench,date,5,line through new scores,19,8.6,,
+livebench,date,5,line + own answers,19,8.22,16.79,3000
+livebench,date,5,new version + one shift,19,7.16,,
+livebench,date,5,old difficulty + own answers,19,10.78,89.58,
+livebench,date,15,"own answers, spread",19,6.56,,
+livebench,date,15,line through new scores,19,7.6,,
+livebench,date,15,line + own answers,19,6.26,17.47,3000
+livebench,date,15,new version + one shift,19,6.76,,
+livebench,date,15,old difficulty + own answers,19,6.57,96.05,
+livebench,family,5,"own answers, spread",19,13.74,,
+livebench,family,5,line through new scores,19,8.03,,
+livebench,family,5,line + own answers,19,7.69,18.22,3000
+livebench,family,5,new version + one shift,19,7.66,,
+livebench,family,5,old difficulty + own answers,19,10.4,92.07,
+livebench,family,15,"own answers, spread",19,7.2,,
+livebench,family,15,line through new scores,19,7.34,,
+livebench,family,15,line + own answers,19,6.07,21.06,3000
+livebench,family,15,new version + one shift,19,7.45,,
+livebench,family,15,old difficulty + own answers,19,6.58,96.11,
+open134,date,5,"own answers, spread",67,16.67,,
+open134,date,5,line through new scores,67,3.38,,
+open134,date,5,line + own answers,67,3.37,43.01,3000
+open134,date,5,new version + one shift,67,2.63,,
+open134,date,5,old difficulty + own answers,67,7.85,86.82,
+open134,date,15,"own answers, spread",67,9.2,,
+open134,date,15,line through new scores,67,2.18,,
+open134,date,15,line + own answers,67,2.17,58.19,3000
+open134,date,15,new version + one shift,67,2.07,,
+open134,date,15,old difficulty + own answers,67,6.48,90.85,
+open134,date,50,"own answers, spread",67,4.96,,
+open134,date,50,line through new scores,67,1.77,,
+open134,date,50,line + own answers,67,1.74,67.91,3000
+open134,date,50,new version + one shift,67,1.91,,
+open134,date,50,old difficulty + own answers,67,4.35,94.75,
+open134,date,150,"own answers, spread",67,2.82,,
+open134,date,150,line through new scores,67,1.58,,
+open134,date,150,line + own answers,67,1.5,75.42,3000
+open134,date,150,new version + one shift,67,1.83,,
+open134,date,150,old difficulty + own answers,67,2.67,96.12,
+open134,family,5,"own answers, spread",66,17.94,,
+open134,family,5,line through new scores,66,3.58,,
+open134,family,5,line + own answers,66,3.58,40.87,3000
+open134,family,5,new version + one shift,66,3.52,,
+open134,family,5,old difficulty + own answers,66,9.66,92.11,
+open134,family,15,"own answers, spread",66,9.99,,
+open134,family,15,line through new scores,66,2.5,,
+open134,family,15,line + own answers,66,2.5,56.62,3000
+open134,family,15,new version + one shift,66,3.08,,
+open134,family,15,old difficulty + own answers,66,7.51,91.24,
+open134,family,50,"own answers, spread",66,5.32,,
+open134,family,50,line through new scores,66,2.06,,
+open134,family,50,line + own answers,66,2.03,66.72,3000
+open134,family,50,new version + one shift,66,2.9,,
+open134,family,50,old difficulty + own answers,66,4.76,92.9,
+open134,family,150,"own answers, spread",66,3.06,,
+open134,family,150,line through new scores,66,1.92,,
+open134,family,150,line + own answers,66,1.81,72.86,3000
+open134,family,150,new version + one shift,66,2.85,,
+open134,family,150,old difficulty + own answers,66,2.93,92.7,
