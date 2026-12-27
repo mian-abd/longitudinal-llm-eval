@@ -1185,12 +1185,23 @@ The card of the new BIRD set shows totals of 16 models on the new version; we ha
 **D-050. The rules for the function-calling leaderboard are frozen.** `frozen 2026-12-27, not opened`
 `notes/rules_v6_frozen.md`, with checksums of the three programs and the 14 prepared stores. Both critical reviews are passed, the second program agrees. The opening program refuses to run on the day of the freeze, so the earliest day is 28 December 2026. Nothing about any score is known to us.
 
+**A-034. Round 7: last confirmation of the frozen rules, and the shape of our own runs.** `both signed again`
+Both reviews were asked once more after the freeze candidate was complete; neither has an objection. The statistics review checked the 17 checksums itself and tried again to make the program lose a worker: it stops, as it should. It also corrected its own power figures: its simulations had kept the identical questions fixed, which made T3 look slightly too strong. For B0 and B2 the change is 0.02 or less, so the frozen sentences stay.
+
+**D-051. Our own runs: 20 families of 2 models, BIRD first, MBPP waits.** `in the design, sections 6d and 9; not approved, nothing spent`
+- *Families, not models.* The plan said at least 12 families with up to 4 models each. Simulated from our opened answers, T3 at a movement of 3 points has a power of 0.39 (chat models) and 0.86 (open models) with 12 families of 4, and 0.89 and 0.93 with 20 families of 2, with fewer runs (these four before the correction above, so all slightly too high). The public price list of a reseller has 24 makers with two or more models, so it can be done.
+- *Questions matter as much as families* once there are only a few hundred; the plan had said they do not.
+- *Four cells.* Both forms of a changed question are asked under both prompts. The mean of T1 under the two prompts decides; it has 0.5 to 0.7 of the variance.
+- *Repeats* only on 200 questions and 10 models. A second run changes 7.3% of the answers, 0.6 points per model at 1,000 questions, and that averages out.
+- *MBPP waits.* It was released together with its corrected version, has only 148 identical questions, and running programs written by models needs a sealed place. The field review would take it if its power is enough; we decided against it for now.
+- *Cost at today's prices:* BIRD 108 to 288 dollars, or 57 to 150 with a sample of 800 questions; AGIEval sciences 17 to 91. The range is the unknown length of the answers. A pilot of 1,600 answers, at most 5 dollars, would settle it.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Our own runs of BIRD, AGIEval sciences and MBPP, after a priced pilot | A named budget from the owner, and the BIRD databases |
+| Pilot for our own runs of BIRD and AGIEval sciences: 40 models, 1,600 answers | The owner's yes to at most 5 dollars and to the BIRD databases (346 MB) |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

@@ -103,7 +103,7 @@ name (small area estimation), and theory says a cheap error bar can hold on aver
 judged answers (16 to 220 models each). A critical review of the direction advised: keep "why kept questions fail" as the spine, measure, and stop building methods.
 
 **Plan.** Plan v5, agreed 2026-12-26: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). For each revision measure noise, the common shift, how unevenly questions moved, and how differently models react. First on our data, then on free public
-results held out by benchmark (the leaderboard above), then our own paid runs (not approved; a priced pilot comes first). The paper waits.
+results held out by benchmark (the leaderboard above), then our own paid runs: BIRD (questions to SQL) and three science subjects of AGIEval, 20 families of models with 2 each, about 125 to 380 dollars. Not approved; a pilot of at most 5 dollars comes first. The paper waits.
 Earlier plans: [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/research_plan_v4.md`](notes/research_plan_v4.md).
 
 **Main risks**
