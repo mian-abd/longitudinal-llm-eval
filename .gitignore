@@ -130,3 +130,7 @@ renv/python/
 !results/explore_changed_anchor_sim.csv
 !results/anchor_count_targets.csv
 !results/design_changed_anchor_sim.csv
+
+# Study of revisions (design v6)
+!results/rev_*.csv
+!figures/v6_*.png

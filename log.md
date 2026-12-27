@@ -1026,6 +1026,63 @@ Q-005 is closed by this.
 **Q-006. Four decisions on plan v5.** `waiting for the owner`
 The question; downloading the free sets; registering tests outside; a page for collaborators and signing up for a gated public data bank.
 
+**D-044. Plan v5 agreed; the question is fixed.** `active`
+2026-12-26. The owner asked to start on everything in the plan. The question is now fixed: *when a benchmark is revised, what changes in the scores (for all models together, question by question, model by model), and what does each change allow a link between old and new scores to do?* It may change only by a dated entry that says which result would have kept the old one.
+Working rules from the owner: real data and real benchmarks only, no reduced version, critics argue against the design and we settle each objection before building, everything is logged. Paid runs still need a named amount and a yes.
+Of Q-006, the question and the downloads are settled. Still open: registering tests outside the repository, and a page for collaborators.
+
+**A-026. Building sets downloaded and turned into the common format.** `done`
+`python/prep_building.py`, `R/build_revisions.R`, table `results/rev_building_sets.csv`. Only IDs and results are kept.
+- *CIFAR-10 to CIFAR-10.1* (30 classifiers, 12 kinds of network; 10,000 and 2,021 or 2,000 pictures). Answer keys line up: accuracies match the published ones where we could compare (VGG 93.6 to 85.3). Slope of the straight line on the plain scale 1.62 for our 30 classifiers; the paper reports 1.7 for its full set, and its models lose 3 to 15 points, ours 4.1 to 15.4.
+- *LiveCodeBench v5 to v6* (28 models, 880 problems, then 1,055). The 880 kept problems carry the same answers in both releases for 10 of the 11 models listed in both; one model was run again. One model appears twice in the v5 file with identical rows. A share of ten programs per problem, so noise of a single answer can be measured.
+- *SWE-bench full to Verified and Lite* (24 systems, 2,294 tasks, 500 and 300 of them). One system lists 28 solved tasks twice; counted once.
+
+**R-069. A strict screen does help when enough kept questions were left alone.** `exploratory`
+`R/explore_screen_share.R`. We had said that no screen can see that kept questions changed. That is true where 94% of them changed (MMLU to MMLU-Pro). On the 42 hosted models, where 199 of 589 kept questions were untouched, the error of the link is −0.82 logits with all of them, −0.59 after a 2.7 screen, and −0.22 after the strict repeated screen (date split; over 200 family splits 0.89, 0.66 and 0.38). The strict screen finds 84 to 94% of the untouched questions but keeps many changed ones.
+The number −0.22 was already in `results/modern_shift.csv` and we had not drawn the conclusion.
+What decides is the share of untouched questions and how sharply they are measured. The first test in the design draft (P1, "no screen repairs it") was therefore wrong as written.
+
+**X-025. The first draft measure for screens depends on the scale.** `corrected in draft 2`
+"Share of the average change left after a screen" is 0.31 in points and 0.53 in logits for the same data (42 hosted models), because questions that every model gets right cannot move in points. It will be replaced by what counts: the error of the link before and after the screen.
+
+**A-027. Draft 1 of the design attacked by two independent reviewers (statistics; the field).** `done`
+Both rejected it. Their main points, all checked against owned data or sources by them:
+- "No screen repairs a link when most kept questions changed" is arithmetic, not a finding: a screen follows the majority.
+- Most of the sets we called held out have results that anyone in the field knows. Three free sets are left whose outcome by question is unpublished as far as we know: METR 1.0 to 1.1, tau to tau2, MMBench 1.0 to 1.1.
+- Kinds of revisions cannot be assigned reliably (agreement on 14 of 24), and in our list they go together with pools of models.
+- With so few revisions no test over revisions can succeed honestly.
+- The spread estimator is sound (small tests drawn from large ones give back the right value). The bootstrap over few families is not (it covers 53 to 68% instead of 95%). Two broken runs among the chat models raise the spread from 2.9 to 4.9 points.
+
+**D-045. Draft 2: the change log against the screen.** `under debate`
+`notes/design_v6.md`. Labels go on questions, not on revisions. The claim to test: the record of what was done to each question tells which kept questions can link two versions; statistics on the scores cannot. It fails if questions nobody touched move when the set-up changes; then only reruns link versions. Three tests, one verdict per revision. The list of objections and our answers is section 11. One objection was not accepted: the strict repeated screen stays, because it was the best one on the hosted models.
+Data for the tests: the three free sets, and real revisions found by a registered search and run by ourselves on both versions (needs a budget and the owner's yes).
+
+**R-070. Untouched questions against screens, owned data.** `exploratory`
+(Rasch link; script replaced by `R/revision_run.R`, see R-071.) Typical error of a group average, points, over 60 divisions by family: all kept questions 16.1, 16.3, 9.9 (134 open models, 142 chat models, 42 hosted models); best of three screens 15.9, 14.9, 4.1; questions recorded as untouched 2.1, 3.5, 0.7; nothing changed 1.0, 0.4, 0.2. In the chat models the untouched questions are off by −3.3 on average: there the set-up differed between versions.
+
+**A-028. Registered search for revisions started.** `running`
+Three frames: arXiv; Hugging Face data sets and their change histories; GitHub change logs, harnesses, leaderboards and stores of results. Rule for entering: section 6e of the design. No scores are written down.
+
+**A-029. Draft 2 attacked, draft 3 written.** `under debate`
+Both reviewers came close to agreeing to draft 2 and asked for the same main change: if one harness serves both versions, "identical questions stay put" is true by construction. So each of our own runs will cross the version with the set-up.
+The field reviewer compared the public files of our candidates: four of six fail our own rule (TruthfulQA, HumanEval+, Redux, BBH), and tau-bench has no identical question left in tau2-bench. BIRD dev, AGIEval 1.1 and sanitized MBPP qualify.
+"Identical questions make better anchors than altered ones" is a textbook rule, so the rival is now the paid way: rerunning ten old models.
+
+**D-046. New claim and tests (draft 3).** `not frozen`
+Same set-up: identical questions link about as well as ten reruns (T1). Changed set-up: identical questions move (T2), and ten reruns are better (T3). One verdict per revision, limits 1 and 2 points, standard errors by a jackknife over families and blocks of questions.
+
+**R-071. Measures and links on all opened sets.** `exploratory`
+`sh R/revision_all.sh` (half a minute), `R/revision_tests.R`; `results/rev_links.csv`, `rev_spread.csv`, `rev_changes.csv`, `rev_tests.csv`. Checks of the program with made-up data: `R/test_revision_measures.R`, all pass.
+- Typical error of a group average, points, identical questions against ten reruns: 42 hosted models, same set-up, 0.8 and 0.9; 140 chat models, changed set-up, 3.4 and 0.9; 132 open models, changed set-up, 2.2 and 1.0; LiveBench 1.4 and 0.7; Redux 0.1 and 0.1; SWE-bench Verified 1.1 and 1.1; LiveCodeBench 0.0 and 0.5.
+- Identical questions moved by 3.8 points (1.8 to 5.8) in the chat models, 2.5 (−0.2 to 5.2) in the open models, −0.4 (−1.3 to 0.5) in the hosted ones.
+- Ten reruns were within 0.1 to 1.7 points in every set when old and new models are equally strong. When the new models are stronger they were off by up to 8 points (GSM8K without working, SWE-bench).
+
+**X-026. The Rasch link has an error of its own.** `corrected`
+With nothing changed it is off by 0.2 to 2.7 points, and by up to 19 when the new models are stronger (SWE-bench, where systems solve 0 to 53%). A plain line from the score on the anchor questions to the old score is off by 0.0 to 1.1. The line is now used; earlier results with the Rasch link carry that extra error, which does not change their direction.
+
+**R-072. MMBench 1.0 to 1.1: the record of changes, from the question files only.** `done`
+10,995 and 12,175 rows (each question in rotated copies). 9,482 rows are in both, all with identical text; 1,513 were removed and 2,693 added, in English and in Chinese. No answers of any model were looked at. Pictures still to be compared.
+
 ### Next
 
 | | Needs |

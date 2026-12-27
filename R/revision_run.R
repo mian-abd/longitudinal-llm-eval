@@ -1,0 +1,16 @@
+# Applies the measures of notes/design_v6.md to sets in data/store. One process per set, a few at a time; then "collect".
+#   for s in open134 chat142 ...; do Rscript R/revision_run.R $s & done; wait; Rscript R/revision_run.R collect      Output: results/rev_changes.csv, rev_spread.csv, rev_links.csv
+source("R/revision_measures.R"); suppressPackageStartupMessages(library(parallel)); options(width = 220); RNGkind("L'Ecuyer-CMRG")
+a <- commandArgs(TRUE); dg <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 3) else v)]; dir.create("data/derived/rev", showWarnings = FALSE); CO <- 4
+ORDER <- c("open134", "chat142", "hosted42", "redux134", "gsm_direct", "gsm_steps", "livebench", "livecodebench", "swebench_verified", "swebench_lite", "cifar_v4", "cifar_v6")
+if (a[1] == "collect") { f <- sprintf("data/derived/rev/%s.rds", ORDER); R <- lapply(f[file.exists(f)], readRDS); g <- function(n) dg(rbindlist(lapply(R, `[[`, n), fill = TRUE))
+  fwrite(g("changes"), "results/rev_changes.csv"); fwrite(g("spread"), "results/rev_spread.csv"); fwrite(g("links"), "results/rev_links.csv"); print(g("changes")); print(g("spread")); print(dcast(g("links"), set ~ factor(link, unique(link)), value.var = "typical_error")); print(dcast(g("links"), set ~ factor(link, unique(link)), value.var = "weak_to_strong")); quit() }
+CHANCE <- list(open134 = c(.25, .11), chat142 = c(.25, .11), hosted42 = c(.25, .11), redux134 = c(.25, .25))
+s <- a[1]; S <- readRDS(sprintf("data/store/%s.rds", s)); if (s %in% names(CHANCE)) S <- drop_at_chance(S, CHANCE[[s]][1], CHANCE[[s]][2]); fam <- S$models$family; G <- nrow(S$old); set.seed(20261226)
+nul <- do.call(rbind, mclapply(1:100, function(i) { Z <- swap_set(S); c(total = mean(shift_parts(Z)$total), tau2 = spread(Z, 20)$tau2, { x <- change_by_label(Z); if (is.null(x)) x <- list(points = NA); c(points = x$points[1], sigma_d = if (all(is.na(S$qn$partner))) NA else swap_unevenness(S)) }) }, mc.cores = CO)); q95 <- function(v) quantile(v, .95, na.rm = TRUE)
+C <- change_by_label(S); if (!is.null(C)) { C[label == "all kept", `:=`(null_points = q95(abs(nul[, "points"])), null_sigma_d = q95(nul[, "sigma_d"]))]; C <- data.table(set = s, answers = S$answers, setup = S$setup, C) }
+P <- shift_parts(S); F <- spread(S); O <- spread(S, free = FALSE); I <- spread_interval(S)
+sp <- data.table(set = s, answers = S$answers, models = G, P[, .(total = mean(total), kept = mean(kept), removed = mean(removed), added = mean(added), w_removed = w_removed[1], w_added = w_added[1], sd_total = sd(total))], null_total = q95(abs(nul[, "total"])), slope = F$slope, tau = sroot(F$tau2), tau_low = I$tau_low, tau_high = I$tau_high, loo_low = I$loo_low, loo_high = I$loo_high, null_tau = sroot(q95(nul[, "tau2"])), tau_slope1 = sroot(O$tau2), raw_distance = sd(raw_distance(S)), eff_families = I$eff_families)
+L <- prep_links(S); E <- links_fast(L, divisions(fam)); st <- rowMeans(S$old) + rowMeans(S$new); w <- links_fast(L, matrix(st <= median(st), 1))
+li <- data.table(set = s, setup = S$setup, link = colnames(E), mean_error = colMeans(E, na.rm = TRUE), typical_error = apply(E, 2, rms), weak_to_strong = w[1, ], failed = colSums(is.na(E)))
+saveRDS(list(changes = C, spread = sp, links = li), sprintf("data/derived/rev/%s.rds", s)); cat(s, "done\n")

@@ -1,7 +1,7 @@
 # Context
 
-*One page. Details: [`log.md`](log.md) (everything done). Current plan, a draft waiting for agreement:
-[`notes/research_plan_v5.md`](notes/research_plan_v5.md).*
+*One page. Details: [`log.md`](log.md) (everything done). Plan, agreed: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+Exact design, still debated, not frozen: [`notes/design_v6.md`](notes/design_v6.md).*
 Last updated: 2026-12-26.
 
 **How much evidence there is.** Three benchmarks (MMLU, GSM8K, LiveBench), three pools of models, about 80 to 90 independent models, almost all short right-or-wrong questions.
@@ -18,11 +18,16 @@ Six "sets" below are these three benchmarks seen in different ways.
 | A light revision (MMLU-Redux) links within 0.10 logits through kept questions | **Failed** (0.19) |
 | Kept questions link LiveBench within 4 points | **Failed** on one of two splits |
 | Predict-then-correct gives honest intervals for single models | **Failed** (S0, rules A2 to A4) |
+| Screens for odd questions cannot repair a link through changed questions | **Corrected**: true where 94% changed; where a third were left alone, a strict screen removed more than half of the error (9.5 to 4.3 points) |
 | Set-up differences explain the error of unchanged questions; kept questions speak only for their own kind | Exploratory, one case each |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 
-**Question** (proposed in plan v5, not yet agreed). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
+**Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
 allow a link between old and new scores to do? Until now the question was: can kept questions that changed still put two versions on one scale, how wrong is the result, and what fixes it?
+
+**What we test now** (design v6, draft 3). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, tools, grader), those should link old and new scores about as well as rerunning ten old models, for free.
+When the set-up changes, identical questions should move too, and the free link breaks. First look at opened data (exploratory, group average, points): same set-up 0.8 against 0.9 for reruns (42 hosted models); changed set-up 3.4 against 0.9 (140 chat models) and 2.2 against 1.0 (132 open models).
+Next: a registered search for real revisions, frozen rules, MMBench 1.0 to 1.1 (free, about 220 models), then our own runs of real revisions (needs a budget).
 
 **Why it matters.** Versions get compared as if their scores meant the same thing. If
 the questions meant to connect them have shifted, the comparison is wrong and nobody

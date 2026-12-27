@@ -1,0 +1,27 @@
+set,answers,setup,label,questions,points,logits,sigma_d,null_points,null_sigma_d
+open134,rerun,changed,all kept,6482,16.361,1.072,20.482,0.612,2.715
+open134,rerun,changed,options,4798,19.03,1.258,19.876,,
+open134,rerun,changed,other,1296,10.621,0.673,22.165,,
+open134,rerun,changed,untouched,388,2.527,0.108,9.436,,
+chat142,rerun,changed,all kept,6482,18.303,1.168,21.661,0.703,2.869
+chat142,rerun,changed,options,4798,21.101,1.356,20.957,,
+chat142,rerun,changed,other,1296,12.286,0.764,23.649,,
+chat142,rerun,changed,untouched,388,3.803,0.187,10.615,,
+hosted42,rerun,same,all kept,589,9.52,0.644,18.19,1.678,4.178
+hosted42,rerun,same,options,390,14.591,0.978,20.601,,
+hosted42,rerun,same,untouched,199,-0.419,-0.009,-1.285,,
+redux134,rescored,same,all kept,5421,-0.683,-0.049,7.797,0,1.852
+redux134,rescored,same,key,100,-37.022,-2.646,44.638,,
+redux134,rescored,same,untouched,5321,0,0,0,,
+gsm_direct,rerun,same,all kept,100,10.276,0.668,12.73,7.101,4.909
+gsm_direct,rerun,same,numbers,100,10.276,0.668,12.73,,
+gsm_steps,rerun,same,all kept,100,3.213,0.402,10.92,2.76,6.541
+gsm_steps,rerun,same,numbers,100,3.213,0.402,10.92,,
+livebench,copied,same,all kept,218,0,0,0,0,0
+livebench,copied,same,untouched,218,0,0,0,,
+livecodebench,copied,same,all kept,880,0,0,0,0,0
+livecodebench,copied,same,untouched,880,0,0,0,,
+swebench_verified,copied,same,all kept,500,0,0,0,0,0
+swebench_verified,copied,same,untouched,500,0,0,0,,
+swebench_lite,copied,same,all kept,300,0,0,0,0,0
+swebench_lite,copied,same,untouched,300,0,0,0,,

@@ -1,0 +1,6 @@
+set,models,families,old_questions,new_questions,kept,clusters,old_right,new_right
+cifar_v4,30,12,10000,2021,0,12021,93.1,85
+cifar_v6,30,12,10000,2000,0,12000,93.1,85.3
+livecodebench,28,9,880,1055,880,567,72.1,69
+swebench_verified,24,11,2294,500,500,12,19.3,34
+swebench_lite,24,11,2294,300,300,12,19.3,27.2

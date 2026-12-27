@@ -1,0 +1,9 @@
+# Figure for design v6: links through identical questions against rerunning ten old models, opened sets only.  Rscript R/figures_v6.R
+l <- readLines("R/figures_v3.R"); eval(parse(text = l[seq_len(grep("^save <- function", l))]))
+d <- fread("results/rev_links.csv"); n <- c(chat142 = "MMLU to MMLU-Pro, 140 chat models", open134 = "MMLU to MMLU-Pro, 132 open models", hosted42 = "4 to 10 options, 42 hosted models", livebench = "LiveBench Nov 2024, 38 models", swebench_verified = "SWE-bench to Verified, 24 systems", livecodebench = "LiveCodeBench v5 to v6, 28 models", redux134 = "MMLU to MMLU-Redux, 134 open models")
+w <- c("all kept" = "All kept questions", untouched = "Identical questions only (free)", "line, 10 rerun" = "Ten old models rerun (paid)"); d <- d[set %in% names(n) & link %in% names(w)]
+d[, `:=`(set = factor(n[set], rev(n)), way = factor(w[link], w), setup = factor(ifelse(setup == "changed", "Set-up changed", "Same set-up"), c("Set-up changed", "Same set-up")))]
+p <- ggplot(d, aes(typical_error, set, colour = way, shape = way)) + geom_point(size = 3, position = position_dodge(width = .7)) + geom_text(aes(label = sprintf("%.1f", typical_error), group = way), hjust = -.6, colour = ink, size = 3, position = position_dodge(width = .7), show.legend = FALSE) +
+  facet_grid(setup ~ ., scales = "free_y", space = "free_y") + scale_colour_manual(values = c(soft, blue, orange)) + scale_shape_manual(values = c(15, 16, 17)) + scale_x_continuous(limits = c(0, 18.5), expand = c(0, .3)) + guides(colour = guide_legend(ncol = 1), shape = guide_legend(ncol = 1)) +
+  labs(title = "With one set-up, identical questions did about as well as reruns", subtitle = "Typical error of a group average, points. Exploratory: these data were already opened", x = "Error in points of the old score", y = NULL)
+save(p + base + theme(strip.text.y = element_text(angle = 0, hjust = 0)), "v6_links.png", 8.2, 6.4)

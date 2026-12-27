@@ -10,8 +10,24 @@ cannot, and fit audits do not rescue them.
 
 > **Status, 2026-12-26.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench), almost all short right-or-wrong questions,
 > about 80 to 90 independent models. One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below
-> worked in some cases and failed in others. A new plan is a draft waiting for agreement: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+> worked in some cases and failed in others. The plan is agreed ([`notes/research_plan_v5.md`](notes/research_plan_v5.md)); the exact design is still debated and not frozen ([`notes/design_v6.md`](notes/design_v6.md)).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
+
+## What we test now
+
+*Same question, same difficulty?* Comparing two versions of a benchmark file by file shows which questions are identical. The claim to be tested:
+
+```mermaid
+flowchart TD
+    A["Two versions, compared<br/>question by question"] --> B{"Did the set-up change?<br/>(prompt, tools, grader)"}
+    B -->|"No"| C["Link through the identical<br/>questions: free"]
+    B -->|"Yes"| D["Identical questions move too:<br/>rerun old models"]
+```
+
+A first look at data we had already opened, so it is a reason to test the claim and not evidence for it. Under one set-up the free link did about as well as rerunning ten old models, except on LiveBench, where whole tasks were exchanged.
+After a change of set-up it was two to four times worse.
+
+![Error of links through all kept questions, identical questions, and ten reruns, for seven revisions](figures/v6_links.png)
 
 ## The research in one picture
 
@@ -21,7 +37,7 @@ flowchart TD
     A -->|"Kept questions"| K["Did the kept questions change?"]
     A -->|"Models that take both"| R["Rerun 10 older models<br/>on 300 new questions"]
     K -->|"Very few"| K1["Usable, but still off by<br/>1 to 2 points"]
-    K -->|"Most of them"| K2["Off by 9 to 15 points.<br/>No screen we tried helps"]
+    K -->|"Most of them"| K2["Off by 9 to 15 points.<br/>Screens repair little<br/>or only part of it"]
     K -->|"Known which did not"| K3["Link through those only:<br/>typical error 0.2 to 4.6 points"]
     R --> R1["Group average off by 0.9 to 2.3 points<br/>on three MMLU sets, 3.5 and 5.2 on LiveBench"]
     K2 -.->|"often better"| R
@@ -59,7 +75,7 @@ a link through kept questions has anyway. It passes 0.10 logits when about one q
 
 **4. A strict outlier screen can hurt.** With no question changed at all, repeatedly dropping questions beyond 1.645 robust standard
 deviations puts the link off by about 6 points (0.56 logits) between model families. Milder screens do no harm, but none of the five we
-tried rescues the link once most questions have changed.
+tried rescues the link when 94% of the questions changed. Where a third of them were left alone (42 hosted models), the strict screen removed more than half of the error, and still left about 4 points.
 
 ![Error after a light revision and with no change](figures/v3_light_revision.png)
 
@@ -105,7 +121,7 @@ including the ones that went against us, are in [`log.md`](log.md).
 
 Instead of asking every model everything, predict its answers, ask a few old questions, and correct. We tested this on six sets of data we already had (three benchmarks, three pools of models), with
 [rules written first](notes/s0_rules.md), on data already analysed. **It did not pass our own gate**, so no new models were asked. Three later checks of our own and an independent review also went against
-our conclusions. Full results: [`notes/results_s0.md`](notes/results_s0.md). The new plan, a draft: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+our conclusions. Full results: [`notes/results_s0.md`](notes/results_s0.md).
 
 ```mermaid
 flowchart LR

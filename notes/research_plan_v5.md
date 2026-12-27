@@ -1,6 +1,6 @@
 # Research plan, version 5: what a revision does to scores
 
-2026-12-26. **Draft for reading. Nothing below has started. No money is spent and nothing is downloaded until this is agreed.**
+2026-12-26. **Agreed on 2026-12-26 (log D-044): the question, the free downloads and the way of working. No money is approved.** The exact design is worked out in [`design_v6.md`](design_v6.md), which goes beyond section 5 and 6 below where the two differ.
 It replaces [`research_plan_v4.md`](research_plan_v4.md). It was written after the owner objected that all our evidence is one kind of data, after five research notes and an independent critical review, and after three checks of our own.
 
 ## 1. The short version
