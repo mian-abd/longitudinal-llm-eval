@@ -25,7 +25,7 @@ Six "sets" below are these three benchmarks seen in different ways.
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
 allow a link between old and new scores to do? Until now the question was: can kept questions that changed still put two versions on one scale, how wrong is the result, and what fixes it?
 
-**What we test now** (design v6, draft 7; both critical reviews passed; rules frozen on 2026-12-27). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, settings, tools, grader), those should predict the rest of the old test about as well as rerunning ten old models, for free (T1).
+**What we test now** (design v6; both critical reviews passed; rules for the leaderboard frozen on 2026-12-27). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, settings, tools, grader), those should predict the rest of the old test about as well as rerunning ten old models, for free (T1).
 When the set-up changes, identical questions should move too (T2), and ten reruns should be better (T3). Opened data, exploratory, typical error of a group average in points: same set-up 0.8 against 0.9 for reruns (42 hosted models); changed set-up 3.7 against 1.4 (142 chat models; 3.4 against 0.9 without two collapsed runs) and 2.2 against 0.9 (134 open models).
 
 **Ready to be tested once, not opened:** five updates of the Berkeley Function-Calling Leaderboard (rules: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md)).
@@ -41,7 +41,13 @@ When the set-up changes, identical questions should move too (T2), and ten rerun
 Two more updates are description: B5 (a wrong language hint, put right) and B6 (nothing changed, full rerun).
 **Seen already, without scores:** none of these changes of set-up shows when the question files are compared, and two show nowhere but in the code (`log.md`, R-078).
 A second program, written from the text alone and without sight of the first, gives the same verdicts on every set compared (`results/second_program.csv`).
-Next: open the five cases once, on a day after the freeze (`Rscript R/open_bfcl.R real`), let the second program check, then write the results into the table above, whatever they are. After that our own runs of real revisions (needs a budget); the merged search lists 560 revisions, 14 of which we could run ourselves.
+Next: open the five cases once, on a day after the freeze (`Rscript R/open_bfcl.R real`), let the second program check, then write the results into the table above, whatever they are. 
+
+**Our own runs: pilot done, full run waits for a budget** (design 6d and 9; `log.md`, D-052 to R-088). Two real revisions, BIRD (questions to SQL) and three science subjects of AGIEval, each version under the old and the new prompt.
+- *Pilot* (27 December 2026): 40 models, 1,600 answers, then 640 more to test the reader; 3.17 of the 5 dollars agreed. Its two prompts had different questions, so it says nothing about the movement we study.
+- *What it changed.* Token limit 16,384 instead of 8,192 (77 of 1,600 answers had been cut off). One reader of ours for both prompts, because the official ones disagree with it on 22% of the AGIEval verdicts; so the runs test a changed *prompt*, not a whole set-up. Our reader failed its test twice (3.3% and 1.7% other letters with the old prompt, where 1% was allowed; in the second test none of them changed right or wrong). It is repaired, and a blind sample of the full run decides before any score by prompt is computed. 57 of 3,062 correct BIRD queries ask for today's date, so "now" is fixed for all queries.
+- *Full run:* 35 models from 20 makers, 191,660 answers, about 142 dollars (123 to 164). Five models that would cost more than 20 dollars each are out. Program: `python/own_full.py`; it does not start before its rules are frozen.
+- *Said beforehand:* T3 needs a movement of about 3 points on BIRD and about 5 on AGIEval; prompts alone may move scores by less.
 
 **Why it matters.** Versions get compared as if their scores meant the same thing. If
 the questions meant to connect them have shifted, the comparison is wrong and nobody
@@ -103,7 +109,7 @@ name (small area estimation), and theory says a cheap error bar can hold on aver
 judged answers (16 to 220 models each). A critical review of the direction advised: keep "why kept questions fail" as the spine, measure, and stop building methods.
 
 **Plan.** Plan v5, agreed 2026-12-26: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). For each revision measure noise, the common shift, how unevenly questions moved, and how differently models react. First on our data, then on free public
-results held out by benchmark (the leaderboard above), then our own paid runs: BIRD (questions to SQL) and three science subjects of AGIEval, 20 families of models with 2 each, about 125 to 380 dollars. Not approved; a pilot of at most 5 dollars comes first. The paper waits.
+results held out by benchmark (the leaderboard above), then our own paid runs (above). The merged search lists 560 revisions, 14 of which we could run ourselves. The paper waits.
 Earlier plans: [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/research_plan_v4.md`](notes/research_plan_v4.md).
 
 **Main risks**

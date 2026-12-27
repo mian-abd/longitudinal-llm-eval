@@ -135,4 +135,5 @@ renv/python/
 !results/rev_*.csv
 !results/bfcl_*.csv
 !results/second_program.csv
+!results/own_*.csv
 !figures/v6_*.png

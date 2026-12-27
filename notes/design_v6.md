@@ -1,6 +1,6 @@
 # Same question, same difficulty? What unchanged questions can carry between two versions of a benchmark
 
-*Design v6, draft 7, 2026-12-27. The rules for section 6c are frozen in [`rules_v6_frozen.md`](rules_v6_frozen.md); the part on our own runs (6d, 9) is still open. Plan: [`research_plan_v5.md`](research_plan_v5.md). Two reviewers rejected draft 1, asked for changes to draft 2, and signed drafts 3 to 7 on conditions, all of which are written in here. Section 11 lists the objections and what we did.*
+*Design v6, draft 8, 2026-12-27. The rules for section 6c are frozen in [`rules_v6_frozen.md`](rules_v6_frozen.md), from draft 7; since then only the part on our own runs has changed (6d, 9, one bullet and steps 6 and 7 of section 7). Its rules are not frozen yet. Plan: [`research_plan_v5.md`](research_plan_v5.md). Two reviewers rejected draft 1, asked for changes to draft 2, and signed drafts 3 to 7 on conditions, all of which are written in here. Section 11 lists the objections and what we did.*
 
 ## 1. Question
 
@@ -154,11 +154,11 @@ Models are divided by family: "old" models are used on the old version only, "ne
 | METR time horizon 1.0 to 1.1 | 16 | 155 tasks kept, 40 with a new definition, 115 identical; harness changed for all | M1 |
 | tau-bench to tau2-bench | about 30 | No task text survived (0 of 164) | M1, M3 |
 
-**6d. Real revisions we run ourselves** (paid, not approved). We found no published results per question on both versions. Totals of 16 models on the new BIRD dev set are public on its card; who has seen them is in the register.
+**6d. Real revisions we run ourselves** (paid; the pilot is done, the full run is not approved). We found no published results per question on both versions. Totals of 16 models on the new BIRD dev set are public on its card; who has seen them is in the register.
 
 | Candidate | Record (files only) | |
 |---|---|---|
-| BIRD dev (questions to SQL), original to November 2025 | 1,534 kept: 957 identical, 412 with another prompt, 165 with only another key | Same maintainers, announced as replacement |
+| BIRD dev (questions to SQL), original to November 2025 | 1,531 kept: 956 identical, 410 with another prompt, 165 with only another key. Three more (518, 701, 1131) are out of both versions: even the correct query runs longer than 30 seconds | Same maintainers, announced as replacement |
 | AGIEval 1.0 to 1.1, three Gaokao sciences, questions with one right answer | 320 identical, 262 in the rest (215 prompt, 9 key, 38 removed), 64 added | Same maintainers, announced. Version 1.0 is the file at a commit named before the run. **The law exam (JEC-QA) is out:** all its 1,012 kept questions are identical and its 988 dropped ones have several right answers, so law would have to predict science |
 | MBPP to sanitized MBPP, *waits* | 427 kept, 279 touched, 148 identical, 547 removed | Released together, so weak as a revision; few identical questions for T1; and the programs that models write need a sealed place to run, which we do not have |
 | MedCalc-Bench to its verified version, only after a recount | 667 identical, 433 touched, but the 433 count changed explanations that no model sees | T1 only: no documented change of set-up. Enters if at least 100 questions in the rest come from at least 5 effective groups (calculators) |
@@ -174,28 +174,40 @@ Each model takes these arms:
 | B | New version, without added questions | New official set-up. If the maintainers never changed it, the OpenCompass configuration for chat models, pinned to a commit before any run |
 | B, old form | Old form of the questions with another prompt, and the removed ones | As B |
 | A, new form | New form of the questions with another prompt | As A |
-| Repeats | 200 questions, 10 models | A and B once more, only to measure noise |
+| Repeats | 200 questions, the 5 cheapest models that reason before answering and the 5 cheapest that do not | A and B once more, only to measure noise; they enter no verdict |
 
-Questions with only another key are not asked twice; the same reply is graded with both keys. With all four cells T1 can be read under both prompts. **The deciding number for T1 is the mean of the two**: on opened answers it has 0.5 to 0.7 of the variance of one of them, for about 11% more answers.
+Questions with only another key are not asked twice; the same reply is graded with both keys. With all four cells T1 can be read under both prompts. **The deciding number for T1 is the mean of the two**: on opened answers it has 0.5 to 0.7 of the variance of one of them. The two extra cells are 21% of the answers on BIRD and 29% on AGIEval; without them there is no T1.
 
 | | Old set-up | New set-up |
 |---|---|---|
 | BIRD | `AlibabaResearch/DAMO-ConvAI` at `faf7546`, `bird/llm/src/gpt_request.py`: tables as code, question as a comment | `snowflakedb/ArcticTraining` at `ac49f99`, `projects/arctic_text2sql_r1/data_preprocessing/process_dataset.py`, named as its source on the card of the new version (*official change*) |
-| AGIEval | `ruixiangcui/AGIEval`, `src/dataset_loader.py`, zero-shot | OpenCompass `agieval_gen_5c79b4.py` (*harness swap*) |
+| AGIEval | `ruixiangcui/AGIEval`, `src/dataset_loader.py`, zero-shot, with its system message | OpenCompass `agieval_gen_5c79b4.py` (*prompt of another harness*) |
 
-Arms differ only in the wording of the prompt and in how the answer is read. Token limit, temperature and tries are equal, the limit is high enough for reasoning, and old stop strings are dropped. Failed readings are counted per arm. Reasoning and other models are marked beforehand and shown apart. Verdicts are listed apart as *official change* or *harness swap*.
+**Arms differ only in the wording of the prompt.** Each benchmark has one reader of ours for both prompts (`read_sql`, `read_agi_strict` in `python/own_prompts.py`), and that reading decides. So these runs test a *changed prompt*, which is narrower than a changed set-up, and we say so in every sentence about them. The official readers are shown beside it without a verdict; if they lead to another verdict, the same sentence says it. The choice was made after the pilot's shares for both prompts together were known (the official AGIEval readers find 60% right, ours 80%) and before any share was computed by prompt. Verdicts are listed apart as *official change* (BIRD) or *prompt of another harness* (AGIEval).
 
-*Same set-up* compares both versions under B. *Changed set-up* compares A with B. So the change of questions and the change of set-up are crossed within one benchmark, for the same models.
+- *Token limit:* 16,384, or the most a model's provider allows if that is less (five models: 4,000 to 8,192), the same for both prompts of a model. Temperature 0, no stop strings, one try for every reply.
+- *Cut-off replies.* (1) A reply that hits the limit is wrong; this decides. (2) T2 and T3 must give the same verdict without the pairs that were cut off in either arm, otherwise *undecided*. (3) If more than 5% of the pairs of identical questions are lost that way, T2 and T3 get no verdict on that benchmark. (4) The result with every cut-off reply counted as right is printed beside it. In simulations on opened answers the truth lay between (1) and (2) to within 0.1 points, unless right replies are cut off more often than wrong ones; then it lay outside by at most 0.7 points (T2) and 0.5 (T3) at 4% of the pairs. The result without the two models of Liquid, whose limit is 8,192, is shown and has no veto.
+- *Missing replies.* If a model never answers a question in one of its cells, the question leaves that model in both arms. A model with more than 5% of its replies missing leaves and is not replaced; below 30 models there is no verdict. If the money ends early, only the parts that all models have finished count.
+- *Order.* The questions are dealt into ten parts of equal make-up. No model starts a part before all have finished the one before; within a part every model gets its prompts in its own random order. All cells of a model go to the same provider at the same precision on the same days. If a provider has to be changed midway, all cells of that model are asked again or the model leaves, decided before any score by prompt is computed.
+- *Grading of SQL:* the rows of the query are compared as a set with the rows of the correct query, as in the official code; read-only, 30 seconds, limited memory. 57 of the 3,062 correct queries ask what day it is, so "now" is one fixed moment for all queries. If a reply holds several queries, the last one counts, with both prompts.
+- *Values in the new BIRD prompt* come from the original's search for matching values, rebuilt with SQLite's search in place of Lucene (log R-084).
+- *Blind second reading.* Before any score by prompt is computed, a random sample of the full run is read a second time without knowing model, prompt or key: per prompt 300 BIRD and 600 AGIEval replies that a program cannot vouch for, and 300 and 50 that it can (one closed query, or a bare letter), weighted back to all replies. Only differences that change right or wrong count. Our reader passes if at most 1% are wrong with each prompt and the 90% interval of the difference between the prompts lies inside ±1 point. If it fails, it is repaired and tested on other replies; without a repair there is no new sample. One exception, once per benchmark: if only the width of the interval failed, a second sample of the same size is drawn and both are judged together. (A good reader with 0.5% errors fails on AGIEval by bad luck about half the time; with the second look it passes in 88 of 100 cases, and a reader that is truly 1 point off passes in 8 to 11 of 100, on BIRD in 2 to 6, or 17 if all its errors sit among the simple replies.) A sample judges the reader as it was when the sample was drawn. After three rounds there is no verdict on that benchmark. Every round is published. A long reply is shown without its middle; where the two readings then differ, it is read whole before it counts. What the pilot showed: log X-030 and R-087.
+- *New version* means its questions with an old counterpart. The 64 questions that AGIEval added are not asked, so L4 reads the new side on the rest of the new version.
+- Failed readings and cut-off replies are counted per arm. Reasoning and other models are marked beforehand and shown apart.
 
-**Models:** 20 families with 2 models each. Models built on Llama count as Llama. More families help, more models of the same family do not: simulations from our opened answers (142 chat models, 134 open models) give T3 at a movement of 3 points a power of 0.39 and 0.86 with 12 families of 4 (48 models, 1,000 questions), and 0.89 and 0.93 with 20 families of 2 (40 models); all four are slightly too high, the table below is corrected. The list is fixed by rule before any run: the two cheapest general chat models of each maker that accept a temperature. On 27 December 2026 the price list of one reseller had 24 makers with at least two.
+*Same set-up* compares both versions under B. *Changed prompt* compares A with B. So the change of questions and the change of prompt are crossed within one benchmark, for the same models.
 
-| 20 families of 2 | Old questions | T1 | T3 at 3 points |
-|---|---|---|---|
-| BIRD, all questions, each of the 11 databases one block | 1,534 | near 1 | 0.67 and 0.94 |
-| BIRD, 800 questions spread over the databases | 800 | near 1 | about 0.06 less in the worse case |
-| AGIEval sciences | 582 | 0.95 or more | 0.75 and 0.82 |
+**Models:** 20 makers with 2 models each took part in the pilot. **Every model whose full run costs more than 20 dollars leaves** (rule fixed on the pilot's prices, blind to scores): kimi-k2.6, step-5, ling-3.2-air, command-a-plus and grok-4.20. 35 models from all 20 makers remain, 15 makers with two and 5 with one, 18.8 effective families. The run then costs less than half as much and T3 on BIRD loses 0.01 to 0.02 of its power. The claim covers models below that price, and the text says so. Models built on Llama count as Llama. More families help, more models of the same family do not: simulations from our opened answers (142 chat models, 134 open models) give T3 at a movement of 3 points a power of 0.39 and 0.86 with 12 families of 4 (48 models, 1,000 questions), and 0.89 and 0.93 with 20 families of 2 (40 models); all four are slightly too high, the table below is corrected. The list is fixed by rule before any run: the two cheapest general chat models of each maker that accept a temperature. On 27 December 2026 the price list of one reseller had 24 makers with at least two.
 
-These figures come from MMLU answers and may be off by 0.05 to 0.1. At a movement of 2 points T3 has only 0.3 to 0.4. The runs could not tell: small movements, prompt changes in general (each benchmark is one change), or anything about single models.
+Power with 35 models, from real answers of 142 chat models and 134 open models (chat / open), questions chosen so that the share right is the pilot's (BIRD 47%, AGIEval 75%):
+
+| | Old questions | T1, mean of both prompts | T2 at 3 points | T3 at 3 points | T3 at 5 points |
+|---|---|---|---|---|---|
+| BIRD, databases move alike | 1,531 | 0.96 to 1 | 0.96 / 0.96 | 0.92 / 0.95 | 1 / 1 |
+| BIRD, databases differ (sd 1.7 points) | 1,531 | 0.96 to 1 | 0.91 / 0.90 | 0.75 / 0.78 | 1 / 1 |
+| AGIEval sciences | 582 | 0.73 to 0.99 | 0.78 / 0.86 | 0.19 / 0.42 | 0.72 / 0.81 |
+
+**Said beforehand.** (1) The runs change only the prompt, so the movement may be smaller than after a change of the whole set-up. At 2 points T3 on BIRD has only 0.3 to 0.6. (2) On AGIEval, where about three of four answers are right, T3 will probably stay *undecided* below a movement of 5 points; AGIEval is there for T1 and T2. It may even get no verdict on T2 and T3: from the pilot we expect 4 to 5% of its pairs to be lost to the token limit, and the rule stops at 5% (BIRD: about 3%). (3) The figures come from multiple-choice answers and may be off by 0.1 for BIRD and 0.2 for AGIEval. The runs cannot say anything about small movements, about prompt changes in general (each benchmark is one change), or about single models.
 
 **6e. How revisions are found.** A registered search in three frames: arXiv; Hugging Face data sets and their change histories; GitHub change logs, harnesses, leaderboards and stores of results. A pair enters if (1) the new version is a named successor or correction meant to replace the old one; (2) both files are public without a gate and questions can be matched, or are stated to be all new; (3) for 6c at least 15 models have public results per question on both; for 6d it is text only and scored by a program; (4) it was public before the date of the search. Every pair is listed with φ and the reason for leaving it out. Result of 26 December 2026: 598 rows, 560 after merging, 254 of them version steps of two test harnesses. 23 pairs pass (1) to (3) for 6c; 13 of them are updates of leaderboards or versions of MMLU already in this design. 14 pairs with at least 100 identical and 100 touched or removed questions pass for 6d. For 298 the search could not settle one of the points.
 
@@ -215,6 +227,7 @@ One verdict per revision. Every eligible revision is listed, undecided ones incl
 - T2 and T3 use the models that met the new set-up, as they are: the link inherits all movement, whatever its cause. *Exposed minus control* is shown with its 90% interval. Only if that interval excludes 0, with the same sign, do we write that the *new prompt* (B2) or the *new set-up* (B4) moved the questions. Otherwise, and always in B0, we write that they moved between the two dates.
 - The cases are readings of one leaderboard. They are never counted as separate confirmations and never averaged. For each statement we write one of three sentences. *Holds on this leaderboard*: no eligible case fails and at least two hold. *Does not hold on this leaderboard*: at least one fails. *Not settled*: anything else. The sentence always gives the count, "in x of y eligible cases, undecided in z". T1 has two cases (B1, B3), T3 has two (B0, B2), T2 has three (B0, B2, B4). The sentence for T3 also names B4 as *not eligible*, with its number.
 - No correction for several tests: each verdict answers its own question. "Both halves of the claim hold" needs T1 **and** T3. No sentence of the form "at least one test held".
+- **In our own runs (6d)** T2 and T3 get one sentence per benchmark, because each is one change of prompt. That sentence is the verdict itself: *holds*, *does not hold* or *not settled*. T1 gets one sentence over both benchmarks, with the count; *holds* needs both. The jackknife for T1 is taken on the mean of the two prompts, leaving the same family or block out of both; each prompt alone is shown without a verdict.
 - **What to expect** (power, from shapes built on opened answers). T1 on B1 (37 models, 5.5 effective families, 14 effective groups of corrected entries): the power to find *holds* is about 0.8 to 0.95 if the corrected entries measure what the identical ones do, about 0.6 if they come from other subjects, and near 0 if they test a clearly different skill; then the verdict will be *undecided*. *Fails* needs a true difference of about 4 points for a power of 0.7 and 5 points for 0.9. These figures come from MMLU answers in the same shape and are somewhat optimistic, because identical questions were not rerun in them. The corrected entries are mostly calls that choose among several tools (566 of 823, against 895 of 1,662 identical ones), and 142 are in Java or JavaScript (8 of the identical ones), so this is not an easy case.
   - *B3, T1* (63 models, 7.2 effective families, about 7 effective groups of edits): *holds* has a power of about 0.95 if the corrected entries measure what the identical ones do, 0.8 if the entries that want no call test another skill, 0.7 if the corrected entries come from other subjects. *Fails* has 0.35 to 0.7 at a true difference of 3 points and 0.8 or more at 4.
   - *B0* (34 models, 6.9 effective families): T2 has a power of about 0.3 at a movement just under 2 points and 0.95 at 3. T3 has about 0.05 at 2 points, 0.3 at 3, 0.9 at 5 and 0.95 or more above 6.
@@ -233,8 +246,8 @@ One verdict per revision. Every eligible revision is listed, undecided ones incl
 3. *Link*: least-squares line, on the old side, of the logit of the target score on the logit of the score with which the link reads models. L3 reads the old side on the old form of the identical questions and the new side on their new form. L4 reads rerun old models and the new side on the new version: all of it, or only the questions without an identical old one. If an old question has several new copies, the copies are averaged first.
 4. *Error of a division*: mean over the new side of the predicted share right minus the mean of the true one. A predicted logit y is turned back by 1/(1 + e^(−y)). For L4: 10 old models, or all if the old side has fewer; at first one from each family at random, then a second one from each, and so on; 20 draws, squared errors averaged.
 5. *error(link)*: root mean square over divisions. For T1, error(L4) is the smaller of its two forms, chosen anew in each jackknife step.
-6. *Jackknife over families*: each family is taken out of all divisions in turn; the divisions, and the random order of the other models, stay the same; divisions with fewer than 5 old or 3 new models left are skipped. *Jackknife over questions*: the blocks (section 6c) are dealt at random into 20 groups of about equal numbers of blocks; each group is taken out of both versions in turn; the variance is averaged over 20 deals. Each gives √((n − 1)/n · Σ(x − mean x)²); the two are added as squares.
-7. *Interval*: estimate ± t(0.95; df) × standard error, with df = effective families − 1. Effective families: (number of models)² / Σ(models per family)². For the numbers on the rest (T1), df = min(effective families, effective groups of edits in the rest) − 1, the groups being the blocks of section 6c, counted among the old questions of the rest after the rule for kinds.
+6. *Jackknife over families*: each family is taken out of all divisions in turn; the divisions, and the random order of the other models, stay the same; divisions with fewer than 5 old or 3 new models left are skipped. *Jackknife over questions*: the blocks (section 6c) are dealt at random into 20 groups of about equal numbers of blocks; each group is taken out of both versions in turn; the variance is averaged over 20 deals. BIRD has its 11 databases as blocks, each left out once, without dealing. Each gives √((n − 1)/n · Σ(x − mean x)²); the two are added as squares.
+7. *Interval*: estimate ± t(0.95; df) × standard error, with df = effective families − 1. Effective families: (number of models)² / Σ(models per family)². For the numbers on the rest (T1), df = min(effective families, effective groups of edits in the rest) − 1, the groups being the blocks of section 6c, counted among the old questions of the rest after the rule for kinds. On BIRD df = min(effective families, effective databases) − 1 for T2 and T3 too, about 8.7.
 8. *Divisions that remain* (rule in *Eligible*): for each family, the share of the divisions of step 2 that still have at least 5 old and 3 new models without it; the smallest share counts, and exactly half is enough.
 9. *Order*: first the rule for who enters, then the rule for kinds of question, then the divisions.
 
@@ -252,15 +265,16 @@ One verdict per revision. Every eligible revision is listed, undecided ones incl
 
 ## 9. The paid run (needs a named amount and the owner's yes)
 
-Prices of 27 December 2026 for 20 families of 2; the length of the answers is the unknown.
+A pilot of 1,600 answers (all 40 models, ten questions per prompt and benchmark, 27 December 2026) measured lengths and prices. Its questions differ between the prompts and none is identical in both versions, so it says nothing about the movement we study. Shares right are printed only for both prompts together.
 
-| | Answers | At 400, 1,000 and 2,500 tokens per answer |
-|---|---|---|
-| BIRD, all 1,534 questions | 155,680 | 108, 160 and 288 dollars |
-| BIRD, 800 questions | 81,200 | 57, 83 and 150 dollars |
-| AGIEval sciences | 63,760 | 17, 38 and 91 dollars |
+| Models | | Answers | Estimate | 90% range |
+|---|---|---|---|---|
+| **35, by the price rule** | **BIRD + AGIEval** | **191,660** | **142 dollars** | **123 to 164** |
+| | BIRD alone | 135,870 | 105 | 88 to 123 |
+| | AGIEval alone | 55,790 | 37 | 27 to 49 |
+| all 40 | BIRD + AGIEval | 219,040 | 294 | 248 to 343 |
 
-Repeats add about 4,000 answers. BIRD prompts were taken as 1,800 (old) and 4,500 tokens (new) and must be measured. A priced pilot comes first: all 40 models, 10 questions per prompt and benchmark, 1,600 answers, at most 5 dollars. Its answers are used only for prices, for lengths and for checking the scoring, never to look at the change of identical questions. BIRD also needs its databases (one file of 346 MB from the maintainers); queries run read-only and with a time limit.
+The range comes from drawing the pilot's questions again, the same ones for all models. The repeats add about 1 dollar. Per model: `results/own_price.csv`, totals: `results/own_price_total.csv`, program: `python/own_price.py`. Nine of the 40 models are on temporary discounts. The program sends every request with the pilot's price as the most it may cost, so a model whose discount has ended refuses instead of costing more; and it sets the worst price of a request aside before sending it, so the agreed amount cannot be passed. A trial with the settings of the full run worked for all 40 models (`python/own_full.py try`).
 
 ## 10. Known already, not our claim
 
@@ -313,11 +327,18 @@ Repeats add about 4,000 answers. BIRD prompts were taken as 1,800 (old) and 4,50
 | Leaving models out by their new score selects on the outcome | Statistics, draft 4 | Accepted; old version only |
 | Second run of B missing; official change and harness swap mixed; ten reruns not defined exactly | Statistics, draft 3 | Accepted |
 | Second harness could be picked to please | Both, draft 3 | Accepted; named in 6d |
+| Official readers of the two prompts differ in strictness and could fake or hide a movement | Field, own runs | Accepted; one reader for both prompts decides, the runs test a changed *prompt* |
+| Our reader failed its own test twice | Field, own runs | Repaired; the deciding test is a blind sample of the full run before any score by prompt |
+| The test of the reader could be repeated until it passes, was not tied to one version of the reader, and could never pass on BIRD | Both, own runs | Accepted; no new sample without a repair, checksum of the reader, 300 simple BIRD replies |
+| Cut-off replies counted as wrong could make a movement | Both, own runs | Accepted; higher limit, same verdict without them, no verdict above 5% |
+| Pilot counts by prompt were read as an effect of the prompt | Field, on its own earlier note and our text | Withdrawn; the prompts had different questions |
+| Five models cost half of the money and add almost no power | Statistics, own runs | Accepted; rule on price, 35 models |
+| T3 on AGIEval has little power because the questions are easy | Statistics, on its own earlier figure | Accepted; said beforehand |
 
 ## 12. Known weak points
 
 - "Identical" in the file is not "unseen": newer models may know the old version from training.
 - Hosted models change behind the same name. In 6d all arms of one model are run within a few days, in mixed order. In BFCL the runs are 17 days to 10 weeks apart; the control models in B2 and B4, and all models in B6, show how much that alone moves. They are mostly function-calling versions of the same models, so they answer in another way than the exposed ones.
 - MBPP alone is weak (power 0.69 with no true difference; BIRD 0.95, AGIEval 0.85).
-- The benchmarks in 6d are in Chinese or SQL; scoring must be checked by hand on a sample.
+- The benchmarks in 6d are in Chinese or SQL; the reading and grading of replies is checked by a blind second reading of a sample.
 - Ten reruns also cost money: 10 × the size of the new version. The comparison is free against paid, and the price is shown.

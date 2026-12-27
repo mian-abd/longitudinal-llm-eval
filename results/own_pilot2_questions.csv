@@ -1,0 +1,17 @@
+benchmark,prompt,version,question
+agieval,A,old,gaokao-biology:169
+agieval,A,old,gaokao-biology:29
+agieval,A,old,gaokao-chemistry:148
+agieval,A,old,gaokao-chemistry:66
+agieval,A,old,gaokao-chemistry:25
+agieval,A,old,gaokao-physics:157
+agieval,A,old,gaokao-physics:130
+agieval,A,old,gaokao-physics:106
+agieval,B,new,gaokao-biology:228
+agieval,B,new,gaokao-biology:213
+agieval,B,new,gaokao-chemistry:98
+agieval,B,new,gaokao-chemistry:186
+agieval,B,new,gaokao-chemistry:187
+agieval,B,new,gaokao-physics:167
+agieval,B,new,gaokao-physics:171
+agieval,B,new,gaokao-physics:159

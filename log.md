@@ -1196,12 +1196,69 @@ Both reviews were asked once more after the freeze candidate was complete; neith
 - *MBPP waits.* It was released together with its corrected version, has only 148 identical questions, and running programs written by models needs a sealed place. The field review would take it if its power is enough; we decided against it for now.
 - *Cost at today's prices:* BIRD 108 to 288 dollars, or 57 to 150 with a sample of 800 questions; AGIEval sciences 17 to 91. The range is the unknown length of the answers. A pilot of 1,600 answers, at most 5 dollars, would settle it.
 
+**D-052. The pilot for our own runs: approved, and who takes part.** `owner's yes: at most 5 dollars, plus the BIRD databases (346 MB)`
+40 models by the fixed rule (`python/own_models.py`, `results/own_models.csv`): of the general chat models on the reseller's public list that accept a temperature, the two cheapest of each maker, from the 20 cheapest makers. Checked again on the day: all 40 are still offered by the same provider at the same price; nine of them at a discount that can end.
+40 questions, ten for each prompt and benchmark, by a fixed seed (`results/own_pilot_questions.csv`, numbers only). The two prompts get different questions and none is one of the identical questions, so the pilot cannot show the movement that the study is about. Shares of right answers are printed for both prompts together only.
+
+**R-084. Prompts, readers and graders of our own runs, rebuilt from the official code.** `python/own_prompts.py, python/own_run.py`
+- The BIRD databases came from the official address and their question file equals our copy in every field. All 3,068 gold queries were run: three questions need more than 30 seconds (518 and 701 in both versions, 1131 in the new one).
+- The new BIRD prompt shows values from the database that match the question. The original finds them with Lucene, which needs Java. We use SQLite's search. Against an imitation of Lucene's published rules the prompt is the same text for 1,783 of 1,946 questions, and the values that the gold queries need are found equally often (1,528 and 1,525 of 1,672).
+- The old AGIEval code sends a system message that our first version left out. It is in now.
+- Queries written by models run read-only, with 30 seconds and a memory limit. The self-test tries to delete, change and attach, and all of it is refused.
+
+**A-035. Round 8 with the field review, before any money was spent.** `signed on five conditions, all met`
+It compared all prompts with the official code and found no difference. It stopped the start for five reasons in the run program: money under way at the stop was not counted, replies lost on the way were not counted, too little of a reply was saved, an early stop would have left out the slow and dear models, and two crashes. All five are repaired: a request starts only if its worst price fits under the limit, and the questions go out in four rounds.
+It also showed that the official readers differ in strictness, which could fake or hide a change of set-up. Every reply is now read twice: by the official reader of its prompt and by one reader of ours that is the same for both prompts.
+
+**R-085. The pilot: 1,600 answers, none lost, 1.87 dollars.** `python/own_run.py pilot`
+40 models, 40 questions, at most 8,192 tokens per answer. The reseller's own count agrees with ours. The longest wait for one answer was under five minutes.
+- *Right answers, both prompts and all models together:* BIRD 47%, AGIEval 80% on these questions and 67% on the sixteen of R-087. They are never printed by prompt or by model, because that is what the study is about.
+- *The reader matters more than expected.* The official AGIEval readers take the first capital letter, or every letter in physics. With them 60% count as right instead of 80%, and 22% of the verdicts change. Against the blind second readings of X-030 the official readers give another verdict on 226 of 1,067 answers (21%). For BIRD the official readers and ours differ on 1%.
+- *A hidden second price.* The provider name we had fixed also matches a faster lane of the same provider at 1.5 to 2 times the price. It was used for 21 of 56 answers of one model. Requests of the full run carry the listed price as the most they may cost.
+
+**R-086. A limit of 8,192 tokens is too low.** `results/own_pilot_cut.csv, figures/v6_pilot.png`
+77 of 1,600 answers were cut off. We asked again with up to 32,768 tokens: 68 answers, 0.66 dollars; the provider of the other nine allows no more. 46 ended, 44 of them within 16,384 tokens. Of the 22 that were cut off again, 17 say the same passage over and over. Of the first 77, 28 were such loops already, and most of these ended when asked again, so a loop is partly chance.
+*Corrected before it was used:* we had read the counts by prompt (BIRD 5 and 30 of 400, AGIEval 32 and 10) as an effect of the prompt, worth six points. The two prompts had different questions, and 14 of the 32 are one question. The pilot cannot say anything about prompts, as intended.
+
+**X-030. Our own reader of AGIEval answers failed its test twice.** `repaired; the deciding test is on the full run`
+The rule was set before: a second reading without knowing model, prompt or key; at most 1% may differ with each prompt.
+- *First test,* all 492 answers of rounds 2 to 4 that are more than a bare letter: 8 of 241 differ with the old prompt (3.3%), 4 of 251 with the new one (1.6%). Eleven times it missed a letter in unusual wording, once it took one letter where the reply names several. Right or wrong changes for 7 and 4.
+- *Second test,* after the repair, on 640 new answers (sixteen other questions, none used before, none identical, the reader's checksum noted first): 5 of 293 (1.7%) and 1 of 282 (0.4%). Failed again with the old prompt, by the rule as announced. Right or wrong changes for 0 and 1; this count was applied to this set only afterwards, and it is not proof either: 0 of 293 shows a rate below 1.0%, 1 of 282 below 1.7% (upper 95% bounds).
+- These six cases are repaired too. The deciding test comes on the full run, on answers nobody has seen, before any score by prompt is computed. It counts what matters, errors that change right or wrong; the field review had proposed that count for the full run before the second readings were known.
+
+**R-087. The reader of SQL answers.** `passes, with one repair`
+The 139 BIRD answers of rounds 2 to 4 that are more than one closed query were read a second time. Two give other rows (both with the old prompt); each offers two queries and we take the last. For the other 392 our reading is the only block in the reply, but the field review found that two of these blocks hold several queries and that we ran the first. Now the last query counts there as well. That makes 2 of 276 and 2 of 255 before the repair, under 1% with each prompt. The repair changes three of 831 answers.
+
+**D-053. Our own runs: 35 models, about 142 dollars instead of 294.** `in the design, sections 6d, 7 and 9; not approved`
+- *Every model whose full run would cost more than 20 dollars leaves.* Five models cost half of the money. All 20 makers stay, 15 with two models and 5 with one. T3 on BIRD at a movement of 3 points keeps a power of 0.75 to 0.95 (0.01 to 0.02 less). The rule looks at prices only. The claim then covers models below that price.
+- *What the old plan had wrong.* T3 on AGIEval had been given a power of 0.75 to 0.82. That ignored how easy the questions are; it is 0.2 to 0.4, so AGIEval is there for T1 and T2. For BIRD the figures now allow for databases that move differently.
+- *One reader for both prompts decides.* The runs therefore test a changed prompt, which is narrower than a changed set-up, and the text says so.
+- *Limit 16,384 tokens, one try, cut-off is wrong.* T2 and T3 must give the same verdict without the cut-off pairs. Above 5% lost pairs there is no verdict.
+- *BIRD's 11 databases* are the blocks of questions, each left out once, and they limit the degrees of freedom.
+- *Missing answers, order, a change of provider, an early end of the money:* rules in 6d.
+
+**R-088. The program for the full run.** `python/own_full.py, self-test passes, nothing asked`
+It starts only with frozen and committed rules, with the checksums of eight files and of all 5,476 prompts, with unchanged prices, and with an amount named on the command line. All models get the same tenth of the questions before anyone gets the next. It draws the sample for the second reading, compares it, and refuses to grade before the reader has passed, on the day of the freeze, or without a frozen program for the analysis (still to be written). A trial with two questions for all 40 models worked with every provider (4 cents).
+Pilot, second tries, new questions and trial together: 3.17 dollars of the 5 that were agreed.
+
+**X-031. Found by the self-tests and the reviews of that program.** `fixed`
+1. *Answer keys that move with the clock.* 57 of the 3,062 correct BIRD queries ask what day it is, mostly for ages. We had stored their rows once, so after New Year right answers would have been marked wrong. The rows of three keys had changed within hours, and one of them (178, new version) changes with every thousandth of a second, so that no answer could ever match it. "Now" is one fixed moment for all queries. Found because the test hands every correct query back as an answer and expects it to be right.
+2. *A test that could not be passed.* The check of the SQL reader would have failed without a single error: 50 simple answers stand for 58 to 86% of all. Now 300.
+3. *A test that could be repeated until it passes.* A new sample was possible without repairing the reader. Now it is not. One exception, once: if only the width of the interval failed, a second sample is judged together with the first. After three rounds there is no verdict.
+4. The check was not tied to one version of the reader. Now the sample and the check both hold its checksum, so a reader cannot be repaired between the two.
+5. The ten models that are asked twice were the ten cheapest, only three of which reason before answering. Now five of each kind.
+
+**A-036. Rounds 9 to 11 with both reviews.** `statistics: signed for the design and the request for money; field: its last three points are fixed; its confirmation was still outstanding at this commit`
+- *Statistics* corrected two of its own figures (power on AGIEval), proposed the price rule, the rule for cut-off answers with its 5% cap, and the blocks for BIRD.
+- *Field* withdrew its own reading of the pilot's counts by prompt, found the block with several queries, and tried the check on real answers.
+- Agreed as well: AGIEval may get no verdict on T2 and T3, because 4 to 5% of its pairs may be lost to the token limit; the design says so beforehand.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Pilot for our own runs of BIRD and AGIEval sciences: 40 models, 1,600 answers | The owner's yes to at most 5 dollars and to the BIRD databases (346 MB) |
+| Our own full run: 35 models, BIRD and AGIEval sciences, 191,660 answers, about 142 dollars (123 to 164) | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
