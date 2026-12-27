@@ -1256,12 +1256,43 @@ Pilot, second tries, new questions and trial together: 3.17 dollars of the 5 tha
 - The limit to ask for is about 170 dollars, not 142: 142 is the middle of the estimate, and a run that stops at the middle would lose parts of AGIEval, which comes second.
 - Agreed as well: AGIEval may get no verdict on T2 and T3, because 4 to 5% of its pairs may be lost to the token limit; the design says so beforehand.
 
+**R-089. Has somebody published what we want to pay for? No.** `second search, 27 December 2026; no score was read or written down`
+- *BIRD.* No set of answers per question for several models on both versions. The maintainers give totals of 16 models on the new version, without answers. On the old version there are answers of 8 open models (`nl2sql-onprem-bench`), of one family in four sizes (CodeS), and of about 21 systems with different prompts. An author on `bird-bench/mini_dev` (issue 52) writes that they ran 13 open models on the new version; no files are linked.
+- *AGIEval.* Only a link to old answers, by our reading of three models, on version 1.0.
+- *BigCodeBench* looked promising (answers per task for over 100 models, several versions). It is out, as our first survey had found: about 10 of 1,140 tasks changed, and older results were carried over, not rerun.
+- Not searched: HELM, the logs of OLMo, code search on GitHub.
+
+**R-090. Free tokens and cheaper providers.** `read on 27 December 2026; offers change`
+- *OpenRouter.* Batches at about half price exist and run at one provider, but for few of our models: with its cheaper slow lane about 8 dollars less on the 142.
+- *Free endpoints* (NVIDIA, Z.ai, OpenRouter's free models) could serve eight of our models, about 21 dollars of the 142. These are the cheap ones. Open points: NVIDIA's terms allow testing only and are unclear about sharing outputs, limits are partly unpublished, and the precision may differ from the pilot's.
+- *Daily limits* rule out most others for 5,476 prompts per model: Groq about 55 days, SambaNova 274, Cohere's trial key 5 months.
+- *Starting credits.* AWS gives new customers 100 to 200 dollars; which of our models they cover is not confirmed. Azure gives students 100 dollars, but users report 1,000 tokens a minute or none for model calls. The monthly credit of xAI is named only by third parties; the address we tried for its own page returned nothing.
+- *Research programmes* need a member of a faculty, are closed or invite-only, or do not serve these models.
+- The dearest four after grok-4.3 (lfm-2.5-24b, seed-2.0-lite, step-3.7, kimi-k3.2) have no free or batch route beyond 2 dollars of credit.
+
+**D-054. A much smaller run, and only after the free test.** `proposed; statistics agrees, field not asked yet, the owner has not decided`
+- *Why.* The owner asked whether the run has to cost this much. It does not. Eight of the 35 models take 90 of the 142 dollars.
+- *Models or questions.* Leaving out dear models costs less power than asking fewer questions: 30 models with all BIRD questions (52 dollars) beat 35 models with 60% of them (63 dollars) on every test.
+
+| Design | Dollars | T1, likely case | T2 at 3 points | T3 at 3 points | T3 at 5 points |
+|---|---|---|---|---|---|
+| 35 models, BIRD | 105 | 1.00 / 1.00 | .91 / .90 | .76 / .80 | 1 / 1 |
+| 30 models, BIRD | 52 | 1.00 / .99 | .90 / .90 | .72 / .77 | .99 / 1 |
+| **27 models, BIRD** | **39** | .99 / .97 | .89 / .89 | .69 / .75 | .99 / 1 |
+| 30 models, 60% of BIRD | 31 | .97 / .92 | .87 / .87 | .61 / .67 | .98 / 1 |
+
+Power, chat / open models, with databases that move differently. AGIEval for the same 27 models adds 13 dollars, a second benchmark for T1, and little for T3.
+- *The floor.* Our rule of at least 30 models would fall. By simulation the error bounds hold with 20 to 35 models; what needs a minimum is "ten reruns", which some divisions cannot fill below 24. Proposed for our own runs only: at least 24 models from at least 15 makers. The reason is the price, and no score has been seen. The frozen rules of the leaderboard keep 30.
+- *What is lost.* Nothing can be said about models above 5 dollars or about the makers of kimi, step and grok.
+- *Order.* The leaderboard first: it is free and shows how far real changes of the prompt move identical questions. To keep it from bending our own rules, those are frozen before it is opened, together with a rule for what is bought: nothing for T3 if the largest movement in B0 and B2 is under 2 points, all of BIRD from 2 to 5, 60% of BIRD from 5 up. The limits of this rule are a first proposal.
+
 ### Next
 
 | | Needs |
 |---|---|
+| Rules for our own runs with the rule for buying (D-054), both reviews, frozen | Before the leaderboard is opened |
 | Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Our own full run: 35 models, BIRD and AGIEval sciences, 191,660 answers, about 142 dollars (123 to 164), limit 170 | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
+| Our own full run, if the leaderboard speaks for it: 27 models, BIRD for about 39 dollars, with AGIEval 52 (D-054; before: 35 models, 142 dollars) | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
