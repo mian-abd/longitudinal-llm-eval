@@ -32,16 +32,24 @@ After a change of set-up it was two to four times worse.
 **The test, frozen but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times, reran its models and publishes every answer. Five of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that asks and reads them, without looking at a score.
 
 ```mermaid
-flowchart LR
-    M["25 Jul 2024"] -->|"<b>B0</b>: temperature 0.7 to 0.001,<br/>some words of the prompt. 34 models"| N["11 Aug 2024"]
-    N -->|"too few models,<br/>not used"| O["4 Oct 2024"]
-    O -->|"<b>B1</b>: 824 of 3,600 corrected,<br/>same prompt. 37 models"| P["21 Oct 2024"]
-    P -->|"<b>B2</b>: a paragraph added to the prompt.<br/>38 models met it, 20 did not"| Q["6 Dec 2024"]
-    Q -->|"<b>B3</b>: 293 corrected,<br/>same prompt. 63 models"| R["29 Dec 2024"]
-    R -->|"answers copied,<br/>not used"| S["14 Jun 2025"]
-    S -->|"<b>B4</b>: tool descriptions written anew.<br/>31 models met it, 21 did not"| T["26 Aug 2025"]
-    T -->|"<b>B5</b>: only a wrong hint<br/>taken back. 81 models"| U["3 Nov 2025"]
-    U -->|"<b>B6</b>: nothing changed.<br/>72 models rerun"| V["16 Dec 2025"]
+flowchart TB
+    subgraph same["Same set-up: is the free link good enough? (T1)"]
+        direction LR
+        B1["<b>B1</b>, 4 to 21 Oct 2024<br/>824 of 3,600 questions corrected<br/>37 models"]
+        B3["<b>B3</b>, 6 to 29 Dec 2024<br/>293 of 3,623 corrected<br/>63 models"]
+    end
+    subgraph other["Changed set-up: do identical questions move? (T2, T3)"]
+        direction LR
+        B0["<b>B0</b>, 25 Jul to 11 Aug 2024<br/>temperature 0.7 to 0.001<br/>34 models"]
+        B2["<b>B2</b>, 21 Oct to 6 Dec 2024<br/>paragraph added to the prompt<br/>38 models, 20 without it"]
+        B4["<b>B4</b>, 14 Jun to 26 Aug 2025<br/>tools described in another form<br/>31 models, 21 without it"]
+    end
+    subgraph none["No test, only description"]
+        direction LR
+        B5["<b>B5</b>, to 3 Nov 2025<br/>a wrong hint taken back<br/>81 models"]
+        B6["<b>B6</b>, to 16 Dec 2025<br/>nothing changed, all rerun<br/>72 models"]
+    end
+    same ~~~ other ~~~ none
 ```
 
 | | Same set-up: B1, B3 | Changed set-up: B0, B2, B4 | B5, B6 |
