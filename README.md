@@ -29,12 +29,12 @@ After a change of set-up it was two to four times worse.
 
 ![Error of links through all kept questions, identical questions, and ten reruns, for seven revisions](figures/v6_links.png)
 
-**The test, prepared but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times and publishes every answer. Two of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths and copied replies, without looking at a score.
+**The test, prepared but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times and publishes every answer. Two of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that reads them, without looking at a score. The added paragraph appears neither in the question files nor in the release notes, which is why such checks are needed.
 
 | Update | Changed by the maintainers | Models | Tests |
 |---|---|---|---|
-| 4 to 21 October 2024 | 824 of 3,600 questions or answer keys; prompt the same | 43 | Free link against ten reruns |
-| 21 October to 6 December 2024 | 282 questions or keys, 23 added; a paragraph added to the prompt of some models | 35 with the new prompt, 29 without | Do identical questions move, and are ten reruns better? |
+| 4 to 21 October 2024 | 824 of 3,600 questions or answer keys; prompt the same | 37 | Free link against ten reruns |
+| 21 October to 6 December 2024 | 282 questions or keys, 23 added; a paragraph added to the prompt of some models | 38 with the new prompt, 20 without | Do identical questions move, and are ten reruns better? |
 
 The full design is in [`notes/design_v6.md`](notes/design_v6.md).
 

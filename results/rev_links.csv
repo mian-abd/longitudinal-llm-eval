@@ -1,36 +1,55 @@
 set,setup,link,mean_error,typical_error,weak_to_strong,failed
-open134,changed,no link,-30.908,30.924,-31.62,0
-open134,changed,"line, 10 rerun",-0.518,1.023,-1.047,0
-open134,changed,"line, 5 rerun",-0.656,1.325,-2.953,0
-open134,changed,"line, 20 rerun",-0.466,0.883,-0.798,0
-open134,changed,"line, all rerun",-0.066,0.849,1.075,0
-open134,changed,"shift, 10 rerun",-0.502,1.004,-0.653,0
-open134,changed,all kept,-15.133,15.163,-14.206,0
-open134,changed,2.7 once,-15.123,15.153,-14.153,0
-open134,changed,1.645 repeated,-15.773,15.886,-14.602,0
-open134,changed,trim 20,-16.146,16.365,-15.607,0
-open134,changed,mode,-19.013,20.027,-14.156,0
-open134,changed,untouched,-2.112,2.235,-1.576,0
-open134,changed,"untouched, old form again",0.033,1.125,1.284,0
-open134,changed,"all kept, old form again",-0.071,0.752,1.17,0
-open134,changed,rest: untouched,-2.096,2.226,-1.525,0
-open134,changed,"rest: line, 10 rerun",-0.53,1.022,-0.968,0
-chat142,changed,no link,-32.147,32.151,-31.857,0
-chat142,changed,"line, 10 rerun",-0.383,0.896,1.988,0
-chat142,changed,"line, 5 rerun",-0.346,1.309,2.674,0
-chat142,changed,"line, 20 rerun",-0.281,0.768,-0.736,0
-chat142,changed,"line, all rerun",0.082,0.585,0.634,0
-chat142,changed,"shift, 10 rerun",-0.365,0.854,0.862,0
-chat142,changed,all kept,-16.299,16.324,-14.783,0
-chat142,changed,2.7 once,-16.096,16.127,-14.356,0
-chat142,changed,1.645 repeated,-14.593,14.646,-13.274,0
-chat142,changed,trim 20,-15.304,15.366,-14.357,0
-chat142,changed,mode,-13.731,13.843,-11.491,0
-chat142,changed,untouched,-3.262,3.386,-2.162,0
-chat142,changed,"untouched, old form again",-0.175,0.978,0.529,0
-chat142,changed,"all kept, old form again",-0.012,0.287,0.632,0
-chat142,changed,rest: untouched,-3.245,3.375,-2.121,0
-chat142,changed,"rest: line, 10 rerun",-0.365,0.89,2.02,0
+open134,changed,no link,-30.687,30.702,-31.647,0
+open134,changed,"line, 10 rerun",-0.416,0.943,-1.739,0
+open134,changed,"line, 5 rerun",-0.562,1.248,-2.051,0
+open134,changed,"line, 20 rerun",-0.408,0.831,-0.918,0
+open134,changed,"line, all rerun",0.047,0.797,0.834,0
+open134,changed,"shift, 10 rerun",-0.358,0.918,-0.73,0
+open134,changed,all kept,-15.36,15.386,-14.337,0
+open134,changed,2.7 once,-15.332,15.357,-14.338,0
+open134,changed,1.645 repeated,-15.867,15.94,-15.084,0
+open134,changed,trim 20,-15.985,16.192,-16.032,0
+open134,changed,mode,-18.377,19.191,-15.105,0
+open134,changed,untouched,-2.101,2.22,-1.374,0
+open134,changed,"untouched, old form again",-0.108,1.098,1.591,0
+open134,changed,"all kept, old form again",-0.137,0.721,1.449,0
+open134,changed,rest: untouched,-2.09,2.216,-1.317,0
+open134,changed,"rest: line, 10 rerun",-0.432,0.94,-1.623,0
+open134,changed,"rest: line, 10 rerun, new part",-0.411,0.943,-1.873,0
+chat142,changed,no link,-32.554,32.557,-31.895,0
+chat142,changed,"line, 10 rerun",-1.052,1.373,2.37,0
+chat142,changed,"line, 5 rerun",-1.335,1.788,-3.939,0
+chat142,changed,"line, 20 rerun",-0.766,1.232,-1.798,0
+chat142,changed,"line, all rerun",0.231,1.172,-3.343,0
+chat142,changed,"shift, 10 rerun",-0.933,1.319,1.007,0
+chat142,changed,all kept,-16.713,16.736,-14.821,0
+chat142,changed,2.7 once,-16.512,16.54,-14.401,0
+chat142,changed,1.645 repeated,-15.073,15.117,-12.985,0
+chat142,changed,trim 20,-15.576,15.636,-14.58,0
+chat142,changed,mode,-14.286,14.381,-11.681,0
+chat142,changed,untouched,-3.558,3.677,-2.02,0
+chat142,changed,"untouched, old form again",-0.12,0.996,0.743,0
+chat142,changed,"all kept, old form again",-0.002,0.28,0.528,0
+chat142,changed,rest: untouched,-3.538,3.663,-1.974,0
+chat142,changed,"rest: line, 10 rerun",-1.055,1.37,2.392,0
+chat142,changed,"rest: line, 10 rerun, new part",-1.039,1.376,2.267,0
+chat142c,changed,no link,-32.147,32.151,-31.857,0
+chat142c,changed,"line, 10 rerun",-0.383,0.896,1.988,0
+chat142c,changed,"line, 5 rerun",-0.346,1.309,2.674,0
+chat142c,changed,"line, 20 rerun",-0.281,0.768,-0.736,0
+chat142c,changed,"line, all rerun",0.082,0.585,0.634,0
+chat142c,changed,"shift, 10 rerun",-0.365,0.854,0.862,0
+chat142c,changed,all kept,-16.299,16.324,-14.783,0
+chat142c,changed,2.7 once,-16.096,16.127,-14.356,0
+chat142c,changed,1.645 repeated,-14.593,14.646,-13.274,0
+chat142c,changed,trim 20,-15.304,15.366,-14.357,0
+chat142c,changed,mode,-13.731,13.843,-11.491,0
+chat142c,changed,untouched,-3.262,3.386,-2.162,0
+chat142c,changed,"untouched, old form again",-0.175,0.978,0.529,0
+chat142c,changed,"all kept, old form again",-0.012,0.287,0.632,0
+chat142c,changed,rest: untouched,-3.245,3.375,-2.121,0
+chat142c,changed,"rest: line, 10 rerun",-0.365,0.89,2.02,0
+chat142c,changed,"rest: line, 10 rerun, new part",-0.361,0.891,1.956,0
 hosted42,same,no link,-9.513,9.517,-9.103,0
 hosted42,same,"line, 10 rerun",-0.327,0.892,-2.096,0
 hosted42,same,"line, 5 rerun",-0.499,1.248,-3.353,0
@@ -47,6 +66,7 @@ hosted42,same,"untouched, old form again",0.07,0.596,-0.336,0
 hosted42,same,"all kept, old form again",-0.037,0.037,-0.052,0
 hosted42,same,rest: untouched,0.468,1.084,-0.071,0
 hosted42,same,"rest: line, 10 rerun",-0.268,1.211,-2.14,0
+hosted42,same,"rest: line, 10 rerun, new part",-0.389,1.22,-2.556,0
 redux134,same,no link,1.327,1.328,1.5,0
 redux134,same,"line, 10 rerun",-0.032,0.082,0.105,0
 redux134,same,"line, 5 rerun",-0.007,0.11,0.143,0
@@ -63,6 +83,7 @@ redux134,same,"untouched, old form again",0.001,0.089,0.166,0
 redux134,same,"all kept, old form again",0,0.047,0.107,0
 redux134,same,rest: untouched,0.041,0.386,0.666,0
 redux134,same,"rest: line, 10 rerun",-0.112,0.677,1.672,0
+redux134,same,"rest: line, 10 rerun, new part",-0.204,1.412,-5.209,0
 gsm_direct,same,no link,-10.287,10.322,-11.544,0
 gsm_direct,same,"line, 10 rerun",-0.383,1.571,-6.735,0
 gsm_direct,same,"line, 5 rerun",-0.426,1.958,-6.4,0
@@ -79,6 +100,7 @@ gsm_direct,same,"untouched, old form again",,,,183
 gsm_direct,same,"all kept, old form again",0.235,0.239,0.148,0
 gsm_direct,same,rest: untouched,,,,183
 gsm_direct,same,"rest: line, 10 rerun",,,,183
+gsm_direct,same,"rest: line, 10 rerun, new part",,,,183
 gsm_steps,same,no link,-3.199,3.276,-1.619,0
 gsm_steps,same,"line, 10 rerun",-0.211,1.446,-0.497,0
 gsm_steps,same,"line, 5 rerun",-0.556,2.257,-0.721,0
@@ -95,6 +117,7 @@ gsm_steps,same,"untouched, old form again",,,,200
 gsm_steps,same,"all kept, old form again",-0.389,0.39,-0.446,0
 gsm_steps,same,rest: untouched,,,,200
 gsm_steps,same,"rest: line, 10 rerun",,,,200
+gsm_steps,same,"rest: line, 10 rerun, new part",,,,200
 livebench,same,no link,-4.837,4.842,-4.877,0
 livebench,same,"line, 10 rerun",-0.064,0.665,-1.315,0
 livebench,same,"line, 5 rerun",-0.161,0.908,-1.717,0
@@ -111,6 +134,7 @@ livebench,same,"untouched, old form again",-0.128,1.381,-2.113,0
 livebench,same,"all kept, old form again",-0.128,1.381,-2.113,0
 livebench,same,rest: untouched,-0.108,5.845,-7.545,0
 livebench,same,"rest: line, 10 rerun",-0.384,4.823,-5.795,0
+livebench,same,"rest: line, 10 rerun, new part",,,,200
 livecodebench,same,no link,-3.077,3.086,-2.917,0
 livecodebench,same,"line, 10 rerun",0.084,0.481,0.528,0
 livecodebench,same,"line, 5 rerun",0.206,0.794,0.667,0
@@ -127,38 +151,41 @@ livecodebench,same,"untouched, old form again",-0.025,0.025,-0.039,0
 livecodebench,same,"all kept, old form again",-0.025,0.025,-0.039,0
 livecodebench,same,rest: untouched,,,,135
 livecodebench,same,"rest: line, 10 rerun",,,,135
-swebench_verified,same,no link,14.704,15.266,23.122,0
-swebench_verified,same,"line, 10 rerun",0.29,1.068,6.653,0
-swebench_verified,same,"line, 5 rerun",0.128,1.049,6.595,0
-swebench_verified,same,"line, 20 rerun",0.367,1.123,6.87,0
-swebench_verified,same,"line, all rerun",0.367,1.123,6.87,0
-swebench_verified,same,"shift, 10 rerun",1.227,1.809,6.284,0
-swebench_verified,same,all kept,0.367,1.123,6.87,0
-swebench_verified,same,2.7 once,0.344,1.213,6.97,0
-swebench_verified,same,1.645 repeated,-0.722,6.178,9.942,0
-swebench_verified,same,trim 20,0.885,1.791,7.652,0
-swebench_verified,same,mode,0.483,1.459,6.554,0
-swebench_verified,same,untouched,0.367,1.123,6.87,0
-swebench_verified,same,"untouched, old form again",0.367,1.123,6.87,0
-swebench_verified,same,"all kept, old form again",0.367,1.123,6.87,0
-swebench_verified,same,rest: untouched,0.344,1.119,7.14,0
-swebench_verified,same,"rest: line, 10 rerun",0.276,1.054,6.945,0
-swebench_lite,same,no link,7.91,8.207,12.867,0
-swebench_lite,same,"line, 10 rerun",0.114,0.988,7.8,0
-swebench_lite,same,"line, 5 rerun",-0.231,1.091,7.649,0
-swebench_lite,same,"line, 20 rerun",0.238,1.055,8.072,0
-swebench_lite,same,"line, all rerun",0.238,1.055,8.072,0
-swebench_lite,same,"shift, 10 rerun",-0.293,1.058,1.574,0
-swebench_lite,same,all kept,0.238,1.055,8.072,0
-swebench_lite,same,2.7 once,0.161,1.195,8.072,0
-swebench_lite,same,1.645 repeated,-1.947,8.014,6.549,0
-swebench_lite,same,trim 20,0.131,1.748,3.035,0
-swebench_lite,same,mode,0.228,1.165,6.549,0
-swebench_lite,same,untouched,0.238,1.055,8.072,0
-swebench_lite,same,"untouched, old form again",0.238,1.055,8.072,0
-swebench_lite,same,"all kept, old form again",0.238,1.055,8.072,0
-swebench_lite,same,rest: untouched,0.223,1.189,8.986,0
-swebench_lite,same,"rest: line, 10 rerun",0.091,1.123,8.743,0
+livecodebench,same,"rest: line, 10 rerun, new part",,,,135
+swebench_verified,same,no link,18.136,18.286,24.591,0
+swebench_verified,same,"line, 10 rerun",0.075,0.581,0.749,0
+swebench_verified,same,"line, 5 rerun",0.024,0.66,2.256,0
+swebench_verified,same,"line, 20 rerun",0.081,0.584,0.749,0
+swebench_verified,same,"line, all rerun",0.081,0.584,0.749,0
+swebench_verified,same,"shift, 10 rerun",1.034,2.135,6.304,0
+swebench_verified,same,all kept,0.081,0.584,0.749,0
+swebench_verified,same,2.7 once,0.06,0.596,1.332,0
+swebench_verified,same,1.645 repeated,-1.057,3.282,0.226,0
+swebench_verified,same,trim 20,0.085,0.797,-1.079,0
+swebench_verified,same,mode,0.072,0.587,1.069,0
+swebench_verified,same,untouched,0.081,0.584,0.749,0
+swebench_verified,same,"untouched, old form again",0.081,0.584,0.749,0
+swebench_verified,same,"all kept, old form again",0.081,0.584,0.749,0
+swebench_verified,same,rest: untouched,0.051,0.689,-0.893,0
+swebench_verified,same,"rest: line, 10 rerun",0.045,0.685,-0.893,0
+swebench_verified,same,"rest: line, 10 rerun, new part",,,,200
+swebench_lite,same,no link,9.736,9.852,13.583,0
+swebench_lite,same,"line, 10 rerun",-0.087,1.029,-2.482,0
+swebench_lite,same,"line, 5 rerun",-0.275,1.375,-3.173,0
+swebench_lite,same,"line, 20 rerun",-0.084,1.024,-2.482,0
+swebench_lite,same,"line, all rerun",-0.084,1.024,-2.482,0
+swebench_lite,same,"shift, 10 rerun",0.639,1.49,3.377,0
+swebench_lite,same,all kept,-0.084,1.024,-2.482,0
+swebench_lite,same,2.7 once,-0.063,1.085,-2.482,0
+swebench_lite,same,1.645 repeated,-1.744,5.026,-4.513,0
+swebench_lite,same,trim 20,-0.192,1.5,-9.014,0
+swebench_lite,same,mode,-0.028,1.057,-4.513,0
+swebench_lite,same,untouched,-0.084,1.024,-2.482,0
+swebench_lite,same,"untouched, old form again",-0.084,1.024,-2.482,0
+swebench_lite,same,"all kept, old form again",-0.084,1.024,-2.482,0
+swebench_lite,same,rest: untouched,-0.128,1.206,-3.174,0
+swebench_lite,same,"rest: line, 10 rerun",-0.131,1.212,-3.174,0
+swebench_lite,same,"rest: line, 10 rerun, new part",,,,200
 cifar_v4,same,no link,-8.07,8.138,-6.062,0
 cifar_v4,same,"line, 10 rerun",-0.093,0.469,-0.431,0
 cifar_v4,same,"line, 5 rerun",-0.09,0.901,-0.394,0

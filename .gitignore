@@ -133,4 +133,5 @@ renv/python/
 
 # Study of revisions (design v6)
 !results/rev_*.csv
+!results/bfcl_*.csv
 !figures/v6_*.png

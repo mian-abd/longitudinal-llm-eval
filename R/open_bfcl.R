@@ -1,0 +1,17 @@
+# Opens the held-out cases B1 and B2 of notes/design_v6.md once.  Rscript R/open_bfcl.R real      Output: results/bfcl_tests.csv, bfcl_links.csv, bfcl_spread.csv, bfcl_changes.csv, bfcl_verdicts.csv
+#   "dry" runs the same steps on random right-or-wrong answers of the same shape and writes to data/derived/rev only, so nothing about the real answers is shown.
+source("R/revision_measures.R"); options(width = 220); mode <- commandArgs(TRUE)[1]; stopifnot(mode %in% c("dry", "real")); CO <- as.integer(Sys.getenv("CO", 12)); dg <- function(x) x[, lapply(.SD, function(v) if (is.double(v)) round(v, 3) else v)]
+if (mode == "real") stopifnot("the rules must be frozen first" = file.exists("notes/rules_v6_frozen.md"))
+get <- function(s) { S <- readRDS(sprintf("data/store/%s.rds", s)); if (mode == "dry") { set.seed(1); th <- rnorm(nrow(S$old), 0, .7); r <- function(X, e) { X[] <- as.integer(runif(length(X)) < plogis(outer(th, rnorm(ncol(X)), "+") + e)); X }; S$old <- r(S$old, .8); S$new <- r(S$new, .8) }; enter(S) }
+one <- function(S, cores) { s <- S$name; set.seed(20261227); L <- prep_links(S); E <- links_fast(L, divisions(L$fam)); st <- rowMeans(S$old) + rowMeans(S$new); w <- links_fast(L, matrix(st <= median(st), 1)); P <- shift_parts(S); F <- spread(S); I <- spread_interval(S)
+  list(tests = tests(S, cores = cores), links = data.table(set = s, setup = S$setup, link = colnames(E), mean_error = colMeans(E, na.rm = TRUE), typical_error = apply(E, 2, rms), weak_to_strong = w[1, ]), changes = data.table(set = s, change_by_label(S)),
+       spread = data.table(set = s, setup = S$setup, models = nrow(S$old), not_entered = paste(S$dropped, collapse = " "), P[, .(old = NA_real_, total = mean(total), kept = mean(kept), removed = mean(removed), added = mean(added))][, old := 100 * mean(rowMeans(S$old))], slope = F$slope, tau = sroot(F$tau2), tau_low = I$tau_low, tau_high = I$tau_high, eff_families = I$eff_families, movement(S))) }
+b1 <- get("bfcl_b1"); b2 <- get("bfcl_b2"); co <- get("bfcl_b2_control")
+D <- list(match_kinds(b1), b2); B <- list(b1, match_kinds(get("bfcl_b1x")), only_kind(b2, TRUE), only_kind(b2, FALSE), co)   # D decides T1 (first) and T2, T3 (second); B is shown beside, without a verdict
+stopifnot(D[[1]]$name == "bfcl_b1_calls", D[[2]]$name == "bfcl_b2")
+R <- parallel::mclapply(c(D, B), one, cores = 3, mc.cores = 5); X <- exposed_minus_control(b2, co, CO); X <- data.table(set = "bfcl_b2 against its control", answers = "rerun", setup = "changed", models = nrow(b2$old) + nrow(co$old), X)
+V <- rbindlist(lapply(R[1:2], function(r) data.table(set = r$tests$set[1], test = names(verdict(r$tests)), verdict = verdict(r$tests)))); out <- if (mode == "real") "results/bfcl_" else "data/derived/rev/dry_bfcl_"
+for (n in names(R[[1]])) fwrite(dg(rbindlist(c(lapply(R, `[[`, n), if (n == "tests") list(X)), fill = TRUE)), paste0(out, n, ".csv")); fwrite(V, paste0(out, "verdicts.csv")); print(V)
+for (r in R) { x <- r$tests; cat("\n", x$set[1], x$models[1], "models\n"); print(dg(x[, .(what, estimate, se_families, se_questions, df, low, high)])) }; print(dg(X[, .(set, what, estimate, se_families, se_questions, df, low, high)]))
+m <- R[[1]]$tests[what == "change of untouched", estimate]; if (abs(m) >= LIMIT) cat("Note for T1: the identical questions moved by", round(m, 1), "points, so the label 'same set-up' is in doubt.\n")
+cat(mode, "run finished", format(Sys.time()), "\n")

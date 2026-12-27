@@ -1,0 +1,326 @@
+a,b,what_changed,shared_move,spread,same_way
+gen|digit_labels|p0,gen|digit_labels|p1,order of options,1.58,3.6,0.58
+gen|digit_labels|p0,gen|digit_labels|p2,order of options,0.12,0.16,0.67
+gen|digit_labels|p0,gen|digit_labels|p3,order of options,0.56,-0.2,0.92
+gen|digit_labels|p0,gen|digit_labels|p4,order of options,3.41,4.06,0.92
+gen|digit_labels|p0,gen|digit_labels|p5,order of options,2.02,3.35,0.75
+gen|digit_labels|p0,gen|instruction|p0,wording,14.82,8.12,0.92
+gen|digit_labels|p0,gen|instruction|p1,wording and order,15.07,7.8,0.92
+gen|digit_labels|p0,gen|instruction|p2,wording and order,14.72,8.11,0.92
+gen|digit_labels|p0,gen|instruction|p3,wording and order,14.28,8.18,0.92
+gen|digit_labels|p0,gen|instruction|p4,wording and order,14.33,7.85,0.92
+gen|digit_labels|p0,gen|instruction|p5,wording and order,14.75,8.14,0.92
+gen|digit_labels|p0,gen|letter_paren|p0,wording,18.06,6.47,1.0
+gen|digit_labels|p0,gen|letter_paren|p1,wording and order,19.01,6.08,1.0
+gen|digit_labels|p0,gen|letter_paren|p2,wording and order,17.95,6.53,1.0
+gen|digit_labels|p0,gen|letter_paren|p3,wording and order,17.79,6.41,1.0
+gen|digit_labels|p0,gen|letter_paren|p4,wording and order,17.82,6.48,1.0
+gen|digit_labels|p0,gen|letter_paren|p5,wording and order,18.56,6.17,1.0
+gen|digit_labels|p0,gen|letter_plain|p0,wording,25.12,8.68,1.0
+gen|digit_labels|p0,gen|letter_plain|p1,wording and order,25.14,9.34,1.0
+gen|digit_labels|p0,gen|letter_plain|p2,wording and order,24.9,8.77,1.0
+gen|digit_labels|p0,gen|letter_plain|p3,wording and order,24.69,8.86,1.0
+gen|digit_labels|p0,gen|letter_plain|p4,wording and order,24.62,9.65,1.0
+gen|digit_labels|p0,gen|letter_plain|p5,wording and order,24.73,9.54,1.0
+gen|digit_labels|p0,ll|cloze_plain,how the answer is read,2.42,12.47,0.5
+gen|digit_labels|p0,ll|cloze_question,how the answer is read,4.48,13.67,0.5
+gen|digit_labels|p1,gen|digit_labels|p2,order of options,1.45,3.72,0.5
+gen|digit_labels|p1,gen|digit_labels|p3,order of options,1.02,3.65,0.33
+gen|digit_labels|p1,gen|digit_labels|p4,order of options,1.83,1.36,1.0
+gen|digit_labels|p1,gen|digit_labels|p5,order of options,0.44,0.21,0.83
+gen|digit_labels|p1,gen|instruction|p0,wording and order,16.4,9.3,0.92
+gen|digit_labels|p1,gen|instruction|p1,wording,16.65,9.03,0.92
+gen|digit_labels|p1,gen|instruction|p2,wording and order,16.3,9.26,0.92
+gen|digit_labels|p1,gen|instruction|p3,wording and order,15.86,9.37,0.92
+gen|digit_labels|p1,gen|instruction|p4,wording and order,15.91,9.09,0.92
+gen|digit_labels|p1,gen|instruction|p5,wording and order,16.33,9.34,0.92
+gen|digit_labels|p1,gen|letter_paren|p0,wording and order,19.63,9.05,1.0
+gen|digit_labels|p1,gen|letter_paren|p1,wording,20.59,8.83,1.0
+gen|digit_labels|p1,gen|letter_paren|p2,wording and order,19.53,9.11,1.0
+gen|digit_labels|p1,gen|letter_paren|p3,wording and order,19.37,8.99,1.0
+gen|digit_labels|p1,gen|letter_paren|p4,wording and order,19.4,9.14,1.0
+gen|digit_labels|p1,gen|letter_paren|p5,wording and order,20.14,8.89,1.0
+gen|digit_labels|p1,gen|letter_plain|p0,wording and order,26.69,10.65,1.0
+gen|digit_labels|p1,gen|letter_plain|p1,wording,26.72,11.19,1.0
+gen|digit_labels|p1,gen|letter_plain|p2,wording and order,26.48,10.76,1.0
+gen|digit_labels|p1,gen|letter_plain|p3,wording and order,26.27,10.87,1.0
+gen|digit_labels|p1,gen|letter_plain|p4,wording and order,26.2,11.67,1.0
+gen|digit_labels|p1,gen|letter_plain|p5,wording and order,26.31,11.36,1.0
+gen|digit_labels|p1,ll|cloze_plain,how the answer is read,0.84,11.28,0.42
+gen|digit_labels|p1,ll|cloze_question,how the answer is read,2.9,11.6,0.5
+gen|digit_labels|p2,gen|digit_labels|p3,order of options,0.44,-0.15,0.83
+gen|digit_labels|p2,gen|digit_labels|p4,order of options,3.28,4.19,0.83
+gen|digit_labels|p2,gen|digit_labels|p5,order of options,1.89,3.46,0.75
+gen|digit_labels|p2,gen|instruction|p0,wording and order,14.95,8.26,0.92
+gen|digit_labels|p2,gen|instruction|p1,wording and order,15.2,7.95,0.92
+gen|digit_labels|p2,gen|instruction|p2,wording,14.84,8.26,0.92
+gen|digit_labels|p2,gen|instruction|p3,wording and order,14.41,8.32,0.92
+gen|digit_labels|p2,gen|instruction|p4,wording and order,14.45,8.0,0.92
+gen|digit_labels|p2,gen|instruction|p5,wording and order,14.87,8.28,0.92
+gen|digit_labels|p2,gen|letter_paren|p0,wording and order,18.18,6.45,1.0
+gen|digit_labels|p2,gen|letter_paren|p1,wording and order,19.13,6.05,1.0
+gen|digit_labels|p2,gen|letter_paren|p2,wording,18.07,6.5,1.0
+gen|digit_labels|p2,gen|letter_paren|p3,wording and order,17.91,6.37,1.0
+gen|digit_labels|p2,gen|letter_paren|p4,wording and order,17.95,6.46,1.0
+gen|digit_labels|p2,gen|letter_paren|p5,wording and order,18.68,6.14,1.0
+gen|digit_labels|p2,gen|letter_plain|p0,wording and order,25.24,8.65,1.0
+gen|digit_labels|p2,gen|letter_plain|p1,wording and order,25.27,9.3,1.0
+gen|digit_labels|p2,gen|letter_plain|p2,wording,25.03,8.73,1.0
+gen|digit_labels|p2,gen|letter_plain|p3,wording and order,24.81,8.81,1.0
+gen|digit_labels|p2,gen|letter_plain|p4,wording and order,24.74,9.6,1.0
+gen|digit_labels|p2,gen|letter_plain|p5,wording and order,24.86,9.51,1.0
+gen|digit_labels|p2,ll|cloze_plain,how the answer is read,2.3,12.66,0.5
+gen|digit_labels|p2,ll|cloze_question,how the answer is read,4.35,13.84,0.5
+gen|digit_labels|p3,gen|digit_labels|p4,order of options,2.84,4.06,0.75
+gen|digit_labels|p3,gen|digit_labels|p5,order of options,1.45,3.39,0.58
+gen|digit_labels|p3,gen|instruction|p0,wording and order,15.38,8.16,0.92
+gen|digit_labels|p3,gen|instruction|p1,wording and order,15.63,7.88,0.92
+gen|digit_labels|p3,gen|instruction|p2,wording and order,15.28,8.15,0.92
+gen|digit_labels|p3,gen|instruction|p3,wording,14.85,8.24,0.92
+gen|digit_labels|p3,gen|instruction|p4,wording and order,14.89,7.92,0.92
+gen|digit_labels|p3,gen|instruction|p5,wording and order,15.31,8.24,0.92
+gen|digit_labels|p3,gen|letter_paren|p0,wording and order,18.62,6.37,1.0
+gen|digit_labels|p3,gen|letter_paren|p1,wording and order,19.57,6.0,1.0
+gen|digit_labels|p3,gen|letter_paren|p2,wording and order,18.51,6.41,1.0
+gen|digit_labels|p3,gen|letter_paren|p3,wording,18.35,6.29,1.0
+gen|digit_labels|p3,gen|letter_paren|p4,wording and order,18.38,6.36,1.0
+gen|digit_labels|p3,gen|letter_paren|p5,wording and order,19.12,6.09,1.0
+gen|digit_labels|p3,gen|letter_plain|p0,wording and order,25.68,8.67,1.0
+gen|digit_labels|p3,gen|letter_plain|p1,wording and order,25.7,9.36,1.0
+gen|digit_labels|p3,gen|letter_plain|p2,wording and order,25.47,8.76,1.0
+gen|digit_labels|p3,gen|letter_plain|p3,wording,25.25,8.84,1.0
+gen|digit_labels|p3,gen|letter_plain|p4,wording and order,25.18,9.65,1.0
+gen|digit_labels|p3,gen|letter_plain|p5,wording and order,25.29,9.56,1.0
+gen|digit_labels|p3,ll|cloze_plain,how the answer is read,1.86,12.48,0.5
+gen|digit_labels|p3,ll|cloze_question,how the answer is read,3.92,13.65,0.5
+gen|digit_labels|p4,gen|digit_labels|p5,order of options,1.39,1.25,0.92
+gen|digit_labels|p4,gen|instruction|p0,wording and order,18.23,9.24,0.92
+gen|digit_labels|p4,gen|instruction|p1,wording and order,18.48,9.05,0.92
+gen|digit_labels|p4,gen|instruction|p2,wording and order,18.13,9.21,0.92
+gen|digit_labels|p4,gen|instruction|p3,wording and order,17.69,9.34,0.92
+gen|digit_labels|p4,gen|instruction|p4,wording,17.74,9.03,0.92
+gen|digit_labels|p4,gen|instruction|p5,wording and order,18.15,9.39,0.92
+gen|digit_labels|p4,gen|letter_paren|p0,wording and order,21.46,8.88,1.0
+gen|digit_labels|p4,gen|letter_paren|p1,wording and order,22.42,8.71,1.0
+gen|digit_labels|p4,gen|letter_paren|p2,wording and order,21.35,8.94,1.0
+gen|digit_labels|p4,gen|letter_paren|p3,wording and order,21.19,8.87,1.0
+gen|digit_labels|p4,gen|letter_paren|p4,wording,21.23,8.93,1.0
+gen|digit_labels|p4,gen|letter_paren|p5,wording and order,21.97,8.81,1.0
+gen|digit_labels|p4,gen|letter_plain|p0,wording and order,28.52,10.36,1.0
+gen|digit_labels|p4,gen|letter_plain|p1,wording and order,28.55,10.97,1.0
+gen|digit_labels|p4,gen|letter_plain|p2,wording and order,28.31,10.49,1.0
+gen|digit_labels|p4,gen|letter_plain|p3,wording and order,28.09,10.61,1.0
+gen|digit_labels|p4,gen|letter_plain|p4,wording,28.02,11.41,1.0
+gen|digit_labels|p4,gen|letter_plain|p5,wording and order,28.14,11.13,1.0
+gen|digit_labels|p4,ll|cloze_plain,how the answer is read,0.98,11.81,0.58
+gen|digit_labels|p4,ll|cloze_question,how the answer is read,1.07,11.59,0.5
+gen|digit_labels|p5,gen|instruction|p0,wording and order,16.84,9.08,0.92
+gen|digit_labels|p5,gen|instruction|p1,wording and order,17.09,8.85,0.92
+gen|digit_labels|p5,gen|instruction|p2,wording and order,16.73,9.06,0.92
+gen|digit_labels|p5,gen|instruction|p3,wording and order,16.3,9.17,0.92
+gen|digit_labels|p5,gen|instruction|p4,wording and order,16.35,8.89,0.92
+gen|digit_labels|p5,gen|instruction|p5,wording,16.76,9.18,0.92
+gen|digit_labels|p5,gen|letter_paren|p0,wording and order,20.07,8.63,1.0
+gen|digit_labels|p5,gen|letter_paren|p1,wording and order,21.02,8.41,1.0
+gen|digit_labels|p5,gen|letter_paren|p2,wording and order,19.96,8.71,1.0
+gen|digit_labels|p5,gen|letter_paren|p3,wording and order,19.8,8.59,1.0
+gen|digit_labels|p5,gen|letter_paren|p4,wording and order,19.84,8.71,1.0
+gen|digit_labels|p5,gen|letter_paren|p5,wording,20.58,8.47,1.0
+gen|digit_labels|p5,gen|letter_plain|p0,wording and order,27.13,10.35,1.0
+gen|digit_labels|p5,gen|letter_plain|p1,wording and order,27.16,10.92,1.0
+gen|digit_labels|p5,gen|letter_plain|p2,wording and order,26.92,10.48,1.0
+gen|digit_labels|p5,gen|letter_plain|p3,wording and order,26.7,10.59,1.0
+gen|digit_labels|p5,gen|letter_plain|p4,wording and order,26.63,11.38,1.0
+gen|digit_labels|p5,gen|letter_plain|p5,wording,26.75,11.09,1.0
+gen|digit_labels|p5,ll|cloze_plain,how the answer is read,0.41,11.52,0.42
+gen|digit_labels|p5,ll|cloze_question,how the answer is read,2.46,11.76,0.5
+gen|instruction|p0,gen|instruction|p1,order of options,0.25,0.74,0.58
+gen|instruction|p0,gen|instruction|p2,order of options,0.1,0.07,0.5
+gen|instruction|p0,gen|instruction|p3,order of options,0.54,-0.3,0.83
+gen|instruction|p0,gen|instruction|p4,order of options,0.49,0.39,0.83
+gen|instruction|p0,gen|instruction|p5,order of options,0.07,1.03,0.5
+gen|instruction|p0,gen|letter_paren|p0,wording,3.23,7.78,0.58
+gen|instruction|p0,gen|letter_paren|p1,wording and order,4.19,7.8,0.5
+gen|instruction|p0,gen|letter_paren|p2,wording and order,3.13,7.9,0.58
+gen|instruction|p0,gen|letter_paren|p3,wording and order,2.97,7.96,0.58
+gen|instruction|p0,gen|letter_paren|p4,wording and order,3.0,7.84,0.5
+gen|instruction|p0,gen|letter_paren|p5,wording and order,3.74,7.58,0.5
+gen|instruction|p0,gen|letter_plain|p0,wording,10.29,11.43,0.83
+gen|instruction|p0,gen|letter_plain|p1,wording and order,10.32,12.1,0.83
+gen|instruction|p0,gen|letter_plain|p2,wording and order,10.08,11.61,0.75
+gen|instruction|p0,gen|letter_plain|p3,wording and order,9.87,11.84,0.75
+gen|instruction|p0,gen|letter_plain|p4,wording and order,9.8,12.21,0.75
+gen|instruction|p0,gen|letter_plain|p5,wording and order,9.91,12.23,0.75
+gen|instruction|p0,ll|cloze_plain,how the answer is read,17.24,16.18,0.92
+gen|instruction|p0,ll|cloze_question,how the answer is read,19.3,16.77,0.92
+gen|instruction|p1,gen|instruction|p2,order of options,0.35,0.86,0.75
+gen|instruction|p1,gen|instruction|p3,order of options,0.79,0.67,0.92
+gen|instruction|p1,gen|instruction|p4,order of options,0.74,0.56,0.92
+gen|instruction|p1,gen|instruction|p5,order of options,0.32,0.43,0.67
+gen|instruction|p1,gen|letter_paren|p0,wording and order,2.98,7.8,0.58
+gen|instruction|p1,gen|letter_paren|p1,wording,3.94,7.77,0.58
+gen|instruction|p1,gen|letter_paren|p2,wording and order,2.87,7.92,0.58
+gen|instruction|p1,gen|letter_paren|p3,wording and order,2.72,7.96,0.58
+gen|instruction|p1,gen|letter_paren|p4,wording and order,2.75,7.87,0.58
+gen|instruction|p1,gen|letter_paren|p5,wording and order,3.49,7.55,0.58
+gen|instruction|p1,gen|letter_plain|p0,wording and order,10.04,11.33,0.75
+gen|instruction|p1,gen|letter_plain|p1,wording,10.07,11.98,0.83
+gen|instruction|p1,gen|letter_plain|p2,wording and order,9.83,11.49,0.75
+gen|instruction|p1,gen|letter_plain|p3,wording and order,9.62,11.74,0.67
+gen|instruction|p1,gen|letter_plain|p4,wording and order,9.55,12.12,0.75
+gen|instruction|p1,gen|letter_plain|p5,wording and order,9.66,12.12,0.75
+gen|instruction|p1,ll|cloze_plain,how the answer is read,17.5,15.93,0.92
+gen|instruction|p1,ll|cloze_question,how the answer is read,19.55,16.62,0.92
+gen|instruction|p2,gen|instruction|p3,order of options,0.43,0.21,0.75
+gen|instruction|p2,gen|instruction|p4,order of options,0.39,0.74,0.58
+gen|instruction|p2,gen|instruction|p5,order of options,0.03,1.26,0.58
+gen|instruction|p2,gen|letter_paren|p0,wording and order,3.34,7.73,0.58
+gen|instruction|p2,gen|letter_paren|p1,wording and order,4.29,7.78,0.58
+gen|instruction|p2,gen|letter_paren|p2,wording,3.23,7.84,0.5
+gen|instruction|p2,gen|letter_paren|p3,wording and order,3.07,7.89,0.58
+gen|instruction|p2,gen|letter_paren|p4,wording and order,3.1,7.8,0.5
+gen|instruction|p2,gen|letter_paren|p5,wording and order,3.84,7.56,0.58
+gen|instruction|p2,gen|letter_plain|p0,wording and order,10.4,11.38,0.83
+gen|instruction|p2,gen|letter_plain|p1,wording and order,10.42,12.05,0.83
+gen|instruction|p2,gen|letter_plain|p2,wording,10.19,11.56,0.75
+gen|instruction|p2,gen|letter_plain|p3,wording and order,9.97,11.8,0.75
+gen|instruction|p2,gen|letter_plain|p4,wording and order,9.9,12.16,0.83
+gen|instruction|p2,gen|letter_plain|p5,wording and order,10.01,12.18,0.75
+gen|instruction|p2,ll|cloze_plain,how the answer is read,17.14,16.03,0.92
+gen|instruction|p2,ll|cloze_question,how the answer is read,19.2,16.64,0.92
+gen|instruction|p3,gen|instruction|p4,order of options,0.05,0.54,0.58
+gen|instruction|p3,gen|instruction|p5,order of options,0.46,0.95,0.67
+gen|instruction|p3,gen|letter_paren|p0,wording and order,3.77,7.87,0.67
+gen|instruction|p3,gen|letter_paren|p1,wording and order,4.73,7.88,0.75
+gen|instruction|p3,gen|letter_paren|p2,wording and order,3.66,7.98,0.67
+gen|instruction|p3,gen|letter_paren|p3,wording,3.5,8.05,0.58
+gen|instruction|p3,gen|letter_paren|p4,wording and order,3.54,7.94,0.58
+gen|instruction|p3,gen|letter_paren|p5,wording and order,4.28,7.67,0.67
+gen|instruction|p3,gen|letter_plain|p0,wording and order,10.83,11.48,0.83
+gen|instruction|p3,gen|letter_plain|p1,wording and order,10.86,12.13,0.83
+gen|instruction|p3,gen|letter_plain|p2,wording and order,10.62,11.66,0.75
+gen|instruction|p3,gen|letter_plain|p3,wording,10.4,11.89,0.75
+gen|instruction|p3,gen|letter_plain|p4,wording and order,10.33,12.25,0.83
+gen|instruction|p3,gen|letter_plain|p5,wording and order,10.45,12.27,0.75
+gen|instruction|p3,ll|cloze_plain,how the answer is read,16.71,16.25,0.92
+gen|instruction|p3,ll|cloze_question,how the answer is read,18.76,16.93,0.92
+gen|instruction|p4,gen|instruction|p5,order of options,0.42,0.86,0.75
+gen|instruction|p4,gen|letter_paren|p0,wording and order,3.73,7.68,0.67
+gen|instruction|p4,gen|letter_paren|p1,wording and order,4.68,7.63,0.67
+gen|instruction|p4,gen|letter_paren|p2,wording and order,3.62,7.81,0.67
+gen|instruction|p4,gen|letter_paren|p3,wording and order,3.46,7.86,0.58
+gen|instruction|p4,gen|letter_paren|p4,wording,3.49,7.73,0.58
+gen|instruction|p4,gen|letter_paren|p5,wording and order,4.23,7.44,0.67
+gen|instruction|p4,gen|letter_plain|p0,wording and order,10.79,11.11,0.92
+gen|instruction|p4,gen|letter_plain|p1,wording and order,10.81,11.78,0.83
+gen|instruction|p4,gen|letter_plain|p2,wording and order,10.58,11.28,0.75
+gen|instruction|p4,gen|letter_plain|p3,wording and order,10.36,11.52,0.75
+gen|instruction|p4,gen|letter_plain|p4,wording,10.29,11.9,0.83
+gen|instruction|p4,gen|letter_plain|p5,wording and order,10.4,11.92,0.83
+gen|instruction|p4,ll|cloze_plain,how the answer is read,16.75,16.03,0.92
+gen|instruction|p4,ll|cloze_question,how the answer is read,18.81,16.63,0.92
+gen|instruction|p5,gen|letter_paren|p0,wording and order,3.31,8.23,0.58
+gen|instruction|p5,gen|letter_paren|p1,wording and order,4.26,8.15,0.58
+gen|instruction|p5,gen|letter_paren|p2,wording and order,3.2,8.36,0.58
+gen|instruction|p5,gen|letter_paren|p3,wording and order,3.04,8.4,0.58
+gen|instruction|p5,gen|letter_paren|p4,wording and order,3.07,8.3,0.58
+gen|instruction|p5,gen|letter_paren|p5,wording,3.81,7.94,0.58
+gen|instruction|p5,gen|letter_plain|p0,wording and order,10.37,11.66,0.75
+gen|instruction|p5,gen|letter_plain|p1,wording and order,10.39,12.29,0.83
+gen|instruction|p5,gen|letter_plain|p2,wording and order,10.16,11.82,0.67
+gen|instruction|p5,gen|letter_plain|p3,wording and order,9.94,12.07,0.67
+gen|instruction|p5,gen|letter_plain|p4,wording and order,9.87,12.43,0.75
+gen|instruction|p5,gen|letter_plain|p5,wording,9.98,12.42,0.75
+gen|instruction|p5,ll|cloze_plain,how the answer is read,17.17,16.23,0.92
+gen|instruction|p5,ll|cloze_question,how the answer is read,19.23,16.97,0.92
+gen|letter_paren|p0,gen|letter_paren|p1,order of options,0.95,0.87,0.83
+gen|letter_paren|p0,gen|letter_paren|p2,order of options,0.11,0.28,0.67
+gen|letter_paren|p0,gen|letter_paren|p3,order of options,0.27,0.24,0.67
+gen|letter_paren|p0,gen|letter_paren|p4,order of options,0.23,0.41,0.75
+gen|letter_paren|p0,gen|letter_paren|p5,order of options,0.51,0.96,0.67
+gen|letter_paren|p0,gen|letter_plain|p0,wording,7.06,5.47,0.83
+gen|letter_paren|p0,gen|letter_plain|p1,wording and order,7.09,6.23,0.83
+gen|letter_paren|p0,gen|letter_plain|p2,wording and order,6.85,5.58,0.83
+gen|letter_paren|p0,gen|letter_plain|p3,wording and order,6.63,5.76,0.83
+gen|letter_paren|p0,gen|letter_plain|p4,wording and order,6.56,6.17,0.83
+gen|letter_paren|p0,gen|letter_plain|p5,wording and order,6.68,6.42,0.83
+gen|letter_paren|p0,ll|cloze_plain,how the answer is read,20.48,17.13,1.0
+gen|letter_paren|p0,ll|cloze_question,how the answer is read,22.53,17.73,1.0
+gen|letter_paren|p1,gen|letter_paren|p2,order of options,1.06,1.19,0.75
+gen|letter_paren|p1,gen|letter_paren|p3,order of options,1.22,0.98,0.92
+gen|letter_paren|p1,gen|letter_paren|p4,order of options,1.19,0.65,0.83
+gen|letter_paren|p1,gen|letter_paren|p5,order of options,0.45,-0.11,0.75
+gen|letter_paren|p1,gen|letter_plain|p0,wording and order,6.11,5.3,0.83
+gen|letter_paren|p1,gen|letter_plain|p1,wording,6.13,6.09,0.83
+gen|letter_paren|p1,gen|letter_plain|p2,wording and order,5.9,5.42,0.83
+gen|letter_paren|p1,gen|letter_plain|p3,wording and order,5.68,5.57,0.83
+gen|letter_paren|p1,gen|letter_plain|p4,wording and order,5.61,6.07,0.83
+gen|letter_paren|p1,gen|letter_plain|p5,wording and order,5.72,6.27,0.83
+gen|letter_paren|p1,ll|cloze_plain,how the answer is read,21.43,16.92,1.0
+gen|letter_paren|p1,ll|cloze_question,how the answer is read,23.49,17.59,1.0
+gen|letter_paren|p2,gen|letter_paren|p3,order of options,0.16,0.07,0.58
+gen|letter_paren|p2,gen|letter_paren|p4,order of options,0.12,0.7,0.58
+gen|letter_paren|p2,gen|letter_paren|p5,order of options,0.61,1.35,0.67
+gen|letter_paren|p2,gen|letter_plain|p0,wording and order,7.17,5.32,0.83
+gen|letter_paren|p2,gen|letter_plain|p1,wording and order,7.2,6.08,0.83
+gen|letter_paren|p2,gen|letter_plain|p2,wording,6.96,5.42,0.83
+gen|letter_paren|p2,gen|letter_plain|p3,wording and order,6.74,5.58,0.83
+gen|letter_paren|p2,gen|letter_plain|p4,wording and order,6.67,6.0,0.83
+gen|letter_paren|p2,gen|letter_plain|p5,wording and order,6.79,6.27,0.83
+gen|letter_paren|p2,ll|cloze_plain,how the answer is read,20.37,17.16,1.0
+gen|letter_paren|p2,ll|cloze_question,how the answer is read,22.42,17.8,1.0
+gen|letter_paren|p3,gen|letter_paren|p4,order of options,0.03,0.7,0.5
+gen|letter_paren|p3,gen|letter_paren|p5,order of options,0.77,1.12,0.75
+gen|letter_paren|p3,gen|letter_plain|p0,wording and order,7.33,5.31,0.83
+gen|letter_paren|p3,gen|letter_plain|p1,wording and order,7.35,6.06,0.83
+gen|letter_paren|p3,gen|letter_plain|p2,wording and order,7.12,5.41,0.83
+gen|letter_paren|p3,gen|letter_plain|p3,wording,6.9,5.57,0.83
+gen|letter_paren|p3,gen|letter_plain|p4,wording and order,6.83,6.03,0.83
+gen|letter_paren|p3,gen|letter_plain|p5,wording and order,6.94,6.26,0.83
+gen|letter_paren|p3,ll|cloze_plain,how the answer is read,20.21,16.95,1.0
+gen|letter_paren|p3,ll|cloze_question,how the answer is read,22.27,17.6,1.0
+gen|letter_paren|p4,gen|letter_paren|p5,order of options,0.74,0.94,0.67
+gen|letter_paren|p4,gen|letter_plain|p0,wording and order,7.29,5.47,0.83
+gen|letter_paren|p4,gen|letter_plain|p1,wording and order,7.32,6.31,0.83
+gen|letter_paren|p4,gen|letter_plain|p2,wording and order,7.08,5.6,0.83
+gen|letter_paren|p4,gen|letter_plain|p3,wording and order,6.87,5.74,0.83
+gen|letter_paren|p4,gen|letter_plain|p4,wording,6.8,6.24,0.83
+gen|letter_paren|p4,gen|letter_plain|p5,wording and order,6.91,6.5,0.83
+gen|letter_paren|p4,ll|cloze_plain,how the answer is read,20.25,17.05,1.0
+gen|letter_paren|p4,ll|cloze_question,how the answer is read,22.3,17.65,1.0
+gen|letter_paren|p5,gen|letter_plain|p0,wording and order,6.56,5.55,0.83
+gen|letter_paren|p5,gen|letter_plain|p1,wording and order,6.58,6.32,0.83
+gen|letter_paren|p5,gen|letter_plain|p2,wording and order,6.34,5.68,0.83
+gen|letter_paren|p5,gen|letter_plain|p3,wording and order,6.13,5.85,0.83
+gen|letter_paren|p5,gen|letter_plain|p4,wording and order,6.06,6.32,0.83
+gen|letter_paren|p5,gen|letter_plain|p5,wording,6.17,6.48,0.83
+gen|letter_paren|p5,ll|cloze_plain,how the answer is read,20.98,16.91,1.0
+gen|letter_paren|p5,ll|cloze_question,how the answer is read,23.04,17.57,1.0
+gen|letter_plain|p0,gen|letter_plain|p1,order of options,0.03,0.97,0.67
+gen|letter_plain|p0,gen|letter_plain|p2,order of options,0.21,0.22,0.67
+gen|letter_plain|p0,gen|letter_plain|p3,order of options,0.43,0.44,0.67
+gen|letter_plain|p0,gen|letter_plain|p4,order of options,0.5,1.07,0.58
+gen|letter_plain|p0,gen|letter_plain|p5,order of options,0.38,1.18,0.58
+gen|letter_plain|p0,ll|cloze_plain,how the answer is read,27.54,18.5,1.0
+gen|letter_plain|p0,ll|cloze_question,how the answer is read,29.59,18.69,1.0
+gen|letter_plain|p1,gen|letter_plain|p2,order of options,0.24,0.99,0.75
+gen|letter_plain|p1,gen|letter_plain|p3,order of options,0.46,1.04,0.83
+gen|letter_plain|p1,gen|letter_plain|p4,order of options,0.53,0.84,0.58
+gen|letter_plain|p1,gen|letter_plain|p5,order of options,0.41,-0.33,0.75
+gen|letter_plain|p1,ll|cloze_plain,how the answer is read,27.57,19.1,1.0
+gen|letter_plain|p1,ll|cloze_question,how the answer is read,29.62,19.31,1.0
+gen|letter_plain|p2,gen|letter_plain|p3,order of options,0.22,0.23,0.58
+gen|letter_plain|p2,gen|letter_plain|p4,order of options,0.29,1.0,0.5
+gen|letter_plain|p2,gen|letter_plain|p5,order of options,0.17,1.2,0.42
+gen|letter_plain|p2,ll|cloze_plain,how the answer is read,27.33,18.57,1.0
+gen|letter_plain|p2,ll|cloze_question,how the answer is read,29.38,18.77,1.0
+gen|letter_plain|p3,gen|letter_plain|p4,order of options,0.07,1.06,0.67
+gen|letter_plain|p3,gen|letter_plain|p5,order of options,0.05,1.29,0.58
+gen|letter_plain|p3,ll|cloze_plain,how the answer is read,27.11,18.62,1.0
+gen|letter_plain|p3,ll|cloze_question,how the answer is read,29.17,18.87,1.0
+gen|letter_plain|p4,gen|letter_plain|p5,order of options,0.12,0.97,0.5
+gen|letter_plain|p4,ll|cloze_plain,how the answer is read,27.04,19.54,0.92
+gen|letter_plain|p4,ll|cloze_question,how the answer is read,29.1,19.79,1.0
+gen|letter_plain|p5,ll|cloze_plain,how the answer is read,27.16,19.29,1.0
+gen|letter_plain|p5,ll|cloze_question,how the answer is read,29.21,19.45,1.0
+ll|cloze_plain,ll|cloze_question,wording,2.05,6.06,0.75

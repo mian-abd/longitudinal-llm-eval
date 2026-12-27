@@ -1108,6 +1108,27 @@ The maintainers publish every model's answer and verdict for each dated update, 
 **D-047. Draft 4 of the design.** `waiting for both reviewers`
 B1 decides T1, B2 decides T2 and T3. The single-turn part only: the multi-turn part had a new grader each time, and entries graded by running code depend on outside services. Models are left out by blind rules (incomplete, copied replies, failed calls, unclear set-up).
 
+**A-032. Round 4 with both reviewers, on drafts 4 and 5.** `done, signatures on draft 6 pending`
+- *Statistics*: signed the design on three conditions, all accepted. (a) On the rest, ten reruns may also be read through the new questions alone, and the better of the two forms is the rival; read only through the whole new score they share the blind spot of the identical questions, and T1 could not fail. (b) T3 needs at least 1 point to hold and fails if the upper bound is below 1 point; before, it could not fail. (c) A model enters by its old score only; choosing by the new score selects on the outcome.
+- *Field*: signed with six changes, two of them conditions for the function-calling set, all accepted after checking them in the code history. See X-028.
+
+**X-028. Mistakes in the preparation of the function-calling set, found before opening.** `fixed`
+1. In B1 the shared reader of replies changed on 20 October (it began to strip backticks). Our check "same reply, same verdict in more than 99% of cases" was pooled over models and hid this. Now a model is left out if more than 1% of its replies are cleaned differently (gpt-4o 25.6%, o1-mini 5.3%, three Gemini models 1.4% to 2.8%), and the verdict check is made per model. It caught one more model in each case.
+2. In B2 four xLAM models were in the control group although their code hands them the new prompt, and five Gemini function-calling models had their replies read by a new library version. The first moved to the exposed group, the second are in neither.
+3. 40% of the identical questions in B1 want no call, against 1 of 824 in the rest. Both links now use only the kinds of question the target contains.
+4. The 794 changed prompts come from only 56 edits. Entries with the same edited tool now stay in one block, so the standard error is honest about that.
+5. A planned rule for "models that never call a tool" was wrong, and one program would have applied no rule at all to this set. Both programs now take the rule from one function (`enter`).
+6. The reader for the 2025 snapshot broke lines at Unicode separators. Fixed; the three snapshots used here are unchanged.
+
+**D-048. Draft 6 of the design.** `waiting for signatures`
+B1: 37 models, 8 families; B2: 38 models with the new prompt, 11 families, and 20 without it, 6 families. Added: exact computing steps, so that a second program can be written from the text; the sentence we may write about the *prompt* depends on exposed minus control. Drafts 1 to 5 are kept outside the repository.
+
+**R-075. How far do identical questions move when only the harness changes? A public grid.** `exploratory`
+12 open models, 3,679 questions, 26 set-ups with models and questions fixed (arXiv 2608.21382, public data; `python/explore_harness_grid.py`, `results/rev_harness_grid.csv`). Median movement shared by all models, and spread between models around it, in points: order of the options 0.4 and 0.9; wording and labels 10.4 and 8.3; how the answer is read 19.9 and 16.9. So the part that ten reruns cannot repair is about as large as the part they can. Twelve models are too few for a verdict.
+
+**R-076. Opened data under the final rules.** `exploratory`
+`results/rev_tests.csv`, 90% intervals, points. Same set-up, 42 hosted models: identical questions minus ten reruns on the rest −0.1 (−1.1 to 0.9). Changed set-up: identical questions moved 4.2 (2.0 to 6.3) in 142 chat models and 2.5 (−0.2 to 5.1) in 134 open models; ten reruns are better by 2.2 (0.6 to 3.9) and 1.2 (−0.1 to 2.5). Without two chat runs that collapsed on the new version: 3.8 (1.8 to 5.8) and 2.4 (0.8 to 4.0). These replace the numbers in R-071 and X-027. Five early SWE-bench systems that solved fewer than 2% of the old tasks no longer enter (19 of 24 remain).
+
 ### Next
 
 | | Needs |
