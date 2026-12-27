@@ -1,82 +1,82 @@
-set,answers,setup,models,touched,untouched,rest,share_of_old,what,estimate,se_families,se_questions,df,se,low,high
-chat142,rerun,changed,142,0.94,388,13654,0.028,rest: untouched minus rerun,2.235,0.645,0.499,5.69,0.815,0.635,3.835
-chat142,rerun,changed,142,0.94,388,13654,0.028,rest: error untouched,3.625,0.703,0.517,5.69,0.873,1.912,5.337
-chat142,rerun,changed,142,0.94,388,13654,0.028,"rest: error rerun, whole new score",1.39,0.296,0.037,5.69,0.298,0.805,1.975
-chat142,rerun,changed,142,0.94,388,13654,0.028,"rest: error rerun, new part",1.395,0.308,0.037,5.69,0.31,0.787,2.004
-chat142,rerun,changed,142,0.94,388,13654,0.028,untouched minus rerun,2.247,0.651,0.503,5.69,0.822,0.633,3.86
-chat142,rerun,changed,142,0.94,388,13654,0.028,change of untouched,4.165,0.898,0.611,5.69,1.086,2.035,6.296
-chat142,rerun,changed,142,0.94,388,13654,0.028,best screen minus untouched,10.658,0.972,0.49,5.69,1.089,8.522,12.795
-chat142,rerun,changed,142,0.94,388,13654,0.028,error untouched,3.64,0.719,0.52,5.69,0.887,1.9,5.38
-chat142,rerun,changed,142,0.94,388,13654,0.028,error rerun,1.393,0.295,0.036,5.69,0.297,0.81,1.976
-chat142c,rerun,changed,140,0.94,388,13654,0.028,rest: untouched minus rerun,2.424,0.622,0.513,5.81,0.806,0.848,4
-chat142c,rerun,changed,140,0.94,388,13654,0.028,rest: error untouched,3.315,0.645,0.525,5.81,0.832,1.689,4.941
-chat142c,rerun,changed,140,0.94,388,13654,0.028,"rest: error rerun, whole new score",0.892,0.102,0.049,5.81,0.113,0.67,1.114
-chat142c,rerun,changed,140,0.94,388,13654,0.028,"rest: error rerun, new part",0.892,0.092,0.046,5.81,0.103,0.691,1.093
-chat142c,rerun,changed,140,0.94,388,13654,0.028,untouched minus rerun,2.429,0.627,0.515,5.81,0.812,0.842,4.016
-chat142c,rerun,changed,140,0.94,388,13654,0.028,change of untouched,3.803,0.842,0.619,5.81,1.045,1.761,5.845
-chat142c,rerun,changed,140,0.94,388,13654,0.028,best screen minus untouched,10.573,0.86,0.486,5.81,0.988,8.642,12.503
-chat142c,rerun,changed,140,0.94,388,13654,0.028,error untouched,3.33,0.659,0.528,5.81,0.844,1.68,4.98
-chat142c,rerun,changed,140,0.94,388,13654,0.028,error rerun,0.9,0.103,0.048,5.81,0.114,0.678,1.123
-hosted42,rerun,same,42,0.662,199,390,0.338,rest: untouched minus rerun,-0.098,0.237,0.415,4.444,0.478,-1.088,0.892
-hosted42,rerun,same,42,0.662,199,390,0.338,rest: error untouched,1.086,0.835,0.258,4.444,0.874,-0.724,2.897
-hosted42,rerun,same,42,0.662,199,390,0.338,"rest: error rerun, whole new score",1.185,0.96,0.272,4.444,0.998,-0.883,3.253
-hosted42,rerun,same,42,0.662,199,390,0.338,"rest: error rerun, new part",1.228,0.618,0.296,4.444,0.685,-0.192,2.648
-hosted42,rerun,same,42,0.662,199,390,0.338,untouched minus rerun,-0.059,0.243,0.309,4.444,0.393,-0.874,0.755
-hosted42,rerun,same,42,0.662,199,390,0.338,change of untouched,-0.419,0.358,0.251,4.444,0.437,-1.324,0.486
-hosted42,rerun,same,42,0.662,199,390,0.338,best screen minus untouched,3.412,0.591,0.563,4.444,0.817,1.72,5.104
-hosted42,rerun,same,42,0.662,199,390,0.338,error untouched,0.821,0.605,0.216,4.444,0.643,-0.511,2.153
-hosted42,rerun,same,42,0.662,199,390,0.338,error rerun,0.88,0.411,0.212,4.444,0.462,-0.078,1.838
-livebench,copied,same,38,0,218,75,0.744,rest: untouched minus rerun,0.799,1.003,0.376,5.446,1.071,-1.321,2.919
-livebench,copied,same,38,0,218,75,0.744,rest: error untouched,5.736,2.702,0.861,5.446,2.836,0.123,11.349
-livebench,copied,same,38,0,218,75,0.744,"rest: error rerun, whole new score",4.937,1.911,0.597,5.446,2.002,0.975,8.899
-livebench,copied,same,38,0,218,75,0.744,"rest: error rerun, new part",,,,5.446,,,
-livebench,copied,same,38,0,218,75,0.744,untouched minus rerun,0.689,0.513,0.18,5.446,0.543,-0.386,1.765
-livebench,copied,same,38,0,218,75,0.744,change of untouched,0,0,0,5.446,0,0,0
-livebench,copied,same,38,0,218,75,0.744,best screen minus untouched,0.402,0.681,0.217,5.446,0.715,-1.013,1.817
-livebench,copied,same,38,0,218,75,0.744,error untouched,1.369,0.622,0.272,5.446,0.679,0.026,2.712
-livebench,copied,same,38,0,218,75,0.744,error rerun,0.68,0.136,0.228,5.446,0.266,0.154,1.205
-livecodebench,copied,same,28,0,880,0,1,rest: untouched minus rerun,,,,3.78,,,
-livecodebench,copied,same,28,0,880,0,1,rest: error untouched,,,,3.78,,,
-livecodebench,copied,same,28,0,880,0,1,"rest: error rerun, whole new score",,,,3.78,,,
-livecodebench,copied,same,28,0,880,0,1,"rest: error rerun, new part",,,,3.78,,,
-livecodebench,copied,same,28,0,880,0,1,untouched minus rerun,-0.455,0.552,0.128,3.78,0.567,-1.684,0.774
-livecodebench,copied,same,28,0,880,0,1,change of untouched,0,0,0,3.78,0,0,0
-livecodebench,copied,same,28,0,880,0,1,best screen minus untouched,0.137,0.119,0.054,3.78,0.131,-0.146,0.42
-livecodebench,copied,same,28,0,880,0,1,error untouched,0.025,0.008,0.002,3.78,0.008,0.007,0.043
-livecodebench,copied,same,28,0,880,0,1,error rerun,0.48,0.559,0.127,3.78,0.574,-0.764,1.724
-open134,rerun,changed,134,0.94,388,13654,0.028,rest: untouched minus rerun,1.23,0.413,0.484,4.7,0.636,-0.071,2.531
-open134,rerun,changed,134,0.94,388,13654,0.028,rest: error untouched,2.207,0.452,0.477,4.7,0.657,0.864,3.55
-open134,rerun,changed,134,0.94,388,13654,0.028,"rest: error rerun, whole new score",0.977,0.197,0.07,4.7,0.209,0.549,1.405
-open134,rerun,changed,134,0.94,388,13654,0.028,"rest: error rerun, new part",0.98,0.191,0.065,4.7,0.202,0.568,1.392
-open134,rerun,changed,134,0.94,388,13654,0.028,untouched minus rerun,1.233,0.403,0.489,4.7,0.634,-0.062,2.529
-open134,rerun,changed,134,0.94,388,13654,0.028,change of untouched,2.483,1.151,0.601,4.7,1.299,-0.172,5.138
-open134,rerun,changed,134,0.94,388,13654,0.028,best screen minus untouched,13.106,2.578,0.4,4.7,2.609,7.775,18.438
-open134,rerun,changed,134,0.94,388,13654,0.028,error untouched,2.211,0.445,0.484,4.7,0.657,0.868,3.554
-open134,rerun,changed,134,0.94,388,13654,0.028,error rerun,0.978,0.193,0.068,4.7,0.205,0.559,1.397
-redux134,rescored,same,134,0.018,5321,369,0.935,rest: untouched minus rerun,-0.307,0.076,0.413,4.7,0.42,-1.164,0.551
-redux134,rescored,same,134,0.018,5321,369,0.935,rest: error untouched,0.369,0.063,0.629,4.7,0.632,-0.924,1.661
-redux134,rescored,same,134,0.018,5321,369,0.935,"rest: error rerun, whole new score",0.675,0.071,0.262,4.7,0.271,0.122,1.229
-redux134,rescored,same,134,0.018,5321,369,0.935,"rest: error rerun, new part",1.409,0.291,0.347,4.7,0.452,0.485,2.334
-redux134,rescored,same,134,0.018,5321,369,0.935,untouched minus rerun,0.003,0.017,0.02,4.7,0.026,-0.051,0.056
-redux134,rescored,same,134,0.018,5321,369,0.935,change of untouched,0,0,0,4.7,0,0,0
-redux134,rescored,same,134,0.018,5321,369,0.935,best screen minus untouched,0.083,0.096,0.085,4.7,0.128,-0.178,0.344
-redux134,rescored,same,134,0.018,5321,369,0.935,error untouched,0.088,0.036,0.049,4.7,0.061,-0.036,0.213
-redux134,rescored,same,134,0.018,5321,369,0.935,error rerun,0.086,0.025,0.041,4.7,0.048,-0.013,0.184
-swebench_lite,copied,same,19,0,300,1994,0.131,rest: untouched minus rerun,-0.013,0.009,0.008,5.811,0.012,-0.036,0.01
-swebench_lite,copied,same,19,0,300,1994,0.131,rest: error untouched,1.17,0.515,0.415,5.811,0.661,-0.122,2.463
-swebench_lite,copied,same,19,0,300,1994,0.131,"rest: error rerun, whole new score",1.184,0.52,0.41,5.811,0.662,-0.111,2.478
-swebench_lite,copied,same,19,0,300,1994,0.131,"rest: error rerun, new part",,,,5.811,,,
-swebench_lite,copied,same,19,0,300,1994,0.131,untouched minus rerun,-0.011,0.008,0.007,5.811,0.01,-0.031,0.009
-swebench_lite,copied,same,19,0,300,1994,0.131,change of untouched,0,0,0,5.811,0,0,0
-swebench_lite,copied,same,19,0,300,1994,0.131,best screen minus untouched,-0.004,0.125,0.107,5.811,0.165,-0.326,0.318
-swebench_lite,copied,same,19,0,300,1994,0.131,error untouched,0.994,0.426,0.373,5.811,0.566,-0.113,2.101
-swebench_lite,copied,same,19,0,300,1994,0.131,error rerun,1.005,0.43,0.369,5.811,0.567,-0.103,2.113
-swebench_verified,copied,same,19,0,500,1794,0.218,rest: untouched minus rerun,0,0.004,0.009,5.811,0.01,-0.019,0.019
-swebench_verified,copied,same,19,0,500,1794,0.218,rest: error untouched,0.686,0.203,0.172,5.811,0.266,0.167,1.206
-swebench_verified,copied,same,19,0,500,1794,0.218,"rest: error rerun, whole new score",0.686,0.2,0.169,5.811,0.262,0.174,1.199
-swebench_verified,copied,same,19,0,500,1794,0.218,"rest: error rerun, new part",,,,5.811,,,
-swebench_verified,copied,same,19,0,500,1794,0.218,untouched minus rerun,0.001,0.006,0.005,5.811,0.008,-0.014,0.015
-swebench_verified,copied,same,19,0,500,1794,0.218,change of untouched,0,0,0,5.811,0,0,0
-swebench_verified,copied,same,19,0,500,1794,0.218,best screen minus untouched,-0.026,0.124,0.058,5.811,0.137,-0.293,0.242
-swebench_verified,copied,same,19,0,500,1794,0.218,error untouched,0.573,0.25,0.151,5.811,0.292,0.001,1.144
-swebench_verified,copied,same,19,0,500,1794,0.218,error rerun,0.572,0.247,0.149,5.811,0.288,0.009,1.135
+set,answers,setup,models,touched,untouched,rest,rest_groups,divisions_left,share_of_old,what,estimate,se_families,se_questions,df,se,low,high
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,rest: untouched minus rerun,2.235,0.645,0.524,5.69,0.831,0.605,3.865
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,rest: error untouched,3.625,0.703,0.527,5.69,0.879,1.901,5.349
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,"rest: error rerun, whole new score",1.39,0.296,0.044,5.69,0.299,0.803,1.977
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,"rest: error rerun, new part",1.395,0.308,0.044,5.69,0.311,0.785,2.006
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,untouched minus rerun,2.247,0.651,0.527,5.69,0.837,0.604,3.89
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,change of untouched,4.165,0.898,0.657,5.69,1.113,1.982,6.349
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,best screen minus untouched,10.658,0.972,0.548,5.69,1.116,8.468,12.848
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,error untouched,3.64,0.719,0.531,5.69,0.893,1.887,5.393
+chat142,rerun,changed,142,0.94,388,13654,13654,1,0.028,error rerun,1.393,0.295,0.044,5.69,0.298,0.808,1.978
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,rest: untouched minus rerun,2.424,0.622,0.534,5.81,0.82,0.822,4.026
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,rest: error untouched,3.315,0.645,0.534,5.81,0.838,1.678,4.953
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,"rest: error rerun, whole new score",0.892,0.102,0.051,5.81,0.114,0.669,1.115
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,"rest: error rerun, new part",0.892,0.092,0.05,5.81,0.104,0.687,1.096
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,untouched minus rerun,2.429,0.627,0.536,5.81,0.825,0.816,4.043
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,change of untouched,3.803,0.842,0.659,5.81,1.069,1.714,5.893
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,best screen minus untouched,10.573,0.86,0.549,5.81,1.02,8.578,12.567
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,error untouched,3.33,0.659,0.538,5.81,0.851,1.667,4.992
+chat142c,rerun,changed,140,0.94,388,13654,13654,1,0.028,error rerun,0.9,0.103,0.051,5.81,0.116,0.675,1.126
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,rest: untouched minus rerun,-0.098,0.237,0.399,4.444,0.464,-1.06,0.863
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,rest: error untouched,1.086,0.835,0.32,4.444,0.894,-0.767,2.94
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,"rest: error rerun, whole new score",1.185,0.96,0.286,4.444,1.002,-0.892,3.261
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,"rest: error rerun, new part",1.228,0.618,0.274,4.444,0.676,-0.173,2.629
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,untouched minus rerun,-0.059,0.243,0.291,4.444,0.379,-0.844,0.725
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,change of untouched,-0.419,0.358,0.275,4.444,0.451,-1.354,0.516
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,best screen minus untouched,3.412,0.591,0.56,4.444,0.814,1.724,5.099
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,error untouched,0.821,0.605,0.249,4.444,0.655,-0.536,2.177
+hosted42,rerun,same,42,0.662,199,390,390,1,0.338,error rerun,0.88,0.411,0.2,4.444,0.457,-0.066,1.826
+livebench,copied,same,38,0,218,75,75,1,0.744,rest: untouched minus rerun,0.799,1.003,0.453,5.446,1.101,-1.379,2.977
+livebench,copied,same,38,0,218,75,75,1,0.744,rest: error untouched,5.736,2.702,1.164,5.446,2.942,-0.087,11.559
+livebench,copied,same,38,0,218,75,75,1,0.744,"rest: error rerun, whole new score",4.937,1.911,0.831,5.446,2.084,0.813,9.061
+livebench,copied,same,38,0,218,75,75,1,0.744,"rest: error rerun, new part",,,,5.446,,,
+livebench,copied,same,38,0,218,75,75,1,0.744,untouched minus rerun,0.689,0.513,0.205,5.446,0.552,-0.403,1.782
+livebench,copied,same,38,0,218,75,75,1,0.744,change of untouched,0,0,0,5.446,0,0,0
+livebench,copied,same,38,0,218,75,75,1,0.744,best screen minus untouched,0.402,0.681,0.208,5.446,0.712,-1.008,1.812
+livebench,copied,same,38,0,218,75,75,1,0.744,error untouched,1.369,0.622,0.3,5.446,0.69,0.003,2.735
+livebench,copied,same,38,0,218,75,75,1,0.744,error rerun,0.68,0.136,0.24,5.446,0.276,0.134,1.225
+livecodebench,copied,same,28,0,880,0,0,0.684,1,rest: untouched minus rerun,,,,0.5,,,
+livecodebench,copied,same,28,0,880,0,0,0.684,1,rest: error untouched,,,,0.5,,,
+livecodebench,copied,same,28,0,880,0,0,0.684,1,"rest: error rerun, whole new score",,,,0.5,,,
+livecodebench,copied,same,28,0,880,0,0,0.684,1,"rest: error rerun, new part",,,,0.5,,,
+livecodebench,copied,same,28,0,880,0,0,0.684,1,untouched minus rerun,-0.455,0.552,0.114,3.78,0.564,-1.677,0.768
+livecodebench,copied,same,28,0,880,0,0,0.684,1,change of untouched,0,0,0,3.78,0,0,0
+livecodebench,copied,same,28,0,880,0,0,0.684,1,best screen minus untouched,0.137,0.119,0.07,3.78,0.138,-0.163,0.437
+livecodebench,copied,same,28,0,880,0,0,0.684,1,error untouched,0.025,0.008,0.002,3.78,0.008,0.007,0.043
+livecodebench,copied,same,28,0,880,0,0,0.684,1,error rerun,0.48,0.559,0.114,3.78,0.571,-0.758,1.717
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,rest: untouched minus rerun,1.23,0.413,0.512,4.7,0.658,-0.114,2.574
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,rest: error untouched,2.207,0.452,0.52,4.7,0.689,0.799,3.614
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,"rest: error rerun, whole new score",0.977,0.197,0.08,4.7,0.213,0.542,1.412
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,"rest: error rerun, new part",0.98,0.191,0.078,4.7,0.206,0.558,1.401
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,untouched minus rerun,1.233,0.403,0.515,4.7,0.654,-0.104,2.57
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,change of untouched,2.483,1.151,0.635,4.7,1.315,-0.204,5.17
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,best screen minus untouched,13.106,2.578,0.508,4.7,2.627,7.736,18.476
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,error untouched,2.211,0.445,0.524,4.7,0.687,0.806,3.616
+open134,rerun,changed,134,0.94,388,13654,13654,1,0.028,error rerun,0.978,0.193,0.08,4.7,0.209,0.55,1.406
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,rest: untouched minus rerun,-0.307,0.076,0.394,4.7,0.401,-1.126,0.513
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,rest: error untouched,0.369,0.063,0.609,4.7,0.612,-0.883,1.62
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,"rest: error rerun, whole new score",0.675,0.071,0.261,4.7,0.27,0.123,1.227
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,"rest: error rerun, new part",1.409,0.291,0.409,4.7,0.502,0.384,2.435
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,untouched minus rerun,0.003,0.017,0.027,4.7,0.032,-0.062,0.067
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,change of untouched,0,0,0,4.7,0,0,0
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,best screen minus untouched,0.083,0.096,0.097,4.7,0.137,-0.196,0.362
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,error untouched,0.088,0.036,0.05,4.7,0.062,-0.038,0.214
+redux134,rescored,same,134,0.018,5321,369,369,1,0.935,error rerun,0.086,0.025,0.04,4.7,0.047,-0.011,0.183
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,rest: untouched minus rerun,-0.013,0.009,0.008,4.173,0.012,-0.038,0.012
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,rest: error untouched,1.17,0.515,0.415,4.173,0.661,-0.222,2.563
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,"rest: error rerun, whole new score",1.184,0.52,0.41,4.173,0.662,-0.211,2.579
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,"rest: error rerun, new part",,,,4.173,,,
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,untouched minus rerun,-0.011,0.008,0.007,5.811,0.01,-0.031,0.009
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,change of untouched,0,0,0,5.811,0,0,0
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,best screen minus untouched,-0.004,0.125,0.107,5.811,0.165,-0.326,0.318
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,error untouched,0.994,0.426,0.373,5.811,0.566,-0.113,2.101
+swebench_lite,copied,same,19,0,300,1994,5.173,0.77,0.131,error rerun,1.005,0.43,0.369,5.811,0.567,-0.103,2.113
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,rest: untouched minus rerun,0,0.004,0.009,4.467,0.01,-0.02,0.02
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,rest: error untouched,0.686,0.203,0.172,4.467,0.266,0.137,1.236
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,"rest: error rerun, whole new score",0.686,0.2,0.169,4.467,0.262,0.144,1.229
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,"rest: error rerun, new part",,,,4.467,,,
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,untouched minus rerun,0.001,0.006,0.005,5.811,0.008,-0.014,0.015
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,change of untouched,0,0,0,5.811,0,0,0
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,best screen minus untouched,-0.026,0.124,0.058,5.811,0.137,-0.293,0.242
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,error untouched,0.573,0.25,0.151,5.811,0.292,0.001,1.144
+swebench_verified,copied,same,19,0,500,1794,5.467,0.77,0.218,error rerun,0.572,0.247,0.149,5.811,0.288,0.009,1.135

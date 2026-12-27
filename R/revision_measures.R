@@ -99,25 +99,27 @@ rms <- function(x) sqrt(mean(x^2, na.rm = TRUE))
 
 # --- T1 and T2 with standard errors: jackknife over families plus jackknife over blocks of questions --------------------
 blocks <- function(S, n = 20, seed = 1) { set.seed(seed); co <- clus(S$qo); cn <- clus(S$qn); i <- !is.na(S$qn$partner); cn[i] <- co[S$qn$partner[i]]; if (is.null(S$qn$cluster)) cn[!i] <- paste0("new:", cn[!i]); u <- unique(c(co, cn)); n <- min(n, length(u)); b <- setNames(sample(rep_len(seq_len(n), length(u))), u); list(o = b[co], n = b[cn], k = b[co[sort(unique(S$qn$partner[i]))]], count = n) }
-jack <- function(f, S, L, cores = 4) {                                                   # f(g, qk, qo, qn) -> named vector
-  fam <- S$models$family; F <- unique(fam); b <- blocks(S); G <- length(fam); full <- f(rep(TRUE, G), NULL, NULL, NULL)
-  a <- do.call(rbind, parallel::mclapply(F, function(x) f(fam != x, NULL, NULL, NULL), mc.cores = cores)); q <- do.call(rbind, parallel::mclapply(seq_len(b$count), function(x) f(rep(TRUE, G), b$k != x, b$o != x, b$n != x), mc.cores = cores))
-  se <- function(m) { n <- nrow(m); sqrt((n - 1) / n * colSums((m - rep(colMeans(m), each = n))^2)) }; data.table(what = names(full), estimate = full, se_families = se(a), se_questions = se(q), df = eff_families(fam) - 1)[, se := sqrt(se_families^2 + se_questions^2)][]
+jack <- function(f, S, L, cores = 4, deals = 5) {                                        # f(g, qk, qo, qn) -> named vector. How blocks fall into 20 groups is chance, so the variance is averaged over several deals (20 for the tests that decide)
+  fam <- S$models$family; F <- unique(fam); G <- length(fam); all <- rep(TRUE, G); full <- f(all, NULL, NULL, NULL); v <- function(m) { n <- nrow(m); (n - 1) / n * colSums((m - rep(colMeans(m), each = n))^2) }
+  a <- do.call(rbind, parallel::mclapply(F, function(x) f(fam != x, NULL, NULL, NULL), mc.cores = cores)); B <- lapply(seq_len(deals), function(d) blocks(S, seed = d)); J <- CJ(x = seq_len(B[[1]]$count), d = seq_len(deals))
+  q <- do.call(rbind, parallel::mclapply(seq_len(nrow(J)), function(i) { b <- B[[J$d[i]]]; x <- J$x[i]; f(all, b$k != x, b$o != x, b$n != x) }, mc.cores = cores)); stopifnot("a part of the jackknife is missing" = is.numeric(a) && nrow(a) == length(F) && is.numeric(q) && nrow(q) == nrow(J)); vq <- Reduce(`+`, lapply(seq_len(deals), function(d) v(q[J$d == d, , drop = FALSE]))) / deals
+  data.table(what = names(full), estimate = full, se_families = sqrt(v(a)), se_questions = sqrt(vq), df = eff_families(fam) - 1)[, se := sqrt(se_families^2 + se_questions^2)][]
 }
 LIMIT <- 2; REAL <- 1                                                                               # points: T1 and T2; T3; notes/design_v6.md section 7
-tests <- function(S, n_div = 200, cores = 4) {
+tests <- function(S, n_div = 200, cores = 4, deals = 5) {
   L <- prep_links(S); div <- divisions(L$fam, n_div); rr <- rerun_order(L$fam, nrow(div)); u <- L$u; if (is.null(u) || !sum(u)) return(NULL); lo <- function(X, j, qk) { j <- if (is.null(qk)) j else j & qk; X[, j, drop = FALSE] }
   f <- function(g, qk, qo, qn) { E <- links_fast(L, div, g, qk, qo, qn, 10, rr); r <- apply(E, 2, rms); A <- lo(L$P$old[g, , drop = FALSE], u, qk); B <- lo(L$P$new[g, , drop = FALSE], u, qk)
     a <- r[c("rest: line, 10 rerun", "rest: line, 10 rerun, new part")]; if (!is.finite(a[2])) a[2] <- NA
     c("rest: untouched minus rerun" = r[["rest: untouched"]] - min(a, na.rm = !is.na(a[1])), "rest: error untouched" = r[["rest: untouched"]], "rest: error rerun, whole new score" = a[[1]], "rest: error rerun, new part" = a[[2]], "untouched minus rerun" = r[["untouched"]] - r[["line, 10 rerun"]], "change of untouched" = 100 * mean(A - B), "best screen minus untouched" = min(r[names(SCREENS)], na.rm = TRUE) - r[["untouched"]], "error untouched" = r[["untouched"]], "error rerun" = r[["line, 10 rerun"]]) }
-  o <- jack(f, S, L, cores); o[, `:=`(low = estimate - qt(.95, df) * se, high = estimate + qt(.95, df) * se)]              # one-sided 95% each way
-  data.table(set = S$name, answers = S$answers, setup = S$setup, models = nrow(S$old), touched = 1 - mean(u), untouched = sum(u), rest = length(L$rest), share_of_old = sum(u) / ncol(S$old), o)
+  gr <- table(clus(S$qo)[L$rest]); gr <- if (length(gr)) sum(gr)^2 / sum(gr^2) else 0; left <- min(vapply(unique(L$fam), function(x) mean(rowSums(div[, L$fam != x, drop = FALSE]) >= 5 & rowSums(!div[, L$fam != x, drop = FALSE]) >= 3), 0))      # effective groups of edits in the rest; share of divisions left without the most important family
+  o <- jack(f, S, L, cores, deals); o[startsWith(what, "rest"), df := pmin(df, max(gr, 1.5) - 1)]; o[, `:=`(low = estimate - qt(.95, df) * se, high = estimate + qt(.95, df) * se)]       # one-sided 95% each way
+  data.table(set = S$name, answers = S$answers, setup = S$setup, models = nrow(S$old), touched = 1 - mean(u), untouched = sum(u), rest = length(L$rest), rest_groups = gr, divisions_left = left, share_of_old = sum(u) / ncol(S$old), o)
 }
-# Eligible: at least 100 identical questions, 30 models, answers rerun; T1 also 100 questions in the rest of the old version. T1 is judged on the rest, against the better of two reruns (whole new score, new questions only); T3 on the whole old score.
+# Eligible: at least 100 identical questions, 30 models, answers rerun; T1 also 100 questions in the rest of the old version, from at least 5 effective groups of edits. T1 and T3 also need half of the divisions when any one family is taken out. T1 is judged on the rest, against the better of two reruns (whole new score, new questions only); T3 on the whole old score.
 verdict <- function(o) { v <- function(w) o[what == w]; a <- v("rest: untouched minus rerun"); d <- v("untouched minus rerun"); m <- v("change of untouched"); e <- d$answers == "rerun" && d$untouched >= 100 && d$models >= 30
-  c(T1 = if (d$setup != "same") "other set-up" else if (!e || d$rest < 100) "not eligible" else if (a$high < LIMIT) "holds" else if (a$low > LIMIT) "fails" else "undecided",
+  c(T1 = if (d$setup != "same") "other set-up" else if (!e || d$rest < 100 || d$rest_groups < 5 || d$divisions_left < .5) "not eligible" else if (a$high < LIMIT) "holds" else if (a$low > LIMIT) "fails" else "undecided",
     T2 = if (d$setup != "changed") "same set-up" else if (!e) "not eligible" else if (abs(m$estimate) >= LIMIT && (m$low > 0 || m$high < 0)) "holds: they move" else if (m$low > -LIMIT && m$high < LIMIT) "fails: they stay" else "undecided",
-    T3 = if (d$setup != "changed") "same set-up" else if (!e) "not eligible" else if (d$estimate >= REAL && d$low > 0) "holds" else if (d$high < REAL) "fails" else "undecided") }
+    T3 = if (d$setup != "changed") "same set-up" else if (!e || d$divisions_left < .5) "not eligible" else if (d$estimate >= REAL && d$low > 0) "holds" else if (d$high < REAL) "fails" else "undecided") }
 
 # --- Who enters: right on at least 2 points above chance on the old version. The new score never leaves a model out, because a collapse is part of the change ---
 # Where some questions are answered by doing nothing (S$need marks the others), a model must be right on at least 2% of the others.
@@ -129,6 +131,11 @@ match_kinds <- function(S) { r <- setdiff(seq_len(ncol(S$old)), S$qn$partner[whi
 exposed_minus_control <- function(E, C, cores = 4) {
   S <- E; S$old <- rbind(E$old, C$old); S$new <- rbind(E$new, C$new); S$models <- rbind(E$models, C$models); x <- rep(c(TRUE, FALSE), c(nrow(E$old), nrow(C$old))); P <- kept_pairs(S); u <- P$label == "untouched"; D <- 100 * (P$old - P$new)
   o <- jack(function(g, qk, qo, qn) { m <- rowMeans(D[, if (is.null(qk)) u else u & qk, drop = FALSE]); c("exposed minus control" = mean(m[g & x]) - mean(m[g & !x])) }, S, NULL, cores); o[, df := min(eff_families(E$models$family), eff_families(C$models$family)) - 1]; o[, `:=`(low = estimate - qt(.95, df) * se, high = estimate + qt(.95, df) * se)][]
+}
+# Change of some questions whose surroundings changed, minus the change of the identical questions, for the same models on the same days. Each of these questions counts as its own block.
+contrast <- function(S, subjects, cores = 4, against = NULL, placebo = FALSE) {   # against: only identical questions of these categories; placebo: only those of these questions that did not change either
+  S$qo$cluster[S$qo$subject %in% subjects] <- as.character(S$qo$id[S$qo$subject %in% subjects]); P <- kept_pairs(S); s <- S$qo$subject[sort(unique(S$qn$partner))]; j <- s %in% subjects & (!placebo | P$label == "untouched"); u <- P$label == "untouched" & !s %in% subjects & (is.null(against) | s %in% against); D <- 100 * (P$old - P$new); stopifnot(sum(j) > 9, sum(u) > 9)
+  o <- jack(function(g, qk, qo, qn) { k <- if (is.null(qk)) TRUE else qk; m <- function(i) mean(D[g, i & k]); c("these" = m(j), "identical ones" = m(u), "these minus identical ones" = m(j) - m(u)) }, S, NULL, cores); o[, `:=`(low = estimate - qt(.95, df) * se, high = estimate + qt(.95, df) * se, questions = sum(j), identical = sum(u))][]
 }
 CHANCE <- c(open134 = .25, chat142 = .25, hosted42 = .25, redux134 = .25); COLLAPSED <- c("0-hero/Matter-0.2-7B-DPO", "abhishek/autotrain-llama3-70b-orpo-v1")   # chat142c: the chat set without two runs that collapsed on the new version
 load_set <- function(s) { S <- readRDS(sprintf("data/store/%s.rds", sub("^chat142c$", "chat142", s))); if (s == "chat142c") { S <- subset_models(S, which(!S$models$model %in% COLLAPSED)); S$name <- s }; enter(S, if (S$name %in% c(names(CHANCE), "chat142c")) CHANCE[[sub("c$", "", S$name)]] else 0) }

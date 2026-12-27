@@ -1129,13 +1129,69 @@ B1: 37 models, 8 families; B2: 38 models with the new prompt, 11 families, and 2
 **R-076. Opened data under the final rules.** `exploratory`
 `results/rev_tests.csv`, 90% intervals, points. Same set-up, 42 hosted models: identical questions minus ten reruns on the rest −0.1 (−1.1 to 0.9). Changed set-up: identical questions moved 4.2 (2.0 to 6.3) in 142 chat models and 2.5 (−0.2 to 5.1) in 134 open models; ten reruns are better by 2.2 (0.6 to 3.9) and 1.2 (−0.1 to 2.5). Without two chat runs that collapsed on the new version: 3.8 (1.8 to 5.8) and 2.4 (0.8 to 4.0). These replace the numbers in R-071 and X-027. Five early SWE-bench systems that solved fewer than 2% of the old tasks no longer enter (19 of 24 remain).
 
+**R-077. Every update of the function-calling leaderboard, and three more cases.** `prepared, not opened`
+The field reviewer pointed out that by our own rule more updates qualify than the two we had listed. We went through all of them with files, code and fingerprints of the answer files (`python/bfcl_sets.py`; lists in `results/bfcl_models.csv` and `results/bfcl_questions.csv`).
+- Copied, so useless here: 20 to 25 July 2024, 21 October to 13 November 2024 (57 of 69 models), and nine updates from 29 December 2024 to 14 June 2025.
+- **B3**, 6 to 29 December 2024: 260 prompts and 33 keys changed, same set-up, 63 models. A second case for T1.
+- **B4**, 14 June to 26 August 2025: almost no question changed, but the shared prompt now writes tool descriptions as JSON. 31 models met it, 21 did not. A second case for T2; for T3 it depends too much on one family of models (A-033).
+- **B0**, 25 July to 11 August 2024: the sampling temperature went from 0.7 to 0.001 for most models, and some words of the prompt changed. 34 models, 12 families. A second case for T3 and a third for T2.
+- **B5** and **B6**, August to November and November to December 2025: too few edits for a test. B6 changed nothing but was a full rerun, so it shows how far identical questions move by themselves.
+
+**R-078. Four changes that the question files do not show.** `from files, code and prompt lengths; no scores`
+1. *The hint.* The leaderboard's code adds a sentence that names the language of a tool. Version 4 (August 2025) renamed the 150 Java and JavaScript entries, the code no longer knew them, and wrote "Python 3" for all of them until a fix on 3 November 2025 (#1241). The prompt lengths of these entries changed in 98 to 100% of the models, both times. For two months 150 questions were asked with a wrong hint, and a comparison of the question files shows nothing.
+2. *July 2024.* The answers published on 25 July to Python entries had been made before 21 July, when "in Python" became "in Python 3 syntax" (#538); the Java and JavaScript entries had been asked again after it. Found because prompt lengths moved on exactly those entries.
+3. *Two questions of July 2024.* For two entries the prompt length moved out of line in 42% and 44% of the models, for the next one in 11%. The files we have are the same, so the text was edited before they were published. The same check on every other case finds nothing (B4 cannot be checked this way).
+4. *How replies are read, August 2025.* Version 4 stopped removing square brackets from both ends of a reply. That touches only models that met the new prompt. We read all replies of both dates both ways: 6.4%, 1.6%, 1.6% and 1.1% of the replies of four models are read differently, below 1% for the others. The first two are the two models that had given "other verdicts on equal replies", so the cause of that is found.
+Together with the paragraph of B2 and the JSON of B4, no change of set-up on this leaderboard can be seen by comparing question files.
+
+**R-079. Merged register of revisions.** `done`
+Three searches (GitHub 367 rows, arXiv 150, Hugging Face 81) give 560 rows after merging, 254 of them version steps of two test harnesses. 23 pairs can be studied with free results, 13 of these are updates or versions of leaderboards we already use. 14 pairs have at least 100 identical and 100 changed or removed questions and can be scored by a program, so we could run them ourselves. Among the new ones: a correction of MMLU-Pro inside the same data set (11,340 identical, 692 changed), SWE-bench Pro to its verified version (629 and 102), MedCalc-Bench (667 and 433), WMDP (1,796, 80 changed, 345 removed).
+
+**R-080. AGIEval, counted again.** `done`
+Not only three science subjects changed. In the law exam (JEC-QA) the new version dropped 988 of 2,000 questions that had several right answers. All together 2,617 to 1,620 questions: 1,332 identical, 211 to 215 changed prompts, 9 keys, 1,061 to 1,065 removed, 64 to 68 added. Our design had said that the other subjects did not change; that was wrong.
+
+**R-081. A second program, written from the text without sight of ours.** `agrees`
+`python/second_program.py` was written from section 7 of the design alone. We compared both on three opened sets and on random answers in the shape of the five cases (`R/compare_second.R`, `results/second_program.csv`): 24 tests, no verdict differs, estimates differ by at most 0.1 points, the ends of the intervals that carry a verdict by at most 0.14. Without a verdict, T1 on B4 differs by up to 0.7 at the ends of an interval of about ±5: it has fewer than two effective groups.
+It also found things we had not seen: how the blocks fall into 20 groups is chance, and one verdict on opened data (T3, 134 open models) changes in 7 of 100 random dealings; our standard errors are 1.4 to 2.3 times too large when nothing changes, so the rules lean towards *undecided*; and seven places where the text could be read in two ways.
+
+**X-029. More mistakes found before opening.** `fixed`
+1. Answer names of the JavaScript entries had a doubled underscore for two months in 2025, so our program reported changed keys that were not there.
+2. One entry of version 4 had been put to only 16 of 109 models; it made 57 of 60 models look incomplete. Entries put to fewer than half of the models are now dropped.
+3. In B0 our program called 36 models "mixed", because prompt lengths moved on 89% of the entries. The code explains it (R-078), so for this case the code decides.
+4. A model without any equal reply was treated as failing the check of equal replies. Now a model needs at least 100 equal replies, otherwise its grading cannot be checked and it leaves (seven in B0, one or two in B4, B5 and B6).
+5. Families were assigned by name. They now follow the base model named on each model's page (for example Hammer and Arch-Agent to Qwen, watt-tool and CoALM to Llama).
+6. In B0 every model was first counted as *changed*. Five of them never got the new temperature, and their prompt changed on 92% of the entries only. By our own 95% rule they are *mixed* and leave.
+7. The opening program compared the answers with a list of checksums that another program of ours rewrites, and its date guard looked only at the day the rules file was added. Now the checksums of three programs and 14 whole stores stand inside the frozen rules, and the last change of that file counts.
+
+**A-033. Round 6 with both reviewers, on draft 7.** `both signed`
+- *Field*: found the change of reading in B4 (R-078), asked for at least 100 equal replies, for sampling settings as part of the set-up, for a fairer comparison of the hint with a placebo, and for three fixed sentences (*holds*, *does not hold*, *not settled*). All accepted after checking them in the code. Suspected that the July answers had been graded with an old answer key; the score files store the key, and it is the new one. Wanted B0 without a verdict (no control, several changes at once). We answered that T2 and T3 never use the control, and that leaving out an eligible case by judgement is what a reader would hold against us. Withdrawn: no rule could be named that excludes B0 and keeps the others.
+- *Statistics*: T3 on B4 gets no verdict, because without the models built on Llama only a third of the divisions remain and the test has almost no power. New rule for T1 and T3: at least half of the divisions must remain without any one family. "Both must hold" became "no eligible case fails and at least two hold", always with the count. Power for every case is now in the design. **T3 needs a movement of about 5 points; at 3 points it holds in both cases with a probability of about 0.1.** So *not settled* is a likely sentence, said before opening.
+
+**D-049. Draft 7 of the design, and the rules for five cases.** `signed, then frozen (D-050)`
+T1 on B1 and B3, T2 on B0, B2 and B4, T3 on B0 and B2. The variance over questions is averaged over 20 random deals of the blocks. T1 needs at least 5 effective groups of edits. The field review signed after the five models of B0 had been relabelled and the T3 sentence named all three cases. The statistics review signed the design, and the code on two conditions: a stop if a part of the jackknife is missing, and a clean rehearsal and test run on the final files. Both are met.
+
+**R-082. Opened data once more, with the final programs.** `exploratory`
+`results/rev_tests.csv`. Averaging the question variance over several deals moves some interval ends by 0.1; no estimate and no verdict changes. 42 hosted models, T1: −0.1 (−1.1 to 0.9), holds. 142 chat models: T2 4.2 (2.0 to 6.3) and T3 2.2 (0.6 to 3.9), both hold; without the two collapsed runs 3.8 (1.7 to 5.9) and 2.4 (0.8 to 4.0). 134 open models: 2.5 (−0.2 to 5.2) and 1.2 (−0.1 to 2.6), undecided. These replace the intervals in R-076.
+Rehearsal of the opening with random answers on the final files: all 14 sets, 442 seconds, no part missing. Program checks: 17 of 17.
+
+**R-083. Our own runs: the plan had the wrong prompts for BIRD, and two weak candidates.** `corrected in the design, from public pages and files`
+- The card of the new BIRD dev set says that its prompt and data processing come from the Arctic-Text2SQL-R1 project. Our plan named the prompt of another data set (Mini-Dev). Both official programs are now named with their commits, so BIRD is a documented change of set-up.
+- AGIEval: the law exam is out. All 1,012 law questions that stayed are identical, and all 262 questions with one right answer that were changed or removed are from the sciences. With law in, law would have to predict science. What is left: 320 identical, 262 in the rest.
+- MMLU-Pro corrected in place is out: one side of it is a benchmark we have opened, and most of its changes are spaces and punctuation.
+- MedCalc-Bench needs a recount first: 433 counts changed explanations that no model sees.
+- The harnesses for AGIEval and MBPP are a *swap*, chosen by us and not by the maintainers. They get their own sentence and are never pooled with BIRD.
+The card of the new BIRD set shows totals of 16 models on the new version; we have seen them. It shows none for the old version.
+
+**D-050. The rules for the function-calling leaderboard are frozen.** `frozen 2026-12-27, not opened`
+`notes/rules_v6_frozen.md`, with checksums of the three programs and the 14 prepared stores. Both critical reviews are passed, the second program agrees. The opening program refuses to run on the day of the freeze, so the earliest day is 28 December 2026. Nothing about any score is known to us.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Freeze the rules of design v6 once both reviewers sign, then open B1 and B2 of the function-calling leaderboard once | Signatures; not on the day of the freeze |
-| Registered search: arXiv and Hugging Face frames | Running |
-| Our own runs of BIRD, AGIEval and MBPP, after a priced pilot | A named budget from the owner |
+| Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
+| Our own runs of BIRD, AGIEval sciences and MBPP, after a priced pilot | A named budget from the owner, and the BIRD databases |
+| Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

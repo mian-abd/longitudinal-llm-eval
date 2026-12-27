@@ -9,7 +9,7 @@ def rows(f):                                                                    
         while i < len(t) and t[i].isspace(): i += 1
         if i >= len(t): return out
         x, i = D.raw_decode(t, i); out += x if isinstance(x, list) else [x]
-def load(d):                                                                        # id -> (what the model sees, accepted answer), category
+def load(d):                                                                        # id -> (what the model sees, accepted answer), category. The answers of the JavaScript entries had a doubled underscore in their names from August to September 2025
     q, a, doc = {}, {}, {}
     for f in glob.glob(d + "/**/multi_turn_func_doc/*.json", recursive=True) + glob.glob(d + "/**/*func_doc*/*.json", recursive=True):
         L = rows(f); doc[os.path.basename(f)[:-5]] = {x.get("name"): x for x in L}
@@ -17,7 +17,7 @@ def load(d):                                                                    
         n = os.path.basename(f)
         if "func_doc" in f or "unused" in f or "chatable" in n or "sql" in n or "composite" in n or "prereq" in f or not re.match(r"(BFCL|gorilla)", n): continue
         for x in rows(f):
-            i = str(x.get("id")); (a if "possible_answer" in f else q)[(i)] = (x, re.sub(r"^(BFCL_v\d_|gorilla_openfunctions_v1_test_)|\.json$", "", n))
+            i = str(x.get("id")).replace("script__", "script_"); (a if "possible_answer" in f else q)[(i)] = (x, re.sub(r"^(BFCL_v\d_|gorilla_openfunctions_v1_test_)|\.json$", "", n))
     return q, a, doc
 MAP = {"GorillaFileSystem": "gorilla_file_system", "MathAPI": "math_api", "MessageAPI": "message_api", "TwitterAPI": "posting_api", "PostingAPI": "posting_api", "TicketAPI": "ticket_api", "TradingBot": "trading_bot", "TravelAPI": "travel_booking", "VehicleControlAPI": "vehicle_control"}
 def seen(x, doc):                                                                   # question, tools, start state, and the shared tool descriptions the question uses
@@ -25,7 +25,7 @@ def seen(x, doc):                                                               
     cl = x.get("involved_classes") or []; ex = set(x.get("excluded_function") or []); k["_doc"] = [{n: d for n, d in doc.get(MAP.get(c, c), {}).items() if n not in ex} for c in cl]
     return flat(k)
 def key(x, a): return flat([x.get("ground_truth"), (a or ({},))[0].get("ground_truth")])
-norm = lambda s: re.sub(r"^simple_(?=\d)", "simple_python_", s)
+norm = lambda s: re.sub(r"^simple_(java|javascript)_", r"\1_", re.sub(r"^simple_(?=\d)", "simple_python_", s))   # version 4 renamed these entries
 def compare(old, new):
     qo, ao, do = old; qn, an, dn = new; N = {norm(i): i for i in qn}; out = []
     for i, (x, c) in qo.items():

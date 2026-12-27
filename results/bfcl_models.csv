@@ -1,0 +1,476 @@
+case,model,family,setup,evidence,prompt_growth,same_reply,group
+B0,Nexusflow-Raven-v2,llama,same,code,,0.95,out: set-up changed
+B0,NousResearch_Hermes-2-Pro-Llama-3-70B,llama,changed,code,,0.54,T2 and T3
+B0,NousResearch_Hermes-2-Pro-Llama-3-8B,llama,changed,code,,0.72,T2 and T3
+B0,NousResearch_Hermes-2-Pro-Mistral-7B,mistral,changed,code,,0.04,out: too few equal replies to check the grading
+B0,NousResearch_Hermes-2-Theta-Llama-3-70B,llama,changed,code,,0.05,out: too few equal replies to check the grading
+B0,NousResearch_Hermes-2-Theta-Llama-3-8B,llama,changed,code,,0.52,T2 and T3
+B0,Salesforce_xLAM-1b-fc-r,deepseek,same,code,,0.92,out: set-up changed
+B0,Salesforce_xLAM-7b-fc-r,deepseek,same,code,,0.98,out: copied
+B0,THUDM_glm-4-9b-chat,glm,changed,code,,0.4,T2 and T3
+B0,claude-2.1,anthropic,changed,code,,0.58,T2 and T3
+B0,claude-3-5-sonnet-20240620,anthropic,changed,code,,0.79,T2 and T3
+B0,claude-3-5-sonnet-20240620-FC,anthropic,mixed,length,4,0.72,out: mixed set-up
+B0,claude-3-haiku-20240307,anthropic,changed,code,,0.7,T2 and T3
+B0,claude-3-haiku-20240307-FC,anthropic,mixed,length,4,0.76,out: mixed set-up
+B0,claude-3-opus-20240229,anthropic,changed,code,,0.65,T2 and T3
+B0,claude-3-opus-20240229-FC,anthropic,mixed,length,139,0.57,out: mixed set-up
+B0,claude-3-sonnet-20240229,anthropic,changed,code,,0.83,T2 and T3
+B0,claude-3-sonnet-20240229-FC,anthropic,mixed,length,4,0.68,out: mixed set-up
+B0,claude-instant-1.2,anthropic,changed,code,,0.47,T2 and T3
+B0,command-r-plus,cohere,changed,code,,0.67,T2 and T3
+B0,command-r-plus-FC,cohere,changed,code,,0.61,T2 and T3
+B0,databricks-dbrx-instruct,databricks,changed,code,,0.25,T2 and T3
+B0,deepseek-ai_deepseek-coder-6.7b-instruct,deepseek,changed,code,,0,out: too few equal replies to check the grading
+B0,firefunction-v1-FC,mistral,mixed,length,-12,0.65,out: mixed set-up
+B0,firefunction-v2-FC,llama,same,length,0,0.65,out: set-up changed
+B0,gemini-1.0-pro,gemini,changed,code,,0.24,T2 and T3
+B0,gemini-1.5-flash-preview-0514,gemini,changed,code,,0.27,T2 and T3
+B0,gemini-1.5-pro-preview-0409,gemini,changed,code,,0.23,T2 and T3
+B0,gemini-1.5-pro-preview-0514,gemini,changed,code,,0.23,T2 and T3
+B0,google_gemma-7b-it,gemma,changed,code,,0.1,T2 and T3
+B0,gorilla-openfunctions-v2,deepseek,changed,code,,0.81,T2 and T3
+B0,gpt-3.5-turbo-0125-FC,openai,changed,code,,0.63,T2 and T3
+B0,gpt-4-0125-preview,openai,changed,code,,0.75,T2 and T3
+B0,gpt-4-0125-preview-FC,openai,changed,code,,0.68,T2 and T3
+B0,gpt-4-0613-FC,openai,changed,code,,0.53,T2 and T3
+B0,gpt-4-1106-preview-FC,openai,changed,code,,0.64,T2 and T3
+B0,gpt-4-turbo-2024-04-09,openai,changed,code,,0.72,T2 and T3
+B0,gpt-4-turbo-2024-04-09-FC,openai,changed,code,,0.73,T2 and T3
+B0,gpt-4o-2024-05-13,openai,changed,code,,0.51,T2 and T3
+B0,gpt-4o-2024-05-13-FC,openai,changed,code,,0.59,T2 and T3
+B0,ibm-granite_granite-20b-functioncalling,ibm,same,code,,0.98,out: set-up changed
+B0,meta-llama_Meta-Llama-3-70B-Instruct,llama,changed,code,,0.04,out: too few equal replies to check the grading
+B0,meta-llama_Meta-Llama-3-8B-Instruct,llama,changed,code,,0.03,out: too few equal replies to check the grading
+B0,mistral-medium-2312,mistral,changed,code,,0.58,T2 and T3
+B0,mistral-small-2402,mistral,changed,code,,0.21,T2 and T3
+B0,mistral-small-2402-FC-Any,mistral,changed,code,,0.74,T2 and T3
+B0,mistral-small-2402-FC-Auto,mistral,changed,code,,0.02,out: too few equal replies to check the grading
+B0,mistral-tiny-2312,mistral,changed,code,,0.1,T2 and T3
+B0,nvidia_nemotron-4-340b-instruct,llama,changed,code,,0,out: too few equal replies to check the grading
+B0,snowflake_arctic,snowflake,changed,code,,0.57,T2 and T3
+B0,yi-large-fc,yi,changed,code,,0.68,T2 and T3
+B1,Nexusflow-Raven-v2,llama,same,code,,0.99,out: copied
+B1,NousResearch_Hermes-2-Pro-Llama-3-8B,llama,same,code,,0.96,T1
+B1,NousResearch_Hermes-2-Pro-Mistral-7B,mistral,same,code,,0.83,T1
+B1,Salesforce_xLAM-1b-fc-r,deepseek,same,code,,0.49,T1
+B1,Salesforce_xLAM-7b-fc-r,deepseek,same,code,,0.53,out: failed calls
+B1,Salesforce_xLAM-7b-r,mistral,same,code,,0.52,T1
+B1,Salesforce_xLAM-8x22b-r,mistral,same,code,,0.54,T1
+B1,Salesforce_xLAM-8x7b-r,mistral,same,code,,0.45,T1
+B1,claude-3-5-sonnet-20240620,anthropic,same,length,0,0.92,T1
+B1,claude-3-5-sonnet-20240620-FC,anthropic,same,length,0,0.58,T1
+B1,claude-3-haiku-20240307,anthropic,same,length,0,1,out: copied
+B1,claude-3-haiku-20240307-FC,anthropic,same,length,0,0.59,T1
+B1,claude-3-opus-20240229-FC,anthropic,same,length,0,0.45,T1
+B1,databricks-dbrx-instruct,databricks,same,length,0,0.66,T1
+B1,gemini-1.0-pro-002,gemini,same,length,0,0.47,out: replies read differently
+B1,gemini-1.0-pro-002-FC,gemini,same,length,0,0.69,T1
+B1,gemini-1.5-flash-001,gemini,same,length,0,0.97,out: replies read differently
+B1,gemini-1.5-flash-001-FC,gemini,same,length,0,0.95,out: verdicts differ on equal replies
+B1,gemini-1.5-flash-002,gemini,same,length,0,0.93,T1
+B1,gemini-1.5-flash-002-FC,gemini,same,length,0,0.89,T1
+B1,gemini-1.5-pro-001,gemini,same,length,0,0.72,out: replies read differently
+B1,gemini-1.5-pro-001-FC,gemini,same,length,0,0.68,T1
+B1,gemini-1.5-pro-002,gemini,same,length,0,0.71,T1
+B1,gemini-1.5-pro-002-FC,gemini,same,length,0,0.73,T1
+B1,gorilla-openfunctions-v2,deepseek,changed,length,-13,0.69,out: set-up changed
+B1,gpt-3.5-turbo-0125,openai,same,length,0,0.71,T1
+B1,gpt-3.5-turbo-0125-FC,openai,same,length,0,0.84,T1
+B1,gpt-4-turbo-2024-04-09,openai,same,length,0,0.8,T1
+B1,gpt-4-turbo-2024-04-09-FC,openai,same,length,0,0.71,T1
+B1,gpt-4o-2024-08-06,openai,same,length,0,0.5,out: replies read differently
+B1,gpt-4o-2024-08-06-FC,openai,same,length,0,0.72,T1
+B1,gpt-4o-mini-2024-07-18,openai,same,length,0,0.89,T1
+B1,gpt-4o-mini-2024-07-18-FC,openai,same,length,0,0.79,T1
+B1,ibm-granite_granite-20b-functioncalling,ibm,same,code,,0.96,T1
+B1,meetkai_functionary-medium-v3.1-FC,llama,same,length,0,0.81,T1
+B1,meetkai_functionary-small-v3.1-FC,llama,mixed,length,-6,0.78,out: mixed set-up
+B1,meta-llama_Llama-3.1-70B-Instruct,llama,same,code,,0.94,T1
+B1,meta-llama_Llama-3.1-70B-Instruct-FC,llama,changed,code,,0.88,out: set-up changed
+B1,meta-llama_Llama-3.1-8B-Instruct,llama,same,code,,0.87,T1
+B1,meta-llama_Llama-3.1-8B-Instruct-FC,llama,changed,code,,0,out: too few equal replies to check the grading
+B1,meta-llama_Llama-3.2-1B-Instruct,llama,same,code,,0.74,T1
+B1,meta-llama_Llama-3.2-3B-Instruct,llama,same,code,,0.76,T1
+B1,meta-llama_Meta-Llama-3-70B-Instruct,llama,same,code,,0.9,T1
+B1,mistral-large-2407,mistral,same,length,0,0.98,out: copied
+B1,mistral-large-2407-FC,mistral,same,length,0,0.98,out: copied
+B1,mistral-medium-2312,mistral,mixed,length,-2,0.72,out: mixed set-up
+B1,mistral-small-2402,mistral,changed,length,-2,0.54,out: set-up changed
+B1,mistral-small-2402-FC,mistral,same,length,0,0.69,T1
+B1,o1-mini-2024-09-12,openai,same,length,0,0.4,out: replies read differently
+B1,o1-preview-2024-09-12,openai,same,length,0,0.59,T1
+B1,open-mistral-nemo-2407,mistral,same,length,0,0.93,T1
+B1,open-mistral-nemo-2407-FC,mistral,same,length,0,0.91,T1
+B1,open-mixtral-8x22b,mistral,same,length,0,0.93,T1
+B1,open-mixtral-8x22b-FC,mistral,same,length,0,0.94,T1
+B1,open-mixtral-8x7b,mistral,same,length,0,0.98,out: copied
+B2,MadeAgents_Hammer2.0-0.5b,qwen,same,code,,0.93,control
+B2,MadeAgents_Hammer2.0-1.5b,qwen,same,code,,0.97,control
+B2,MadeAgents_Hammer2.0-7b,qwen,same,code,,0.97,control
+B2,Nexusflow-Raven-v2,llama,same,code,,0.99,out: copied
+B2,NousResearch_Hermes-2-Pro-Llama-3-8B,llama,same,code,,0.97,control
+B2,NousResearch_Hermes-2-Pro-Mistral-7B,mistral,same,code,,0.86,control
+B2,Qwen_Qwen2-1.5B-Instruct,qwen,changed,code,,0.58,T2 and T3
+B2,Qwen_Qwen2-7B-Instruct,qwen,changed,code,,0.56,T2 and T3
+B2,Qwen_Qwen2.5-1.5B-Instruct,qwen,changed,code,,0.77,T2 and T3
+B2,Qwen_Qwen2.5-7B-Instruct,qwen,changed,code,,0.79,T2 and T3
+B2,Salesforce_xLAM-1b-fc-r,deepseek,changed,code,,0.52,T2 and T3
+B2,Salesforce_xLAM-7b-fc-r,deepseek,changed,code,,0.53,out: failed calls
+B2,Salesforce_xLAM-7b-r,mistral,changed,code,,0.57,T2 and T3
+B2,Salesforce_xLAM-8x22b-r,mistral,changed,code,,0.6,T2 and T3
+B2,Salesforce_xLAM-8x7b-r,mistral,changed,code,,0.51,T2 and T3
+B2,Team-ACE_ToolACE-8B,llama,changed,code,,0.83,T2 and T3
+B2,claude-3-haiku-20240307,anthropic,changed,length,69,0.67,T2 and T3
+B2,claude-3-haiku-20240307-FC,anthropic,same,length,0,0.63,control
+B2,claude-3-opus-20240229-FC,anthropic,same,length,0,0.49,control
+B2,command-r-plus,cohere,changed,length,70,0.57,T2 and T3
+B2,command-r-plus-FC,cohere,mixed,length,0,0.67,out: mixed set-up
+B2,databricks-dbrx-instruct,databricks,changed,length,68,0.51,T2 and T3
+B2,gemini-1.0-pro-002,gemini,changed,length,70,0.39,T2 and T3
+B2,gemini-1.0-pro-002-FC,gemini,same,length,0,0.5,out: replies read differently
+B2,gemini-1.5-flash-001,gemini,changed,length,70,0.56,T2 and T3
+B2,gemini-1.5-flash-001-FC,gemini,same,length,0,0.62,out: replies read differently
+B2,gemini-1.5-flash-002,gemini,changed,length,70,0.63,T2 and T3
+B2,gemini-1.5-flash-002-FC,gemini,same,length,0,0.52,out: replies read differently
+B2,gemini-1.5-pro-001,gemini,changed,length,70,0.38,T2 and T3
+B2,gemini-1.5-pro-001-FC,gemini,same,length,0,0.48,out: replies read differently
+B2,gemini-1.5-pro-002,gemini,changed,length,70,0.6,T2 and T3
+B2,gemini-1.5-pro-002-FC,gemini,same,length,0,0.49,out: replies read differently
+B2,google_gemma-2-27b-it,gemma,changed,code,,0.74,T2 and T3
+B2,google_gemma-2-2b-it,gemma,changed,code,,0.32,T2 and T3
+B2,google_gemma-2-9b-it,gemma,changed,code,,0.66,T2 and T3
+B2,gpt-3.5-turbo-0125,openai,changed,length,68,0.54,T2 and T3
+B2,gpt-3.5-turbo-0125-FC,openai,same,length,0,0.85,control
+B2,gpt-4-turbo-2024-04-09,openai,changed,length,68,0.7,T2 and T3
+B2,gpt-4-turbo-2024-04-09-FC,openai,same,length,0,0.74,control
+B2,gpt-4o-2024-08-06,openai,changed,length,67,0.39,T2 and T3
+B2,gpt-4o-2024-08-06-FC,openai,same,length,0,0.76,control
+B2,gpt-4o-mini-2024-07-18,openai,changed,length,67,0.67,T2 and T3
+B2,gpt-4o-mini-2024-07-18-FC,openai,same,length,0,0.82,control
+B2,ibm-granite_granite-20b-functioncalling,ibm,same,code,,0.96,control
+B2,meetkai_functionary-medium-v3.1-FC,llama,same,length,0,0.84,control
+B2,meetkai_functionary-small-v3.1-FC,llama,same,length,0,0.84,control
+B2,meta-llama_Llama-3.1-70B-Instruct,llama,changed,code,,0.7,T2 and T3
+B2,meta-llama_Llama-3.1-70B-Instruct-FC,llama,same,code,,0.17,control
+B2,meta-llama_Llama-3.1-8B-Instruct,llama,changed,code,,0.65,T2 and T3
+B2,meta-llama_Llama-3.1-8B-Instruct-FC,llama,same,code,,0.56,control
+B2,meta-llama_Llama-3.2-1B-Instruct,llama,changed,code,,0.35,T2 and T3
+B2,meta-llama_Llama-3.2-3B-Instruct,llama,changed,code,,0.65,T2 and T3
+B2,meta-llama_Meta-Llama-3-70B-Instruct,llama,changed,code,,0.71,T2 and T3
+B2,meta-llama_Meta-Llama-3-8B-Instruct,llama,changed,code,,0.64,T2 and T3
+B2,mistral-large-2407,mistral,changed,length,73,0.57,T2 and T3
+B2,mistral-large-2407-FC,mistral,same,length,0,0.78,control
+B2,mistral-medium-2312,mistral,changed,length,73,0.37,out: verdicts differ on equal replies
+B2,mistral-small-2402,mistral,changed,length,73,0.4,T2 and T3
+B2,mistral-small-2402-FC,mistral,same,length,0,0.76,control
+B2,o1-mini-2024-09-12,openai,changed,length,89,0.41,T2 and T3
+B2,o1-preview-2024-09-12,openai,changed,length,89,0.63,T2 and T3
+B2,open-mistral-nemo-2407,mistral,changed,length,67,0.7,T2 and T3
+B2,open-mistral-nemo-2407-FC,mistral,same,length,0,0.61,control
+B2,open-mixtral-8x22b,mistral,changed,length,71,0.39,T2 and T3
+B2,open-mixtral-8x22b-FC,mistral,same,length,0,0.86,control
+B2,open-mixtral-8x7b,mistral,changed,length,71,0.32,T2 and T3
+B2,openbmb_MiniCPM3-4B,minicpm,changed,code,,0.37,T2 and T3
+B3,BitAgent_GoGoAgent,bitagent,mixed,length,0,0.49,out: mixed set-up
+B3,Nexusflow-Raven-v2,llama,same,code,,1,out: copied
+B3,NousResearch_Hermes-2-Pro-Llama-3-8B,llama,same,length,0,0.98,T1
+B3,NousResearch_Hermes-2-Pro-Mistral-7B,mistral,same,length,0,0.88,T1
+B3,Qwen_Qwen2-1.5B-Instruct,qwen,same,length,0,0.85,T1
+B3,Qwen_Qwen2-7B-Instruct,qwen,same,length,0,0.92,T1
+B3,Qwen_Qwen2.5-1.5B-Instruct,qwen,same,length,0,0.93,T1
+B3,Qwen_Qwen2.5-72B-Instruct,qwen,same,length,0,0.92,T1
+B3,Qwen_Qwen2.5-7B-Instruct,qwen,same,length,0,0.95,T1
+B3,Salesforce_xLAM-1b-fc-r,deepseek,same,code,,0.57,T1
+B3,Salesforce_xLAM-7b-fc-r,deepseek,same,code,,0.63,out: failed calls
+B3,Salesforce_xLAM-7b-r,mistral,same,code,,0.95,out: not complete
+B3,Salesforce_xLAM-8x22b-r,mistral,same,code,,0.65,T1
+B3,Salesforce_xLAM-8x7b-r,mistral,same,code,,0.61,T1
+B3,THUDM_glm-4-9b-chat,glm,same,length,0,0.86,T1
+B3,Team-ACE_ToolACE-8B,llama,same,length,0,0.91,T1
+B3,claude-3-5-haiku-20241022,anthropic,same,length,0,0.84,T1
+B3,claude-3-5-sonnet-20241022,anthropic,same,length,0,0.91,T1
+B3,claude-3-5-sonnet-20241022-FC,anthropic,same,length,0,0.72,T1
+B3,claude-3-opus-20240229,anthropic,same,length,0,0.9,T1
+B3,claude-3-opus-20240229-FC,anthropic,same,length,0,0.55,T1
+B3,command-r-plus-FC,cohere,changed,length,-98,0.05,out: failed calls
+B3,databricks-dbrx-instruct,databricks,same,length,0,0.89,T1
+B3,deepseek-ai_DeepSeek-Coder-V2-Instruct-0724,deepseek,same,length,0,0.87,T1
+B3,deepseek-ai_DeepSeek-Coder-V2-Lite-Instruct,deepseek,same,length,0,0.45,T1
+B3,firefunction-v1-FC,mistral,same,length,0,0.95,T1
+B3,firefunction-v2-FC,llama,mixed,length,1,0.8,out: mixed set-up
+B3,gemini-1.0-pro-002,gemini,same,length,0,0.58,T1
+B3,gemini-1.0-pro-002-FC,gemini,same,length,0,0.78,T1
+B3,gemini-1.5-flash-001,gemini,same,length,0,0.98,T1
+B3,gemini-1.5-flash-001-FC,gemini,same,length,0,0.97,T1
+B3,gemini-1.5-flash-002,gemini,same,length,0,0.83,T1
+B3,gemini-1.5-flash-002-FC,gemini,same,length,0,0.83,T1
+B3,gemini-1.5-pro-001,gemini,same,length,0,0.79,T1
+B3,gemini-1.5-pro-001-FC,gemini,same,length,0,0.8,T1
+B3,gemini-1.5-pro-002,gemini,same,length,0,0.78,T1
+B3,gemini-1.5-pro-002-FC,gemini,same,length,0,0.82,T1
+B3,google_gemma-2-27b-it,gemma,same,length,0,0.97,T1
+B3,google_gemma-2-2b-it,gemma,same,length,0,0.89,T1
+B3,google_gemma-2-9b-it,gemma,same,length,0,0.94,T1
+B3,gpt-3.5-turbo-0125,openai,same,length,0,0.82,T1
+B3,gpt-3.5-turbo-0125-FC,openai,same,length,0,0.87,T1
+B3,gpt-4-turbo-2024-04-09,openai,same,length,0,0.85,T1
+B3,gpt-4-turbo-2024-04-09-FC,openai,same,length,0,0.8,T1
+B3,gpt-4o-mini-2024-07-18,openai,same,length,0,0.86,T1
+B3,gpt-4o-mini-2024-07-18-FC,openai,same,length,0,0.84,T1
+B3,ibm-granite_granite-20b-functioncalling,ibm,same,length,0,0.96,T1
+B3,meetkai_functionary-medium-v3.1-FC,llama,same,length,0,0.89,T1
+B3,meetkai_functionary-small-v3.1-FC,llama,same,length,0,0.88,T1
+B3,meta-llama_Llama-3.1-70B-Instruct,llama,same,length,0,0.94,T1
+B3,meta-llama_Llama-3.1-70B-Instruct-FC,llama,same,length,0,0.92,T1
+B3,meta-llama_Llama-3.1-8B-Instruct,llama,same,length,0,0.92,T1
+B3,meta-llama_Llama-3.1-8B-Instruct-FC,llama,same,length,0,0.67,T1
+B3,meta-llama_Llama-3.2-1B-Instruct,llama,same,length,0,0.77,T1
+B3,meta-llama_Llama-3.2-3B-Instruct,llama,same,length,0,0.96,T1
+B3,meta-llama_Meta-Llama-3-70B-Instruct,llama,same,length,0,0.93,T1
+B3,meta-llama_Meta-Llama-3-8B-Instruct,llama,same,length,0,0.9,T1
+B3,mistral-large-2407,mistral,same,length,0,0.91,T1
+B3,mistral-large-2407-FC,mistral,same,length,0,0.85,T1
+B3,mistral-medium-2312,mistral,same,length,0,0.97,T1
+B3,mistral-small-2402,mistral,same,length,0,0.82,T1
+B3,mistral-small-2402-FC,mistral,same,length,0,0.82,T1
+B3,o1-mini-2024-09-12,openai,mixed,length,-20,0.48,out: mixed set-up
+B3,open-mistral-nemo-2407,mistral,same,length,0,0.88,T1
+B3,open-mistral-nemo-2407-FC,mistral,same,length,0,0.82,T1
+B3,open-mixtral-8x22b,mistral,same,length,0,0.95,T1
+B3,open-mixtral-8x22b-FC,mistral,same,length,0,0.92,T1
+B3,open-mixtral-8x7b,mistral,same,length,0,0.96,T1
+B3,openbmb_MiniCPM3-4B,minicpm,same,length,0,0.83,T1
+B3,openbmb_MiniCPM3-4B-FC,minicpm,same,length,0,0.73,T1
+B4,BitAgent_BitAgent-8B,llama,changed,length,84,0.41,T2 and T3
+B4,DeepSeek-R1-0528-FC,deepseek,same,length,0,0.55,control and hint
+B4,DeepSeek-V3-0324-FC,deepseek,same,length,0,0.73,control and hint
+B4,MadeAgents_Hammer2.1-0.5b,qwen,same,length,0,0.94,control and hint
+B4,MadeAgents_Hammer2.1-1.5b,qwen,same,length,0,0.96,control and hint
+B4,MadeAgents_Hammer2.1-3b,qwen,same,length,0,0.97,control and hint
+B4,MadeAgents_Hammer2.1-7b,qwen,same,length,0,0.96,control and hint
+B4,Salesforce_Llama-xLAM-2-70b-fc-r,llama,changed,length,10,0.87,T2 and T3
+B4,Salesforce_Llama-xLAM-2-8b-fc-r,llama,changed,length,10,0.83,T2 and T3
+B4,Salesforce_xLAM-2-1b-fc-r,qwen,same,length,0,0.89,control and hint
+B4,Salesforce_xLAM-2-32b-fc-r,qwen,changed,length,10,0.8,T2 and T3
+B4,Salesforce_xLAM-2-3b-fc-r,qwen,same,length,0,0.89,control and hint
+B4,THUDM_glm-4-9b-chat,glm,same,length,0,0.8,control and hint
+B4,Team-ACE_ToolACE-2-8B,llama,changed,length,84,0.76,T2 and T3
+B4,ThinkAgents_ThinkAgent-1B,llama,same,length,0,0.39,control and hint
+B4,claude-3-5-haiku-20241022,anthropic,changed,length,115,0.23,T2 and T3
+B4,claude-3-5-haiku-20241022-FC,anthropic,changed,code,,0.68,T2 and T3
+B4,command-a-03-2025-FC,cohere,same,length,0,0.71,control and hint
+B4,command-r7b-12-2024-FC,cohere,mixed,length,0,0.67,out: mixed set-up
+B4,google_gemma-3-12b-it,gemma,changed,length,145,0.28,T2 and T3
+B4,google_gemma-3-1b-it,gemma,changed,length,145,0.07,T2 and T3
+B4,google_gemma-3-27b-it,gemma,changed,length,145,0.32,T2 and T3
+B4,google_gemma-3-4b-it,gemma,changed,length,145,0.2,T2 and T3
+B4,gpt-4o-2024-11-20,openai,changed,length,86,0.4,T2 and T3
+B4,gpt-4o-2024-11-20-FC,openai,changed,length,-6,0.28,T2 and T3
+B4,gpt-4o-mini-2024-07-18,openai,changed,length,84,0.38,T2 and T3
+B4,gpt-4o-mini-2024-07-18-FC,openai,changed,length,-6,0.3,T2 and T3
+B4,ibm-granite_granite-20b-functioncalling,ibm,same,length,0,0.96,control and hint
+B4,meta-llama_Llama-3.1-70B-Instruct,llama,changed,length,84,0.22,T2 and T3
+B4,meta-llama_Llama-3.1-70B-Instruct-FC,llama,same,length,0,0.9,control and hint
+B4,meta-llama_Llama-3.1-8B-Instruct,llama,changed,length,84,0.58,T2 and T3
+B4,meta-llama_Llama-3.1-8B-Instruct-FC,llama,same,length,0,0.85,control and hint
+B4,meta-llama_Llama-3.2-1B-Instruct-FC,llama,changed,length,84,0.1,T2 and T3
+B4,meta-llama_Llama-3.2-3B-Instruct-FC,llama,changed,length,84,0.68,out: replies read differently
+B4,meta-llama_Llama-3.3-70B-Instruct-FC,llama,changed,length,84,0.56,T2 and T3
+B4,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8-FC,llama,changed,length,85,0.77,T2 and T3
+B4,meta-llama_Llama-4-Scout-17B-16E-Instruct-FC,llama,changed,length,85,0.66,out: replies read differently
+B4,microsoft_Phi-4-mini-instruct-FC,phi,same,length,0,0,out: too few equal replies to check the grading
+B4,microsoft_phi-4,phi,changed,length,84,0.19,out: replies read differently
+B4,mistral-large-2411-FC,mistral,mixed,length,2,0.36,out: mixed set-up
+B4,mistralai_Ministral-8B-Instruct-2410,mistral,same,length,0,0.89,control and hint
+B4,nova-lite-v1.0,nova,changed,length,-18,0.46,T2 and T3
+B4,nova-micro-v1.0,nova,changed,length,-18,0.42,T2 and T3
+B4,nova-pro-v1.0,nova,changed,length,-19,0.57,T2 and T3
+B4,open-mistral-nemo-2407,mistral,changed,length,86,0.36,T2 and T3
+B4,open-mistral-nemo-2407-FC,mistral,mixed,length,3,0.38,out: mixed set-up
+B4,openbmb_MiniCPM3-4B,minicpm,changed,length,166,0.37,T2 and T3
+B4,openbmb_MiniCPM3-4B-FC,minicpm,same,length,0,0.64,control and hint
+B4,palmyra-x-004,writer,changed,length,10,0.58,T2 and T3
+B4,qwq-32b-FC,qwen,same,length,0,0.54,control and hint
+B4,speakleash_Bielik-11B-v2.3-Instruct,mistral,changed,length,179.5,0.32,out: replies read differently
+B4,tiiuae_Falcon3-10B-Instruct-FC,falcon,same,length,0,0.9,control and hint
+B4,tiiuae_Falcon3-1B-Instruct-FC,falcon,same,length,0,0.58,control and hint
+B4,tiiuae_Falcon3-3B-Instruct-FC,falcon,same,length,0,0.75,control and hint
+B4,tiiuae_Falcon3-7B-Instruct-FC,falcon,same,length,0,0.88,control and hint
+B4,uiuc-convai_CoALM-405B,llama,changed,length,84,0.46,T2 and T3
+B4,uiuc-convai_CoALM-70B,llama,changed,length,84,0.77,T2 and T3
+B4,uiuc-convai_CoALM-8B,llama,changed,length,84,0.73,T2 and T3
+B4,watt-ai_watt-tool-70B,llama,changed,length,84,0.33,T2 and T3
+B4,watt-ai_watt-tool-8B,llama,changed,length,84,0.41,T2 and T3
+B5,BitAgent_BitAgent-Bounty-8B,llama,same,length,0,0.99,out: copied
+B5,MadeAgents_Hammer2.1-0.5b,qwen,same,length,0,0.94,hint
+B5,MadeAgents_Hammer2.1-1.5b,qwen,same,length,0,0.97,hint
+B5,MadeAgents_Hammer2.1-3b,qwen,same,length,0,0.98,hint
+B5,MadeAgents_Hammer2.1-7b,qwen,same,length,0,0.98,hint
+B5,Qwen_Qwen3-0.6B,qwen,same,length,0,0.49,hint
+B5,Qwen_Qwen3-0.6B-FC,qwen,same,length,0,0.5,hint
+B5,Qwen_Qwen3-1.7B,qwen,same,length,0,0.53,hint
+B5,Qwen_Qwen3-1.7B-FC,qwen,same,length,0,0.56,hint
+B5,Qwen_Qwen3-14B,qwen,same,length,0,0.68,hint
+B5,Qwen_Qwen3-14B-FC,qwen,same,length,0,0.67,hint
+B5,Qwen_Qwen3-235B-A22B-Instruct-2507,qwen,same,length,0,0.83,hint
+B5,Qwen_Qwen3-235B-A22B-Instruct-2507-FC,qwen,same,length,0,0.68,hint
+B5,Qwen_Qwen3-30B-A3B-Instruct-2507,qwen,same,length,0,0.75,hint
+B5,Qwen_Qwen3-30B-A3B-Instruct-2507-FC,qwen,same,length,0,0.66,hint
+B5,Qwen_Qwen3-32B,qwen,same,length,0,0.64,hint
+B5,Qwen_Qwen3-32B-FC,qwen,same,length,0,0.59,hint
+B5,Qwen_Qwen3-4B-Instruct-2507,qwen,same,length,0,0.75,hint
+B5,Qwen_Qwen3-4B-Instruct-2507-FC,qwen,same,length,0,0.6,hint
+B5,Qwen_Qwen3-8B,qwen,same,length,0,0.67,hint
+B5,Qwen_Qwen3-8B-FC,qwen,same,length,0,0.65,hint
+B5,Salesforce_Llama-xLAM-2-70b-fc-r,llama,same,length,0,0.92,hint
+B5,Salesforce_Llama-xLAM-2-8b-fc-r,llama,same,length,0,0.92,hint
+B5,Salesforce_xLAM-2-1b-fc-r,qwen,same,length,0,0.9,hint
+B5,Salesforce_xLAM-2-32b-fc-r,qwen,same,length,0,0.9,hint
+B5,Salesforce_xLAM-2-3b-fc-r,qwen,same,length,0,0.91,hint
+B5,Team-ACE_ToolACE-2-8B,llama,same,length,0,0.88,hint
+B5,claude-opus-4-1-20250805,anthropic,same,length,0,0.8,hint
+B5,claude-opus-4-1-20250805-FC,anthropic,same,length,0,0.83,hint
+B5,command-a-03-2025-FC,cohere,same,length,0,0.75,hint
+B5,command-r7b-12-2024-FC,cohere,same,length,0,0.72,hint
+B5,gemini-2.5-flash,gemini,mixed,length,0,0.33,out: mixed set-up
+B5,gemini-2.5-flash-FC,gemini,same,length,0,0.58,hint
+B5,gemini-2.5-flash-lite-preview-06-17,gemini,same,length,0,0.46,hint
+B5,gemini-2.5-flash-lite-preview-06-17-FC,gemini,same,length,0,0.59,hint
+B5,gemini-2.5-pro,gemini,same,length,0,0.52,hint
+B5,gemini-2.5-pro-FC,gemini,same,length,0,0.52,hint
+B5,glm-4.5-FC,glm,mixed,length,0,0.01,out: mixed set-up
+B5,glm-4.5-air-FC,glm,same,length,0,0.62,hint
+B5,google_gemma-3-12b-it,gemma,same,length,0,0.85,hint
+B5,google_gemma-3-1b-it,gemma,same,length,0,0.02,out: too few equal replies to check the grading
+B5,google_gemma-3-27b-it,gemma,same,length,0,0.85,hint
+B5,google_gemma-3-4b-it,gemma,same,length,0,0.84,hint
+B5,gpt-4o-2024-11-20,openai,same,length,0,0.76,hint
+B5,gpt-4o-2024-11-20-FC,openai,mixed,length,0,0.74,out: mixed set-up
+B5,gpt-4o-mini-2024-07-18,openai,same,length,0,0.82,hint
+B5,gpt-4o-mini-2024-07-18-FC,openai,mixed,length,0,0.79,out: mixed set-up
+B5,gpt-5-2025-08-07,openai,same,length,0,0.52,hint
+B5,gpt-5-2025-08-07-FC,openai,mixed,length,0,0.49,out: mixed set-up
+B5,gpt-5-mini-2025-08-07,openai,same,length,0,0.4,hint
+B5,gpt-5-mini-2025-08-07-FC,openai,mixed,length,0,0.48,out: mixed set-up
+B5,gpt-5-nano-2025-08-07,openai,same,length,0,0.45,hint
+B5,gpt-5-nano-2025-08-07-FC,openai,mixed,length,0,0.45,out: mixed set-up
+B5,grok-4-0709,xai,changed,length,674,0.53,out: set-up changed
+B5,grok-4-0709-FC,xai,changed,length,674,0.6,out: set-up changed
+B5,ibm-granite_granite-20b-functioncalling,ibm,same,length,0,0.96,hint
+B5,ibm-granite_granite-3.1-8b-instruct,ibm,same,length,0,0.89,hint
+B5,ibm-granite_granite-3.2-8b-instruct,ibm,same,length,0,0.89,hint
+B5,katanemo_Arch-Agent-1.5B,qwen,same,length,0,0.78,hint
+B5,katanemo_Arch-Agent-32B,qwen,same,length,0,0.84,hint
+B5,katanemo_Arch-Agent-3B,qwen,same,length,0,0.78,hint
+B5,meta-llama_Llama-3.2-1B-Instruct-FC,llama,same,length,0,0.7,hint
+B5,meta-llama_Llama-3.2-3B-Instruct-FC,llama,same,length,0,0.95,hint
+B5,meta-llama_Llama-3.3-70B-Instruct-FC,llama,same,length,0,0.94,hint
+B5,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8-FC,llama,same,length,0,0.93,hint
+B5,meta-llama_Llama-4-Scout-17B-16E-Instruct-FC,llama,same,length,0,0.94,hint
+B5,microsoft_Phi-4-mini-instruct-FC,phi,same,length,0,0,out: too few equal replies to check the grading
+B5,microsoft_phi-4,phi,same,length,0,0.75,hint
+B5,mistral-large-2411,mistral,same,length,0,0.67,hint
+B5,mistral-large-2411-FC,mistral,same,length,0,0.73,hint
+B5,mistral-medium-2505,mistral,same,length,0,0.65,hint
+B5,mistral-medium-2505-FC,mistral,same,length,0,0.56,hint
+B5,mistral-small-2506,mistral,same,length,0,0.69,hint
+B5,mistral-small-2506-FC,mistral,same,length,0,0.69,hint
+B5,nova-lite-v1.0,nova,same,length,0,0.46,hint
+B5,nova-micro-v1.0,nova,same,length,0,0.44,hint
+B5,nova-pro-v1.0,nova,same,length,0,0.59,hint
+B5,o3-2025-04-16,openai,same,length,0,0.54,hint
+B5,o3-2025-04-16-FC,openai,same,length,0,0.58,hint
+B5,o4-mini-2025-04-16,openai,same,length,0,0.52,hint
+B5,o4-mini-2025-04-16-FC,openai,same,length,0,0.56,hint
+B5,open-mistral-nemo-2407,mistral,same,length,0,0.79,hint
+B5,open-mistral-nemo-2407-FC,mistral,same,length,0,0.71,hint
+B5,palmyra-x-004,writer,same,length,0,0.78,hint
+B5,qwq-32b,qwen,same,length,0,0.54,hint
+B5,qwq-32b-FC,qwen,same,length,0,0.54,hint
+B5,speakleash_Bielik-11B-v2.3-Instruct,mistral,same,length,0,0.99,out: copied
+B5,tiiuae_Falcon3-10B-Instruct-FC,falcon,same,length,0,0.9,hint
+B5,tiiuae_Falcon3-1B-Instruct-FC,falcon,same,length,0,0.64,hint
+B5,tiiuae_Falcon3-3B-Instruct-FC,falcon,same,length,0,0.77,hint
+B5,tiiuae_Falcon3-7B-Instruct-FC,falcon,same,length,0,0.89,hint
+B5,uiuc-convai_CoALM-405B,llama,same,length,0,0.89,hint
+B5,uiuc-convai_CoALM-70B,llama,same,length,0,0.88,hint
+B5,uiuc-convai_CoALM-8B,llama,same,length,0,0.86,hint
+B6,BitAgent_BitAgent-Bounty-8B,llama,same,length,0,0.99,out: copied
+B6,DeepSeek-V3.2-Exp-FC,deepseek,changed,length,158,0.28,out: set-up changed
+B6,DeepSeek-V3.2-Exp-thinking,deepseek,same,length,0,0.52,nothing changed
+B6,MadeAgents_Hammer2.1-0.5b,qwen,same,length,0,0.84,nothing changed
+B6,MadeAgents_Hammer2.1-1.5b,qwen,same,length,0,0.97,nothing changed
+B6,MadeAgents_Hammer2.1-3b,qwen,same,length,0,0.9,nothing changed
+B6,MadeAgents_Hammer2.1-7b,qwen,same,length,0,0.82,nothing changed
+B6,Qwen_Qwen3-32B,qwen,same,length,0,0.56,nothing changed
+B6,Qwen_Qwen3-32B-FC,qwen,same,length,0,0.54,nothing changed
+B6,Qwen_Qwen3-4B-Instruct-2507,qwen,same,length,0,0.97,nothing changed
+B6,Qwen_Qwen3-4B-Instruct-2507-FC,qwen,same,length,0,0.87,nothing changed
+B6,Qwen_Qwen3-8B,qwen,same,length,0,0.54,nothing changed
+B6,Qwen_Qwen3-8B-FC,qwen,same,length,0,0.55,nothing changed
+B6,Salesforce_Llama-xLAM-2-70b-fc-r,llama,same,length,0,0.91,nothing changed
+B6,Salesforce_Llama-xLAM-2-8b-fc-r,llama,same,length,0,0.92,nothing changed
+B6,Salesforce_xLAM-2-1b-fc-r,qwen,same,length,0,0.58,nothing changed
+B6,Salesforce_xLAM-2-32b-fc-r,qwen,same,length,0,0.74,nothing changed
+B6,Salesforce_xLAM-2-3b-fc-r,qwen,same,length,0,0.73,nothing changed
+B6,Team-ACE_ToolACE-2-8B,llama,same,length,0,0.88,nothing changed
+B6,claude-haiku-4-5-20251001,anthropic,same,length,0,0.62,nothing changed
+B6,claude-haiku-4-5-20251001-FC,anthropic,same,length,0,0.74,nothing changed
+B6,claude-sonnet-4-5-20250929,anthropic,same,length,0,0.75,nothing changed
+B6,claude-sonnet-4-5-20250929-FC,anthropic,same,length,0,0.83,nothing changed
+B6,command-a-03-2025-FC,cohere,same,length,0,0.77,nothing changed
+B6,command-r7b-12-2024-FC,cohere,same,length,0,0.72,nothing changed
+B6,gemini-2.5-flash,gemini,same,length,0,0.22,nothing changed
+B6,gemini-2.5-flash-FC,gemini,same,length,0,0.62,nothing changed
+B6,google_gemma-3-12b-it,gemma,same,length,0,0.86,nothing changed
+B6,google_gemma-3-1b-it,gemma,same,length,0,0.02,out: too few equal replies to check the grading
+B6,google_gemma-3-27b-it,gemma,same,length,0,0.85,nothing changed
+B6,google_gemma-3-4b-it,gemma,same,length,0,0.84,nothing changed
+B6,gpt-4.1-2025-04-14,openai,same,length,0,0.81,nothing changed
+B6,gpt-4.1-2025-04-14-FC,openai,same,length,0,0.73,nothing changed
+B6,gpt-4.1-mini-2025-04-14,openai,same,length,0,0.72,nothing changed
+B6,gpt-4.1-mini-2025-04-14-FC,openai,same,length,0,0.78,nothing changed
+B6,gpt-4.1-nano-2025-04-14,openai,same,length,0,0.6,nothing changed
+B6,gpt-4.1-nano-2025-04-14-FC,openai,same,length,0,0.78,nothing changed
+B6,gpt-5-mini-2025-08-07,openai,same,length,0,0.39,nothing changed
+B6,gpt-5-mini-2025-08-07-FC,openai,same,length,0,0.49,nothing changed
+B6,gpt-5-nano-2025-08-07,openai,same,length,0,0.45,nothing changed
+B6,gpt-5-nano-2025-08-07-FC,openai,same,length,0,0.45,nothing changed
+B6,grok-4-0709,xai,same,length,0,0.57,nothing changed
+B6,grok-4-0709-FC,xai,same,length,0,0.63,nothing changed
+B6,ibm-granite_granite-20b-functioncalling,ibm,same,length,0,0.95,nothing changed
+B6,ibm-granite_granite-3.1-8b-instruct,ibm,same,length,0,0.89,nothing changed
+B6,ibm-granite_granite-3.2-8b-instruct,ibm,same,length,0,0.89,nothing changed
+B6,katanemo_Arch-Agent-1.5B,qwen,same,length,0,0.65,nothing changed
+B6,katanemo_Arch-Agent-32B,qwen,same,length,0,0.78,nothing changed
+B6,katanemo_Arch-Agent-3B,qwen,same,length,0,0.75,nothing changed
+B6,kimi-k2-0905-preview-FC,moonshot,changed,length,-27,0.62,out: set-up changed
+B6,meta-llama_Llama-3.2-1B-Instruct-FC,llama,same,length,0,0.7,nothing changed
+B6,meta-llama_Llama-3.2-3B-Instruct-FC,llama,same,length,0,0.94,nothing changed
+B6,meta-llama_Llama-3.3-70B-Instruct-FC,llama,same,length,0,0.94,nothing changed
+B6,meta-llama_Llama-4-Maverick-17B-128E-Instruct-FP8-FC,llama,same,length,0,0.92,nothing changed
+B6,meta-llama_Llama-4-Scout-17B-16E-Instruct-FC,llama,same,length,0,0.94,nothing changed
+B6,microsoft_phi-4,phi,same,length,0,0.76,nothing changed
+B6,mistral-large-2411,mistral,same,length,0,0.66,nothing changed
+B6,mistral-large-2411-FC,mistral,same,length,0,0.73,nothing changed
+B6,mistral-medium-2505,mistral,same,length,0,0.64,nothing changed
+B6,mistral-medium-2505-FC,mistral,same,length,0,0.54,nothing changed
+B6,mistral-small-2506,mistral,same,length,0,0.69,nothing changed
+B6,mistral-small-2506-FC,mistral,same,length,0,0.68,nothing changed
+B6,nova-micro-v1.0,nova,same,length,0,0.44,out: replies read differently
+B6,nova-pro-v1.0,nova,same,length,0,0.58,out: replies read differently
+B6,o3-2025-04-16,openai,same,length,0,0.55,nothing changed
+B6,o3-2025-04-16-FC,openai,same,length,0,0.58,nothing changed
+B6,o4-mini-2025-04-16,openai,same,length,0,0.53,nothing changed
+B6,o4-mini-2025-04-16-FC,openai,same,length,0,0.56,nothing changed
+B6,open-mistral-nemo-2407,mistral,same,length,0,0.81,nothing changed
+B6,open-mistral-nemo-2407-FC,mistral,same,length,0,0.74,nothing changed
+B6,palmyra-x-004,writer,same,length,0,0.77,nothing changed
+B6,speakleash_Bielik-11B-v2.3-Instruct,mistral,same,length,0,0.93,nothing changed
+B6,tiiuae_Falcon3-10B-Instruct-FC,falcon,same,length,0,0.89,nothing changed
+B6,tiiuae_Falcon3-1B-Instruct-FC,falcon,same,length,0,0.6,nothing changed
+B6,tiiuae_Falcon3-3B-Instruct-FC,falcon,same,length,0,0.75,nothing changed
+B6,tiiuae_Falcon3-7B-Instruct-FC,falcon,same,length,0,0.88,nothing changed
+B6,uiuc-convai_CoALM-70B,llama,same,length,0,0.86,nothing changed
+B6,uiuc-convai_CoALM-8B,llama,same,length,0,0.85,nothing changed

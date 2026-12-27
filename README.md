@@ -8,9 +8,9 @@ questions kept across a revision (the anchors) can link old and new scores, with
 linking methods of educational measurement. In the cases studied so far they mostly
 cannot, and fit audits do not rescue them.
 
-> **Status, 2026-12-26.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench), almost all short right-or-wrong questions,
+> **Status, 2026-12-27.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench), almost all short right-or-wrong questions,
 > about 80 to 90 independent models. One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below
-> worked in some cases and failed in others. The plan is agreed ([`notes/research_plan_v5.md`](notes/research_plan_v5.md)); the exact design is still debated and not frozen ([`notes/design_v6.md`](notes/design_v6.md)).
+> worked in some cases and failed in others. The plan is agreed ([`notes/research_plan_v5.md`](notes/research_plan_v5.md)). The rules of the next test are frozen ([`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md)); its data have not been opened.
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
 ## What we test now
@@ -29,14 +29,29 @@ After a change of set-up it was two to four times worse.
 
 ![Error of links through all kept questions, identical questions, and ten reruns, for seven revisions](figures/v6_links.png)
 
-**The test, prepared but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times and publishes every answer. Two of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that reads them, without looking at a score. The added paragraph appears neither in the question files nor in the release notes, which is why such checks are needed.
+**The test, frozen but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times, reran its models and publishes every answer. Five of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that asks and reads them, without looking at a score.
 
-| Update | Changed by the maintainers | Models | Tests |
+```mermaid
+flowchart LR
+    M["25 Jul 2024"] -->|"<b>B0</b>: temperature 0.7 to 0.001,<br/>some words of the prompt. 34 models"| N["11 Aug 2024"]
+    N -->|"too few models,<br/>not used"| O["4 Oct 2024"]
+    O -->|"<b>B1</b>: 824 of 3,600 corrected,<br/>same prompt. 37 models"| P["21 Oct 2024"]
+    P -->|"<b>B2</b>: a paragraph added to the prompt.<br/>38 models met it, 20 did not"| Q["6 Dec 2024"]
+    Q -->|"<b>B3</b>: 293 corrected,<br/>same prompt. 63 models"| R["29 Dec 2024"]
+    R -->|"answers copied,<br/>not used"| S["14 Jun 2025"]
+    S -->|"<b>B4</b>: tool descriptions written anew.<br/>31 models met it, 21 did not"| T["26 Aug 2025"]
+    T -->|"<b>B5</b>: only a wrong hint<br/>taken back. 81 models"| U["3 Nov 2025"]
+    U -->|"<b>B6</b>: nothing changed.<br/>72 models rerun"| V["16 Dec 2025"]
+```
+
+| | Same set-up: B1, B3 | Changed set-up: B0, B2, B4 | B5, B6 |
 |---|---|---|---|
-| 4 to 21 October 2024 | 824 of 3,600 questions or answer keys; prompt the same | 37 | Free link against ten reruns |
-| 21 October to 6 December 2024 | 282 questions or keys, 23 added; a paragraph added to the prompt of some models | 38 with the new prompt, 20 without | Do identical questions move, and are ten reruns better? |
+| Question | Is the free link within 2 points of ten reruns? | Do identical questions move, and are ten reruns better? | How far do questions move when one hint, or nothing, changes? |
+| Verdict | Yes, by fixed rules | Yes, by fixed rules | None, description |
 
-The full design is in [`notes/design_v6.md`](notes/design_v6.md).
+**Files do not show everything.** In August 2025 the 150 Java and JavaScript questions of this leaderboard were renamed. The code that builds the prompts no longer recognised them and told every model that their tools are written in Python, until a fix in November. The question files look identical throughout. We found it because the published prompt lengths changed. In December 2024 the notes mention a grammar correction to the shared prompt, but not that a paragraph was added. In August 2025 the program that reads the replies changed as well, which touches only the models that met the new prompt; four of them had to leave the test for it.
+
+**Rules first.** The rules, with checksums of the programs and of all prepared answers, were frozen on 27 December 2026: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md). The data are opened once, on a later day. A second program, written from the text without sight of the first, gives the same verdicts on opened data and on random answers in the shape of the five cases ([`results/second_program.csv`](results/second_program.csv)). The full design is in [`notes/design_v6.md`](notes/design_v6.md).
 
 ## The research in one picture
 
@@ -129,7 +144,7 @@ including the ones that went against us, are in [`log.md`](log.md).
 ## Latest: predict, then correct (exploratory)
 
 Instead of asking every model everything, predict its answers, ask a few old questions, and correct. We tested this on six sets of data we already had (three benchmarks, three pools of models), with
-[rules written first](notes/s0_rules.md), on data already analysed. **It did not pass our own gate**, so no new models were asked. Three later checks of our own and an independent review also went against
+[rules written first](notes/s0_rules.md), on data already analysed. **It did not pass our own gate**, so no new models were asked. Three later checks of our own and a critical review also went against
 our conclusions. Full results: [`notes/results_s0.md`](notes/results_s0.md).
 
 ```mermaid

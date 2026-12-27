@@ -1,0 +1,25 @@
+set,test,ours,second,our_low,second_low,our_high,second_high,our_verdict,second_verdict
+chat142,T1,2.24,2.18,0.62,0.63,3.85,3.72,not eligible,not eligible
+chat142,T3,2.25,2.19,0.62,0.62,3.88,3.75,holds,holds
+chat142,T2,4.17,4.17,2,1.96,6.33,6.37,holds,holds
+dry_bfcl_b0,T1,-0.34,-0.26,-1.65,-1.49,0.98,0.98,not eligible,not eligible
+dry_bfcl_b0,T3,-0.45,-0.52,-0.87,-1.01,-0.04,-0.02,fails,fails
+dry_bfcl_b0,T2,-0.03,-0.03,-1.81,-1.75,1.74,1.69,fails,fails
+dry_bfcl_b1,T1,0.15,0.13,-1.21,-1.21,1.5,1.47,holds,holds
+dry_bfcl_b1,T3,0.18,0.15,-1.18,-1.15,1.54,1.46,not eligible,not eligible
+dry_bfcl_b1,T2,0.72,0.72,-0.67,-0.63,2.1,2.07,not eligible,not eligible
+dry_bfcl_b2,T1,0.13,0.23,-0.56,-0.52,0.82,0.97,not eligible,not eligible
+dry_bfcl_b2,T3,0.28,0.33,-0.68,-0.62,1.25,1.29,undecided,undecided
+dry_bfcl_b2,T2,0.78,0.78,-0.22,-0.19,1.77,1.74,fails,fails
+dry_bfcl_b3,T1,-0.47,-0.46,-0.96,-0.91,0.03,0,holds,holds
+dry_bfcl_b3,T3,-0.33,-0.31,-0.8,-0.82,0.14,0.21,not eligible,not eligible
+dry_bfcl_b3,T2,0.09,0.09,-0.88,-0.9,1.06,1.08,not eligible,not eligible
+dry_bfcl_b4,T1,-0.44,-0.46,-5.01,-5.69,4.13,4.77,not eligible,not eligible
+dry_bfcl_b4,T3,-0.24,-0.25,-0.8,-0.78,0.32,0.29,not eligible,not eligible
+dry_bfcl_b4,T2,-0.01,-0.01,-1.26,-1.17,1.23,1.14,fails,fails
+hosted42,T1,-0.1,-0.11,-1.07,-1.12,0.87,0.9,holds,holds
+hosted42,T3,-0.06,-0.07,-0.87,-0.9,0.76,0.76,not eligible,not eligible
+hosted42,T2,-0.42,-0.42,-1.37,-1.35,0.53,0.52,not eligible,not eligible
+open134,T1,1.23,1.2,-0.16,-0.29,2.62,2.69,not eligible,not eligible
+open134,T3,1.23,1.2,-0.14,-0.26,2.61,2.66,undecided,undecided
+open134,T2,2.48,2.48,-0.22,-0.25,5.19,5.21,undecided,undecided
