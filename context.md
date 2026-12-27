@@ -41,7 +41,7 @@ When the set-up changes, identical questions should move too (T2), and ten rerun
 Two more updates are description: B5 (a wrong language hint, put right) and B6 (nothing changed, full rerun).
 **Seen already, without scores:** none of these changes of set-up shows when the question files are compared, and two show nowhere but in the code (`log.md`, R-078).
 A second program, written from the text alone and without sight of the first, gives the same verdicts on every set compared (`results/second_program.csv`).
-Next: open the five cases once, on a day after the freeze (`Rscript R/open_bfcl.R real`), let the second program check, then write the results into the table above, whatever they are. 
+Next: open the five cases once, on a day after the freeze (`Rscript R/open_bfcl.R real`), let the second program check, then write the results into the table above, whatever they are.
 
 **Our own runs: pilot done, full run waits for a budget** (design 6d and 9; `log.md`, D-052 to R-088). Two real revisions, BIRD (questions to SQL) and three science subjects of AGIEval, each version under the old and the new prompt.
 - *Pilot* (27 December 2026): 40 models, 1,600 answers, then 640 more to test the reader; 3.17 of the 5 dollars agreed. Its two prompts had different questions, so it says nothing about the movement we study.

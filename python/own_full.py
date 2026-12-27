@@ -330,8 +330,11 @@ def may_grade(b):
     """The second reading has passed with the reader as it is now, the rules are at least a day old, and the program that computes the results is written and frozen as well."""
     if not rounds(b) or not passed(b, len(rounds(b))):
         sys.exit("the second reading has not been done, or has not passed with the reader as it is now")
-    for name, h in told(ANALYSIS).items():
-        if sha(name) != h:
+    S = told(ANALYSIS)
+    if len(re.findall(r"[0-9a-f]{64}", open(ANALYSIS).read())) != len(S) or not any(n.endswith((".R", ".py")) and n not in MUST for n in S):        # an empty file, or one that cannot be read, freezes nothing
+        sys.exit(f"{ANALYSIS} must name the program of the analysis, each line with the checksum first and then the file")
+    for name, h in S.items():
+        if not os.path.exists(name) or sha(name) != h:
             sys.exit(f"{name} is not the program that was frozen")
     if max(committed(RULES), committed(ANALYSIS)) >= time.strftime("%Y-%m-%d"):
         sys.exit("no result on the day the rules were frozen")
@@ -448,8 +451,15 @@ def selftest():
                 D = f"{DIR}/blind_{b}_2"; T0 = open(D + "/text.json").read(); X0 = json.loads(T0); i = next(i for i, w in enumerate(W2) if truth[str(i)] == right(w["id"])["label"]); X0[i] = "长" * 5000 + "\n" + X0[i]; json.dump(X0, open(D + "/text.json", "w"))
                 json.dump(dict(truth, **{str(i): ""}), open(D + "/read_0.json", "w")); refused("read whole first", lambda: check(b, False)); assert X0[i] in open(D + "/again.txt").read(); json.dump({str(i): truth[str(i)]}, open(D + "/again.json", "w"))      # a long reply is read whole before it counts
             assert check(b, False); z = list(csv.DictReader(open(CHECK.format(b, 2)))); assert all(r["errors"] == "0" and r["B_minus_A"] == "0.0" and r["passed"] == "1" for r in z), z                 # the same reading passes
+            plan = "python/own_record.py"; h = sha(plan)                                              # stands in for the program of the analysis
+            for t in ("", "The program will be written later.\n", f"| `{plan}` | `{h}` |\n", f"{sha(MUST[1])} {MUST[1]}\n", f"{h} {plan}\n| `R/own_tests.R` | `{h}` |\n", f"{h} results/own_limits.csv\n"):
+                open(ANALYSIS, "w").write(t)                                                          # nothing, only words, the name first, no program of the analysis, one of two unreadable, a table
+                try:
+                    grade(b); raise AssertionError(f"graded with the analysis file {t!r}")
+                except SystemExit as e:
+                    assert "must name the program" in str(e), e
             for n in (1, 2, 3):                                                                       # not on the day of the freeze, not with another analysis, not with another reader
-                day[0] = time.strftime("%Y-%m-%d") if n == 1 else "2026-01-01"; open(ANALYSIS, "w").write("0" * 64 + " python/own_run.py" if n == 2 else ""); keep_file = open(CHECK.format(b, 2)).read()
+                day[0] = time.strftime("%Y-%m-%d") if n == 1 else "2026-01-01"; open(ANALYSIS, "w").write(("0" * 64 if n == 2 else sha(plan)) + " " + plan); keep_file = open(CHECK.format(b, 2)).read()
                 if n == 3:
                     open(CHECK.format(b, 2), "w").write(keep_file.replace(sha("python/own_prompts.py"), "0" * 64))
                 try:
@@ -457,7 +467,7 @@ def selftest():
                 except SystemExit as e:
                     assert ["day the rules", "not the program", "reader as it is now"][n - 1] in str(e), e
                 open(CHECK.format(b, 2), "w").write(keep_file)
-            open(ANALYSIS, "w").write(sha("python/own_run.py") + " python/own_run.py"); grade(b); z = list(csv.DictReader(open(f"{DIR}/graded_{b}.csv")))
+            open(ANALYSIS, "w").write(sha(plan) + " " + plan); grade(b); z = list(csv.DictReader(open(f"{DIR}/graded_{b}.csv")))
             assert len(z) == len(I) and all(r["right"] == str(int(n % 3 > 0 and n % 10 != 9)) for n, r in enumerate(z)), [(n, r) for n, r in enumerate(z) if r["right"] != str(int(n % 3 > 0 and n % 10 != 9))][:3]
         S1 = {f: sha(f) for f in MUST}; S1["prompts"] = prompt_sum(); text = "".join(f"| `{h}` | `{f}` |\n" for f, h in S1.items()); open(RULES, "w").write(text); frozen()                                 # the frozen files pass, any change does not
         for f in S1:

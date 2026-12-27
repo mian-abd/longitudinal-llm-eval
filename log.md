@@ -1247,10 +1247,13 @@ Pilot, second tries, new questions and trial together: 3.17 dollars of the 5 tha
 3. *A test that could be repeated until it passes.* A new sample was possible without repairing the reader. Now it is not. One exception, once: if only the width of the interval failed, a second sample is judged together with the first. After three rounds there is no verdict.
 4. The check was not tied to one version of the reader. Now the sample and the check both hold its checksum, so a reader cannot be repaired between the two.
 5. The ten models that are asked twice were the ten cheapest, only three of which reason before answering. Now five of each kind.
+6. *Scores could be computed with an empty analysis file.* The guard went through the checksums it found in `notes/rules_own_analysis.md`; with none to read it checked nothing. Now the file must name a program of the analysis that is not one of the programs of the run, and every checksum in it must be readable.
 
-**A-036. Rounds 9 to 11 with both reviews.** `statistics: signed for the design and the request for money; field: its last three points are fixed; its confirmation was still outstanding at this commit`
+**A-036. Rounds 9 to 12 with both reviews.** `both signed: the design, the rules and the request for money; not signed yet: computing the scores, until the program of the analysis is written, tried on opened data and checked by the second program`
 - *Statistics* corrected two of its own figures (power on AGIEval), proposed the price rule, the rule for cut-off answers with its 5% cap, and the blocks for BIRD.
 - *Field* withdrew its own reading of the pilot's counts by prompt, found the block with several queries, and tried the check on real answers.
+- *Field*, round 12: checked the fixed clock and the checksum of the prompts again by its own script, and found the empty analysis file (X-031, 6).
+- The limit to ask for is about 170 dollars, not 142: 142 is the middle of the estimate, and a run that stops at the middle would lose parts of AGIEval, which comes second.
 - Agreed as well: AGIEval may get no verdict on T2 and T3, because 4 to 5% of its pairs may be lost to the token limit; the design says so beforehand.
 
 ### Next
@@ -1258,7 +1261,7 @@ Pilot, second tries, new questions and trial together: 3.17 dollars of the 5 tha
 | | Needs |
 |---|---|
 | Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Our own full run: 35 models, BIRD and AGIEval sciences, 191,660 answers, about 142 dollars (123 to 164) | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
+| Our own full run: 35 models, BIRD and AGIEval sciences, 191,660 answers, about 142 dollars (123 to 164), limit 170 | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
