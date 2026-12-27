@@ -1,6 +1,6 @@
 # Same question, same difficulty? What unchanged questions can carry between two versions of a benchmark
 
-*Design v6, draft 3, 2026-12-26. Nothing here is frozen. Plan: [`research_plan_v5.md`](research_plan_v5.md). Two reviewers rejected draft 1 and asked for changes to draft 2; section 11 lists the objections and what we did.*
+*Design v6, draft 4, 2026-12-26. Nothing here is frozen. Plan: [`research_plan_v5.md`](research_plan_v5.md). Two reviewers rejected draft 1, asked for changes to draft 2, and signed draft 3 on condition of the changes made here. A free test set found since then (6c) still needs their signature. Section 11 lists the objections and what we did.*
 
 ## 1. Question
 
@@ -10,27 +10,30 @@ Fixed in the plan:
 
 ## 2. The claim we test
 
-> Comparing two versions file by file shows which questions are identical. **Under the same set-up**, those questions link old and new scores about as well as rerunning ten old models, at no cost. **When the set-up changes, identical questions move too.** The link inherits that movement, and the files cannot show it.
+> Comparing two versions file by file shows which questions are identical. **Under the same set-up**, those questions predict the rest of the old test, the questions that were changed or removed, to within 2 points of what rerunning ten old models would give, at no cost. **When the set-up changes, identical questions move too.** The link inherits that movement, and the files of questions cannot show it.
 
 *Set-up* means everything a model meets besides the question: prompt, examples, tools, harness, grader, number of tries.
 
 The practical rule, if the claim holds: *same set-up, use the identical questions, free; new set-up, first check how far they moved, or rerun old models.*
 
 It can fail in both directions, and each failure is useful:
-- identical questions may not speak for the rest even under one set-up (LiveBench hints at this);
+- identical questions may not speak for the rest even under one set-up (on LiveBench the rest is missed by almost 6 points, but ten reruns miss it by almost 5);
 - identical questions may stay put when the set-up changes. Then the free link is safe everywhere.
 
 What our own data say (exploratory; typical error of a group average in points, 200 divisions of the models by family; `results/rev_links.csv`):
 
-| Set | Set-up | Kept questions touched | All kept | Best of four screens | **Identical questions** | **10 old models rerun** | Identical questions, nothing changed |
-|---|---|---|---|---|---|---|---|
-| MMLU to MMLU-Pro, 132 open models | changed | 94% | 15.2 | 15.1 | 2.2 | 1.0 | 1.1 |
-| The same, 140 chat models | changed | 94% | 16.3 | 13.8 | 3.4 | 0.9 | 1.0 |
-| 4 to 10 options, 42 hosted models | same | 66% | 9.5 | 4.3 | 0.8 | 0.9 | 0.6 |
-| LiveBench, November 2024, 38 models | same | 0% | 1.4 | 1.8 | 1.4 | 0.7 | |
-| MMLU to MMLU-Redux, 134 open models | same | 2% (key) | 0.7 | 0.2 | 0.1 | 0.1 | 0.1 |
+| Set | Set-up | Identical share of the old version | All kept | Best of four screens | **Identical questions** | **10 old models rerun** | On the rest: **identical** | On the rest: **10 rerun** |
+|---|---|---|---|---|---|---|---|---|
+| MMLU to MMLU-Pro, 132 open models | changed | 3% | 15.2 | 15.2 | 2.2 | 1.0 | 2.2 | 1.0 |
+| The same, 140 chat models | changed | 3% | 16.3 | 13.8 | 3.4 | 0.9 | 3.4 | 0.9 |
+| 4 to 10 options, 42 hosted models | same | 34% | 9.5 | 4.3 | 0.8 | 0.9 | 1.1 | 1.2 |
+| LiveBench, November 2024, 38 models | same | 74% | 1.4 | 1.8 | 1.4 | 0.7 | 5.8 | 4.8 |
+| SWE-bench to Verified, 24 systems | same | 22% | 1.1 | 1.2 | 1.1 | 1.1 | 1.1 | 1.1 |
+| MMLU to MMLU-Redux, 134 open models | same | 93% | 0.7 | 0.2 | 0.1 | 0.1 | 0.4 | 0.7 |
 
-The first three rows are **one kind of change on one benchmark**. The last two have copied or rescored answers. That is why new data are needed.
+*The rest* is the part of the old version without an identical question in the new one. On the whole score a high identical share makes the free link right by overlap (Redux), so the test uses the rest.
+
+The first three rows are **one kind of change on one benchmark**. The last three have copied or rescored answers. That is why new data are needed.
 
 ## 3. The record of changes
 
@@ -71,10 +74,11 @@ Models are divided by family: "old" models are used on the old version only, "ne
 | L1 | All kept questions |
 | L2 | Kept questions after a screen: 2.7 robust SD once; 1.645 repeated; outer 20% cut on each side; the mode of the differences |
 | **L3** | **Identical questions** |
-| **L4** | **A line through 10 old models rerun on the new version** (as many families as possible) |
+| **L4** | **A line through 10 old models rerun on the new version**, drawn at random with as many families as possible; 20 draws per division, squared errors averaged over draws and divisions. 5, 20 and all old models are shown beside it without a verdict |
 
 - **A plain line, no scale model.** On the old models we fit old score against score on the anchor questions (logit scale) and apply it to the new models' score on the same anchors. With nothing changed this is off by 0.0 to 1.1 points (1.4 on LiveBench, where tasks were exchanged). The Rasch link we used before is off by 0.2 to 2.7 points with nothing changed, and by up to 19 when the new models are stronger. It is shown as a check only.
 - **Matched control:** L3 with the old form asked again of the new models, where such runs exist; otherwise the same answers.
+- **Two targets.** The *whole* old score, and the *rest*: the average of the old questions that have no identical question in the new version. For the rest, L3 is a line from the identical questions, L4 a line from the new score. L3 uses all old models, L4 only ten.
 - **Error:** root mean square over 200 fixed divisions by family. The same with the weaker half as old and the stronger half as new is shown, signed, next to its control, without a verdict.
 
 ## 6. Data
@@ -83,21 +87,39 @@ Models are divided by family: "old" models are used on the old version only, "ne
 
 **6b. Checks of the program.** CIFAR-10 to 10.1 (slope 1.62 for our 30 of the 34 classifiers; published 1.7).
 
-**6c. Free, not opened.**
+**6c. Free, not opened.** Nobody working on this study has seen their scores. Programs that prepare them print counts only.
 
-| Revision | Models | Record (files only) | Tests |
+*Berkeley Function-Calling Leaderboard (BFCL).* The maintainers publish every model's answer and verdict for each dated update, and the code version behind it. Three updates were full reruns. We use the **single-turn part**, 3,600 entries: 12 categories graded by comparing the call with accepted answers or by checking that no call was made. Left out by their files alone: the multi-turn part (its simulated tools and grader changed each time), the 310 entries graded by running code or outside services, and *live relevance* (rebuilt).
+
+| Case | From, to | What the maintainers changed | Record (files only) | Models | Tests |
+|---|---|---|---|---|---|
+| **B1** | 4 October to 21 October 2024 (code `c834e57`, `1fe2cde`) | A round of corrections to questions and accepted answers. The prompt around the question stayed the same | 2,776 identical, 794 prompt, 30 key; identical share 77% | 55 in both; about 49 with the same set-up | **T1** |
+| **B2** | 21 October to 6 December 2024 (`1fe2cde`, `d7e52e5`) | More corrections, and a paragraph of about 70 words added to the shared prompt | 3,318 identical, 253 prompt, 29 key, 23 added | 67 in both; about 35 got the new prompt, about 25 did not | **T2, T3** on those with the new prompt; the others are a control |
+
+- **Set-up per model, without looking at scores.** The store gives the length of each prompt. On identical questions it is unchanged from B1's first to second date for 35 of 39 models with known length. In B2 it grew by 67 to 89 tokens for all 20 prompting models with known length and by 0 for all 18 that use native function calling. For models without lengths the code decides: does its handler use the shared prompt?
+- **Rule.** *Same set-up*: length unchanged on at least 95% of identical questions, or, if unknown, no change in the model's handler to what the model reads. *Changed*: length changed on at least 95%, or, if unknown, the handler uses the shared prompt. Others are left out. The list of models is frozen with the rules.
+- **Really rerun.** The same reply comes back on 75% of identical questions in B1 and 63% in B2, spread evenly over models. A model is left out if more than 98% of its replies are the same.
+- **Same grader.** When the reply is the same, the verdict is the same in more than 99% of cases.
+- 21 October is the end of B1 and the start of B2, so the two cases are not independent. The update of 13 November is skipped: 95% of its single-turn answers were copied from October.
+- The maintainers' leaderboard shows totals. We have not looked at them.
+
+*Others, description only.*
+
+| Revision | Models | Record (files only) | Shown |
 |---|---|---|---|
-| MMBench 1.0 to 1.1, English and Chinese | about 220 | 10,995 and 12,175 rows (each question in rotated copies). 9,482 rows kept, all identical in text; the rest removed or added. Pictures still to be compared | T1 |
-| METR time horizon 1.0 to 1.1 | 16 | 155 tasks kept, 40 with a new definition (φ = 0.26), 115 identical; harness changed for all | Description, declared now: 16 models cannot decide T2 |
-| tau-bench to tau2-bench | about 30 | No task text survived (0 of 164) | Description |
+| BFCL, June to August 2025 (version 3 to 4) | 60 | Single-turn questions almost all identical, full rerun | How far identical questions move when nothing was announced |
+| BFCL, August to October 2024 | 35 | Prompt moved from the user to the system message for prompting models | Change of identical questions; 25 prompting models are too few for T2 |
+| MMBench 1.0 to 1.1, English and Chinese | 220 | 2,948 and 3,217 questions, 2,509 identical, 439 removed, 708 added; pictures still to be compared. One case, one set of blocks for both languages, rotated copies kept together | Error of L3 and L4 on the removed questions; replies on kept questions are partly copied |
+| METR time horizon 1.0 to 1.1 | 16 | 155 tasks kept, 40 with a new definition, 115 identical; harness changed for all | M1 |
+| tau-bench to tau2-bench | about 30 | No task text survived (0 of 164) | M1, M3 |
 
-**6d. Real revisions we run ourselves** (paid, not approved). Nobody has published results per question, so nobody can know the outcome.
+**6d. Real revisions we run ourselves** (paid, not approved). We found no published results per question on both versions. Totals of 16 models on the new BIRD dev set are public on its card; who has seen them is in the register.
 
 | Candidate | Record (files only) | |
 |---|---|---|
 | BIRD dev (questions to SQL), original to November 2025 | 1,534 kept, 564 touched, 970 identical | Same maintainers, announced as replacement |
-| AGIEval 1.0 to 1.1, three Gaokao sciences | 543 kept, 223 touched, 320 identical, 65 added, 74 removed | Same maintainers, announced |
-| MBPP to sanitized MBPP | 427 kept, 279 touched, 148 identical, 547 removed | Released together |
+| AGIEval 1.0 to 1.1, three Gaokao sciences | 543 kept, 223 touched, 320 identical, 65 added, 74 removed | Same maintainers, announced. Version 1.0 is the file at a commit named before the run; counts will be redone after that |
+| MBPP to sanitized MBPP | 427 kept, 279 touched, 148 identical, 547 removed | Released together. Its three example tasks are part of the set-up and keep their old text in every arm |
 | Others from the search (6e) | | |
 
 Each model takes these arms:
@@ -106,8 +128,17 @@ Each model takes these arms:
 |---|---|---|
 | A | Old version | Old official set-up |
 | A again | Old version | The same, second run: noise |
-| B | New version | New official set-up. If the maintainers never changed it, a second public harness named beforehand |
+| B | New version | New official set-up. If the maintainers never changed it, the OpenCompass configuration for chat models, pinned to a commit before any run |
+| B again | Identical questions | As B, second run |
 | B, old form | Old form of the touched questions, and the removed ones | As B |
+
+| | Old set-up | New set-up |
+|---|---|---|
+| BIRD | `bird-bench/mini_dev`, `llm/src/prompt.py` | `birdsql/bird_mini_dev`, `baseline_inference/prompt_template.txt` (*official change*) |
+| AGIEval | `ruixiangcui/AGIEval`, `src/dataset_loader.py`, zero-shot | OpenCompass `agieval_gen_5c79b4.py` (*harness swap*) |
+| MBPP | `google-research/mbpp`, README | OpenCompass `sanitized_mbpp_mdblock_gen_a447ff.py` (*harness swap*) |
+
+Arms differ only in the wording of the prompt and in how the answer is read. Token limit, temperature and tries are equal, the limit is high enough for reasoning, and old stop strings are dropped. Failed readings are counted per arm. Reasoning and other models are marked beforehand and shown apart. Verdicts are listed apart as *official change* or *harness swap*.
 
 *Same set-up* compares both versions under B. *Changed set-up* compares A with B. So the change of questions and the change of set-up are crossed within one benchmark, for the same models.
 
@@ -121,14 +152,16 @@ One verdict per revision. Every eligible revision is listed, undecided ones incl
 
 | | Statement | Number | Holds | Fails |
 |---|---|---|---|---|
-| **T1** | Same set-up: identical questions link about as well as ten reruns | error(L3) − error(L4) | Upper 95% bound below 1 point | Lower 95% bound above 1 point |
-| **T2** | Changed set-up: identical questions move | Mean change of identical questions, beyond the change between two runs | At least 2 points in size, and the 90% interval excludes 0 | The 90% interval lies inside ±2 points |
-| **T3** | Changed set-up: ten reruns beat identical questions | error(L3) − error(L4) | Lower 95% bound above 0 | Upper 95% bound below 0 |
+| **T1** | Same set-up: identical questions predict the rest of the old test as well as ten reruns | error(L3) − error(L4), on the rest | Upper 95% bound below 2 points | Lower 95% bound above 2 points |
+| **T2** (check) | Changed set-up: identical questions move | Mean change of identical questions. In 6d: mean of the two A runs minus the mean of the two B runs | At least 2 points in size, and the 90% interval excludes 0 | The 90% interval lies inside ±2 points |
+| **T3** | Changed set-up: ten reruns beat identical questions | error(L3) − error(L4), on the whole old score | Lower 95% bound above 0 | Upper 95% bound below 0 |
 
+- T2 is a check, not a finding: that prompts move scores is known. **T3 is the verdict on changed set-ups.** With a changed set-up L3's error is this movement plus how well identical questions speak for the rest. Open is whether models move alike enough for ten reruns to repair it. So we show with T2 the spread between models around the common movement, question noise removed, and the share of models moving the same way.
+- Shown beside T1 without a verdict: the whole score and the identical share. Shown beside T3 without a verdict: the rest.
 - Otherwise: undecided.
-- **Eligible.** T1: at least 100 identical questions, at least 30 models; answers may be copied (then the noise of a second run is missing, which is said). T2 and T3: at least 100 identical questions, at least 30 models, answers rerun.
-- **Standard errors:** a jackknife over families plus a jackknife over 20 blocks of questions, t with effective families − 1. The 200 divisions are not independent and are never used as a standard error.
-- The limits, 1 and 2 points, are chosen for what matters to a reader of a leaderboard, not tuned on 6a. On 6a the rules give: hosted T1 undecided (0.0; −1.1 to 1.2); chat models T2 holds (3.8; 1.8 to 5.8) and T3 holds (2.3; 0.5 to 4.1); open models both undecided.
+- **Eligible.** At least 100 identical questions, at least 30 models, answers rerun; T1 also at least 100 questions in the rest. Otherwise description.
+- **Standard errors:** a jackknife over families plus a jackknife over 20 blocks of questions (copies of one question stay in one block), t with effective families − 1. The 200 divisions are not independent and are never used as a standard error.
+- The limits, 1 and 2 points, are chosen for what matters to a reader of a leaderboard, not tuned on 6a. On 6a the rules give: hosted T1 holds (−0.1; −1.1 to 0.9); chat models T2 holds (3.8; 1.8 to 5.8) and T3 holds (2.4; 0.8 to 4.0); open models both undecided (2.5; −0.2 to 5.2 and 1.2; −0.1 to 2.5).
 - The three statements are tested on the same models within a revision, so they are not independent evidence.
 
 **Description only:** screens against the record (theory already says that screens fail once most kept questions are touched; we show by how much), M1 to M3, the audit of the logs, controlled forms such as translations.
@@ -145,13 +178,13 @@ One verdict per revision. Every eligible revision is listed, undecided ones incl
 
 ## 9. The paid run (needs a named amount and the owner's yes)
 
-About 9,000 answers per model for BIRD, AGIEval and MBPP; 40 models: about 350,000 answers. At 0.0003 to 0.001 dollars per answer: about 105 to 350 dollars. BIRD prompts carry a database schema and may cost more. A priced pilot of a few models on 50 questions per arm comes first. Its answers are used only for prices and for checking the scoring, never to look at the change of identical questions.
+About 10,300 answers per model for BIRD, AGIEval and MBPP; 40 models: about 410,000 answers. At 0.0003 to 0.001 dollars per answer: about 125 to 410 dollars. BIRD prompts carry a database schema and may cost more. A priced pilot of a few models on 50 questions per arm comes first. Its answers are used only for prices and for checking the scoring, never to look at the change of identical questions.
 
 ## 10. Known already, not our claim
 
 - An anchor question should keep its text and place (textbooks on test linking).
 - A shift shared by all anchors cannot be found from the anchors; screens assume that most questions did not move (Bechger and Maris 2015; Strobl et al. 2021; Halpin 2024).
-- Prompts and harnesses change scores. What is not known: whether they move identical questions *together*, by how many points, and what that does to a link between versions.
+- Prompts and harnesses change scores, question by question: arXiv 2608.21382 varies 26 harness settings on 12 open models with models and questions fixed; arXiv 2603.13285 splits question difficulty from sensitivity to the prompt. (Both to be read in full before citing.) We found no study of how much of this movement is common to all models on identical questions, and what it does to a link between versions.
 - Scores on rebuilt test sets lie on a line, and the kind of shift decides whether they do (Recht et al. 2019; Miller et al. 2021; Liu et al. 2023, to be read in full before citing).
 - A 2026 position paper proposes one linked series when shifts are uniform and ranks stable, without data.
 
@@ -173,11 +206,16 @@ About 9,000 answers per model for BIRD, AGIEval and MBPP; 40 models: about 350,0
 | The minimum over screens, margins, standard errors, equivalence test | Statistics, draft 2 | Accepted as proposed |
 | The record must cover shared material | Field, draft 2 | Accepted |
 | The Rasch link fails with nothing changed | Ours | Plain line instead |
-| Copied answers | Statistics, draft 1 | Kept out of T2 and T3. Allowed in T1, where the open question is whether identical questions speak for the rest, not whether they move |
+| Copied answers | Statistics, draft 1 and 3 | Out of all three tests |
+| T1 passes by overlap: the old score already contains the identical questions | Field, draft 3 | Accepted; T1 is judged on the rest, limit 2 points |
+| T2 is known | Field, draft 3 | Accepted; a check, T3 is the verdict |
+| Second run of B missing; official change and harness swap mixed; ten reruns not defined exactly | Statistics, draft 3 | Accepted |
+| Second harness could be picked to please | Both, draft 3 | Accepted; named in 6d |
 
 ## 12. Known weak points
 
 - "Identical" in the file is not "unseen": newer models may know the old version from training.
-- Hosted models change behind the same name. All arms of one model are run within a few days, in mixed order.
+- Hosted models change behind the same name. In 6d all arms of one model are run within a few days, in mixed order. In BFCL the runs are 17 days and 6 weeks apart; the control models in B2 show how much that alone moves.
+- MBPP alone is weak (power 0.69 with no true difference; BIRD 0.95, AGIEval 0.85).
 - Two benchmarks in 6d are in Chinese or SQL; scoring must be checked by hand on a sample.
 - Ten reruns also cost money: 10 × the size of the new version. The comparison is free against paid, and the price is shown.

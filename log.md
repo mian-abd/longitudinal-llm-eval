@@ -1060,7 +1060,7 @@ Data for the tests: the three free sets, and real revisions found by a registere
 **R-070. Untouched questions against screens, owned data.** `exploratory`
 (Rasch link; script replaced by `R/revision_run.R`, see R-071.) Typical error of a group average, points, over 60 divisions by family: all kept questions 16.1, 16.3, 9.9 (134 open models, 142 chat models, 42 hosted models); best of three screens 15.9, 14.9, 4.1; questions recorded as untouched 2.1, 3.5, 0.7; nothing changed 1.0, 0.4, 0.2. In the chat models the untouched questions are off by −3.3 on average: there the set-up differed between versions.
 
-**A-028. Registered search for revisions started.** `running`
+**A-028. Registered search for revisions started.** `GitHub frame done, see A-031`
 Three frames: arXiv; Hugging Face data sets and their change histories; GitHub change logs, harnesses, leaderboards and stores of results. Rule for entering: section 6e of the design. No scores are written down.
 
 **A-029. Draft 2 attacked, draft 3 written.** `under debate`
@@ -1083,11 +1083,38 @@ With nothing changed it is off by 0.2 to 2.7 points, and by up to 19 when the ne
 **R-072. MMBench 1.0 to 1.1: the record of changes, from the question files only.** `done`
 10,995 and 12,175 rows (each question in rotated copies). 9,482 rows are in both, all with identical text; 1,513 were removed and 2,693 added, in English and in Chinese. No answers of any model were looked at. Pictures still to be compared.
 
+**X-027. Four mistakes in the first version of the tests, found by the statistics reviewer.** `fixed`
+(1) When a division of the models had fewer than ten families, the rerun link used all old models instead of ten. (2) The ten rerun models were drawn anew in every step of the jackknife, which added noise to the standard error. (3) The tests used 100 divisions, the text says 200. (4) The verdict function did not follow the text. All fixed; `R/test_revision_measures.R` has two new checks for the draws.
+With the corrected program, opened data, 90% intervals in points: identical questions against ten reruns −0.1 (−0.9 to 0.8) for the 42 hosted models, 2.4 (0.8 to 4.0) for the chat models, 1.2 (−0.1 to 2.5) for the open models. These replace the intervals first written into draft 3.
+
+**A-030. Round 3 with both reviewers.** `done`
+Both signed draft 3 on condition of changes; all were accepted. The main ones:
+- Field: the old score already contains the identical questions, so T1 passes by overlap. T1 is now judged on the *rest*, the old questions without an identical one in the new version, with a limit of 2 points. T2 (prompts move scores) is known, so it is a check, and T3 is the verdict on changed set-ups. The second harness for our own runs is named now.
+- Statistics: a second run of the new version too; official changes and harness swaps listed apart; the exact drawing of the ten rerun models.
+
+**R-073. MMBench prepared without looking at scores.** `done`
+874 public answer files, 220 models with both versions. 2,948 and 3,217 questions, 2,509 identical, 439 removed, 708 added. The program prints counts only. Replies on kept questions are partly copied, so this set is description, not a test.
+
+**A-031. Registered search, GitHub frame.** `done`
+367 rows (`research_notes`, outside the repository): change logs, harness versions, leaderboards, stores of results. It found the set in R-074.
+
+**R-074. A free test of both halves of the claim: the Berkeley Function-Calling Leaderboard.** `prepared, not opened`
+The maintainers publish every model's answer and verdict for each dated update, with the code version. We compared the question files of 18 versions (`python/bfcl_record.py`) and checked, without looking at any score, which answers were rerun and what prompt each model met (`python/prep_bfcl.py`, `python/bfcl_sets.py`).
+- **B1**, 4 to 21 October 2024: 794 questions and 30 keys of 3,600 corrected, same prompt, full rerun. 43 models remain after the rules.
+- **B2**, 21 October to 6 December 2024: a paragraph of about 70 words added to the shared prompt. 35 models met it (their prompts grew by 67 to 89 tokens). 29 did not (0 tokens) and serve as a control.
+- When a model gave the same reply on both dates, the verdict was the same in more than 99% of cases, so the grading did not change.
+- The update of 13 November is not used: 95% of its single-turn answers were copied from October.
+
+**D-047. Draft 4 of the design.** `waiting for both reviewers`
+B1 decides T1, B2 decides T2 and T3. The single-turn part only: the multi-turn part had a new grader each time, and entries graded by running code depend on outside services. Models are left out by blind rules (incomplete, copied replies, failed calls, unclear set-up).
+
 ### Next
 
 | | Needs |
 |---|---|
-| Decide on plan v5 (Q-006), then its steps 0 to 2 | The owner |
+| Freeze the rules of design v6 once both reviewers sign, then open B1 and B2 of the function-calling leaderboard once | Signatures; not on the day of the freeze |
+| Registered search: arXiv and Hugging Face frames | Running |
+| Our own runs of BIRD, AGIEval and MBPP, after a priced pilot | A named budget from the owner |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

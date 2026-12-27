@@ -25,9 +25,10 @@ Six "sets" below are these three benchmarks seen in different ways.
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
 allow a link between old and new scores to do? Until now the question was: can kept questions that changed still put two versions on one scale, how wrong is the result, and what fixes it?
 
-**What we test now** (design v6, draft 3). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, tools, grader), those should link old and new scores about as well as rerunning ten old models, for free.
-When the set-up changes, identical questions should move too, and the free link breaks. First look at opened data (exploratory, group average, points): same set-up 0.8 against 0.9 for reruns (42 hosted models); changed set-up 3.4 against 0.9 (140 chat models) and 2.2 against 1.0 (132 open models).
-Next: a registered search for real revisions, frozen rules, MMBench 1.0 to 1.1 (free, about 220 models), then our own runs of real revisions (needs a budget).
+**What we test now** (design v6, draft 4, with the reviewers; not frozen). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, tools, grader), those should predict the rest of the old test about as well as rerunning ten old models, for free (T1).
+When the set-up changes, identical questions should move too (T2), and ten reruns should be better (T3). Opened data, exploratory, typical error of a group average in points: same set-up 0.8 against 0.9 for reruns (42 hosted models); changed set-up 3.4 against 0.9 (140 chat models) and 2.2 against 1.0 (132 open models).
+**Ready to be tested once, not opened:** two updates of the Berkeley Function-Calling Leaderboard. B1: 824 of 3,600 questions corrected, same prompt, 43 models (T1). B2: a paragraph added to the prompt of 35 models, 29 others as a control (T2, T3).
+Next: both reviewers sign, the rules are frozen and pushed, a second program is written from the text, then B1 and B2 are opened on another day. After that our own runs of BIRD, AGIEval and MBPP (needs a budget).
 
 **Why it matters.** Versions get compared as if their scores meant the same thing. If
 the questions meant to connect them have shifted, the comparison is wrong and nobody

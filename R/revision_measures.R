@@ -41,6 +41,9 @@ spread <- function(S, B = 200, free = TRUE) {
     pa <- 100 * (oa - plogis(mean(ea) + b * na)); pb <- 100 * (ob - plogis(mean(eb) + b * nb)); c(b, sum(s(pa) * s(pb)) / (G - 1 - free), sum(s(ea) * s(eb)) / (G - 1 - free)) })
   m <- rowMeans(r, na.rm = TRUE); data.table(slope = m[1], tau2 = m[2], tau2_logit = m[3])
 }
+# How alike models move on the identical questions: spread between models with question noise removed (two halves of the questions), and the share moving the way the mean does. Points.
+movement <- function(S, B = 200) { P <- kept_pairs(S); u <- if (is.null(P)) FALSE else P$label == "untouched"; if (sum(u) < 20) return(data.table(moved = NA_real_, moved_sd = NA_real_, moved_same_way = NA_real_)); D <- 100 * (P$old - P$new)[, u, drop = FALSE]; k <- ncol(D); m <- rowMeans(D)
+  v <- mean(replicate(B, { i <- sample.int(k, k %/% 2); cov(rowMeans(D[, i, drop = FALSE]), rowMeans(D[, -i, drop = FALSE])) })); data.table(moved = mean(m), moved_sd = sroot(v), moved_same_way = if (all(m == 0)) NA_real_ else mean(sign(m) == sign(mean(m)))) }
 raw_distance <- function(S) { x <- el(rowMeans(S$new), ncol(S$new)); o <- rowMeans(S$old); f <- lm(el(o, ncol(S$old)) ~ x); 100 * (o - plogis(fitted(f))) }   # what a user of published scores suffers
 subset_models <- function(S, g) { S$old <- S$old[g, , drop = FALSE]; S$new <- S$new[g, , drop = FALSE]; S$models <- S$models[g]; S }
 eff_families <- function(fam) { n <- table(fam); sum(n)^2 / sum(n^2) }
@@ -71,20 +74,26 @@ screen_trim <- function(d, se) { q <- quantile(d, c(.2, .8)); d >= q[1] & d <= q
 screen_mode <- function(d, se) { h <- max(median(se), .1); x <- density(d, bw = h, n = 1024); abs(d - x$x[which.max(x$y)]) <= 1.645 * h }
 SCREENS <- list("2.7 once" = screen_once, "1.645 repeated" = screen_repeat, "trim 20" = screen_trim, "mode" = screen_mode); MIN_ANCHORS <- 5
 divisions <- function(fam, n = 200, seed = 1) { set.seed(seed); u <- replicate(3 * n, split_families(fam)); u <- unique(t(u)); u[seq_len(min(n, nrow(u))), , drop = FALSE] }   # each row: TRUE = old model
-prep_links <- function(S) { P <- if (any(!is.na(S$qn$partner))) kept_pairs(S) else NULL; list(old = S$old, new = S$new, P = P, u = if (is.null(P)) NULL else P$label == "untouched", fam = S$models$family) }
-links_fast <- function(L, div, g = rep(TRUE, nrow(L$old)), qk = NULL, qo = NULL, qn = NULL, reruns = 10, seed = 1) {   # g: models used; qk, qo, qn: kept pairs, old and new questions used
-  old <- L$old[g, , drop = FALSE]; new <- L$new[g, , drop = FALSE]; if (!is.null(qo)) old <- old[, qo, drop = FALSE]; if (!is.null(qn)) new <- new[, qn, drop = FALSE]; div <- div[, g, drop = FALSE]; ok <- rowSums(div) >= 5 & rowSums(!div) >= 3; div <- div[ok, , drop = FALSE]
-  o <- rowMeans(old); y <- el(o, ncol(old)); n <- rowMeans(new); x <- el(n, ncol(new)); fam <- L$fam[g]; nd <- nrow(div); G <- length(o)
-  fit <- function(ax, i) { b <- cov(ax[i], y[i]) / var(ax[i]); if (!is.finite(b)) b <- 0; c(mean(y[i]) - b * mean(ax[i]), b) }; err <- function(cf, z, j) 100 * (mean(plogis(cf[1] + cf[2] * z[j])) - mean(o[j]))
-  set.seed(seed); ten <- apply(div, 1, function(i) { w <- which(i); f <- fam[w]; r <- runif(length(w)); w[order(ave(r, f, FUN = rank), r)][seq_len(min(reruns, length(w)))] }); if (is.list(ten)) ten <- NULL
-  R <- cbind("no link" = 100 * drop((!div) %*% (n - o)) / rowSums(!div)); R <- cbind(R, t(vapply(seq_len(nd), function(d) { j <- !div[d, ]; i <- if (is.null(ten)) which(div[d, ]) else ten[, d]; cf <- fit(x, i); c("line, 10 rerun" = err(cf, x, j), "shift, 10 rerun" = err(c(mean(y[i] - x[i]), 1), x, j)) }, c(0, 0))))
+prep_links <- function(S) { P <- if (any(!is.na(S$qn$partner))) kept_pairs(S) else NULL; list(old = S$old, new = S$new, P = P, u = if (is.null(P)) NULL else P$label == "untouched", fam = S$models$family, rest = setdiff(seq_len(ncol(S$old)), S$qn$partner[which(S$qn$change == "none" & !is.na(S$qn$partner))])) }   # rest: old questions without an identical one in the new version
+# Which old models are rerun: as many families as possible, otherwise at random. One fixed number per model, division and draw, so that leaving a family out changes nothing else.
+rerun_order <- function(fam, nd, draws = 20, seed = 1) { set.seed(seed); G <- length(fam); r <- matrix(runif(G * nd * draws), G); g <- match(fam, unique(fam)); n <- as.vector(table(factor(g))); st <- cumsum(c(0, n))[g]
+  array(apply(r, 2, function(x) { o <- order(g, x); k <- integer(G); k[o] <- seq_len(G); k - st + x }), c(G, draws, nd)) }                                  # rank inside the family plus the number itself; the smallest are taken
+links_fast <- function(L, div, g = rep(TRUE, nrow(L$old)), qk = NULL, qo = NULL, qn = NULL, reruns = c(10, 5, 20), rr = rerun_order(L$fam, nrow(div))) {   # g: models used; qk, qo, qn: kept pairs, old and new questions used
+  old <- L$old[g, , drop = FALSE]; new <- L$new[g, , drop = FALSE]; rest <- seq_len(ncol(L$old)) %in% L$rest; if (!is.null(qo)) { old <- old[, qo, drop = FALSE]; rest <- rest[qo] }; if (!is.null(qn)) new <- new[, qn, drop = FALSE]
+  div <- div[, g, drop = FALSE]; rr <- rr[g, , , drop = FALSE]; ok <- rowSums(div) >= 5 & rowSums(!div) >= 3; div <- div[ok, , drop = FALSE]; rr <- rr[, , ok, drop = FALSE]
+  o <- rowMeans(old); y <- el(o, ncol(old)); n <- rowMeans(new); x <- el(n, ncol(new)); nd <- nrow(div); G <- length(o)
+  fit <- function(ax, i, y1 = y) { b <- cov(ax[i], y1[i]) / var(ax[i]); if (!is.finite(b)) b <- 0; c(mean(y1[i]) - b * mean(ax[i]), b) }; err <- function(cf, z, j, o1 = o) 100 * (mean(plogis(cf[1] + cf[2] * z[j])) - mean(o1[j]))
+  R <- cbind("no link" = 100 * drop((!div) %*% (n - o)) / rowSums(!div)); one <- function(k, shift = FALSE, y1 = y, o1 = o) vapply(seq_len(nd), function(d) { w <- which(div[d, ]); j <- !div[d, ]                       # over the draws: root mean square of the error, with the sign of the mean
+    e <- vapply(seq_len(dim(rr)[2]), function(z) { i <- w[order(rr[w, z, d])[seq_len(min(k, length(w)))]]; err(if (shift) c(mean(y1[i] - x[i]), 1) else fit(x, i, y1), x, j, o1) }, 0); s <- sign(mean(e)); (if (s == 0) 1 else s) * sqrt(mean(e^2)) }, 0)
+  for (k in reruns) R <- cbind(R, one(k)); colnames(R)[-1] <- sprintf("line, %d rerun", reruns); R <- cbind(R, "line, all rerun" = vapply(seq_len(nd), function(d) err(fit(x, div[d, ]), x, !div[d, ]), 0), "shift, 10 rerun" = one(10, TRUE))
   if (is.null(L$P)) return(R)
   A <- L$P$old[g, , drop = FALSE]; B <- L$P$new[g, , drop = FALSE]; u <- L$u; if (!is.null(qk)) { A <- A[, qk, drop = FALSE]; B <- B[, qk, drop = FALSE]; u <- u[qk] }; K <- length(u); no <- rowSums(div); nn <- rowSums(!div)
   po <- (div %*% A) / no; pn <- ((!div) %*% B) / nn; D <- el(po, no) - el(pn, nn); V <- sqrt(1 / (po * no + .5) + 1 / ((1 - po) * no + .5) + 1 / (pn * nn + .5) + 1 / ((1 - pn) * nn + .5))
   M <- c(list("all kept" = matrix(TRUE, nd, K)), lapply(SCREENS, function(f) t(vapply(seq_len(nd), function(d) f(D[d, ], V[d, ]), logical(K)))), list(untouched = matrix(u, nd, K, byrow = TRUE)))
   E <- vapply(M, function(m) { q <- rowSums(m); ax <- el(A %*% t(m) / rep(q, each = G), rep(q, each = G)); bx <- el(B %*% t(m) / rep(q, each = G), rep(q, each = G)); vapply(seq_len(nd), function(d) if (q[d] < MIN_ANCHORS) NA_real_ else err(fit(ax[, d], div[d, ]), bx[, d], !div[d, ]), 0) }, numeric(nd)); if (nd == 1) E <- t(E)
   null <- function(q) if (sum(q) < MIN_ANCHORS) rep(NA_real_, nd) else { ax <- el(rowMeans(A[, q, drop = FALSE]), sum(q)); vapply(seq_len(nd), function(d) err(fit(ax, div[d, ]), ax, !div[d, ]), 0) }
-  cbind(R, E, "untouched, old form again" = null(u), "all kept, old form again" = null(rep(TRUE, K)))
+  rs <- if (sum(rest) < 20 || sum(u) < MIN_ANCHORS) matrix(NA_real_, nd, 2) else { o1 <- rowMeans(old[, rest, drop = FALSE]); y1 <- el(o1, sum(rest)); ax <- el(rowMeans(A[, u, drop = FALSE]), sum(u)); bx <- el(rowMeans(B[, u, drop = FALSE]), sum(u)); cbind(vapply(seq_len(nd), function(d) err(fit(ax, div[d, ], y1), bx, !div[d, ], o1), 0), one(10, FALSE, y1, o1)) }
+  cbind(R, E, "untouched, old form again" = null(u), "all kept, old form again" = null(rep(TRUE, K)), "rest: untouched" = rs[, 1], "rest: line, 10 rerun" = rs[, 2])
 }
 rms <- function(x) sqrt(mean(x^2, na.rm = TRUE))
 
@@ -95,17 +104,18 @@ jack <- function(f, S, L, cores = 4) {                                          
   a <- do.call(rbind, parallel::mclapply(F, function(x) f(fam != x, NULL, NULL, NULL), mc.cores = cores)); q <- do.call(rbind, parallel::mclapply(seq_len(b$count), function(x) f(rep(TRUE, G), b$k != x, b$o != x, b$n != x), mc.cores = cores))
   se <- function(m) { n <- nrow(m); sqrt((n - 1) / n * colSums((m - rep(colMeans(m), each = n))^2)) }; data.table(what = names(full), estimate = full, se_families = se(a), se_questions = se(q), df = eff_families(fam) - 1)[, se := sqrt(se_families^2 + se_questions^2)][]
 }
-MARGIN <- 1; LIMIT <- 2                                                                  # points; notes/design_v6.md section 7
+LIMIT <- 2                                                                               # points, for T1 and T2; notes/design_v6.md section 7
 tests <- function(S, n_div = 200, cores = 4) {
-  L <- prep_links(S); div <- divisions(L$fam, n_div); u <- L$u; if (is.null(u) || !sum(u)) return(NULL); lo <- function(X, j, qk) { j <- if (is.null(qk)) j else j & qk; X[, j, drop = FALSE] }
-  f <- function(g, qk, qo, qn) { E <- links_fast(L, div, g, qk, qo, qn); r <- apply(E, 2, rms); A <- lo(L$P$old[g, , drop = FALSE], u, qk); B <- lo(L$P$new[g, , drop = FALSE], u, qk)
-    c("untouched minus rerun" = r[["untouched"]] - r[["line, 10 rerun"]], "change of untouched" = 100 * mean(A - B), "best screen minus untouched" = min(r[names(SCREENS)], na.rm = TRUE) - r[["untouched"]], "error untouched" = r[["untouched"]], "error rerun" = r[["line, 10 rerun"]]) }
+  L <- prep_links(S); div <- divisions(L$fam, n_div); rr <- rerun_order(L$fam, nrow(div)); u <- L$u; if (is.null(u) || !sum(u)) return(NULL); lo <- function(X, j, qk) { j <- if (is.null(qk)) j else j & qk; X[, j, drop = FALSE] }
+  f <- function(g, qk, qo, qn) { E <- links_fast(L, div, g, qk, qo, qn, 10, rr); r <- apply(E, 2, rms); A <- lo(L$P$old[g, , drop = FALSE], u, qk); B <- lo(L$P$new[g, , drop = FALSE], u, qk)
+    c("rest: untouched minus rerun" = r[["rest: untouched"]] - r[["rest: line, 10 rerun"]], "rest: error untouched" = r[["rest: untouched"]], "rest: error rerun" = r[["rest: line, 10 rerun"]], "untouched minus rerun" = r[["untouched"]] - r[["line, 10 rerun"]], "change of untouched" = 100 * mean(A - B), "best screen minus untouched" = min(r[names(SCREENS)], na.rm = TRUE) - r[["untouched"]], "error untouched" = r[["untouched"]], "error rerun" = r[["line, 10 rerun"]]) }
   o <- jack(f, S, L, cores); o[, `:=`(low = estimate - qt(.95, df) * se, high = estimate + qt(.95, df) * se)]              # one-sided 95% each way
-  data.table(set = S$name, answers = S$answers, setup = S$setup, models = nrow(S$old), touched = 1 - mean(u), untouched = sum(u), o)
+  data.table(set = S$name, answers = S$answers, setup = S$setup, models = nrow(S$old), touched = 1 - mean(u), untouched = sum(u), rest = length(L$rest), share_of_old = sum(u) / ncol(S$old), o)
 }
-verdict <- function(o) { v <- function(w) o[what == w]; d <- v("untouched minus rerun"); m <- v("change of untouched"); e <- d$answers == "rerun" && d$untouched >= 30; e2 <- d$answers == "rerun" && d$untouched >= 100
-  c(T1 = if (d$setup != "same") "other set-up" else if (!e) "not eligible" else if (d$high < MARGIN) "holds" else if (d$low > MARGIN) "fails" else "undecided",
-    T2 = if (d$setup != "changed") "same set-up" else if (!e2) "not eligible" else if (abs(m$estimate) >= LIMIT && (m$low > 0 || m$high < 0)) "holds: they move" else if (m$low > -LIMIT && m$high < LIMIT) "fails: they stay" else "undecided",
+# Eligible: at least 100 identical questions, 30 models, answers rerun; T1 also 100 questions in the rest of the old version. T1 is judged on the rest, T3 on the whole old score.
+verdict <- function(o) { v <- function(w) o[what == w]; a <- v("rest: untouched minus rerun"); d <- v("untouched minus rerun"); m <- v("change of untouched"); e <- d$answers == "rerun" && d$untouched >= 100 && d$models >= 30
+  c(T1 = if (d$setup != "same") "other set-up" else if (!e || d$rest < 100) "not eligible" else if (a$high < LIMIT) "holds" else if (a$low > LIMIT) "fails" else "undecided",
+    T2 = if (d$setup != "changed") "same set-up" else if (!e) "not eligible" else if (abs(m$estimate) >= LIMIT && (m$low > 0 || m$high < 0)) "holds: they move" else if (m$low > -LIMIT && m$high < LIMIT) "fails: they stay" else "undecided",
     T3 = if (d$setup != "changed") "same set-up" else if (!e) "not eligible" else if (d$low > 0) "holds" else if (d$high < 0) "fails" else "undecided") }
 
 # --- Models enter if their score is at least 2 points above chance on both versions --------------------------------------
