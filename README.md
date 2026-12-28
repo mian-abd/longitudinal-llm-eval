@@ -81,6 +81,29 @@ flowchart TB
 
 So: a stable average does not mean that nothing changed. Compare models only within one dated run. Full results, with everything that speaks against them: [`notes/results_v6.md`](notes/results_v6.md).
 
+### Next test: how much of it is only reading? Rules frozen, not opened
+
+If part of a model's movement is only that the grader could not read its reply, stored replies can be read again for free. The same leaderboard asked 200 questions under 26 prompts and published every reply. The new test asks how much of the movement of single models is left when every call they wrote is read.
+
+```mermaid
+flowchart LR
+    A["Replies of 9 models,<br/>August 2025:<br/>development"] --> B["Two readers of ours:<br/><b>A</b> every call as written<br/><b>B</b> also fills in missing types"]
+    B --> C["<b>Rules frozen</b><br/>28 December 2026"]
+    C --> D["Later day: blind reading of<br/>1,000 replies of November.<br/>No scores yet"]
+    D -->|"at most 6 errors in 600"| E["<b>40 other models, opened once</b><br/>movement at least halved, and<br/>better than credit at random?"]
+    D -->|"more"| F["One repair,<br/>new sample"]
+    F --> D
+```
+
+![Typical movement of a model between prompts in the development data, for four readings](figures/v6_format_dev.png)
+
+- **Not a result.** These are the numbers that made the prediction. They cannot confirm it.
+- **More credit alone shrinks movement,** because there is less room below 100. So a reader must beat a control that changes as many verdicts at random.
+- **For general models nearly all of the fall between forms comes from one rule:** filling in the type of a value where the reply names none. The prompts ask for that type, so whether to forgive it is a judgement, and both readings are tested.
+- **What it cannot show.** Questions and prompts are those of the development data; only the models are new. "Undecided" is the likeliest result for prompts that ask for the same form.
+
+Rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md). Steps and numbers: [`log.md`](log.md), D-058 to R-098.
+
 ### Our own runs: nothing bought
 
 A leaderboard shows what its maintainers happened to change. In our own runs we would ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval. The rules, with the rule for what is bought, were frozen on 27 December 2026, before the leaderboard was opened: [`notes/rules_own_frozen.md`](notes/rules_own_frozen.md).

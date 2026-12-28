@@ -24,6 +24,7 @@ Six "sets" below are these three benchmarks seen in different ways.
 | When the set-up changes, identical questions move by 2 points or more on average (T2, a check) | **Failed** in 3 of 3 cases on that leaderboard (0.8, 0.1, 0.0 points) |
 | When the set-up changes, ten reruns link better than identical questions (T3) | **Failed** in 2 of 2 eligible cases on that leaderboard (−0.5, −1.2 points) |
 | After a change of the prompt, opposite movements by kind of question and by model cancel in the average (B2) | Exploratory, one case; expected beforehand, tested afterwards |
+| Reading stored replies again at least halves the movement of single models between prompts (F1 to F3) | **Rules frozen, not opened** |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
@@ -49,7 +50,14 @@ A second program, written from the text alone and without sight of the first, gi
 
 **What the average hides** (exploratory, one case, B2; R-093, R-094). Questions that want a tool call rose by 2.8 points, those that want none fell by 6.9; models without the new prompt stayed (+0.2, −0.1). The loss is broad (33 of 38 models) and mostly behaviour (more calls where none is wanted). More than half of the gain is form, and that part comes from three models: the leaderboard's reader often cannot read a call in a code block or in quotation marks, and counts it as wrong where a call is wanted and as right where none is.
 11.0% of the pairs of models changed places (0.5% without the new prompt). New hypothesis: *a stable average can hide opposite movements by kind of question and by model, and part of the movement is whether the grader can read the reply.*
-**Next, free (R-095, needs the owner's go):** the unused dated versions hold nothing new. But the same public store has a part we never opened: the same 200 questions under 26 prompts, for 40 to 49 models at three dates. Freeze one prediction there (how much of what a new prompt does to single models is only whether the reply can be read) and test it on another day. It has no questions that want no call, so it can test the half about form, not the opposite movements. MMBench, METR and tau stay closed: they cannot test this.
+**Next test, free: rules frozen on 28 December 2026, not opened** ([`notes/rules_format_frozen.md`](notes/rules_format_frozen.md); D-058 to D-060). The same store holds the same 200 questions under 26 prompts. How much of the movement of single models between prompts is left when every call they wrote is read again?
+- *Two readers of ours.* A reads every call as written; B also fills in a type where the reply names none, although the prompt asked for it.
+- *Tests,* on 40 models of November 2025: F1 all 26 prompts (B), F2 prompts for the same form (B, nearest to a real update), F3 the same with A. Pass only if the movement is at least halved and falls further than with as much credit given at random.
+- *Development, no evidence* (9 other models): all 26 prompts 17.4 points, 6.6 with A, 2.5 with B, 6.0 at random. For the five general ones 6.9, 6.9, 1.3 and 4.2: there everything hangs on the filled-in types.
+- *Limits:* new models only, same questions and prompts as in development, so a pass is no proven repair. It has no questions that want no call. For prompts of the same form no pass is the likeliest result.
+- *Before any score:* blind reading of 1,000 replies; the reader may have at most 6 errors in 600.
+
+MMBench, METR and tau stay closed: they cannot test this.
 
 **Our own runs: pilot done, rules frozen, nothing bought** (D-056: the identical questions moved by less than 2 points in both B0 and B2; design 6d and 9; `log.md`, D-052 to D-056). Two real revisions, BIRD (questions to SQL) and three science subjects of AGIEval, each version under the old and the new prompt.
 - *Pilot* (27 December 2026): 40 models, 1,600 answers, then 640 more to test the reader; 3.17 of the 5 dollars agreed. Its two prompts had different questions, so it says nothing about the movement we study.

@@ -1395,11 +1395,69 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - *Traps, listed by the field review.* (1) Until a correction of 27 October 2025, 146 of the 200 questions were graded by the wrong rule, so August cannot be used for them: November first, December as the repeat. (2) In August three models are nearly all empty or failed; in December one has no answers and one is 38% empty or failed. (3) The reader changes with the form that is asked for, so first compare prompts that ask for the same form. (4) No questions that want no call: it tests the half about form, not the opposite movements. (5) The maintainers have published averages by form and named some models that fail; the rules must say what we knew. (6) With 200 questions, one model's movement is uncertain by a few points, so the spread has to be corrected for it.
 - *Proposed prediction, not frozen:* against the usual prompt, most of the spread between models that is left after noise disappears once unreadable replies are set aside. The number for "most" has to be named first.
 
+**D-058. Go for the free test on the 26 prompts.** `28 December 2026`
+- The owner decided to go on as planned (R-095). Nothing is bought. Today: rules, reader, reviews, freeze, push. The answers of November are opened on a later day.
+
+**D-059. What this test is, and where it leaves our own rules.** `28 December 2026`
+- *Question:* how much of the movement of single models between prompts is left when every call they wrote is read? It belongs to the third part of the question of 26 December (model by model), which stays as it is.
+- *What would have kept the old way to an answer* (links through identical questions or reruns): T3 passing on the leaderboard. It failed twice.
+- *A wider hypothesis than B2 gave.* B2 suggested replies that cannot be read at all. Here wrong types of values count too. The narrow number is shown beside.
+- *Against plan v5, section 8.* Held out by model, not by benchmark: the 200 questions and 26 prompts are also those of the development data. Allowed as a cheap first test only; a pass is no proven repair, and a new benchmark must follow.
+
+**R-096. What is known already.** `28 December 2026; searches, abstracts read, some papers in full`
+- Known: the form of a prompt moves scores and ranks (arXiv 2310.11324, 2408.02442, 2401.00595, 2411.10541), much of that can come from the rule that reads or matches the answer (2509.01790, 2405.11874), and part of what better prompts gain on tool calling is form (2607.02595, which regrades replies in one form).
+- We found no study that measures how much of the movement *between* models under a change of prompt goes away when the same replies are read again. A search does not prove that there is none.
+
+**R-097. The maintainers' reader, rebuilt, and what it does silently.** `python/fmt_read.py, python/fmt_check.py`
+- *Agreement:* 244,400 of 244,400 replies to the 26 prompts (August 2025, 47 models) and 103,444 of 103,444 ordinary replies (November), in reading and in verdict. For models of later runs only this agreement was printed, never a score.
+- *Silently wrong:* it takes only the first of several blocks; broken JSON becomes "wrong number of calls"; it does not know type words such as `int` or `list[float]` and reports a wrong type. So its error labels cannot separate form from content.
+- *Two readers of ours.* A reads every call as written. B also gives a value without a written type the type in the tool's description. The prompts for XML ask for a written type, so B forgives a broken instruction and A does not.
+
+**R-098. Development: nine models that are in no later run.** `28 December 2026; no evidence, it made the prediction`
+
+| Movement of a typical model, points | Official | Reader A | Reader B | Control for B |
+|---|---|---|---|---|
+| Within one form, 9 models | 12.0 | 3.0 | 1.2 | 5.2 |
+| All 26 prompts, 9 models | 17.4 | 6.6 | 2.5 | 6.0 |
+| Within one form, 5 general models by themselves | 3.2 | 2.1 | 0.7 | 1.9 |
+| All 26 prompts, the same 5 | 6.9 | 6.9 | 1.3 | 4.2 |
+| B2, a real update, 38 models | 3.5 | 1.2 | 1.2 | 2.1 |
+| B2, 20 models with the old set-up | 0.3 | 0.1 | 0.1 | 0.3 |
+
+- *Control:* as many verdicts changed as the reader changes, but spread evenly over the model's wrong answers. More credit alone shrinks movement, so a reader must beat this.
+- *Replies that cannot be read at all* are most of it for the four models trained for tools (11.1 to 3.7 points) and little for the five general ones (3.2 to 2.6).
+- *Blind readings of development replies.* The first reader differed from the blind reading in 14 of 300 verdicts, a second sample gave 15 of 300; all were misreadings of a general kind (nested XML, several calls in one tag, attributes with commas, inner quotation marks) and were repaired. A fresh sample of 500 afterwards: 302 of 304 changed verdicts, 149 of 150 wrong and 46 of 46 right agree.
+- One development model left: `DM-Cito-8B-v2`, a broken run.
+
+**A-040. Two reviews of the design, three rounds.** `28 December 2026: both sign the frozen text`
+- *Round 19:* neither signed the first draft. Its measure ("share of the variance that goes away, above one half") would be passed by a reader that gives credit at random: that removes .83 of the variance too. Taken over: halving in points, and a control with the same amount of credit at random.
+- *Round 20:* neither signed. A few models that cannot write a form also raise the movement of all others, and four of 40 can turn reader A from "not halved" to "halved"; so the tests are also shown for the models that can write every form. The floor of 2 points would have made most draws from general models "not eligible"; now 1. No rule existed for a model on which our grader and theirs differ; now it leaves, and more than two stop the test.
+- *Round 21:* both sign, with their own wording for the sentences a result allows. After the signatures only comments in the reader changed (a file name, neutral examples), and with them its checksum; the program is the same. Order of the tests changed: all 26 prompts first, because the test within one form almost never passes without it.
+- *What we kept against advice:* reader B decides (one review wanted A). In return every sentence about B says what is left without the filled-in types.
+
+**X-035. Faults found before the freeze.** `28 December 2026`
+1. *Reader:* a right call beside a call to a tool that is not offered counted as right, and thinking that never ends was read as calls. Both repaired; no development verdict changed.
+2. *Store:* an empty list of calls counted as "read", so a model that fails only in JSON would have counted as able to write every form. Found by the author of the second program and by one review independently.
+3. *The practice data* differed from run to run (order of a set in Python). Now sorted.
+4. *"S when nothing moves"* was computed from 20 deals and too low (0.29 instead of 0.42 for the official reader). Now 200, and it agrees with two other programs.
+
+**R-099. The second program for this test.** `python/second_format.py, python/compare_format.py`
+- Written from the text alone, without sight of the first. All 105 numbers with their intervals agree on the development data and all 80 on the practice data, to six decimals. Its author listed 18 places where the text left a choice; the ones that could change a verdict are now written out.
+
+**D-060. Rules frozen.** `28 December 2026, notes/rules_format_frozen.md`
+- F1, all 26 prompts, reader B; F2, prompts for the same form, reader B; F3, the same, reader A. Pass only if the movement is at least halved and falls further than with credit at random.
+- *Expected, for the record:* F1 passes in 45 to 94% of draws from development answers, F2 then in 15 to 73%, F3 in 0 to 48%. For prompts of the same form the likeliest result is no pass.
+- The opening was rehearsed in a throwaway copy with development answers in the place of November's: the programs refuse on the day of the freeze, after any change of a listed file, and a second time.
+- *Rehearsal of the blind check* on 1,000 development replies: 1 error of 600, 2 of 300, 0 of 100; it would have passed.
+- *Next:* on 29 December at the earliest, blind reading of 1,000 replies of November, then the opening, once.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Freeze one prediction on form and behaviour for the 26 prompts (R-095), with both reviews, and test it on a later day | Free; the owner's go |
+| Blind reading of 1,000 replies of November, then open the test on the 26 prompts once (D-060) | Free; 29 December 2026 or later |
+| Second program, separate check, results page, README | The opening |
+| A test on another benchmark, if F1 or F2 passes | A new benchmark and new rules |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

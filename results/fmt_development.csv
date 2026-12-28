@@ -1,0 +1,21 @@
+models,scope,kind,movement
+all,all,official,17.35
+all,within,official,12.023
+can write every form,all,official,6.922
+can write every form,within,official,3.176
+all,all,B,2.484
+all,within,B,1.193
+all,within,A,3.05
+all,all,A,6.586
+can write every form,all,B,1.338
+can write every form,within,B,0.65
+can write every form,within,A,2.08
+can write every form,all,A,6.854
+all,all,control,5.953
+all,within,control,5.237
+can write every form,all,control,4.22
+can write every form,within,control,1.947
+B2,update,official,3.508
+B2,update,A,1.216
+B2,update,B,1.216
+B2,update,control,2.139
