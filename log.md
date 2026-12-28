@@ -1270,7 +1270,7 @@ Pilot, second tries, new questions and trial together: 3.17 dollars of the 5 tha
 - *Research programmes* need a member of a faculty, are closed or invite-only, or do not serve these models.
 - The dearest four after grok-4.3 (lfm-2.5-24b, seed-2.0-lite, step-3.7, kimi-k3.2) have no free or batch route beyond 2 dollars of credit.
 
-**D-054. A much smaller run, and only after the free test.** `proposed; statistics agrees, field not asked yet, the owner has not decided`
+**D-054. A much smaller run, and only after the free test.** `both reviews agree with 27 models and a floor of 24; the order is decided in D-055, the amount is not`
 - *Why.* The owner asked whether the run has to cost this much. It does not. Eight of the 35 models take 90 of the 142 dollars.
 - *Models or questions.* Leaving out dear models costs less power than asking fewer questions: 30 models with all BIRD questions (52 dollars) beat 35 models with 60% of them (63 dollars) on every test.
 
@@ -1286,13 +1286,46 @@ Power, chat / open models, with databases that move differently. AGIEval for the
 - *What is lost.* Nothing can be said about models above 5 dollars or about the makers of kimi, step and grok.
 - *Order.* The leaderboard first: it is free and shows how far real changes of the prompt move identical questions. To keep it from bending our own rules, those are frozen before it is opened, together with a rule for what is bought: nothing for T3 if the largest movement in B0 and B2 is under 2 points, all of BIRD from 2 to 5, 60% of BIRD from 5 up. The limits of this rule are a first proposal.
 
+**D-055. The free test first; the rules for our own runs are written before it.** `decided by the owner, 27 December 2026`
+- *Order.* Rules for our own runs frozen, then the leaderboard opened, then the decision whether to buy anything. No run is approved.
+- *When we ask for money* (`notes/rules_own_frozen.md`, section 2). If the identical questions moved by less than 2 points in both B0 and B2: nothing. If they moved by 2 points or more in one of them: BIRD and AGIEval together, about 52 dollars, limit 65, or BIRD alone, about 39, limit 50. What is bought is one decision, committed before the first answer; no reply is graded before the buying is closed.
+- *Changed on the way.* The draft bought AGIEval only if T1 had held on the leaderboard. The field review: a second test bought after good news looks like picking, and it is most useful when T1 is undecided. Accepted; T1 plays no part. Its preferred repair, asking for both whatever the leaderboard shows, was not taken: the owner wants to see the free test before deciding on money. The step "60% of BIRD from 5 points up" (D-054) is dropped; the statistics review agrees.
+- *Prices.* A model leaves if its full run costs more than 5 dollars on the day of buying, or if its provider is gone for a day. Nobody enters.
+
+**X-032. Found while writing and reviewing the rules and the program of the tests.** `all fixed; no reply of the full run exists, so nothing was affected`
+1. *One key instead of two.* If only the key of a question changed, the design grades the same reply with both keys. `grade()` used only one. Found while writing the tests.
+2. *Copies.* AGIEval holds questions more than once: 66 of the 582 old questions stand in 32 sets whose old or new texts are the same up to spaces and punctuation; 16 of the 38 removed questions are among them. The draft treated every question as independent, which makes the standard error up to 6% too small. Now a set is one unit. Nine questions of the rest have a copy among the identical ones; they stay, and it is said.
+3. *A lock that did not lock.* The program of the tests checked that its rules were committed on an earlier day, but compared no checksum. The statistics review changed the program in a throwaway copy, and it ran. Now every file named in the rules is compared, by both programs, and the programs of the tests stand in the same frozen file.
+4. *A forgotten benchmark.* With both benchmarks bought and one without a verdict, the sentence on T1 spoke of "one benchmark only". Now such a benchmark counts as *not settled*.
+5. *Promised, never shown.* The tests apart for models that do not reason first can never be computed: nine models from five makers. Now only their movement is shown.
+6. *Sentences.* "Within 2 points of what ten reruns gave" would be read as a statement about one model. The sentences now speak of the typical error for the average score of a group of new models. The same short wording stands in the frozen rules of the leaderboard; those are not touched, and the meaning is written beside them where results are reported.
+7. *A deadlock.* Both benchmarks share one reader file, a round of second reading was bound to that file, and rounds stopped at three whether passed or failed. After two repairs for one benchmark, the other could never be graded although it had passed. Now a round is bound to what the reader finds in the replies of its own benchmark, and only failed rounds count.
+8. *A dead end.* With two benchmarks bought and one never asked, the buying could not be closed and the other one never graded. Now such a benchmark is named at the closing with the reason and gets no verdict.
+9. *A row could be taken out.* The tests did not check that the file saying what was bought is committed as it stands. Now they do. Tried in a throwaway copy with made-up answers: ten cases, all refused or run as they should be.
+10. *A round in which nobody read anything passed.* The check of the reader skipped a kind of reply if none of it was left to read. Both reviews found this in round 15, independently. Out of reach in a full run, possible after a purchase that ends early. Now it fails. A benchmark that can get no verdict (too few replies, no repair found) can be given up with a reason, so that the other one goes on.
+11. *Too few random divisions.* With 200 divisions of the makers the numbers for T3 moved by up to 0.19 points when only the random draws changed, and in the second program by up to 0.48. That is close to our own limit for a disagreement (0.3). Now 2,000 divisions and 100 deals of the questions: 0.06 at most. **The leaderboard's program keeps its 200, because it is frozen.** There the size of this chance is shown beside the results.
+
+**A-037. Rounds 13 to 16 with both reviews.** `both signed the rules, the tests and the grading, 27 December 2026; the money is the owner's decision`
+- Both agree with 27 models and with the floor of 24 from 15 makers.
+- *Field*, round 13: the purchase rule looked like picking; one decision instead of two; the tests frozen with the rules; four sentences that said more than the runs can show; facts about the benchmarks (questions left out, changed keys among reworded questions). While checking a date on BIRD's card it saw three rows of its table of scores on the new version; this is in the register of the rules.
+- *Statistics*, round 13: copies in AGIEval, the lock, the forgotten benchmark, exact terms of the purchase, no rule for changes after the freeze, AGIEval's power for 27 models. It recomputed all three tests with its own loops and got the same numbers.
+- *Power, as it now stands in the rules* (chat / open models): T1 on both benchmarks .90 / .81 in the likely case and .48 / .40 if the corrections change nothing in what is measured. With the chance that too many replies are cut off, T3 at 3 points is .64 / .70 on BIRD and about .2 on AGIEval.
+- *Round 16*, on the last changes. Statistics: the ten other draws differ and do not depend on the number of cores; T1's limit of 90 questions is counted rightly for both kinds of blocks; and a side door, the program of the tests could still be pointed at our own answers without any check. Closed. Field: repeated the comparison of both programs with the same draws on made-up answers of its own, with movements near the limits (agreement within 0.0005 points, six of six verdicts), and tried how a benchmark is given up. Two wordings changed.
+- *Not taken:* asking for both benchmarks whatever the leaderboard shows (see D-055).
+
+**R-091. The program of the tests.** `R/own_tests.R`, frozen with the rules
+- It reads one row per reply, builds the four cells (old or new version, old or new prompt), applies the rules for missing and cut-off replies and computes T1, T2 and T3.
+- *Checks.* Without missing and cut-off replies it equals the frozen program of the leaderboard to nine decimals (24 comparisons on made-up answers). Real answers of the 42 hosted models, sent through the same files, give the same T1, T2 and T3, errors and degrees of freedom to 14 decimals. 51 checks in all (`Rscript R/own_tests.R selftest`).
+- *Second program* (`python/second_own.py`), written from the rules and the design without sight of the first. On three made-up runs with missing replies, cut-off replies, a part that too few models answered and copies of questions, all 18 verdicts and all 60 rows agree; estimates differ by at most 0.10 points and interval ends by at most 0.18, with different random draws. Given the draws of the first program, the deciding numbers and both ends of their intervals agree within 0.0005 points, so the random draws are the whole difference. Its author's list of 24 unclear places in the text changed the rules in six places.
+- *Ten other draws* (`Rscript R/own_tests.R seeds`): after the tests every verdict is computed ten times more with other random draws. If one differs, the sentence says so.
+- The chart of the leaderboard results (`R/figures_bfcl.R`) was written before the opening and tried on random answers, so that its form cannot follow the result.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Rules for our own runs with the rule for buying (D-054), both reviews, frozen | Before the leaderboard is opened |
 | Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Our own full run, if the leaderboard speaks for it: 27 models, BIRD for about 39 dollars, with AGIEval 52 (D-054; before: 35 models, 142 dollars) | The owner's yes to a named amount; then the program for the analysis and the frozen rules |
+| Our own full run, if the leaderboard speaks for it (D-055): 27 models, BIRD and AGIEval for about 52 dollars, or BIRD alone for 39 | The owner's yes to a named amount |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

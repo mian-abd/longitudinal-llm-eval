@@ -2,6 +2,6 @@ models,n,benchmark,answers,usd,low,high,repeats_usd
 all,40,bird,155280,234.61,190.56,282.07,0.6
 all,40,agieval,63760,59.63,42.84,79.43,0.41
 all,40,bird+agieval,219040,294.24,247.9,342.88,1.0
-at most 20 dollars each,35,bird,135870,104.96,87.91,123.33,0.6
-at most 20 dollars each,35,agieval,55790,37.14,27.25,49.07,0.41
-at most 20 dollars each,35,bird+agieval,191660,142.1,123.06,163.57,1.0
+at most 5 dollars each,27,bird,104814,38.52,31.95,45.6,0.6
+at most 5 dollars each,27,agieval,43038,13.28,9.82,17.04,0.41
+at most 5 dollars each,27,bird+agieval,147852,51.8,44.71,59.59,1.0

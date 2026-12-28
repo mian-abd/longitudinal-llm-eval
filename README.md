@@ -61,19 +61,21 @@ flowchart TB
 
 **Rules first.** The rules, with checksums of the programs and of all prepared answers, were frozen on 27 December 2026: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md). The data are opened once, on a later day. A second program, written from the text without sight of the first, gives the same verdicts on opened data and on random answers in the shape of the five cases ([`results/second_program.csv`](results/second_program.csv)). The full design is in [`notes/design_v6.md`](notes/design_v6.md).
 
-**After that, our own runs.** A leaderboard shows what its maintainers happened to change. In our own runs we ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval.
+**After that, our own runs.** A leaderboard shows what its maintainers happened to change. In our own runs we ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval. The rules, with the rule for what is bought, were frozen on 27 December 2026, before the leaderboard was opened: [`notes/rules_own_frozen.md`](notes/rules_own_frozen.md).
 
 ```mermaid
 flowchart LR
-    P["<b>Pilot, done</b><br/>40 models, 1,600 answers<br/>prices, lengths, scoring"] --> F["Rules frozen"]
-    F --> R["<b>Full run, needs a budget</b><br/>35 models, 191,660 answers<br/>about 142 dollars"]
+    P["<b>Pilot, done</b><br/>40 models, 1,600 answers<br/>prices, lengths, scoring"] --> F["<b>Rules frozen</b>, with the<br/>rule for what is bought"]
+    F --> L["Leaderboard opened,<br/>free"]
+    L -->|"identical questions moved<br/>by 2 points or more"| R["<b>Full run, needs a budget</b><br/>27 models, both benchmarks<br/>about 52 dollars"]
+    L -->|"they moved less"| N["Nothing is bought"]
     R --> S["Blind second reading<br/>of a sample"]
     S -->|"at most 1% wrong<br/>with each prompt"| G["Scores by prompt:<br/>T1, T2, T3"]
     S -->|"more"| X["Repair the reader,<br/>test on other answers"]
     X --> S
 ```
 
-The pilot gave the two prompts different questions, so it says nothing about our question. It did find three things that would have spoiled the full run: a token limit that was too low, official answer readers whose verdict differs from a blind second reading on 21% of 1,067 AGIEval answers, and a reader of our own that failed its first two tests and is repaired. Details: [`log.md`](log.md), D-052 to R-088.
+The pilot gave the two prompts different questions, so it says nothing about our question. It did find three things that would have spoiled the full run: a token limit that was too low, official answer readers whose verdict differs from a blind second reading on 21% of 1,067 AGIEval answers, and a reader of our own that failed its first two tests and is repaired. Details: [`log.md`](log.md), D-052 to R-091.
 
 ![Replies cut off at 8,192 tokens in the pilot, and how many of them ended with more room](figures/v6_pilot.png)
 
@@ -208,7 +210,7 @@ and whether the kept questions changed, or that there are too few shared models 
 | First two benchmark pairs | [`notes/results_v2.md`](notes/results_v2.md) |
 | Charts above | `Rscript R/figures_v3.R` |
 | Predict, then correct | [`notes/results_s0.md`](notes/results_s0.md), method in [`notes/s0_method.md`](notes/s0_method.md) |
-| Our own runs: models, prices, programs | [`results/own_models.csv`](results/own_models.csv), [`results/own_price_total.csv`](results/own_price_total.csv), [`python/own_prompts.py`](python/own_prompts.py), [`python/own_run.py`](python/own_run.py), [`python/own_full.py`](python/own_full.py) |
+| Our own runs: models, prices, programs | [`results/own_models.csv`](results/own_models.csv), [`results/own_price_total.csv`](results/own_price_total.csv), [`python/own_prompts.py`](python/own_prompts.py), [`python/own_run.py`](python/own_run.py), [`python/own_full.py`](python/own_full.py), [`R/own_tests.R`](R/own_tests.R) |
 | Question text | Never stored here; result tables hold IDs and counts only |
 
 ---
