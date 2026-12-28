@@ -2,7 +2,7 @@
 
 *One page. Details: [`log.md`](log.md) (everything done). Plan, agreed: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 Exact design: [`notes/design_v6.md`](notes/design_v6.md). Rules, frozen 2026-12-27: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md).*
-Last updated: 2026-12-27.
+Last updated: 2026-12-28.
 
 **How much evidence there is.** Three benchmarks (MMLU, GSM8K, LiveBench), three pools of models, about 80 to 90 independent models, almost all short right-or-wrong questions.
 Six "sets" below are these three benchmarks seen in different ways.
@@ -20,6 +20,9 @@ Six "sets" below are these three benchmarks seen in different ways.
 | Predict-then-correct gives honest intervals for single models | **Failed** (S0, rules A2 to A4) |
 | Screens for odd questions cannot repair a link through changed questions | **Corrected**: true where 94% changed; where a third were left alone, a strict screen removed more than half of the error (9.5 to 4.3 points) |
 | Set-up differences explain the error of unchanged questions; kept questions speak only for their own kind | Exploratory, one case each |
+| Same set-up: identical questions predict the rest of the old test within 2 points of ten reruns (T1) | **Not settled** on the function-calling leaderboard: undecided in 2 of 2 cases (4.4 and 2.2 points worse, wide intervals) |
+| When the set-up changes, identical questions move by 2 points or more on average (T2, a check) | **Failed** in 3 of 3 cases on that leaderboard (0.8, 0.1, 0.0 points) |
+| When the set-up changes, ten reruns link better than identical questions (T3) | **Failed** in 2 of 2 eligible cases on that leaderboard (−0.5, −1.2 points) |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change

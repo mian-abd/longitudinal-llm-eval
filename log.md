@@ -1320,12 +1320,38 @@ Power, chat / open models, with databases that move differently. AGIEval for the
 - *Ten other draws* (`Rscript R/own_tests.R seeds`): after the tests every verdict is computed ten times more with other random draws. If one differs, the sentence says so.
 - The chart of the leaderboard results (`R/figures_bfcl.R`) and the check of how far its numbers hang on the random draws (`R/bfcl_draws.R`) were written before the opening and tried on random answers, so that their form cannot follow the result.
 
+**A-038. The leaderboard was opened once.** `28 December 2026, 10:04 to 10:13`
+- `Rscript R/open_bfcl.R real`, with the frozen rules (commit db04b2d) and the frozen programs and stores. The rules for our own runs had been pushed the evening before (871f402). One run, nothing stopped, no part left out.
+- *Second program:* every verdict is the same. The deciding numbers differ by at most 0.10 points (allowed: 0.3).
+- *Random draws* (`results/bfcl_draws.csv`): ten other draws give the same verdict everywhere but once (T3 in B0: fails in 10 of 11, undecided in one).
+
+**R-092. Results of the frozen tests: our claim is not confirmed.** `results/bfcl_verdicts.csv, results/bfcl_tests.csv`
+
+| Case | What changed | Test | Points | Interval that decides | Verdict |
+|---|---|---|---|---|---|
+| B1, October 2024 | questions, same set-up | T1 | 4.4 | −3.6 to 12.3 | undecided |
+| B3, December 2024 | questions, same set-up | T1 | 2.2 | −0.5 to 4.8 | undecided |
+| B0, August 2024 | temperature | T2 | 0.8 up | 0.3 down to 2.0 up | fails: they stay |
+| B2, December 2024 | paragraph added | T2 | 0.1 down | 1.3 down to 1.2 up | fails: they stay |
+| B4, August 2025 | form of the tools | T2 | 0.0 | 1.1 down to 1.1 up | fails: they stay |
+| B0 | temperature | T3 | −0.5 | −1.7 to 0.7 | fails |
+| B2 | paragraph added | T3 | −1.2 | −2.6 to 0.2 | fails |
+| B4 | form of the tools | T3 | −0.5 | | not eligible |
+
+- *T1:* **not settled on this leaderboard** (undecided in 2 of 2 eligible cases).
+- *T2,* the check: the identical questions stayed within 2 points in 3 of 3 cases, although the set-up had changed.
+- *T3:* **does not hold on this leaderboard** (fails in 2 of 2 eligible cases; B4 not eligible).
+- "Both halves of the claim hold" may not be written.
+- In the tables *change* is old minus new, so a minus sign means that the score rose.
+
+**D-056. Nothing is bought.** `by the rule frozen on 27 December, section 2 of rules_own_frozen.md`
+The identical questions moved by 0.8 points in B0 and 0.1 in B2, less than 2 in both. So we ask for no money. This is a decision about money, not a finding: "We did not test this further in runs of our own."
+
 ### Next
 
 | | Needs |
 |---|---|
-| Open the five cases of the function-calling leaderboard once, then the second program on the opened answers | A day after the freeze: 28 December 2026 or later |
-| Our own full run, if the leaderboard speaks for it (D-055): 27 models, BIRD and AGIEval for about 52 dollars, or BIRD alone for 39 | The owner's yes to a named amount |
+| Separate check of the opened leaderboard from the raw files, both reviews on what may be said, then README | Running, 28 December 2026 |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

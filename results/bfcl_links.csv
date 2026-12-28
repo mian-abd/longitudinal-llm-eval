@@ -1,0 +1,426 @@
+set,setup,link,mean_error,typical_error,weak_to_strong
+bfcl_b1_calls,same,no link,1.702,1.753,2.276
+bfcl_b1_calls,same,"line, 10 rerun",0.345,1.136,0.972
+bfcl_b1_calls,same,"line, 5 rerun",0.545,1.346,0.98
+bfcl_b1_calls,same,"line, 20 rerun",0.088,0.824,1.138
+bfcl_b1_calls,same,"line, all rerun",0.092,0.819,1.138
+bfcl_b1_calls,same,"shift, 10 rerun",0.02,0.871,1.35
+bfcl_b1_calls,same,all kept,1.693,1.744,2.263
+bfcl_b1_calls,same,2.7 once,1.353,1.398,2.792
+bfcl_b1_calls,same,1.645 repeated,0.983,1.898,2.359
+bfcl_b1_calls,same,trim 20,1.242,1.534,3.453
+bfcl_b1_calls,same,mode,1.046,1.626,2.389
+bfcl_b1_calls,same,untouched,-0.732,1.641,0.251
+bfcl_b1_calls,same,"untouched, old form again",-0.51,1.748,0.044
+bfcl_b1_calls,same,"all kept, old form again",-0.008,0.008,-0.012
+bfcl_b1_calls,same,rest: untouched,-1.99,5.561,0.124
+bfcl_b1_calls,same,"rest: line, 10 rerun",-0.602,3.703,6.253
+bfcl_b1_calls,same,"rest: line, 10 rerun, new part",0.126,1.199,0.932
+bfcl_b3,same,no link,0.201,0.206,0.219
+bfcl_b3,same,"line, 10 rerun",0.012,0.118,-0.126
+bfcl_b3,same,"line, 5 rerun",0.01,0.18,-0.224
+bfcl_b3,same,"line, 20 rerun",0.003,0.093,-0.057
+bfcl_b3,same,"line, all rerun",0.003,0.083,-0.052
+bfcl_b3,same,"shift, 10 rerun",-0.001,0.129,0.101
+bfcl_b3,same,all kept,0.196,0.201,0.212
+bfcl_b3,same,2.7 once,0.166,0.258,0.336
+bfcl_b3,same,1.645 repeated,0.299,0.8,0.892
+bfcl_b3,same,trim 20,0.286,0.538,2.217
+bfcl_b3,same,mode,0.248,0.628,1.91
+bfcl_b3,same,untouched,-0.003,0.267,0.15
+bfcl_b3,same,"untouched, old form again",-0.006,0.258,0.143
+bfcl_b3,same,"all kept, old form again",-0.005,0.005,-0.007
+bfcl_b3,same,rest: untouched,0.048,3.115,2.146
+bfcl_b3,same,"rest: line, 10 rerun",-0.515,3.115,1.604
+bfcl_b3,same,"rest: line, 10 rerun, new part",0.327,0.951,1.353
+bfcl_b0,changed,no link,0.935,1.057,-0.254
+bfcl_b0,changed,"line, 10 rerun",-0.048,1.533,-8.008
+bfcl_b0,changed,"line, 5 rerun",-0.61,2.816,-8.252
+bfcl_b0,changed,"line, 20 rerun",-0.016,0.963,-7.95
+bfcl_b0,changed,"line, all rerun",-0.016,0.963,-7.95
+bfcl_b0,changed,"shift, 10 rerun",0.267,1.404,-1.66
+bfcl_b0,changed,all kept,0.917,1.041,-0.278
+bfcl_b0,changed,2.7 once,0.778,0.981,-0.096
+bfcl_b0,changed,1.645 repeated,0.968,1.861,1.493
+bfcl_b0,changed,trim 20,1.343,1.472,0.213
+bfcl_b0,changed,mode,0.73,1.169,-0.031
+bfcl_b0,changed,untouched,0.845,0.999,0.182
+bfcl_b0,changed,"untouched, old form again",0.043,0.267,0.616
+bfcl_b0,changed,"all kept, old form again",-0.017,0.017,-0.024
+bfcl_b0,changed,rest: untouched,0.876,4.482,14.328
+bfcl_b0,changed,"rest: line, 10 rerun",1.057,4.505,14.665
+bfcl_b0,changed,"rest: line, 10 rerun, new part",,,
+bfcl_b2,changed,no link,0.86,1.029,0.643
+bfcl_b2,changed,"line, 10 rerun",0.959,1.684,1.717
+bfcl_b2,changed,"line, 5 rerun",1.744,2.394,2.965
+bfcl_b2,changed,"line, 20 rerun",0.392,1.111,0.095
+bfcl_b2,changed,"line, all rerun",0.376,1.093,0.095
+bfcl_b2,changed,"shift, 10 rerun",0.471,1.574,0.645
+bfcl_b2,changed,all kept,1.079,1.218,0.889
+bfcl_b2,changed,2.7 once,0.456,0.753,0.973
+bfcl_b2,changed,1.645 repeated,0.229,0.899,1.459
+bfcl_b2,changed,trim 20,0.977,1.171,1.457
+bfcl_b2,changed,mode,0.221,0.658,1.315
+bfcl_b2,changed,untouched,-0.104,0.486,-0.312
+bfcl_b2,changed,"untouched, old form again",0.001,0.261,0.5
+bfcl_b2,changed,"all kept, old form again",-0.004,0.004,-0.007
+bfcl_b2,changed,rest: untouched,-0.333,3.021,-2.201
+bfcl_b2,changed,"rest: line, 10 rerun",-0.109,2.857,4.089
+bfcl_b2,changed,"rest: line, 10 rerun, new part",0.555,2.292,8.636
+bfcl_b4,changed,no link,0.061,0.431,-0.33
+bfcl_b4,changed,"line, 10 rerun",-0.038,0.948,-0.598
+bfcl_b4,changed,"line, 5 rerun",0.076,1.138,-1.422
+bfcl_b4,changed,"line, 20 rerun",-0.011,0.995,-0.175
+bfcl_b4,changed,"line, all rerun",-0.011,0.995,-0.175
+bfcl_b4,changed,"shift, 10 rerun",0.019,0.876,-0.573
+bfcl_b4,changed,all kept,0.06,0.436,-0.334
+bfcl_b4,changed,2.7 once,-0.036,0.603,-0.333
+bfcl_b4,changed,1.645 repeated,0.123,1.192,0.052
+bfcl_b4,changed,trim 20,0.3,1.079,-0.016
+bfcl_b4,changed,mode,0.111,0.718,-0.111
+bfcl_b4,changed,untouched,-0.045,0.434,-0.136
+bfcl_b4,changed,"untouched, old form again",-0.027,0.081,0.294
+bfcl_b4,changed,"all kept, old form again",-0.006,0.006,-0.008
+bfcl_b4,changed,rest: untouched,-0.583,1.968,6.969
+bfcl_b4,changed,"rest: line, 10 rerun",0.2,2.763,3.583
+bfcl_b4,changed,"rest: line, 10 rerun, new part",-0.38,1.02,0.923
+bfcl_b0_calls,changed,no link,1.248,1.443,-0.123
+bfcl_b0_calls,changed,"line, 10 rerun",0.161,2.299,-5.981
+bfcl_b0_calls,changed,"line, 5 rerun",-0.469,3.718,-7.289
+bfcl_b0_calls,changed,"line, 20 rerun",0.311,1.406,-6.845
+bfcl_b0_calls,changed,"line, all rerun",0.311,1.406,-6.845
+bfcl_b0_calls,changed,"shift, 10 rerun",0.426,1.959,-1.805
+bfcl_b0_calls,changed,all kept,1.226,1.424,-0.154
+bfcl_b0_calls,changed,2.7 once,1.049,1.315,-0.006
+bfcl_b0_calls,changed,1.645 repeated,1.08,1.969,0.722
+bfcl_b0_calls,changed,trim 20,1.62,1.745,0.754
+bfcl_b0_calls,changed,mode,0.936,1.379,0.209
+bfcl_b0_calls,changed,untouched,1.141,1.372,0.089
+bfcl_b0_calls,changed,"untouched, old form again",0.018,0.207,0.41
+bfcl_b0_calls,changed,"all kept, old form again",-0.021,0.022,-0.031
+bfcl_b0_calls,changed,rest: untouched,0.923,2.867,6.819
+bfcl_b0_calls,changed,"rest: line, 10 rerun",0.788,2.854,6.531
+bfcl_b0_calls,changed,"rest: line, 10 rerun, new part",,,
+bfcl_b0_nocalls,changed,no link,-0.569,1.318,-2.574
+bfcl_b0_nocalls,changed,"line, 10 rerun",0.319,4.625,-3.863
+bfcl_b0_nocalls,changed,"line, 5 rerun",0.397,5.863,-4.461
+bfcl_b0_nocalls,changed,"line, 20 rerun",0.295,2.805,-3.851
+bfcl_b0_nocalls,changed,"line, all rerun",0.295,2.805,-3.851
+bfcl_b0_nocalls,changed,"shift, 10 rerun",-0.054,3.717,-4.49
+bfcl_b0_nocalls,changed,all kept,-0.634,1.348,-2.71
+bfcl_b0_nocalls,changed,2.7 once,-0.655,1.538,0.661
+bfcl_b0_nocalls,changed,1.645 repeated,-0.71,2.742,2.986
+bfcl_b0_nocalls,changed,trim 20,-0.848,2.333,2.058
+bfcl_b0_nocalls,changed,mode,-0.719,2.132,1.664
+bfcl_b0_nocalls,changed,untouched,-0.634,1.348,-2.71
+bfcl_b0_nocalls,changed,"untouched, old form again",-0.068,0.07,-0.147
+bfcl_b0_nocalls,changed,"all kept, old form again",-0.068,0.07,-0.147
+bfcl_b0_nocalls,changed,rest: untouched,,,
+bfcl_b0_nocalls,changed,"rest: line, 10 rerun",,,
+bfcl_b0_nocalls,changed,"rest: line, 10 rerun, new part",,,
+bfcl_b0_back,changed,no link,1.661,2.106,0.007
+bfcl_b0_back,changed,"line, 10 rerun",0.368,2.87,-6.617
+bfcl_b0_back,changed,"line, 5 rerun",-0.213,3.943,-14.799
+bfcl_b0_back,changed,"line, 20 rerun",0.39,2.498,-7.467
+bfcl_b0_back,changed,"line, all rerun",0.408,2.411,-7.497
+bfcl_b0_back,changed,"shift, 10 rerun",0.527,2.764,-1.89
+bfcl_b0_back,changed,all kept,1.646,2.095,-0.017
+bfcl_b0_back,changed,2.7 once,1.474,2.043,0.054
+bfcl_b0_back,changed,1.645 repeated,1.406,2.484,2.805
+bfcl_b0_back,changed,trim 20,2.016,2.342,1.233
+bfcl_b0_back,changed,mode,1.388,2.275,2.033
+bfcl_b0_back,changed,untouched,1.585,2.12,0.179
+bfcl_b0_back,changed,"untouched, old form again",-0.018,0.273,0.33
+bfcl_b0_back,changed,"all kept, old form again",-0.014,0.015,-0.024
+bfcl_b0_back,changed,rest: untouched,0.449,5.108,5.564
+bfcl_b0_back,changed,"rest: line, 10 rerun",-1.236,5.334,13.917
+bfcl_b0_back,changed,"rest: line, 10 rerun, new part",,,
+bfcl_b1,same,no link,1.31,1.323,1.494
+bfcl_b1,same,"line, 10 rerun",0.08,0.401,-0.231
+bfcl_b1,same,"line, 5 rerun",0.154,0.502,-0.651
+bfcl_b1,same,"line, 20 rerun",0.024,0.337,-0.034
+bfcl_b1,same,"line, all rerun",0.024,0.335,-0.034
+bfcl_b1,same,"shift, 10 rerun",0.01,0.446,0.622
+bfcl_b1,same,all kept,1.305,1.318,1.487
+bfcl_b1,same,2.7 once,1.083,1.145,1.697
+bfcl_b1,same,1.645 repeated,0.756,2.196,1.815
+bfcl_b1,same,trim 20,0.913,1.193,3.068
+bfcl_b1,same,mode,0.772,1.977,2.341
+bfcl_b1,same,untouched,0.047,0.698,-1.747
+bfcl_b1,same,"untouched, old form again",0.034,0.7,-1.828
+bfcl_b1,same,"all kept, old form again",-0.005,0.005,-0.007
+bfcl_b1,same,rest: untouched,-0.183,3.469,-7.145
+bfcl_b1,same,"rest: line, 10 rerun",-0.138,3.483,-8.434
+bfcl_b1,same,"rest: line, 10 rerun, new part",0.114,1.197,0.806
+bfcl_b1x_calls,same,no link,1.705,1.738,2.302
+bfcl_b1x_calls,same,"line, 10 rerun",0.306,0.968,1.059
+bfcl_b1x_calls,same,"line, 5 rerun",0.506,1.222,1.012
+bfcl_b1x_calls,same,"line, 20 rerun",0.073,0.673,1.258
+bfcl_b1x_calls,same,"line, all rerun",0.074,0.668,1.258
+bfcl_b1x_calls,same,"shift, 10 rerun",-0.019,0.747,1.423
+bfcl_b1x_calls,same,all kept,1.697,1.73,2.29
+bfcl_b1x_calls,same,2.7 once,1.307,1.342,2.581
+bfcl_b1x_calls,same,1.645 repeated,0.838,1.84,2.254
+bfcl_b1x_calls,same,trim 20,1.172,1.448,3.407
+bfcl_b1x_calls,same,mode,0.948,1.563,2.337
+bfcl_b1x_calls,same,untouched,-0.299,1.229,1.161
+bfcl_b1x_calls,same,"untouched, old form again",-0.377,1.398,0.567
+bfcl_b1x_calls,same,"all kept, old form again",-0.007,0.007,-0.011
+bfcl_b1x_calls,same,rest: untouched,-1.395,4.879,2.86
+bfcl_b1x_calls,same,"rest: line, 10 rerun",-0.512,3.582,6.855
+bfcl_b1x_calls,same,"rest: line, 10 rerun, new part",0.126,1.199,0.932
+bfcl_b1_joined_calls,same,no link,1.702,1.753,2.276
+bfcl_b1_joined_calls,same,"line, 10 rerun",0.345,1.136,0.972
+bfcl_b1_joined_calls,same,"line, 5 rerun",0.545,1.346,0.98
+bfcl_b1_joined_calls,same,"line, 20 rerun",0.088,0.824,1.138
+bfcl_b1_joined_calls,same,"line, all rerun",0.092,0.819,1.138
+bfcl_b1_joined_calls,same,"shift, 10 rerun",0.02,0.871,1.35
+bfcl_b1_joined_calls,same,all kept,1.693,1.744,2.263
+bfcl_b1_joined_calls,same,2.7 once,1.353,1.398,2.792
+bfcl_b1_joined_calls,same,1.645 repeated,0.983,1.898,2.359
+bfcl_b1_joined_calls,same,trim 20,1.242,1.534,3.453
+bfcl_b1_joined_calls,same,mode,1.046,1.626,2.389
+bfcl_b1_joined_calls,same,untouched,-0.732,1.641,0.251
+bfcl_b1_joined_calls,same,"untouched, old form again",-0.51,1.748,0.044
+bfcl_b1_joined_calls,same,"all kept, old form again",-0.008,0.008,-0.012
+bfcl_b1_joined_calls,same,rest: untouched,-1.99,5.561,0.124
+bfcl_b1_joined_calls,same,"rest: line, 10 rerun",-0.602,3.703,6.253
+bfcl_b1_joined_calls,same,"rest: line, 10 rerun, new part",0.126,1.199,0.932
+bfcl_b1_back_calls,same,no link,2.069,2.187,2.268
+bfcl_b1_back_calls,same,"line, 10 rerun",0.563,1.746,1.708
+bfcl_b1_back_calls,same,"line, 5 rerun",0.779,1.862,1.836
+bfcl_b1_back_calls,same,"line, 20 rerun",0.291,1.445,1.37
+bfcl_b1_back_calls,same,"line, all rerun",0.287,1.441,1.37
+bfcl_b1_back_calls,same,"shift, 10 rerun",0.117,1.3,1.408
+bfcl_b1_back_calls,same,all kept,2.061,2.179,2.256
+bfcl_b1_back_calls,same,2.7 once,1.798,1.87,2.722
+bfcl_b1_back_calls,same,1.645 repeated,1.728,2.588,2.049
+bfcl_b1_back_calls,same,trim 20,1.84,2.159,4.17
+bfcl_b1_back_calls,same,mode,1.681,2.349,3.568
+bfcl_b1_back_calls,same,untouched,-0.538,1.497,0.173
+bfcl_b1_back_calls,same,"untouched, old form again",-0.702,2.023,-0.021
+bfcl_b1_back_calls,same,"all kept, old form again",-0.007,0.007,-0.012
+bfcl_b1_back_calls,same,rest: untouched,-2.382,6.206,-0.723
+bfcl_b1_back_calls,same,"rest: line, 10 rerun",-0.807,3.942,5.998
+bfcl_b1_back_calls,same,"rest: line, 10 rerun, new part",0.219,1.517,1.158
+bfcl_b3_calls,same,no link,0.34,0.344,0.348
+bfcl_b3_calls,same,"line, 10 rerun",0.017,0.144,0.111
+bfcl_b3_calls,same,"line, 5 rerun",0.012,0.226,0.318
+bfcl_b3_calls,same,"line, 20 rerun",-0.009,0.119,0.076
+bfcl_b3_calls,same,"line, all rerun",-0.009,0.11,0.032
+bfcl_b3_calls,same,"shift, 10 rerun",0.013,0.147,0.139
+bfcl_b3_calls,same,all kept,0.331,0.336,0.335
+bfcl_b3_calls,same,2.7 once,0.237,0.289,0.668
+bfcl_b3_calls,same,1.645 repeated,0.28,0.717,3.12
+bfcl_b3_calls,same,trim 20,0.312,0.735,2.548
+bfcl_b3_calls,same,mode,0.284,0.493,2.175
+bfcl_b3_calls,same,untouched,0.037,0.224,0.29
+bfcl_b3_calls,same,"untouched, old form again",-0.016,0.219,0.247
+bfcl_b3_calls,same,"all kept, old form again",-0.008,0.008,-0.013
+bfcl_b3_calls,same,rest: untouched,-0.012,2.466,3.343
+bfcl_b3_calls,same,"rest: line, 10 rerun",-0.415,2.566,2.218
+bfcl_b3_calls,same,"rest: line, 10 rerun, new part",0.301,1.229,2.225
+bfcl_b3_joined,same,no link,0.201,0.206,0.219
+bfcl_b3_joined,same,"line, 10 rerun",0.012,0.118,-0.126
+bfcl_b3_joined,same,"line, 5 rerun",0.01,0.18,-0.224
+bfcl_b3_joined,same,"line, 20 rerun",0.003,0.093,-0.057
+bfcl_b3_joined,same,"line, all rerun",0.003,0.083,-0.052
+bfcl_b3_joined,same,"shift, 10 rerun",-0.001,0.129,0.101
+bfcl_b3_joined,same,all kept,0.196,0.201,0.212
+bfcl_b3_joined,same,2.7 once,0.166,0.258,0.336
+bfcl_b3_joined,same,1.645 repeated,0.299,0.8,0.892
+bfcl_b3_joined,same,trim 20,0.286,0.538,2.217
+bfcl_b3_joined,same,mode,0.248,0.628,1.91
+bfcl_b3_joined,same,untouched,-0.003,0.267,0.15
+bfcl_b3_joined,same,"untouched, old form again",-0.006,0.258,0.143
+bfcl_b3_joined,same,"all kept, old form again",-0.005,0.005,-0.007
+bfcl_b3_joined,same,rest: untouched,0.048,3.115,2.146
+bfcl_b3_joined,same,"rest: line, 10 rerun",-0.515,3.115,1.604
+bfcl_b3_joined,same,"rest: line, 10 rerun, new part",0.327,0.951,1.353
+bfcl_b2_calls,changed,no link,3.112,3.29,0.675
+bfcl_b2_calls,changed,"line, 10 rerun",1.103,2.82,-4.569
+bfcl_b2_calls,changed,"line, 5 rerun",2.244,3.616,-8.146
+bfcl_b2_calls,changed,"line, 20 rerun",0.122,2.253,-6.194
+bfcl_b2_calls,changed,"line, all rerun",0.078,2.231,-6.194
+bfcl_b2_calls,changed,"shift, 10 rerun",0.783,2.555,-2.492
+bfcl_b2_calls,changed,all kept,3.364,3.532,0.966
+bfcl_b2_calls,changed,2.7 once,2.882,3.077,1.046
+bfcl_b2_calls,changed,1.645 repeated,2.579,2.832,4.072
+bfcl_b2_calls,changed,trim 20,3.342,3.518,3.121
+bfcl_b2_calls,changed,mode,2.712,2.915,3.152
+bfcl_b2_calls,changed,untouched,2.644,2.835,0.776
+bfcl_b2_calls,changed,"untouched, old form again",-0.041,0.207,0.68
+bfcl_b2_calls,changed,"all kept, old form again",-0.008,0.008,-0.012
+bfcl_b2_calls,changed,rest: untouched,1.753,2.966,5.647
+bfcl_b2_calls,changed,"rest: line, 10 rerun",1.138,3.136,6.222
+bfcl_b2_calls,changed,"rest: line, 10 rerun, new part",0.697,2.445,-2.103
+bfcl_b2_nocalls,changed,no link,-4.161,4.382,-3.948
+bfcl_b2_nocalls,changed,"line, 10 rerun",0.074,3.279,-5.803
+bfcl_b2_nocalls,changed,"line, 5 rerun",-0.227,4.034,-7.008
+bfcl_b2_nocalls,changed,"line, 20 rerun",0.372,3.15,-6.437
+bfcl_b2_nocalls,changed,"line, all rerun",0.403,3.152,-6.437
+bfcl_b2_nocalls,changed,"shift, 10 rerun",0.25,3.327,1.549
+bfcl_b2_nocalls,changed,all kept,-4.024,4.255,-3.871
+bfcl_b2_nocalls,changed,2.7 once,-5.326,5.504,-4.984
+bfcl_b2_nocalls,changed,1.645 repeated,-5.51,5.799,-4.69
+bfcl_b2_nocalls,changed,trim 20,-4.813,5.145,-4.294
+bfcl_b2_nocalls,changed,mode,-5.538,5.741,-5.072
+bfcl_b2_nocalls,changed,untouched,-6.419,6.606,-6.893
+bfcl_b2_nocalls,changed,"untouched, old form again",0.044,0.733,0.714
+bfcl_b2_nocalls,changed,"all kept, old form again",-0.009,0.01,-0.022
+bfcl_b2_nocalls,changed,rest: untouched,-4.313,5.907,-14.217
+bfcl_b2_nocalls,changed,"rest: line, 10 rerun",0.27,6.144,-12.624
+bfcl_b2_nocalls,changed,"rest: line, 10 rerun, new part",0.566,5.875,-7.447
+bfcl_b2_back,changed,no link,0.784,0.965,0.41
+bfcl_b2_back,changed,"line, 10 rerun",0.883,1.704,1.263
+bfcl_b2_back,changed,"line, 5 rerun",1.611,2.443,2.928
+bfcl_b2_back,changed,"line, 20 rerun",0.454,1.181,-0.114
+bfcl_b2_back,changed,"line, all rerun",0.434,1.157,-0.114
+bfcl_b2_back,changed,"shift, 10 rerun",0.557,1.609,0.585
+bfcl_b2_back,changed,all kept,1.002,1.15,0.656
+bfcl_b2_back,changed,2.7 once,0.4,0.742,0.56
+bfcl_b2_back,changed,1.645 repeated,0.106,0.974,1.463
+bfcl_b2_back,changed,trim 20,0.887,1.098,1.945
+bfcl_b2_back,changed,mode,0.15,0.699,1.433
+bfcl_b2_back,changed,untouched,-0.134,0.599,-0.738
+bfcl_b2_back,changed,"untouched, old form again",0.033,0.352,0.246
+bfcl_b2_back,changed,"all kept, old form again",-0.005,0.005,-0.007
+bfcl_b2_back,changed,rest: untouched,-0.093,3.871,-5.508
+bfcl_b2_back,changed,"rest: line, 10 rerun",0.216,3.912,-3.54
+bfcl_b2_back,changed,"rest: line, 10 rerun, new part",0.801,3.472,5.381
+bfcl_b2_control,same,no link,1.546,1.553,1.722
+bfcl_b2_control,same,"line, 10 rerun",0.159,0.546,0.823
+bfcl_b2_control,same,"line, 5 rerun",0.214,0.556,0.643
+bfcl_b2_control,same,"line, 20 rerun",0.158,0.552,0.823
+bfcl_b2_control,same,"line, all rerun",0.158,0.552,0.823
+bfcl_b2_control,same,"shift, 10 rerun",-0.086,0.419,0.628
+bfcl_b2_control,same,all kept,1.753,1.759,1.967
+bfcl_b2_control,same,2.7 once,0.999,1.099,1.667
+bfcl_b2_control,same,1.645 repeated,0.641,1.457,1.703
+bfcl_b2_control,same,trim 20,1.447,1.642,-1.381
+bfcl_b2_control,same,mode,0.539,0.917,1.692
+bfcl_b2_control,same,untouched,0.187,0.675,0.538
+bfcl_b2_control,same,"untouched, old form again",0.097,0.581,0.706
+bfcl_b2_control,same,"all kept, old form again",-0.005,0.005,-0.007
+bfcl_b2_control,same,rest: untouched,0.271,3.531,2.574
+bfcl_b2_control,same,"rest: line, 10 rerun",0.211,3.395,2.808
+bfcl_b2_control,same,"rest: line, 10 rerun, new part",0.482,3.312,4.174
+bfcl_b4_calls,changed,no link,-0.427,1.054,-0.013
+bfcl_b4_calls,changed,"line, 10 rerun",-0.185,2.03,2.07
+bfcl_b4_calls,changed,"line, 5 rerun",0.594,2.735,2.864
+bfcl_b4_calls,changed,"line, 20 rerun",-0.217,2.153,1.494
+bfcl_b4_calls,changed,"line, all rerun",-0.217,2.153,1.494
+bfcl_b4_calls,changed,"shift, 10 rerun",-0.181,1.85,1.141
+bfcl_b4_calls,changed,all kept,-0.437,1.057,-0.026
+bfcl_b4_calls,changed,2.7 once,-0.489,1.059,0.034
+bfcl_b4_calls,changed,1.645 repeated,-0.245,1.264,0.377
+bfcl_b4_calls,changed,trim 20,-0.144,1.268,0.898
+bfcl_b4_calls,changed,mode,-0.377,0.97,0.139
+bfcl_b4_calls,changed,untouched,-0.614,1.237,0.075
+bfcl_b4_calls,changed,"untouched, old form again",-0.046,0.104,0.194
+bfcl_b4_calls,changed,"all kept, old form again",-0.01,0.01,-0.013
+bfcl_b4_calls,changed,rest: untouched,-1.198,2.491,2.219
+bfcl_b4_calls,changed,"rest: line, 10 rerun",-0.438,2.726,3.147
+bfcl_b4_calls,changed,"rest: line, 10 rerun, new part",-0.357,1.182,1.589
+bfcl_b4_nocalls,changed,no link,1.157,1.414,0.114
+bfcl_b4_nocalls,changed,"line, 10 rerun",0.339,2.031,-1.97
+bfcl_b4_nocalls,changed,"line, 5 rerun",0.036,3.102,-2.194
+bfcl_b4_nocalls,changed,"line, 20 rerun",0.064,1.797,-1.361
+bfcl_b4_nocalls,changed,"line, all rerun",0.064,1.797,-1.361
+bfcl_b4_nocalls,changed,"shift, 10 rerun",0.622,1.809,-2.013
+bfcl_b4_nocalls,changed,all kept,1.15,1.401,0.087
+bfcl_b4_nocalls,changed,2.7 once,1.106,1.239,0.198
+bfcl_b4_nocalls,changed,1.645 repeated,1.017,1.726,-0.502
+bfcl_b4_nocalls,changed,trim 20,1.168,1.838,-1.668
+bfcl_b4_nocalls,changed,mode,1.18,1.435,-0.521
+bfcl_b4_nocalls,changed,untouched,1.099,1.357,0.044
+bfcl_b4_nocalls,changed,"untouched, old form again",-0.016,0.018,-0.004
+bfcl_b4_nocalls,changed,"all kept, old form again",-0.014,0.015,-0.026
+bfcl_b4_nocalls,changed,rest: untouched,,,
+bfcl_b4_nocalls,changed,"rest: line, 10 rerun",,,
+bfcl_b4_nocalls,changed,"rest: line, 10 rerun, new part",,,
+bfcl_b4_back,changed,no link,0.207,0.404,-0.499
+bfcl_b4_back,changed,"line, 10 rerun",-0.117,0.833,-1.735
+bfcl_b4_back,changed,"line, 5 rerun",-0.316,1.312,-3.035
+bfcl_b4_back,changed,"line, 20 rerun",0.037,0.796,-1.219
+bfcl_b4_back,changed,"line, all rerun",0.035,0.796,-1.219
+bfcl_b4_back,changed,"shift, 10 rerun",-0.026,0.773,-1.387
+bfcl_b4_back,changed,all kept,0.208,0.41,-0.505
+bfcl_b4_back,changed,2.7 once,0.173,0.489,-0.471
+bfcl_b4_back,changed,1.645 repeated,0.282,1.295,0.42
+bfcl_b4_back,changed,trim 20,0.485,1.108,0.052
+bfcl_b4_back,changed,mode,0.23,0.645,0.414
+bfcl_b4_back,changed,untouched,0.106,0.348,-0.183
+bfcl_b4_back,changed,"untouched, old form again",-0.025,0.098,0.39
+bfcl_b4_back,changed,"all kept, old form again",-0.006,0.006,-0.008
+bfcl_b4_back,changed,rest: untouched,-0.337,2.111,9.294
+bfcl_b4_back,changed,"rest: line, 10 rerun",0.034,3.091,4.702
+bfcl_b4_back,changed,"rest: line, 10 rerun, new part",-0.485,1.316,-1.455
+bfcl_b4_without_two,changed,no link,-0.049,0.478,-0.39
+bfcl_b4_without_two,changed,"line, 10 rerun",0.014,1.033,-0.38
+bfcl_b4_without_two,changed,"line, 5 rerun",0.182,1.143,1.059
+bfcl_b4_without_two,changed,"line, 20 rerun",-0.014,1.077,-0.237
+bfcl_b4_without_two,changed,"line, all rerun",-0.014,1.077,-0.237
+bfcl_b4_without_two,changed,"shift, 10 rerun",0.064,0.99,-0.437
+bfcl_b4_without_two,changed,all kept,-0.048,0.484,-0.393
+bfcl_b4_without_two,changed,2.7 once,-0.178,0.74,-0.364
+bfcl_b4_without_two,changed,1.645 repeated,-0.07,1.342,-0.325
+bfcl_b4_without_two,changed,trim 20,0.281,1.249,0.122
+bfcl_b4_without_two,changed,mode,-0.07,0.759,-0.341
+bfcl_b4_without_two,changed,untouched,-0.157,0.488,-0.232
+bfcl_b4_without_two,changed,"untouched, old form again",-0.028,0.086,0.256
+bfcl_b4_without_two,changed,"all kept, old form again",-0.006,0.006,-0.009
+bfcl_b4_without_two,changed,rest: untouched,-0.651,1.924,5.968
+bfcl_b4_without_two,changed,"rest: line, 10 rerun",0.526,2.857,4.005
+bfcl_b4_without_two,changed,"rest: line, 10 rerun, new part",-0.542,1.094,1.267
+bfcl_b4_control,same,no link,-0.039,0.064,-0.073
+bfcl_b4_control,same,"line, 10 rerun",-0.089,0.315,0.06
+bfcl_b4_control,same,"line, 5 rerun",-0.175,0.56,0.168
+bfcl_b4_control,same,"line, 20 rerun",-0.082,0.297,-0.02
+bfcl_b4_control,same,"line, all rerun",-0.082,0.297,-0.02
+bfcl_b4_control,same,"shift, 10 rerun",0.021,0.12,-0.072
+bfcl_b4_control,same,all kept,-0.032,0.065,-0.068
+bfcl_b4_control,same,2.7 once,0.036,0.221,0.263
+bfcl_b4_control,same,1.645 repeated,0.722,1.763,2.145
+bfcl_b4_control,same,trim 20,1.662,2.166,1.648
+bfcl_b4_control,same,mode,0.543,1.202,0.086
+bfcl_b4_control,same,untouched,0.033,0.41,0.286
+bfcl_b4_control,same,"untouched, old form again",0.146,0.475,0.445
+bfcl_b4_control,same,"all kept, old form again",-0.004,0.005,-0.008
+bfcl_b4_control,same,rest: untouched,2.673,9.445,13.128
+bfcl_b4_control,same,"rest: line, 10 rerun",2.591,8.909,13.14
+bfcl_b4_control,same,"rest: line, 10 rerun, new part",0.709,1.786,3.071
+bfcl_b5,same,no link,0.195,0.206,0.199
+bfcl_b5,same,"line, 10 rerun",0.052,0.219,-0.408
+bfcl_b5,same,"line, 5 rerun",-0.008,0.507,-0.591
+bfcl_b5,same,"line, 20 rerun",0.028,0.158,-0.225
+bfcl_b5,same,"line, all rerun",0.008,0.115,-0.163
+bfcl_b5,same,"shift, 10 rerun",0.043,0.206,0.151
+bfcl_b5,same,all kept,0.188,0.2,0.19
+bfcl_b5,same,2.7 once,0.108,0.148,0.225
+bfcl_b5,same,1.645 repeated,0.186,0.591,1.556
+bfcl_b5,same,trim 20,0.37,1.147,2.432
+bfcl_b5,same,mode,0.2,0.424,1.437
+bfcl_b5,same,untouched,0.085,0.153,0.303
+bfcl_b5,same,"untouched, old form again",-0.005,0.138,0.226
+bfcl_b5,same,"all kept, old form again",-0.007,0.007,-0.009
+bfcl_b5,same,rest: untouched,-0.261,3.138,5.998
+bfcl_b5,same,"rest: line, 10 rerun",-3.316,5.491,10.956
+bfcl_b5,same,"rest: line, 10 rerun, new part",0.222,1.028,1.069
+bfcl_b6,same,no link,0.115,0.136,0.166
+bfcl_b6,same,"line, 10 rerun",0.229,0.461,-0.141
+bfcl_b6,same,"line, 5 rerun",0.348,0.737,-0.262
+bfcl_b6,same,"line, 20 rerun",0.067,0.222,-0.051
+bfcl_b6,same,"line, all rerun",0.037,0.149,0.007
+bfcl_b6,same,"shift, 10 rerun",0.1,0.33,0.129
+bfcl_b6,same,all kept,0.109,0.131,0.157
+bfcl_b6,same,2.7 once,0.125,0.174,0.248
+bfcl_b6,same,1.645 repeated,0.136,0.775,0.469
+bfcl_b6,same,trim 20,0.16,0.899,2.269
+bfcl_b6,same,mode,0.15,0.567,1.197
+bfcl_b6,same,untouched,0.103,0.125,0.149
+bfcl_b6,same,"untouched, old form again",-0.006,0.009,-0.012
+bfcl_b6,same,"all kept, old form again",-0.006,0.006,-0.008
+bfcl_b6,same,rest: untouched,,,
+bfcl_b6,same,"rest: line, 10 rerun",,,
+bfcl_b6,same,"rest: line, 10 rerun, new part",,,

@@ -1,0 +1,37 @@
+language,what,estimate,se_families,se_questions,df,se,low,high,questions,identical,set
+both,these,-1.556,0.576,0.429,4.313,0.719,-3.056,-0.055,150,658,bfcl_b4_control
+both,identical ones,0.007,0.111,0.138,4.313,0.177,-0.362,0.377,150,658,bfcl_b4_control
+both,these minus identical ones,-1.563,0.662,0.454,4.313,0.802,-3.238,0.113,150,658,bfcl_b4_control
+java,these,-1.143,0.622,0.363,4.313,0.72,-2.647,0.361,100,658,bfcl_b4_control
+java,identical ones,0.007,0.111,0.12,4.313,0.164,-0.334,0.349,100,658,bfcl_b4_control
+java,these minus identical ones,-1.15,0.717,0.38,4.313,0.812,-2.845,0.545,100,658,bfcl_b4_control
+javascript,these,-2.381,0.743,0.899,4.313,1.166,-4.815,0.053,50,658,bfcl_b4_control
+javascript,identical ones,0.007,0.111,0.128,4.313,0.17,-0.347,0.362,50,658,bfcl_b4_control
+javascript,these minus identical ones,-2.388,0.783,0.887,4.313,1.183,-4.859,0.083,50,658,bfcl_b4_control
+both,these,0.107,0.283,0.253,4.811,0.38,-0.665,0.879,150,655,bfcl_b5
+both,identical ones,-0.153,0.11,0.083,4.811,0.138,-0.432,0.127,150,655,bfcl_b5
+both,these minus identical ones,0.26,0.265,0.265,4.811,0.375,-0.502,1.021,150,655,bfcl_b5
+java,these,-0.259,0.337,0.285,4.811,0.442,-1.157,0.638,100,655,bfcl_b5
+java,identical ones,-0.153,0.11,0.09,4.811,0.142,-0.441,0.136,100,655,bfcl_b5
+java,these minus identical ones,-0.107,0.311,0.305,4.811,0.436,-0.992,0.779,100,655,bfcl_b5
+javascript,these,0.84,0.302,0.406,4.811,0.506,-0.189,1.868,50,655,bfcl_b5
+javascript,identical ones,-0.153,0.11,0.084,4.811,0.138,-0.434,0.129,50,655,bfcl_b5
+javascript,these minus identical ones,0.992,0.309,0.402,4.811,0.507,-0.038,2.023,50,655,bfcl_b5
+both,these,0.447,0.476,0.193,6.427,0.513,-0.538,1.433,149,657,bfcl_b6
+both,identical ones,0.137,0.316,0.094,6.427,0.329,-0.495,0.77,149,657,bfcl_b6
+both,these minus identical ones,0.31,0.221,0.233,6.427,0.322,-0.308,0.928,149,657,bfcl_b6
+java,these,0.319,0.464,0.234,6.427,0.52,-0.678,1.317,100,657,bfcl_b6
+java,identical ones,0.137,0.316,0.094,6.427,0.329,-0.495,0.77,100,657,bfcl_b6
+java,these minus identical ones,0.182,0.184,0.261,6.427,0.319,-0.431,0.795,100,657,bfcl_b6
+javascript,these,0.709,0.558,0.417,6.427,0.696,-0.628,2.046,49,657,bfcl_b6
+javascript,identical ones,0.137,0.316,0.094,6.427,0.329,-0.495,0.77,49,657,bfcl_b6
+javascript,these minus identical ones,0.571,0.377,0.446,6.427,0.585,-0.551,1.694,49,657,bfcl_b6
+both,these,0,0,0,6.203,0,0,0,148,645,bfcl_b3
+both,identical ones,-0.049,0.06,0.065,6.203,0.088,-0.22,0.121,148,645,bfcl_b3
+both,these minus identical ones,0.049,0.06,0.065,6.203,0.088,-0.121,0.22,148,645,bfcl_b3
+java,these,0,0,0,6.203,0,0,0,99,645,bfcl_b3
+java,identical ones,-0.049,0.06,0.065,6.203,0.088,-0.22,0.121,99,645,bfcl_b3
+java,these minus identical ones,0.049,0.06,0.065,6.203,0.088,-0.121,0.22,99,645,bfcl_b3
+javascript,these,0,0,0,6.203,0,0,0,49,645,bfcl_b3
+javascript,identical ones,-0.049,0.06,0.065,6.203,0.088,-0.22,0.121,49,645,bfcl_b3
+javascript,these minus identical ones,0.049,0.06,0.065,6.203,0.088,-0.121,0.22,49,645,bfcl_b3

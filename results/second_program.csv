@@ -1,4 +1,19 @@
 set,test,ours,second,our_low,second_low,our_high,second_high,our_verdict,second_verdict
+bfcl_b0,T1,0.01,-0.07,-2.3,-2.36,2.32,2.23,not eligible,not eligible
+bfcl_b0,T3,-0.53,-0.56,-1.75,-1.83,0.68,0.71,fails,fails
+bfcl_b0,T2,-0.84,-0.84,-1.96,-1.96,0.29,0.29,fails,fails
+bfcl_b1,T1,4.36,4.34,-3.62,-3.46,12.35,12.13,undecided,undecided
+bfcl_b1,T3,0.3,0.31,-0.39,-0.37,0.98,0.99,not eligible,not eligible
+bfcl_b1,T2,-0.01,-0.01,-0.22,-0.21,0.19,0.19,not eligible,not eligible
+bfcl_b2,T1,0.73,0.99,-0.82,-0.74,2.27,2.72,not eligible,not eligible
+bfcl_b2,T3,-1.2,-1.16,-2.63,-2.5,0.24,0.19,fails,fails
+bfcl_b2,T2,0.09,0.09,-1.16,-1.18,1.34,1.35,fails,fails
+bfcl_b3,T1,2.16,2.06,-0.47,-0.25,4.8,4.36,undecided,undecided
+bfcl_b3,T3,0.15,0.14,-0.15,-0.12,0.45,0.4,not eligible,not eligible
+bfcl_b3,T2,-0.01,-0.01,-0.09,-0.09,0.08,0.08,not eligible,not eligible
+bfcl_b4,T1,1.31,1.33,-22.7,-22.2,25.32,24.86,not eligible,not eligible
+bfcl_b4,T3,-0.51,-0.49,-1.19,-1.12,0.16,0.14,not eligible,not eligible
+bfcl_b4,T2,-0.03,-0.03,-1.1,-1.1,1.05,1.05,fails,fails
 chat142,T1,2.24,2.18,0.62,0.63,3.85,3.72,not eligible,not eligible
 chat142,T3,2.25,2.19,0.62,0.62,3.88,3.75,holds,holds
 chat142,T2,4.17,4.17,2,1.96,6.33,6.37,holds,holds

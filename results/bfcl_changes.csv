@@ -1,0 +1,99 @@
+set,label,questions,points,logits,sigma_d
+bfcl_b1_calls,all kept,2485,-1.693,-0.078,13.095
+bfcl_b1_calls,key,30,1.261,0.179,14.373
+bfcl_b1_calls,prompt,793,-5.937,-0.303,22.45
+bfcl_b1_calls,untouched,1662,0.278,0.025,0.415
+bfcl_b3,all kept,3623,-0.202,-0.012,2.32
+bfcl_b3,key,33,-3.127,-0.239,13.97
+bfcl_b3,prompt,260,-2.344,-0.122,6.8
+bfcl_b3,untouched,3330,-0.005,-0.001,-0.28
+bfcl_b0,all kept,1390,-0.948,-0.136,3.092
+bfcl_b0,key,23,-8.056,-0.595,20.356
+bfcl_b0,prompt,3,-17.647,-1.483,
+bfcl_b0,scoring,47,0.438,-0.014,3.315
+bfcl_b0,untouched,1317,-0.835,-0.129,1.085
+bfcl_b2,all kept,3600,-1.048,-0.116,9.044
+bfcl_b2,key,29,-11.887,-0.855,25.435
+bfcl_b2,prompt,253,-14.697,-0.808,24.409
+bfcl_b2,untouched,3318,0.088,-0.057,4.661
+bfcl_b4,all kept,3622,-0.102,-0.025,2.434
+bfcl_b4,key,1,-64.516,-4.721,
+bfcl_b4,prompt,151,-1.453,-0.151,4.612
+bfcl_b4,untouched,3470,-0.025,-0.018,2.055
+bfcl_b0_calls,all kept,1150,-1.225,-0.165,3.326
+bfcl_b0_calls,key,23,-8.056,-0.595,20.356
+bfcl_b0_calls,prompt,3,-17.647,-1.483,
+bfcl_b0_calls,scoring,47,0.438,-0.014,3.315
+bfcl_b0_calls,untouched,1077,-1.106,-0.158,1.001
+bfcl_b0_nocalls,all kept,240,0.38,0.001,1.965
+bfcl_b0_nocalls,untouched,240,0.38,0.001,1.965
+bfcl_b0_back,all kept,1390,-1.565,-0.164,3.21
+bfcl_b0_back,key,23,-7.729,-0.528,19.984
+bfcl_b0_back,prompt,3,-13.333,-1.035,
+bfcl_b0_back,scoring,47,1.371,0.087,2.438
+bfcl_b0_back,untouched,1317,-1.535,-0.165,1.657
+bfcl_b1,all kept,3600,-1.306,-0.063,10.898
+bfcl_b1,key,30,1.261,0.179,14.373
+bfcl_b1,prompt,794,-5.923,-0.302,22.439
+bfcl_b1,untouched,2776,-0.013,0.003,0.614
+bfcl_b1x_calls,all kept,2795,-1.698,-0.075,12.718
+bfcl_b1x_calls,key,30,1.261,0.179,14.373
+bfcl_b1x_calls,prompt,793,-5.937,-0.303,22.45
+bfcl_b1x_calls,untouched,1972,-0.038,0.013,3.726
+bfcl_b1_joined_calls,all kept,2485,-1.693,-0.078,13.095
+bfcl_b1_joined_calls,key,30,1.261,0.179,14.373
+bfcl_b1_joined_calls,prompt,793,-5.937,-0.303,22.45
+bfcl_b1_joined_calls,untouched,1662,0.278,0.025,0.415
+bfcl_b1_back_calls,all kept,2485,-2.066,-0.119,13.059
+bfcl_b1_back_calls,key,30,0.965,0.162,14.18
+bfcl_b1_back_calls,prompt,793,-6.149,-0.317,22.444
+bfcl_b1_back_calls,untouched,1662,-0.173,-0.03,-0.266
+bfcl_b3_calls,all kept,2501,-0.34,-0.02,2.78
+bfcl_b3_calls,key,33,-3.127,-0.239,13.97
+bfcl_b3_calls,prompt,190,-3.292,-0.17,7.76
+bfcl_b3_calls,untouched,2278,-0.054,-0.005,-0.375
+bfcl_b3_joined,all kept,3623,-0.202,-0.012,2.32
+bfcl_b3_joined,key,33,-3.127,-0.239,13.97
+bfcl_b3_joined,prompt,260,-2.344,-0.122,6.8
+bfcl_b3_joined,untouched,3330,-0.005,-0.001,-0.28
+bfcl_b2_calls,all kept,2485,-3.408,-0.275,7
+bfcl_b2_calls,key,29,-11.887,-0.855,25.435
+bfcl_b2_calls,prompt,115,-14.371,-0.887,26.251
+bfcl_b2_calls,untouched,2341,-2.764,-0.238,1.903
+bfcl_b2_nocalls,all kept,1115,4.213,0.237,10.997
+bfcl_b2_nocalls,prompt,138,-14.969,-0.742,22.997
+bfcl_b2_nocalls,untouched,977,6.922,0.376,2.411
+bfcl_b2_back,all kept,3600,-0.928,-0.11,8.976
+bfcl_b2_back,key,29,-11.936,-0.862,25.388
+bfcl_b2_back,prompt,253,-14.168,-0.767,24.242
+bfcl_b2_back,untouched,3318,0.178,-0.053,4.673
+bfcl_b2_control,all kept,3600,-1.762,-0.106,9.683
+bfcl_b2_control,key,29,-12.586,-0.957,25.132
+bfcl_b2_control,prompt,253,-22.194,-1.296,28.244
+bfcl_b2_control,untouched,3318,-0.11,-0.008,0.427
+bfcl_b4_calls,all kept,2500,0.348,-0.004,2.486
+bfcl_b4_calls,key,1,-64.516,-4.721,
+bfcl_b4_calls,prompt,150,-1.097,-0.123,1.741
+bfcl_b4_calls,untouched,2349,0.468,0.005,2.194
+bfcl_b4_nocalls,all kept,1122,-1.107,-0.07,2.24
+bfcl_b4_nocalls,prompt,1,-54.839,-4.331,
+bfcl_b4_nocalls,untouched,1121,-1.059,-0.066,1.601
+bfcl_b4_back,all kept,3622,-0.245,-0.039,2.848
+bfcl_b4_back,key,1,-65.714,-4.894,
+bfcl_b4_back,prompt,151,-1.533,-0.164,4.03
+bfcl_b4_back,untouched,3470,-0.17,-0.032,2.59
+bfcl_b4_without_two,all kept,3622,-0.007,-0.02,2.717
+bfcl_b4_without_two,key,1,-68.966,-4.847,
+bfcl_b4_without_two,prompt,151,-1.416,-0.139,5.071
+bfcl_b4_without_two,untouched,3470,0.075,-0.014,2.313
+bfcl_b4_control,all kept,3622,0.026,0,0.777
+bfcl_b4_control,key,1,-38.095,-3.299,
+bfcl_b4_control,prompt,151,-1.703,-0.105,0.993
+bfcl_b4_control,untouched,3470,0.113,0.005,0.265
+bfcl_b5,all kept,3625,-0.196,-0.011,2.614
+bfcl_b5,key,3,-48.971,-3.039,
+bfcl_b5,prompt,156,-1.551,-0.097,9.154
+bfcl_b5,untouched,3466,-0.093,-0.004,0.061
+bfcl_b6,all kept,3625,-0.11,-0.006,-0.37
+bfcl_b6,key,3,-7.407,-0.396,
+bfcl_b6,untouched,3622,-0.104,-0.006,-0.49
