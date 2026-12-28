@@ -1318,7 +1318,7 @@ Power, chat / open models, with databases that move differently. AGIEval for the
 - *Checks.* Without missing and cut-off replies it equals the frozen program of the leaderboard to nine decimals (24 comparisons on made-up answers). Real answers of the 42 hosted models, sent through the same files, give the same T1, T2 and T3, errors and degrees of freedom to 14 decimals. 51 checks in all (`Rscript R/own_tests.R selftest`).
 - *Second program* (`python/second_own.py`), written from the rules and the design without sight of the first. On three made-up runs with missing replies, cut-off replies, a part that too few models answered and copies of questions, all 18 verdicts and all 60 rows agree; estimates differ by at most 0.10 points and interval ends by at most 0.18, with different random draws. Given the draws of the first program, the deciding numbers and both ends of their intervals agree within 0.0005 points, so the random draws are the whole difference. Its author's list of 24 unclear places in the text changed the rules in six places.
 - *Ten other draws* (`Rscript R/own_tests.R seeds`): after the tests every verdict is computed ten times more with other random draws. If one differs, the sentence says so.
-- The chart of the leaderboard results (`R/figures_bfcl.R`) was written before the opening and tried on random answers, so that its form cannot follow the result.
+- The chart of the leaderboard results (`R/figures_bfcl.R`) and the check of how far its numbers hang on the random draws (`R/bfcl_draws.R`) were written before the opening and tried on random answers, so that their form cannot follow the result.
 
 ### Next
 
