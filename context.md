@@ -23,30 +23,35 @@ Six "sets" below are these three benchmarks seen in different ways.
 | Same set-up: identical questions predict the rest of the old test within 2 points of ten reruns (T1) | **Not settled** on the function-calling leaderboard: undecided in 2 of 2 cases (4.4 and 2.2 points worse, wide intervals) |
 | When the set-up changes, identical questions move by 2 points or more on average (T2, a check) | **Failed** in 3 of 3 cases on that leaderboard (0.8, 0.1, 0.0 points) |
 | When the set-up changes, ten reruns link better than identical questions (T3) | **Failed** in 2 of 2 eligible cases on that leaderboard (−0.5, −1.2 points) |
+| After a change of the prompt, opposite movements by kind of question and by model cancel in the average (B2) | Exploratory, one case; expected beforehand, tested afterwards |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
 allow a link between old and new scores to do? Until now the question was: can kept questions that changed still put two versions on one scale, how wrong is the result, and what fixes it?
 
-**What we test now** (design v6; both critical reviews passed; rules for the leaderboard frozen on 2026-12-27). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, settings, tools, grader), those should predict the rest of the old test about as well as rerunning ten old models, for free (T1).
+**What we tested** (design v6; both critical reviews passed; rules for the leaderboard frozen on 2026-12-27, opened on 2026-12-28). Comparing two versions file by file shows which questions are identical. Under the same set-up (prompt, settings, tools, grader), those should predict the rest of the old test about as well as rerunning ten old models, for free (T1).
 When the set-up changes, identical questions should move too (T2), and ten reruns should be better (T3). Opened data, exploratory, typical error of a group average in points: same set-up 0.8 against 0.9 for reruns (42 hosted models); changed set-up 3.7 against 1.4 (142 chat models; 3.4 against 0.9 without two collapsed runs) and 2.2 against 0.9 (134 open models).
 
-**Ready to be tested once, not opened:** five updates of the Berkeley Function-Calling Leaderboard (rules: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md)).
+**Opened once, 28 December 2026: the claim is not confirmed.** Five updates of the Berkeley Function-Calling Leaderboard (rules: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md); results: [`notes/results_v6.md`](notes/results_v6.md)).
 
-| Case | What the maintainers changed | Models | Tests |
+| Case | What the maintainers changed | Models | Result |
 |---|---|---|---|
-| B1, October 2024 | 824 of 3,600 questions corrected, same prompt | 37 | T1 |
-| B3, December 2024 | 293 of 3,623 corrected, same prompt | 63 | T1 |
-| B0, August 2024 | Temperature 0.7 to 0.001, some words of the prompt | 34 | T2, T3 |
-| B2, November 2024 | A paragraph added to the prompt | 38, and 20 without it | T2, T3 |
-| B4, August 2025 | Tool descriptions written in another form | 31, and 21 without it | T2 |
+| B1, October 2024 | 824 of 3,600 questions corrected, same prompt | 37 | T1 undecided: 4.4 points (−3.6 to 12.3) |
+| B3, December 2024 | 293 of 3,623 corrected, same prompt | 63 | T1 undecided: 2.2 (−0.5 to 4.8) |
+| B0, August 2024 | Temperature 0.7 to 0.001, some words of the prompt | 34 | T2 fails (+0.8), T3 fails (−0.5) |
+| B2, December 2024 | Two passages of the prompt | 38, and 20 without them | T2 fails (−0.1), T3 fails (−1.2) |
+| B4, August 2025 | Tool descriptions written in another form | 31, and 21 without it | T2 fails (0.0) |
 
 Two more updates are description: B5 (a wrong language hint, put right) and B6 (nothing changed, full rerun).
 **Seen already, without scores:** none of these changes of set-up shows when the question files are compared, and two show nowhere but in the code (`log.md`, R-078).
-A second program, written from the text alone and without sight of the first, gives the same verdicts on every set compared (`results/second_program.csv`).
-Next: open the five cases once, on a day after the freeze (`Rscript R/open_bfcl.R real`), let the second program check, then write the results into the table above, whatever they are.
+A second program, written from the text alone and without sight of the first, gives the same verdicts on every set compared (`results/second_program.csv`). A separate check rebuilt all five cases from the raw files.
+*T3 could hardly hold:* the average did not move, so reruns had nothing to repair.
 
-**Our own runs: pilot done, rules written, full run not decided** (design 6d and 9; `log.md`, D-052 to R-091). Two real revisions, BIRD (questions to SQL) and three science subjects of AGIEval, each version under the old and the new prompt.
+**What the average hides** (exploratory, one case, B2; R-093, R-094). Questions that want a tool call rose by 2.8 points, those that want none fell by 6.9; models without the new prompt stayed (+0.2, −0.1). The loss is mostly behaviour (more calls where none is wanted). The gain is mostly form: the leaderboard's reader cannot read a call in a code block, and counts it as wrong where a call is wanted and as right where none is.
+11.0% of the pairs of models changed places (0.5% without the new prompt). New hypothesis: *a stable average can hide opposite movements by kind of question and by model, and part of the movement is whether the grader can read the reply.*
+**Next, free:** list, without scores, which unused dated versions of the leaderboard contain a change of set-up; if there are any, freeze one prediction on form and behaviour and test it on another day. MMBench, METR and tau stay closed: they cannot test this.
+
+**Our own runs: pilot done, rules frozen, nothing bought** (D-056: the identical questions moved by less than 2 points in both B0 and B2; design 6d and 9; `log.md`, D-052 to D-056). Two real revisions, BIRD (questions to SQL) and three science subjects of AGIEval, each version under the old and the new prompt.
 - *Pilot* (27 December 2026): 40 models, 1,600 answers, then 640 more to test the reader; 3.17 of the 5 dollars agreed. Its two prompts had different questions, so it says nothing about the movement we study.
 - *What it changed.* Token limit 16,384 instead of 8,192 (77 of 1,600 answers had been cut off). One reader of ours for both prompts, because the official ones disagree with it on 22% of the AGIEval verdicts; so the runs test a changed *prompt*, not a whole set-up. Our reader failed its test twice (3.3% and 1.7% other letters with the old prompt, where 1% was allowed; in the second test none of them changed right or wrong). It is repaired, and a blind sample of the full run decides before any score by prompt is computed. 57 of 3,062 correct BIRD queries ask for today's date, so "now" is fixed for all queries.
 - *Full run, not bought:* 27 models from 17 makers, those whose run costs at most 5 dollars. BIRD about 39 dollars, with AGIEval 52. Nobody has published answers per question on both versions (R-089), and free offers cover mainly the cheap models (R-090).

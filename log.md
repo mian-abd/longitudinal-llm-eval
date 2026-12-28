@@ -1355,11 +1355,36 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - *What would speak against it:* P1 near 0 while P2 is clear. Then the paragraph did not make models call more in general, and the gain on call entries has another cause.
 - *Limits.* On entries that want none a call is what the grader punishes, so P2 is almost the score itself; P1 and P3 are the test. A "readable call" is what the maintainers' reader accepts. The writer had seen the scores by kind and by model, not the replies. This tests an explanation in one case; it confirms nothing elsewhere.
 
+**R-093. What the averages hide in B2.** `exploratory, after the opening; notes/results_v6.md, section 2`
+- Between October and December 2024 two passages of the shared prompt changed: a new paragraph (keep making calls until the task is done) and the sentence on the form of the reply.
+- Identical questions that want a call rose by 2.8 points (0.4 to 5.1), those that want none fell by 6.9 (4.1 to 9.7). The 20 models without the new prompt: +0.2 and −0.1. The two kinds moved 9.4 points further apart than in those models (4.0 to 14.9; p = .02, or .06 if all three changed cases are counted). The design had named this possibility before the opening; the test was not frozen.
+- Eleven models are there twice, with the prompt and through their maker's own interface: −10.0 against 0.0 where no call is wanted.
+- 20 of 38 models moved by more than 2 points (1 of 20 without the new prompt); 11.0% of the pairs changed places (0.5%). In B0 the spread comes from three models.
+- *Not to be written:* that ten reruns are better by 3.3 points for questions that want no call. It is one of six such readings, chosen afterwards; the same reading in B0 is −3.3.
+
+**R-094. Outcome of the prediction D-057: passed only in part.** `results/bfcl_calls_tests.csv`
+- *Found while counting.* Our own copy of the maintainers' reader disagreed with their grading on more than 10% of the replies of 12 models. The reason is a finding: their reader cannot read a call inside a code block or in quotation marks, and then counts it as wrong where a call is wanted and as right where none is wanted. So we count readable calls (from their grading) and calls in any form apart.
+- *P1:* readable calls where a call is wanted +3.2 (0.1 to 6.2), as predicted; in any form only +1.3 (−0.3 to 2.9), not clearly above 0. Controls +0.502, limit 0.5: missed by a hair, through one model.
+- *P2:* +6.9 readable, +6.0 in any form (3.8 to 8.2); controls +0.1 and −0.2. Holds.
+- *P3:* rank correlation 0.42 (0.04 to 0.81) for readable calls, 0.26 (−0.13 to 0.66) in any form.
+- *Reading.* The loss where no call is wanted is mostly behaviour. The gain where a call is wanted is mostly the form of the reply. "The paragraph makes models call more in general" is not shown.
+- `gpt-4o-2024-08-06`: +20 points on identical questions, place 29 to 3 of 38, mostly because its replies could now be read; through its maker's own interface it moved by 0.1.
+
+**A-039. The separate check and both reviews.** `28 December 2026: the numbers stand; the reading was cut back`
+- *Separate check:* own programs from the raw files, own choice of the question files. Every number of B0 to B4 is the same; labels differ only where we changed them on purpose, and in one entry by outer spaces.
+- *Both reviews* corrected the first reading in seven places. "Ten reruns did no better" is now "the free link was less than 1 point worse"; the stable sign in T1 is no argument, since the two cases share 31 models and leave-one-out numbers share most of their data; the prompt is not named as the cause where two of its passages changed; B0's spread is three models.
+
+**X-033. Found by the separate check.** `no frozen verdict changes`
+1. *A broken run in the public data:* `Llama-3.2-3B-Instruct`, 21 October 2024, 14% of its calls cannot be parsed. Without it: B2 still fails T2 and T3, B1 stays undecided; the gain where a call is wanted is 2.5 (−0.1 to 5.1) and the loss 6.6 (3.4 to 9.8).
+2. *B3 is only partly a rerun:* three categories (388 identical entries) are copies in 61 of 63 models. Without them T1 is still undecided (1.9, −0.4 to 4.2).
+3. *Two mistakes of ours, in rows shown beside the tests:* in `bfcl_b0_back` 54 failures of one model count as right because its files number the entries in another way; in `bfcl_b2_back` one model had only 81 of 875 replies graded, and the rest count as right. The stores are frozen, so the rows stay and the corrected numbers stand here: −1.61 instead of −1.54, 0.09 instead of 0.18 (old minus new).
+4. The October scores of `Meta-Llama-3-8B-Instruct` belong to another run than its answers; negligible.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Separate check of the opened leaderboard from the raw files, both reviews on what may be said, then README | Running, 28 December 2026 |
+| List, without scores, which unused dated versions of the leaderboard contain a change of set-up; if there are any, freeze one prediction on form and behaviour and test it on another day | Free |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
