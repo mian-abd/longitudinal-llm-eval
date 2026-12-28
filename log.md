@@ -1451,6 +1451,16 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - *Rehearsal of the blind check* on 1,000 development replies: 1 error of 600, 2 of 300, 0 of 100; it would have passed.
 - *Next:* on 29 December at the earliest, blind reading of 1,000 replies of November, then the opening, once.
 
+**A-041. One more review of the frozen programs, with fresh eyes.** `after the freeze, before the opening; nothing has to change`
+- The whole opening was rehearsed again in a separate copy with development data, with extreme cases: no model or every model able to write every form, one or two families, two and three models leaving, 135,000 damaged replies. Both programs agree on all 105 numbers and on the verdicts. No file named in the rules was changed.
+- *Known and left as it is:*
+  1. A number of 309 or more digits as an XML value of type float would stop the reader. None of the 46,800 development replies has one. If it happens, no score has been printed; the reader is repaired by the rules (new freeze, new blind check).
+  2. The second program also writes verdicts for December, which the rules exclude. That file is deleted unread.
+  3. The verdicts are saved before the tables. If the run is interrupted in between, that is logged, the program is run again on the same stores, and the verdicts must come out the same.
+  4. The comparison program reports a difference between the two programs but does not stop at it. The line is read by eye.
+  5. No program enforces "repaired once" and "after a second failure no test". The rules do.
+- *For the separate check:* both programs read the same store, so their agreement says nothing about how reader A and the columns `read` and `unread` were made. The separate check computes them again for a sample of replies.
+
 ### Next
 
 | | Needs |
