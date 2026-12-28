@@ -1347,6 +1347,14 @@ Power, chat / open models, with databases that move differently. AGIEval for the
 **D-056. Nothing is bought.** `by the rule frozen on 27 December, section 2 of rules_own_frozen.md`
 The identical questions moved by 0.8 points in B0 and 0.1 in B2, less than 2 in both. So we ask for no money. This is a decision about money, not a finding: "We did not test this further in runs of our own."
 
+**D-057. A prediction, written before counting.** `28 December 2026; exploratory, B2 only`
+After the opening we saw that in B2 the entries that want a call and those that want none moved against each other (R-093, being checked). The proposed explanation: the new paragraph makes models call more often, whatever the question. If so, then in the stored replies, without using the grades:
+- *P1.* On the identical entries that want a call, the 38 exposed models return a readable call more often at the second date, on average over the models (90% interval above 0). The 20 control models change by less than half a point.
+- *P2.* On the identical entries that want none, the same: more calls among the exposed, less than half a point among the controls.
+- *P3.* Models whose share of calls rises more on entries that want a call also rise more on entries that want none (rank correlation over the 38 models above 0, 90% interval from leaving out one family at a time).
+- *What would speak against it:* P1 near 0 while P2 is clear. Then the paragraph did not make models call more in general, and the gain on call entries has another cause.
+- *Limits.* On entries that want none a call is what the grader punishes, so P2 is almost the score itself; P1 and P3 are the test. A "readable call" is what the maintainers' reader accepts. The writer had seen the scores by kind and by model, not the replies. This tests an explanation in one case; it confirms nothing elsewhere.
+
 ### Next
 
 | | Needs |
