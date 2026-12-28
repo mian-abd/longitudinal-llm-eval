@@ -1363,16 +1363,17 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - *Not to be written:* that ten reruns are better by 3.3 points for questions that want no call. It is one of six such readings, chosen afterwards; the same reading in B0 is −3.3.
 
 **R-094. Outcome of the prediction D-057: passed only in part.** `results/bfcl_calls_tests.csv`
-- *Found while counting.* Our own copy of the maintainers' reader disagreed with their grading on more than 10% of the replies of 12 models. The reason is a finding: their reader cannot read a call inside a code block or in quotation marks, and then counts it as wrong where a call is wanted and as right where none is wanted. So we count readable calls (from their grading) and calls in any form apart.
+- *Found while counting.* Our own copy of the maintainers' reader disagreed with their grading on more than 10% of the replies of 12 models. The reason is a finding: their reader cannot read many calls inside a code block or in quotation marks (which ones: X-034), and then counts it as wrong where a call is wanted and as right where none is wanted. So we count readable calls (from their grading) and calls in any form apart.
 - *P1:* readable calls where a call is wanted +3.2 (0.1 to 6.2), as predicted; in any form only +1.3 (−0.3 to 2.9), not clearly above 0. Controls +0.502, limit 0.5: missed by a hair, through one model.
 - *P2:* +6.9 readable, +6.0 in any form (3.8 to 8.2); controls +0.1 and −0.2. Holds.
 - *P3:* rank correlation 0.42 (0.04 to 0.81) for readable calls, 0.26 (−0.13 to 0.66) in any form.
-- *Reading.* The loss where no call is wanted is mostly behaviour. The gain where a call is wanted is mostly the form of the reply. "The paragraph makes models call more in general" is not shown.
+- *Reading.* The loss where no call is wanted is mostly behaviour. More than half of the gain where a call is wanted is the form of the reply, and that part comes from three models (X-034). "The paragraph makes models call more in general" is not shown.
 - `gpt-4o-2024-08-06`: +20 points on identical questions, place 29 to 3 of 38, mostly because its replies could now be read; through its maker's own interface it moved by 0.1.
 
 **A-039. The separate check and both reviews.** `28 December 2026: the numbers stand; the reading was cut back`
 - *Separate check:* own programs from the raw files, own choice of the question files. Every number of B0 to B4 is the same; labels differ only where we changed them on purpose, and in one entry by outer spaces.
 - *Both reviews* corrected the first reading in seven places. "Ten reruns did no better" is now "the free link was less than 1 point worse"; the stable sign in T1 is no argument, since the two cases share 31 models and leave-one-out numbers share most of their data; the prompt is not named as the cause where two of its passages changed; B0's spread is three models.
+- *Round 18:* both reviews sign the results page, the README, `context.md` and the log, with the corrections of X-034 in.
 
 **X-033. Found by the separate check.** `no frozen verdict changes`
 1. *A broken run in the public data:* `Llama-3.2-3B-Instruct`, 21 October 2024, 14% of its calls cannot be parsed. Without it: B2 still fails T2 and T3, B1 stays undecided; the gain where a call is wanted is 2.5 (−0.1 to 5.1) and the loss 6.6 (3.4 to 9.8).
@@ -1380,11 +1381,25 @@ After the opening we saw that in B2 the entries that want a call and those that 
 3. *Two mistakes of ours, in rows shown beside the tests:* in `bfcl_b0_back` 54 failures of one model count as right because its files number the entries in another way; in `bfcl_b2_back` one model had only 81 of 875 replies graded, and the rest count as right. The stores are frozen, so the rows stay and the corrected numbers stand here: −1.61 instead of −1.54, 0.09 instead of 0.18 (old minus new).
 4. The October scores of `Meta-Llama-3-8B-Instruct` belong to another run than its answers; negligible.
 
+**X-034. Corrections by both reviews to our own page of results.** `round 18, 28 December 2026; recomputed by us, all confirmed; both reviews sign with these in`
+1. *Too general:* "the reader cannot read a call inside a code block". By outer form, on questions that want a call (`results/bfcl_calls_form.csv`, October and December): label `json` 99% unreadable, `python` 99%, `tool_code` 29% and 17%, no label 6% and 0.5%; replies that begin with a quotation mark 63% and 45%.
+2. *"The gain is mostly form"* rests on three models. The form part is 1.9 points (−0.3 to 4.0); without the three it is 0.0, while calls in any form still rise by 1.4 (`results/bfcl_apart.csv`).
+3. *B0 without its largest mover:* 0.0, not 0.1.
+4. *Without the broken run* the two kinds of question moved apart by 8.9 points (2.6 to 15.2; p = .04, or .12 if three cases are counted). The page had only the number without two models (9.1).
+5. *Added:* the gain measured against the models without the new prompt, 2.6 (−0.1 to 5.3); three ways of counting calls where none is wanted (+5.0, +6.0, +6.7); B4's June 2025 answers are older than their date (22 of 24 models have the same files as in December 2024).
+
+**R-095. Where the new hypothesis can be tested for free.** `28 December 2026; shape only, no score file opened`
+- *The unused dated versions hold nothing new.* From 29 December 2024 to 14 June 2025 every version copies the answers of the one before, but for two entries in April; 21 October to 13 November 2024 is copied too. 11 August to 4 October 2024 was asked again, but with only 25 prompting models, rewritten readers, and both sides already opened by us.
+- *A part of the same store that our file rules had left out:* `format_sensitivity`. The same 200 questions under 26 prompts (four forms of the reply, with and without a tag, three forms of the tool descriptions, one in Markdown, one in another style); 5,200 answers per model; 49 models in August, 44 in November and 40 in December 2025, one of these empty. All answers new each time.
+- *Why it fits.* All prompts belong to one dated run, so a change of prompt is not mixed up with a change of date. The runs of November and December show how much moves when nothing is changed.
+- *Traps, listed by the field review.* (1) Until a correction of 27 October 2025, 146 of the 200 questions were graded by the wrong rule, so August cannot be used for them: November first, December as the repeat. (2) In August three models are nearly all empty or failed; in December one has no answers and one is 38% empty or failed. (3) The reader changes with the form that is asked for, so first compare prompts that ask for the same form. (4) No questions that want no call: it tests the half about form, not the opposite movements. (5) The maintainers have published averages by form and named some models that fail; the rules must say what we knew. (6) With 200 questions, one model's movement is uncertain by a few points, so the spread has to be corrected for it.
+- *Proposed prediction, not frozen:* against the usual prompt, most of the spread between models that is left after noise disappears once unreadable replies are set aside. The number for "most" has to be named first.
+
 ### Next
 
 | | Needs |
 |---|---|
-| List, without scores, which unused dated versions of the leaderboard contain a change of set-up; if there are any, freeze one prediction on form and behaviour and test it on another day | Free |
+| Freeze one prediction on form and behaviour for the 26 prompts (R-095), with both reviews, and test it on a later day | Free; the owner's go |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

@@ -24,7 +24,7 @@
 *Error* in T1 and T3 is the typical error for the average score of a group of new models. It says nothing about a single model.
 
 **What has to be said with it**
-- T3 could hardly hold here. The old score is 92 to 95% identical questions, and their average did not move, so reruns had nothing to repair. T3 after a real movement of the average remains untested. We had written before the opening that T3 needs a movement of about 5 points.
+- T3 could hardly hold here. The old score is 92 to 95% identical questions, and their average did not move, so reruns had nothing to repair. T3 after a real movement of the average has not been tested by a frozen test. We had written before the opening that T3 needs a movement of about 5 points.
 - With other random draws the verdicts stay, but for T3 in B0: it fails in 10 of 11 draws and is undecided in one (`results/bfcl_draws.csv`).
 - T1: the intervals are wide because a few families of models carry most of the uncertainty (5.5 and 7.2 effective families). B1 and B3 share 31 models.
 - By the rule fixed beforehand, we buy no runs of our own: identical questions moved by less than 2 points in both B0 and B2. We did not test this further in runs of our own.
@@ -45,14 +45,14 @@ Between October and December 2024 two passages of the shared prompt changed. A n
 | 2,341 that want a tool call | +2.8 (0.4 to 5.1) | +0.2 |
 | 977 that want none | −6.9 (−9.7 to −4.1) | −0.1 |
 
-- *The two kinds moved apart:* by 9.4 points more than in the models without the new prompt (90% interval 4.0 to 14.9; two-sided p = .02, or .06 if all three changed cases are counted). This was expected beforehand and tested afterwards.
+- *The two kinds moved apart:* by 9.4 points more than in the models without the new prompt (90% interval 4.0 to 14.9; two-sided p = .02, or .06 if all three changed cases are counted). Without the broken run of section 3 it is 8.9 (2.6 to 15.2; p = .04, or .12). This was expected beforehand and tested afterwards.
 - *Same model, asked both ways.* Eleven models are there twice, with the shared prompt and through their maker's own interface for calls, which did not change. On questions that want no call they lost 10.0 points with the prompt and 0.0 without it. They come from four families.
-- *The loss is broad, the gain is not.* 33 of 38 models lost on questions that want no call. Only 20 of 38 gained on the others; without the five largest gains, 0.3 of the 2.8 points are left.
-- *Single models moved far.* 20 of 38 moved by more than 2 points on questions that had not changed, against 1 of 20 without the new prompt. 11.0% of all pairs of models changed places, against 0.5%.
+- *The loss is broad, the gain is not.* 33 of 38 models lost on questions that want no call. Only 20 of 38 gained on the others; without the five largest gains, 0.3 of the 2.8 points are left. Measured against the models without the new prompt, the gain is 2.6 (−0.1 to 5.3).
+- *Single models moved far.* 20 of 38 moved by more than 2 points on questions that had not changed, against 1 of 20 without the new prompt. 11.0% of all pairs of models changed places, against 0.5%; 3.8% against 0 were more than 2 points apart at both dates. The two groups differ in size and in how close their scores lie.
 
 ### Behaviour or form?
 
-The maintainers' reader cannot read a call inside a code block or in quotation marks. It counts such a reply as wrong where a call is wanted, **and as right where none is wanted**. So we counted separately whether a model made a call and whether the call could be read. The prediction was written down before counting (`log.md`, D-057).
+The maintainers' reader often cannot read a call in a code block or in quotation marks. When the block is labelled `json` or `python`, 99% of the replies are unreadable; blocks without a label are nearly always read, and of the replies that begin with a quotation mark 63% (October) and 45% (December) are not (`results/bfcl_calls_form.csv`). An unreadable reply counts as wrong where a call is wanted, **and as right where none is wanted**. So we counted separately whether a model made a call and whether the call could be read. The prediction was written down before counting (`log.md`, D-057).
 
 | 38 models with the new prompt | October | December | Change |
 |---|---|---|---|
@@ -61,8 +61,10 @@ The maintainers' reader cannot read a call inside a code block or in quotation m
 | No call wanted: the reader found one | 35.7% | 42.6% | +6.9 (4.2 to 9.6) |
 | No call wanted: the model made one, in any form | 38.9% | 44.9% | +6.0 (3.8 to 8.2) |
 
-- **The loss is mostly behaviour.** Models made more calls where none was wanted (6.0 of the 6.9 points). The rest were calls that could not be read before.
-- **The gain is mostly form.** More replies could be read. Among replies that could be read at both dates the gain is about 0.3 points.
+These intervals leave out the uncertainty from the questions; with it each end moves by less than 0.1.
+
+- **The loss is mostly behaviour.** Models made more calls where none was wanted. How many more depends on what counts as a call: 5.0, 6.0 or 6.7 of the 6.9 points in three ways of counting. The rest were calls that could not be read before.
+- **More than half of the gain is form, on average, and that part comes from three models.** The form part, readable calls minus calls in any form, is 1.9 points (−0.3 to 4.0). Without `gpt-4o-2024-08-06`, `gemma-2-2b-it` and `mistral-large-2407` it is 0.0, while calls in any form still rise by 1.4 (`results/bfcl_apart.csv`). Among replies that could be read at both dates the gain is about 0.3 points.
 - **Our prediction passed only in part.** We expected models to call more often on both kinds of question. In any form, the rise where a call is wanted is not clearly above 0, and the rank correlation between the two kinds is 0.26 (−0.13 to 0.66). Only for readable calls does it hold (0.42, 0.04 to 0.81). One limit for the control models was missed by a hair (0.502, limit 0.5; one model).
 - *The largest mover.* `gpt-4o-2024-08-06` rose by 20 points on identical questions, from place 29 to place 3 of 38, mostly because the grader could now read its replies. Asked through its maker's own interface, the same model moved by 0.1.
 
@@ -70,8 +72,8 @@ The maintainers' reader cannot read a call inside a code block or in quotation m
 
 ### B0 and B4
 
-- *B0.* The spread between models (6.2 points) comes from three models; without them it is 1.5. There are no control models. `mistral-small-2402` stopped putting its calls in quotation marks and gained 44 points where a call is wanted. Without this one model the average movement is 0.1 instead of 0.8.
-- *B4.* Neither kind of question moved clearly.
+- *B0.* The spread between models (6.2 points) comes from three models; without them it is 1.5. There are no control models. `mistral-small-2402` stopped putting its calls in quotation marks and gained 44 points where a call is wanted. Without this one model the average movement is 0.0 instead of 0.8.
+- *B4.* Neither kind of question moved clearly. The dates are dates of publication: of the 24 models of this case that were already there in December 2024, 22 have the same answer files in June 2025. For them the change spans at least eight months.
 - *The wrong language hint* (B4 and B5: for a while the code told models that Java and JavaScript tools were written in Python). No effect is shown: +1.6 points when the hint came (−0.1 to 3.2), −0.3 when it was put right (−1.0 to 0.5).
 
 ## 3. Found by the separate check
@@ -92,5 +94,5 @@ The maintainers' reader cannot read a call inside a code block or in quotation m
 |---|---|
 | Frozen tests | `results/bfcl_tests.csv`, `bfcl_verdicts.csv` (here *change* is old minus new) |
 | Second program, random draws | `results/second_program.csv`, `bfcl_draws.csv` |
-| After the opening | `results/bfcl_after_*.csv` (`R/bfcl_after.R`), `bfcl_calls*.csv` (`python/bfcl_calls.py`, `R/bfcl_calls.R`) |
+| After the opening | `results/bfcl_after_*.csv` (`R/bfcl_after.R`), `bfcl_calls*.csv`, `bfcl_apart.csv` (`python/bfcl_calls.py`, `R/bfcl_calls.R`) |
 | Charts | `R/figures_bfcl.R` (written before the opening), `R/figures_b2.R` (after) |

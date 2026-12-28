@@ -1,0 +1,6 @@
+what,models,control,points,low,high,p,p_if_three_cases
+form part of the gain where a call is wanted: readable minus any form,38,,1.869,-0.294,4.033,,
+"the same without gpt-4o-2024-08-06, google_gemma-2-2b-it, mistral-large-2407",35,,-0.04,-0.975,0.894,,
+"call minus no call, exposed minus control",38,20,9.444,4.007,14.88,0.021,0.062
+the same without the broken run meta-llama_Llama-3.2-3B-Instruct,37,20,8.899,2.6,15.197,0.039,0.118
+"the same, also without the control model meta-llama_Llama-3.1-8B-Instruct-FC",37,19,9.104,3.168,15.04,0.03,0.091

@@ -1,0 +1,17 @@
+date,form,replies,unreadable,share_unreadable
+2024-10-21,"code block, label json",1859,1833,0.986
+2024-10-21,"code block, label python",488,484,0.9918
+2024-10-21,"code block, label tool_code",3576,1029,0.2878
+2024-10-21,"code block, no label",7587,480,0.0633
+2024-10-21,"code block, other label",57,53,0.9298
+2024-10-21,native,36932,206,0.0056
+2024-10-21,other,82859,6662,0.0804
+2024-10-21,quotation mark first,2420,1534,0.6339
+2024-12-06,"code block, label json",1566,1548,0.9885
+2024-12-06,"code block, label python",363,358,0.9862
+2024-12-06,"code block, label tool_code",2499,432,0.1729
+2024-12-06,"code block, no label",7095,33,0.0047
+2024-12-06,"code block, other label",56,50,0.8929
+2024-12-06,native,36931,111,0.003
+2024-12-06,other,84801,5601,0.066
+2024-12-06,quotation mark first,2467,1112,0.4507

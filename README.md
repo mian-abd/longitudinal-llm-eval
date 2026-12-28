@@ -8,14 +8,14 @@ questions kept across a revision (the anchors) can link old and new scores, with
 linking methods of educational measurement. In the cases studied so far they mostly
 cannot, and fit audits do not rescue them.
 
-> **Status, 2026-12-27.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench), almost all short right-or-wrong questions,
-> about 80 to 90 independent models. One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below
-> worked in some cases and failed in others. The plan is agreed ([`notes/research_plan_v5.md`](notes/research_plan_v5.md)). The rules of the next test are frozen ([`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md)); its data have not been opened.
+> **Status, 2026-12-28.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench) and five updates of one public leaderboard for function calling.
+> One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below worked in some cases and failed in others.
+> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
-## What we test now
+## The newest test: not confirmed
 
-*Same question, same difficulty?* Comparing two versions of a benchmark file by file shows which questions are identical. The claim to be tested:
+*Same question, same difficulty?* Comparing two versions of a benchmark file by file shows which questions are identical. The claim we tested:
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ After a change of set-up it was two to four times worse.
 
 ![Error of links through all kept questions, identical questions, and ten reruns, for seven revisions](figures/v6_links.png)
 
-**The test, frozen but not opened.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times, reran its models and publishes every answer. Five of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that asks and reads them, without looking at a score.
+**The test.** The [Berkeley Function-Calling Leaderboard](https://gorilla.cs.berkeley.edu/leaderboard.html) corrected its questions several times, reran its models and publishes every answer. Five of its updates fit the two halves of the claim. We chose the models and questions from file comparisons, prompt lengths, copied replies and the code that asks and reads them, without looking at a score.
 
 ```mermaid
 flowchart TB
@@ -41,7 +41,7 @@ flowchart TB
     subgraph other["Changed set-up: do identical questions move? (T2, T3)"]
         direction LR
         B0["<b>B0</b>, 25 Jul to 11 Aug 2024<br/>temperature 0.7 to 0.001<br/>34 models"]
-        B2["<b>B2</b>, 21 Oct to 6 Dec 2024<br/>paragraph added to the prompt<br/>38 models, 20 without it"]
+        B2["<b>B2</b>, 21 Oct to 6 Dec 2024<br/>two passages of the prompt<br/>38 models, 20 without them"]
         B4["<b>B4</b>, 14 Jun to 26 Aug 2025<br/>tools described in another form<br/>31 models, 21 without it"]
     end
     subgraph none["No test, only description"]
@@ -59,16 +59,38 @@ flowchart TB
 
 **Files do not show everything.** In August 2025 the 150 Java and JavaScript questions of this leaderboard were renamed. The code that builds the prompts no longer recognised them and told every model that their tools are written in Python, until a fix in November. The question files look identical throughout. We found it because the published prompt lengths changed. In December 2024 the notes mention a grammar correction to the shared prompt, but not that a paragraph was added. In August 2025 the program that reads the replies changed as well, which touches only the models that met the new prompt; four of them had to leave the test for it.
 
-**Rules first.** The rules, with checksums of the programs and of all prepared answers, were frozen on 27 December 2026: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md). The data are opened once, on a later day. A second program, written from the text without sight of the first, gives the same verdicts on opened data and on random answers in the shape of the five cases ([`results/second_program.csv`](results/second_program.csv)). The full design is in [`notes/design_v6.md`](notes/design_v6.md).
+**Rules first.** The rules, with checksums of the programs and of all prepared answers, were frozen on 27 December 2026: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md). The data were opened once, on 28 December 2026. A second program, written from the text without sight of the first, gives the same verdicts ([`results/second_program.csv`](results/second_program.csv)), and a separate check rebuilt the numbers of all five cases from the raw files. The full design is in [`notes/design_v6.md`](notes/design_v6.md).
 
-**After that, our own runs.** A leaderboard shows what its maintainers happened to change. In our own runs we ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval. The rules, with the rule for what is bought, were frozen on 27 December 2026, before the leaderboard was opened: [`notes/rules_own_frozen.md`](notes/rules_own_frozen.md).
+### What came out
+
+![The frozen tests on the function-calling leaderboard, case by case](figures/v6_bfcl.png)
+
+- **Same set-up (T1): not settled.** Undecided in both cases. Identical questions were not shown to do as well as ten reruns.
+- **Changed set-up (T2, T3): the claim fails.** On average over the models, identical questions stayed within 2 points in all three cases, and the free link was less than 1 point worse than ten reruns in both cases that count. T3 could hardly hold here: with no movement of the average, reruns have nothing to repair.
+
+### What the average hides
+
+*Exploratory: looked at after the opening, one case (B2), no verdict.* Between October and December 2024 two passages of the shared prompt changed. The questions below did not.
+
+![Change of every model on identical questions, October to December 2024](figures/v6_b2_models.png)
+
+- **Two opposite movements cancel.** Scores rose by 2.8 points (0.4 to 5.1) on questions that want a tool call and fell by 6.9 (4.1 to 9.7) on questions that want none. The 20 models that did not meet the new prompt moved by 0.2 and 0.1. The loss is broad: 33 of 38 models. The gain is not: 20 of 38 rose, and without the five largest gains 0.3 points are left.
+- **The loss is mostly behaviour.** Models made more calls where none was wanted. Eleven models can be compared with themselves: −10.0 points with the shared prompt, 0.0 through their maker's own interface.
+- **More than half of the gain is form, and that part comes from three models.** The leaderboard's reader often cannot read a call in a code block (99% unreadable when the block is labelled `json` or `python`). It counts such a reply as wrong where a call is wanted, and as *right* where none is wanted. In December more replies could be read.
+- **Places change.** 11.0% of all pairs of models swapped places, against 0.5% without the new prompt. One model went from place 29 to 3 of 38 (+20 points), mostly because the grader could now read its replies.
+
+So: a stable average does not mean that nothing changed. Compare models only within one dated run. Full results, with everything that speaks against them: [`notes/results_v6.md`](notes/results_v6.md).
+
+### Our own runs: nothing bought
+
+A leaderboard shows what its maintainers happened to change. In our own runs we would ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval. The rules, with the rule for what is bought, were frozen on 27 December 2026, before the leaderboard was opened: [`notes/rules_own_frozen.md`](notes/rules_own_frozen.md).
 
 ```mermaid
 flowchart LR
     P["<b>Pilot, done</b><br/>40 models, 1,600 answers<br/>prices, lengths, scoring"] --> F["<b>Rules frozen</b>, with the<br/>rule for what is bought"]
     F --> L["Leaderboard opened,<br/>free"]
     L -->|"identical questions moved<br/>by 2 points or more"| R["<b>Full run, needs a budget</b><br/>27 models, both benchmarks<br/>about 52 dollars"]
-    L -->|"they moved less"| N["Nothing is bought"]
+    L ==>|"they moved less:<br/>0.8 and 0.1 points"| N["<b>Nothing is bought</b>"]
     R --> S["Blind second reading<br/>of a sample"]
     S -->|"at most 1% wrong<br/>with each prompt"| G["Scores by prompt:<br/>T1, T2, T3"]
     S -->|"more"| X["Repair the reader,<br/>test on other answers"]
@@ -208,6 +230,7 @@ and whether the kept questions changed, or that there are too few shared models 
 | Current plan (draft) | [`notes/research_plan_v5.md`](notes/research_plan_v5.md) |
 | Earlier plan and frozen rules | [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes/analysis_rules_v3.md`](notes/analysis_rules_v3.md) |
 | First two benchmark pairs | [`notes/results_v2.md`](notes/results_v2.md) |
+| Function-calling leaderboard | [`notes/results_v6.md`](notes/results_v6.md), charts `Rscript R/figures_bfcl.R real`, `Rscript R/figures_b2.R` |
 | Charts above | `Rscript R/figures_v3.R` |
 | Predict, then correct | [`notes/results_s0.md`](notes/results_s0.md), method in [`notes/s0_method.md`](notes/s0_method.md) |
 | Our own runs: models, prices, programs | [`results/own_models.csv`](results/own_models.csv), [`results/own_price_total.csv`](results/own_price_total.csv), [`python/own_prompts.py`](python/own_prompts.py), [`python/own_run.py`](python/own_run.py), [`python/own_full.py`](python/own_full.py), [`R/own_tests.R`](R/own_tests.R) |
