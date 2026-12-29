@@ -1461,6 +1461,10 @@ After the opening we saw that in B2 the entries that want a call and those that 
   5. No program enforces "repaired once" and "after a second failure no test". The rules do.
 - *For the separate check:* both programs read the same store, so their agreement says nothing about how reader A and the columns `read` and `unread` were made. The separate check computes them again for a sample of replies.
 
+**D-061. The opening is scheduled for the night.** `28 December 2026, evening`
+- The blind reading and, if the reader passes, the opening start on 29 December 2026 at 00:07 local time, the first day the rules allow. A second start at 05:08 only finishes what the first one left undone; nothing is drawn or opened twice.
+- The rules, the programs and the order of the steps are unchanged.
+
 ### Next
 
 | | Needs |
