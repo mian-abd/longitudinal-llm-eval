@@ -1,6 +1,6 @@
-# Plan for a second benchmark (draft 2, 29 December 2026)
+# Plan for a second benchmark (draft 3, 29 December 2026)
 
-*Status: a plan, not rules. No replies are downloaded and no score has been looked at. It is written before the test on the function-calling leaderboard is opened ([`rules_format_frozen.md`](rules_format_frozen.md)), so that its result cannot shape it. Draft 1 rested on a store in which half of the replies we needed do not exist; both reviews found this.*
+*Status: a plan, not rules. No replies are downloaded and no score has been looked at. It is written before the test on the function-calling leaderboard is opened ([`rules_format_frozen.md`](rules_format_frozen.md)), so that its result cannot shape it. Draft 1 rested on a store in which half of the replies we needed do not exist; both reviews found this. Draft 3 holds the changes both asked for.*
 
 ## 1. Why, and what for
 
@@ -27,18 +27,32 @@ Our question is what a change in a benchmark does to the scores, and what a link
 
 ## 3. Question 1 on State of What Art
 
-- *Comparison:* the same questions under many wordings of the same instruction. The same measure as in F1: typical movement of one model between prompts, relative to the others, without the noise of the questions.
+- *Comparison:* the same questions under many wordings of the same instruction. The same measure as in F1: typical movement of one model between prompts, relative to the others, without the noise of the questions. Every task has its own wordings, so the movement is computed inside each task and then averaged over the held-out tasks, all with equal weight. The interval adds two variances: leaving out one family of models and leaving out one task. Models built on the same base count as one family.
 - *Test G1:* passes if reading again at least halves the movement **and** it falls below what as much credit at random would leave. Judged only if the lower end of the official movement is above 1 point. Same form as F1, so the two can be compared but are never pooled.
+- *What G1 can say:* it tests the wider statement (reading again removes at least half of the movement) with a new reader. It is not a second test of our repair for tool calls, which also fills in types. A pass here after a fail or no verdict there does not make that repair count; both results are always named together.
+- *The two parts are graded differently and are kept apart:* BIG-Bench Hard (exact match, 15 tasks, 11 models) decides; LMentry (a tolerant grader, 10 tasks, 16 models) is shown beside. The grading code for BIG-Bench Hard is not published. We rebuild it and compare it with the published averages, on the development tasks before the freeze and on the held-out tasks after it; if they do not agree, the test is not held.
+- *Which rows count:* only rewordings that the authors marked as correct. The three tasks of logical deduction stay together. The LMentry task on all words from a category belongs to development, because the authors' README prints two scores for it as an example and one review has seen them.
 - *Its bar is high:* to halve the movement, reading must cause more than three quarters of its variance.
 - *Held out:* whole tasks, chosen by the kind of answer they ask for and before any score is seen. The reader is built on the others.
-- *Reader:* sees question and reply, never the key or the official verdict. Blind check before any score, with the limits of the current rules, one repair at most. Compared is what was read, not only right or wrong; otherwise a misread answer that stays wrong goes unseen.
+- *Reader:* sees the reply and, from the question, only the list of allowed answers; it never works out an answer, and never sees the key or the official verdict. Blind check before any score, with the limits of the current rules, one repair at most. Compared is what was read, not only right or wrong; otherwise a misread answer that stays wrong goes unseen.
 
 ## 4. Question 2 on HELM Classic
 
 - *Comparison:* two draws of examples are two set-ups. For every kind of question inside one benchmark: how well does the average shift of the other kinds predict its shift?
-- *Test G2:* K = typical error of this prediction, in points, for the average over models, without the noise of the questions (which does not fall with more models, because all answer the same questions). Passes if K is above 2 points with its whole 90% interval, fails if below 2, otherwise undecided.
-- *Weak point, said now:* bAbI has about 50 questions of each kind. Two reviews doubt that a verdict is likely. So first a table of the chance of a verdict for true errors of 1 to 6 points, with the numbers of kinds and questions the store really has.
-- *Another way, free:* freeze G2 now for the next update of a public benchmark that changes its set-up and publishes all replies (the function-calling leaderboard, LiveBench). A real revision and nobody can have seen it; but it may never come.
+- *Test G2, one benchmark decides: bAbI*, because it has the most kinds (about 20). BBQ, LSAT and TruthfulQA are for development and are shown beside. (BBQ split into questions with and without a knowable answer is nearest to B2, but two kinds and three draws leave 2 degrees of freedom: a pass would need a K of about 4.5.)
+- *The number:* K = typical error of this prediction for one change of examples, in points, from all three draws, for the average over the 38 models at hand, without the noise of the questions (which does not fall with more models, because all answer the same questions). It speaks for this table of models, not for others; leaving out one maker at a time is shown beside. Passes if K is above 2 points with its whole 90% interval, fails if it is below 2 with its whole interval, otherwise undecided.
+- *Interval:* kinds times draws gives (20 − 1) × (3 − 1) = 38 degrees of freedom; chi-square, then the noise is taken off.
+- *Chance of a verdict, by formula alone.* It hangs on s, the spread between questions of one kind in how much a question's average over models changes between two draws. s is not known; it is measured on the three development benchmarks.
+
+| s, points | Pass at a true K of 3 | at 4 | Fail at a true K of 0 | at 1 | Pass likelier than not from K |
+|---|---|---|---|---|---|
+| 10 | 85% | over 99% | over 99% | 90% | 2.6 |
+| 15 | 67% | 98% | 85% | 55% | 2.8 |
+| 20 | 48% | 92% | 50% | 31% | 3.0 |
+| 30 | 25% | 63% | 20% | 14% | 3.7 |
+
+- *Weak points, said now:* with s above 20 the test could confirm but hardly refute. A few examples cannot show all 20 kinds, so K may only say that a kind gains from an example of its own. Kinds with and without one in the draw are therefore shown apart. New examples are a change of the set-up, not a revision of the questions.
+- *Another way, free, only after the leaderboard test is reported:* freeze G2 for the first later update that keeps at least 20 models from 8 makers and publishes their replies to the same questions, and whose code shows a changed set-up. The rules name the boards, the kinds of question, the limit and an end date. Only the first such update counts. The function-calling leaderboard and LiveBench are where the idea came from, so this would be a new revision and not a new benchmark. The first has published no new results since December 2025.
 
 ## 5. Where the plan stops
 
@@ -47,24 +61,26 @@ Our question is what a change in a benchmark does to the scores, and what a link
 | Leaderboard test | F1 passes | G1 asks whether it holds on another benchmark |
 | | F1 fails | G1 is held all the same, and the failure is named in the same sentence |
 | | Undecided, too little movement, or not held | G1 is held and reported by itself |
-| Check of the file, before any rule | Replies missing, models with other questions, or prompts that differ by model | The store is not used |
-| The preprint, read in full | It has our control and speaks about links | G1 is dropped |
-| Before the freeze | Chance of a verdict below one half | Described, not tested |
+| Check of the files, before any rule | Replies missing, models with other questions, prompts that differ by model, or no exact rule for the official verdict | The store is not used for that question |
+| Check of the files, G1 | The 11 models of BIG-Bench Hard count for fewer than 4 families of equal size (families by base model; 11² divided by the sum of the squared sizes) | Described, not tested; no reader is built for a test |
+| The preprint, read in full | It has our control and speaks about links | G1 is held as a replication and called one |
+| Before the freeze, G2 | With s from the development benchmarks: chance to pass at a true K of 4 points, or to fail at a true K of 0, below one half | Described, not tested |
+| Before the freeze, G1 | Chance of a verdict below one half, drawing families and tasks anew from the development tasks | Described, not tested |
 | Blind check | Fails twice | G1 is not held |
 
 ## 6. What we expect, said now
 
 - G1: rewording an instruction asks for no new form, so reading may matter less than on the leaderboard. No pass is the likelier result.
-- G2: no estimate.
+- G2: one opened case, update B2 of the leaderboard, gave +2.8 and −6.9 points for its two kinds; it was picked because it was large. The opened cases B0, B2 and B4 are used beside the formula for the chance of a verdict.
 - Both stores hold old models. No result here speaks for models of 2026. Authors have published averages for both, so "held out" means only that we have not looked.
 
 ## 7. Order of work
 
 1. The leaderboard test is finished and reported.
 2. The preprint is read in full.
-3. With the owner's yes: the file of State of What Art (405 MB, licence CDLA-Permissive-2.0) is downloaded. First only file names, columns and counts: do all models have raw replies to the same questions under the same wordings?
-4. Chance of a verdict for G1 and G2; go or stop.
-5. Reader and measures on the development tasks, both reviews, rules and programs frozen and pushed.
+3. With the owner's yes: the file of State of What Art (405 MB, licence CDLA-Permissive-2.0) is downloaded. First only file names, columns and counts: do all models have raw replies to the same questions under the same wordings, and is the rule of the official grader given exactly? On the development tasks our copy of it is compared with the published averages; on the held-out tasks only after the freeze. Its README, `paraphrases accuracies` and `metric results` hold scores and stay closed, except to the program that compares averages. It opens the development tasks before the freeze and the held-out tasks after it, before any number of G1, and prints only whether they agree within a limit named in the rules.
+4. With the owner's yes: the files of HELM Classic for the four benchmarks. First IDs only, for all 38 models: the same questions and the same examples in each draw? How many questions of each kind? Then the replies of the three development benchmarks. bAbI stays closed.
+5. Reader and measures on the development tasks; then the chance of a verdict for G1 and G2; go or stop. Both reviews, rules and programs frozen and pushed.
 6. Blind check, then each test once, not on the day of the freeze. Second program, separate check, results page.
 
 No paid model runs, no accounts.

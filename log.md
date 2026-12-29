@@ -1558,11 +1558,14 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Not found so far:* a control with as much credit given at random, the movement left for each of 20 or more models, and what it means for a link between versions.
 - *Consequence:* the finding "much of it is format" is not ours, whatever tonight's test gives. A second test has to say something about linking.
 
-**D-064. Plan for a second benchmark, draft 2.** `notes/plan_second_benchmark.md; a plan, no rules`
-- *Question 1, reading:* the same form of test as F1, on rewordings of one instruction. *Question 2, kinds of question:* does the shift of some kinds predict the shift of another kind inside one benchmark?
-- *From the reviews:* the first store is dropped; question 2 compares kinds inside one benchmark and not whole benchmarks with each other; a chance of a verdict is computed before any rule; if F1 fails tonight, the second test is held all the same, because otherwise contrary evidence is never collected.
-- *Not taken over:* MMLU and RAFT subjects of HELM as kinds of question. Every subject has its own examples there, so they do not share one change.
-- *Order:* first the leaderboard test, then the closest preprint in full, then the check of the file. Nothing is downloaded without the owner's yes.
+**D-064. Plan for a second benchmark, draft 3, agreed by both reviews.** `notes/plan_second_benchmark.md; a plan, no rules`
+- *Question 1, reading (G1):* the same form of test as F1, on rewordings of one instruction in BIG-Bench Hard (State of What Art). It tests the wider statement with a new reader, not our repair for tool calls.
+- *Question 2, kinds of question (G2):* does the shift of some kinds predict that of another kind inside one benchmark, when only the examples in the prompt change (HELM Classic)? bAbI decides.
+- *From the reviews:* the first store is dropped; kinds are compared inside one benchmark and not whole benchmarks with each other; the chance of a verdict is computed before any rule; G1 is held whatever tonight's test gives, because otherwise contrary evidence is never collected. MMLU and RAFT subjects of HELM do not count as kinds: each has its own examples, so they do not share one change (our own check, both reviews agree).
+- *Where the reviews differed:* one wanted BBQ's questions with and without a knowable answer to decide, because that is nearest to update B2. The other showed that two kinds and three draws leave 2 degrees of freedom, so a pass would need a true error of about 4.5 points. bAbI decides, BBQ is shown beside.
+- *Weakest point:* only 11 models took BIG-Bench Hard, many on the same bases. If they do not count for at least four families of equal size, question 1 is not tested there.
+- *First numbers, by formula alone:* for bAbI a pass is likelier than not from a true error of about 3 points; a fail only if questions of one kind move much alike.
+- *Order:* first the leaderboard test, then the closest preprint in full, then the check of the files. Nothing is downloaded without the owner's yes.
 
 ### Next
 
