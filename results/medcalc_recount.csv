@@ -1,0 +1,56 @@
+calculator,category,type,questions,touched,changed,seen,key,wording_only
+10,physical,decimal,20,20,20,20,0,20
+23,lab test,decimal,20,20,20,20,0,19
+49,dosage,integer,20,20,20,20,0,15
+36,risk,integer,20,20,20,20,0,20
+9,lab test,decimal,20,20,20,20,1,18
+18,risk,integer,20,13,8,1,8,0
+21,severity,integer,20,8,8,8,0,0
+25,risk,integer,20,5,5,3,2,0
+15,severity,integer,20,6,5,5,1,0
+8,risk,integer,20,4,4,0,4,0
+3,lab test,decimal,20,14,4,0,4,0
+4,risk,integer,20,3,3,1,2,0
+32,risk,integer,20,20,2,1,1,0
+7,lab test,decimal,20,2,2,0,2,0
+24,dosage,integer,20,20,2,0,2,0
+33,diagnosis,integer,20,9,2,0,2,0
+43,risk,integer,20,20,1,1,0,0
+40,lab test,decimal,20,1,1,0,1,0
+39,lab test,decimal,20,1,1,1,0,0
+38,lab test,decimal,20,1,1,1,0,0
+17,risk,integer,20,20,1,0,1,0
+20,severity,integer,20,1,1,0,1,0
+28,risk,integer,20,20,1,0,1,0
+2,lab test,decimal,20,20,1,0,1,0
+26,lab test,decimal,20,1,1,1,0,0
+65,lab test,decimal,20,0,0,0,0,0
+60,physical,decimal,20,0,0,0,0,0
+61,physical,decimal,20,0,0,0,0,0
+62,physical,decimal,20,0,0,0,0,0
+63,lab test,decimal,20,1,0,0,0,0
+64,lab test,decimal,20,0,0,0,0,0
+31,lab test,decimal,20,0,0,0,0,0
+66,lab test,decimal,20,0,0,0,0,0
+59,physical,decimal,20,0,0,0,0,0
+67,lab test,decimal,20,20,0,0,0,0
+68,date,date,20,20,0,0,0,0
+69,date,date,20,0,0,0,0,0
+19,lab test,decimal,20,0,0,0,0,0
+6,physical,decimal,20,0,0,0,0,0
+57,physical,decimal,20,20,0,0,0,0
+58,physical,decimal,20,0,0,0,0,0
+30,lab test,decimal,20,1,0,0,0,0
+56,physical,decimal,20,20,0,0,0,0
+51,diagnosis,integer,20,20,0,0,0,0
+5,physical,decimal,20,0,0,0,0,0
+13,date,date,20,0,0,0,0,0
+48,diagnosis,integer,20,0,0,0,0,0
+46,lab test,decimal,20,20,0,0,0,0
+45,risk,integer,20,0,0,0,0,0
+22,physical,decimal,20,0,0,0,0,0
+16,risk,decimal,20,2,0,0,0,0
+11,physical,decimal,20,0,0,0,0,0
+27,risk,integer,20,20,0,0,0,0
+29,severity,integer,20,0,0,0,0,0
+44,lab test,decimal,20,0,0,0,0,0

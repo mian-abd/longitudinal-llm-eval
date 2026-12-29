@@ -1528,14 +1528,49 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *A slip of record:* the file committed on 28 December (9386d35f8675) differs from the one the reviews signed (8ee96b50ec52) in one line, the checksum of `python/fmt_read.py`; the two readers differ in comments only. This time the signed files are committed as they are.
 - *Next:* round 2 on 30 December 2026 at the earliest, with a new sample of 1,000 replies and the same limits.
 
+**D-063. What is done while the second check waits for its day.** `29 December 2026`
+- The rules were changed today, so the test waits. Meanwhile, chosen by the project's owner: write the results page before any score is seen, recount MedCalc-Bench, and look for a second benchmark. No model runs.
+
+**A-044. The results page is written before the result.** `python/format_page.py, R/figures_format_result.R`
+- The rules fix which sentence belongs to which verdict. Now a program puts them there: page, README block, row for the table of claims, and two charts. It also has the page for the case that the check fails again: the reason, and nothing about scores.
+- *Check of the program:* all ten possible orders of verdicts, each with every added sentence on and off (120 paragraphs with marked numbers): every sentence stands where the rules want it and nowhere else. Rehearsed on the development data and, for the real path, on the random verdicts of the dry run.
+- Numbers of a test that is not judged stand in the table only, so the chart leaves that test out. The page stops if the two programs for the tests do not agree.
+- *Two reviews, before any score.* The first found, among others, verdicts that rounding would contradict, and sentences for a failed check that said too much. The second rebuilt the 120 paragraphs from the rules (all equal) and found three gaps: a verdict stood without its limits in the flowchart, in the table of claims and in the chart; numbers the rules ask for were missing (the narrower number, the list of errors, averages by prompt); section 2 of the page left out that this is a hold-out by model, against our own rule. All taken over; both reviews signed the merged version (`format_page.py` dcdb0fcd11b1, `figures_format_result.R` 2fbd529ae28b), the second after comparing 18 rehearsed pages with the tables, number by number.
+- *Not covered by the program:* a test that is not held because more than two models disagree with the maintainers' published verdicts. Then only the reason is written, by hand.
+
+**R-101. MedCalc-Bench, recounted by what a model sees.** `results/medcalc_recount.csv; closes the open point of design v6`
+- *Files:* the test files of v1.2 (`915b1aad`) and of the verified version (`58fc3de5`), 1,100 questions each, 10.7 MB together.
+- 433 questions differ somewhere, but only **154** differ in what a model sees (note, question) or in what decides its grade (right answer, limits): 120 in the text, 31 in the key, 3 in both. The other 279 changed in the explanation, the list of values or a label that the grading program does not use.
+- 92 of the 154 are the same few reworded words in all questions of five calculators; for 18 of them only the case of one letter. What is left is 62 questions from 23 calculators. In 23 questions the old right answer would now be wrong.
+- The programs for the prompt and for the grade are identical in both versions, and no replies are published.
+- *Our limit* (at least 100 changed questions from at least 5 effective groups) is met on paper: 154 and 10.6. Without the reworded ones it is not: 62.
+- *Decision:* not used. It could only test the case of an unchanged set-up, it would need runs of our own, and three fifths of its changes are the same few words. It says nothing about reading replies.
+
+**R-102. No public store has all we want for a second test. Two could each serve one question.** `notes/plan_second_benchmark.md, section 2`
+- *Wanted:* raw replies, the same questions under several prompts, a grader that works by rules, 20 models from 8 makers.
+- *Our first choice was wrong.* "To CoT or not to CoT" (TAUR Lab, 2024) lists 14 models, 22 multiple-choice sets and four prompts. Draft 1 of the plan took that from file names, row counts and column names. Both reviews looked at the size of the columns: replies with examples exist for only 10 models and 15 sets, and the rest of the columns are empty. The authors also changed prompts model by model so that replies could be read. Counted again by us with the same result. Not used for a test. *Lesson:* a column that is there can be empty; count its bytes before planning on it.
+- *For reading:* State of What Art (16 open models, 25 tasks, 175 to 240 rewordings). Contents of its file (405 MB) not checked.
+- *For kinds of question:* HELM Classic, which a review pointed out. Its runs repeat the same questions with three draws of examples, 38 models from 11 makers. Checked by us from question IDs in nine runs: the questions are the same in all three draws; in bAbI, BBQ, LSAT and TruthfulQA one draw serves all kinds of question, in MMLU and RAFT it does not.
+- *Not usable:* VAR and KAF, whose models did not answer the same questions; BigCodeBench, which publishes no raw replies. No replies downloaded, no score looked at.
+
+**R-103. Part of our new hypothesis is already known.** `checked 29 December 2026; the closest text not yet read in full`
+- That much apparent sensitivity to prompts is a matter of reading or grading the reply has been shown by Hua et al. 2025 (arXiv 2509.01790), Lyu 2026 (arXiv 2610.20639), Psychias et al. 2026 (arXiv 2612.11906) and, closest, a preprint of about November 2026, "Prompt-Robustness Tests Mostly Measure Format Compliance" (12 models, 800 questions, five prompts, rules fixed in advance). The site of the last one refuses automated access, so we know it from a search summary only.
+- *Not found so far:* a control with as much credit given at random, the movement left for each of 20 or more models, and what it means for a link between versions.
+- *Consequence:* the finding "much of it is format" is not ours, whatever tonight's test gives. A second test has to say something about linking.
+
+**D-064. Plan for a second benchmark, draft 2.** `notes/plan_second_benchmark.md; a plan, no rules`
+- *Question 1, reading:* the same form of test as F1, on rewordings of one instruction. *Question 2, kinds of question:* does the shift of some kinds predict the shift of another kind inside one benchmark?
+- *From the reviews:* the first store is dropped; question 2 compares kinds inside one benchmark and not whole benchmarks with each other; a chance of a verdict is computed before any rule; if F1 fails tonight, the second test is held all the same, because otherwise contrary evidence is never collected.
+- *Not taken over:* MMLU and RAFT subjects of HELM as kinds of question. Every subject has its own examples there, so they do not share one change.
+- *Order:* first the leaderboard test, then the closest preprint in full, then the check of the file. Nothing is downloaded without the owner's yes.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
 | Second program, separate check, results page, README | The opening |
-| A test on another benchmark, if F1 or F2 passes | A new benchmark and new rules |
-| Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
+| A test on another benchmark, whatever F1 gives (plan, D-064) | The owner's yes to a download of 405 MB, then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

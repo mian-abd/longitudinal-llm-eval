@@ -57,6 +57,10 @@ A second program, written from the text alone and without sight of the first, gi
 - *Limits:* new models only, same questions and prompts as in development, so a pass is no proven repair. It has no questions that want no call. For prompts of the same form no pass is the likeliest result.
 - *Before any score:* blind reading of 1,000 replies. **Round 1 failed** (29 December): 0 errors among 600 changed verdicts, but 18 among 300 wrong ones, where 9 are allowed; almost all were right calls in damaged layouts that it missed. The reader was repaired once, also with open replies (A-043). Round 2, with a new sample, comes on 30 December at the earliest; if it fails, the test is not held.
 - *Safeguard:* the tests are also computed with the reader before the repair and shown beside.
+- *Written already, before any score:* the results page and its charts, by a program that puts the sentence of the rules behind each verdict (`python/format_page.py`; A-044).
+- *Not ours:* that much of the movement between prompts is only format has been shown by others in 2025 and 2026 (R-103). What may be new is the control with credit at random, the movement left for each model, and what it means for a link.
+
+**After that: a second benchmark (draft plan, no rules, nothing downloaded).** [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md). Two questions about links: does reading again make a link better for single models (candidate: State of What Art, 16 open models, many rewordings), and does the shift of some kinds of question predict that of another kind (candidate: HELM Classic, 38 older models, three draws of examples)? No store has all we want. MedCalc-Bench was recounted and is not used: 154 of its 433 changes reach a model, and three fifths of those are the same few reworded words (R-101).
 
 MMBench, METR and tau stay closed: they cannot test this.
 
@@ -137,7 +141,7 @@ Earlier plans: [`notes/research_plan_v3.md`](notes/research_plan_v3.md), [`notes
 2. The unchanged questions are not a random sample.
 3. Only nine model families in the hosted set, and two of our own predictions failed (light revision, close pairs).
 4. Three benchmarks, three pools of models, almost all short right-or-wrong questions. Many models are close relatives.
-5. Someone may publish this first; recheck before writing.
+5. Part of the newest hypothesis is already published by others (R-103). Recheck before writing.
 6. "Why not just rerun the models?" So rerunning is one of the methods we compare.
 
 **Do not claim:** first to equate or link LLM benchmarks; that MMLU and MMLU-Pro are
