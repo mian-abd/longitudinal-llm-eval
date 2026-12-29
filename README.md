@@ -81,7 +81,7 @@ flowchart TB
 
 So: a stable average does not mean that nothing changed. Compare models only within one dated run. Full results, with everything that speaks against them: [`notes/results_v6.md`](notes/results_v6.md).
 
-### Next test: how much of it is only reading? Rules frozen, not opened
+### Next test: how much of it is only reading? Not opened: our reader is being checked again
 
 If part of a model's movement is only that the grader could not read its reply, stored replies can be read again for free. The same leaderboard asked 200 questions under 26 prompts and published every reply. The new test asks how much of the movement of single models is left when every call they wrote is read.
 
@@ -89,20 +89,22 @@ If part of a model's movement is only that the grader could not read its reply, 
 flowchart LR
     A["Replies of 9 models,<br/>August 2025:<br/>development"] --> B["Two readers of ours:<br/><b>A</b> every call as written<br/><b>B</b> also fills in missing types"]
     B --> C["<b>Rules frozen</b><br/>28 December 2026"]
-    C --> D["Later day: blind reading of<br/>1,000 replies of November.<br/>No scores yet"]
-    D -->|"at most 6 errors in 600"| E["<b>40 other models, opened once</b><br/>movement at least halved, and<br/>better than credit at random?"]
-    D -->|"more"| F["One repair,<br/>new sample"]
-    F --> D
+    C --> D["Blind check 1, 29 December:<br/><b>not passed</b><br/>18 errors in 300, 9 allowed"]
+    D --> F["<b>One repair</b>, signed by<br/>both reviews. No score seen"]
+    F --> G["Blind check 2:<br/>1,000 new replies,<br/>same limits"]
+    G -->|"passed"| E["<b>40 other models, opened once</b><br/>movement at least halved, and<br/>better than credit at random?"]
+    G -->|"failed"| H["The test is not held"]
 ```
 
 ![Typical movement of a model between prompts in the development data, for four readings](figures/v6_format_dev.png)
 
-- **Not a result.** These are the numbers that made the prediction. They cannot confirm it.
+- **Not a result.** The repair of our reader used these replies, and it moves every number towards our prediction. They cannot confirm it.
+- **Why it is not open yet.** Before any score, other readers write down by eye what 1,000 replies say, and our program must agree. It never gave credit wrongly there (0 of 600), but it missed 18 right calls, 16 of them in damaged layouts. It was repaired once. If it fails again, the test is not held. The tests will also be shown with the reader before the repair.
 - **More credit alone shrinks movement,** because there is less room below 100. So a reader must beat a control that changes as many verdicts at random.
 - **For general models nearly all of the fall between forms comes from one rule:** filling in the type of a value where the reply names none. The prompts ask for that type, so whether to forgive it is a judgement, and both readings are tested.
 - **What it cannot show.** Questions and prompts are those of the development data; only the models are new. "Undecided" is the likeliest result for prompts that ask for the same form.
 
-Rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md). Steps and numbers: [`log.md`](log.md), D-058 to R-098.
+Rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md). Steps and numbers: [`log.md`](log.md), D-058 to D-062.
 
 ### Our own runs: nothing bought
 

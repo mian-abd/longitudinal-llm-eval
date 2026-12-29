@@ -125,7 +125,7 @@ def as_doc(raw, d):                                                             
     if t == "integer": return v if type(v) == int else raw
     if t == "number": return v if type(v) in (int, float) else raw
     if t == "float": return float(v) if type(v) in (int, float) else raw
-    if t in ("array", "tuple"): return v if isinstance(v, (list, tuple)) else raw
+    if t in ("array", "tuple"): return (list(v) if t == "array" else v) if isinstance(v, (list, tuple)) else raw      # 1, 2, 3 without brackets is a list too
     return v if isinstance(v, dict) else raw
 def word(w):                                                                               # the type that a word in a reply means, or None
     w = (w or "").strip().lower()
@@ -168,23 +168,25 @@ class Node:
 def one_tag(t, i):                                                                         # the opening tag at i: (name, attributes, end, closed at once), or None if this is no tag. Inner quotation marks and bare lists as attribute values are borne
     m = re.compile(r"<([A-Za-z_][\w.:-]*)").match(t, i)
     if not m: return None
-    tag, at, i = m[1], {}, m.end(); bare = re.compile(r"\s+(?:([^<>=\"']+?)(?=\s+type\s*=|\s*/>)|\"([^<>\"]*)\"(?=\s+type\s*=|\s*/?>))").match(t, i)      # <a 7 type="integer"/>, <b "x"/>
-    if bare: at["="], i = bare[1] or bare[2] or "", bare.end()
+    tag, at, i = m[1], {}, m.end(); bare = re.compile(r"\s+([^<>=\"']+?)(?=\s+type\s*=|\s*/?>)|\s*\"([^<>\"]*)\"(?=\s+type\s*=|\s*/?>)|\s*(\[[^<>]*\]|\{[^<>]*\})(?=\s+type\s*=|\s*/?>)").match(t, i) if tag not in OUT + BOX or t[m.end():m.end() + 1] in "\"'" else None      # <a 7 type="integer"/>, <a some words>, <b "x"/>, <b"x">, <c ["x"]>
+    if bare: at["="], i = bare[1] or bare[2] or bare[3] or "", bare.end()
     end, pair = re.compile(r"\s*,?\s*(?:(/?)>|(?=</))"), re.compile(r"\s*,?\s*([A-Za-z_][\w.:-]*)?\s*=\s*")
     while True:
-        e = end.match(t, i)
-        if e: return tag, at, e.end(), bool(e[1]) or ("=" in at and tag not in FUNC + PAR)
+        e = end.match(t, i) or "=" in at and re.compile(r"\s*(\])+\s*(?:>|(?=</|$))").match(t, i)      # <a="x", b="y"]
+        if e and tag in BOX and at.get("name") and "value" in at: tag = "param"             # <params name="a" value="x"/>
+        if e: return tag, at, e.end(), e[1] == "/" or ("=" in at and tag not in FUNC + PAR)
         k = pair.match(t, i)
         if not k or not k[1] and at: return None
         i = k.end(); c = t[i:i + 1]
         if c and c in "\"'":
-            q = re.compile(re.escape(c) + r"(?=\s*,?\s*(?:/?>|</)|\s*,?\s+[A-Za-z_][\w.:-]*\s*=)").search(t, i + 1)
+            q = re.compile(re.escape(c) + r"(?=\s*,?\s*(?:[\])]+\s*)?(?:/?>|</)|\s*[\])]+\s*$|\s*,?\s+[A-Za-z_][\w.:-]*\s*=)").search(t, i + 1)
             if not q: return None
             v, i = t[i + 1:q.start()], q.end()
+            if k[1] == "name" and v[-1:] == c and re.fullmatch(r"[\w.:-]+", v[:-1]): v = v[:-1]      # name="tool""
         elif c and c in "[{":
             e = scan(t, i)
             if not e: return None
-            v, i = t[i:e], e
+            v, i = t[i:e], e + bool(re.match(r"[\"'](?=\s|/?>)", t[e:e + 2]))               # value={"a": 1}" type="dict"
         else:
             q = re.compile(r"[^\s<>\"'/]+").match(t, i)
             if not q: return None
@@ -202,6 +204,7 @@ def tree(t, T):                                                                 
         if c:
             k = next((k for k in range(len(st) - 1, 0, -1) if st[k].tag == c[1]), None)
             if k is None and c[1] in FUNC + OUT: k = next((k for k in range(len(st) - 1, 0, -1) if tool(st[k])), None)
+            if k is None and c[1] in PAR and st[-1].tag in PAR: k = len(st) - 1             # <param name="a">x</parameter>
             if k: shut(k, i)
             i = c.end(); continue
         g = one_tag(t, i)
@@ -227,6 +230,12 @@ def want_of(st, T):                                                             
 def xml_value(n, d, t, reader):
     d = doc(n, d, reader); w = d.get("type")
     raw = n.at["value"] if "value" in n.at else n.at["="] if "=" in n.at and n.tag not in PAR else html.unescape(t[n.start:n.end].strip())
+    if "value" not in n.at and not n.kids:
+        while True:                                                                        # closing tags that belong to nothing in the value, and "> left over from a pair: <a>16:30">
+            m = re.search(r"\s*</([\w.:-]+)\s*>$", raw)
+            if not m or "<" + m[1] in raw: break
+            raw = raw[:m.start()]
+        m = re.fullmatch(r"\"?([^\"<>]*)\"\s*/?>", raw); raw = m[1] if m else raw
     if n.kids and "value" not in n.at and w in (None, "array", "tuple", "dict"):
         k = n.kids[0]
         if len(n.kids) == 1 and k.tag in WRAP + (n.tag, key_of(n)) and "name" not in k.at and (k.kids or w in ("array", "tuple", "dict") and k.tag in WRAP): return xml_value(k if k.at.get("type") else Node(k.tag, dict(k.at, type=n.at.get("type") or ""), k.start, k.end, k.kids), d, t, reader) if k.kids else as_doc(html.unescape(t[k.start:k.end].strip()), d)
@@ -247,6 +256,7 @@ def xml_args(n, D, t, T, f, reader):                                            
         if x.tag in OUT: continue
         if x.tag in ("name", "tool_name", "function_name") and k not in D or x.tag in WRAP and k not in D and x.start == x.end: continue
         v = xml_value(x, D.get(k), t, reader)
+        if "=" in x.at and x.tag in D: P.update({a: as_doc(w, D.get(a) if reader == "B" else None) for a, w in x.at.items() if a not in P and a != "=" and (a in D and not (a == "type" and word(w)) or a not in ("type", "name", "value"))})      # <a="x", b="y" c=5>: several pairs in one tag
         if k in P and D.get(k, {}).get("type") == "array" and not isinstance(v, list): P[k] = (P[k] if k in many else [P[k]]) + [v]; many.add(k)      # one tag for each value of a list
         else: P[k] = v
     if kids: return P
@@ -274,7 +284,9 @@ def soft_xml(t, T, reader="B"):
             return
         P = xml_args(n, T[f], t, T, f, reader)
         if P is not None: out.append((f, P))
-    t = re.sub(r"<!--.*?-->", "", t, flags=re.S)
+    t = re.sub(r"<!--.*?-->", "", re.sub(r"<!\[CDATA\[(.*?)\]\]>", lambda m: html.escape(m[1], quote=False), t, flags=re.S), flags=re.S)
+    t = re.sub(r"</(param|parameter)\s+(?=name\s*=)", r"</\1><\1 ", t)                      # </param name="b">2</param>
+    t = re.sub(r"(<(?:param|parameter)\s+name\s*=\s*\"[^\"<>]*\")\s*>([^<>\"]*)\"(?:\s+value\s*=\s*\"\2\")?(\s+type\s*=\s*\"[^\"<>]*\")\s*/>", r'\1 value="\2"\3/>', t)      # <param name="a">x" type="string"/>
     if T and "<" in t: walk(tree(t, T))
     return out if offered(out, T) else []
 def scan(t, i, mend=False):                                                                # end of the bracket that opens at i, strings respected. mend: put in closing brackets that are missing; gives the text
@@ -328,6 +340,29 @@ def soft_python(t, T):
                 if not isinstance(b, ast.Call) or len(b.args) > len(D) or any(isinstance(x, ast.Starred) or isinstance(x, ast.Name) and x.id in D for x in b.args): continue
                 P = {k: value(x) for k, x in zip(D, b.args)}; P.update({k.arg: value(k.value) for k in b.keywords}); out.append((m[1], P)); break      # values without a name go by the order in the description
             except Exception: continue
+        else:
+            try: x = [value(y) for y in ast.parse("f" + s, mode="eval").body.args]
+            except Exception: x = []
+            P = dict(zip(x[::2], x[1::2])) if x and len(x) % 2 == 0 and all(isinstance(y, str) and y in T[m[1]] for y in x[::2]) else bare_pairs(s, T[m[1]])      # f("a", 1, "b", 2)
+
+            if P: out.append((m[1], P))
+def bare(v):                                                                               # a value outside quotation marks: data if it is data, else the text as it stands
+    try: x = value(Words().visit(ast.parse(v.strip(), mode="eval")).body); return v.strip() if isinstance(x, tuple) and v.strip()[0] != "(" and any(isinstance(y, str) for y in x) and not re.search(r"[\"']", v) else x      # Boston, MA is one text
+    except Exception: return None if not v.strip() or re.search(r"[\"'`<>\[\]{}\n]", v) else v.strip()
+def bare_pairs(s, D):                                                                      # (a=some words, b=x@y.com:z, c=1), or None if anything is left over
+    s = s.strip()[1:-1]; P, i = {}, 0
+    while i < len(s):
+        k = re.compile(r"\s*,?\s*([A-Za-z_]\w*)\s*=(?!=)\s*").match(s, i)
+        if not k: return None if s[i:].strip(" ,\n") else P
+        i = k.end(); q = re.compile(r",\s*[A-Za-z_]\w*\s*=(?!=)|$"); e = i
+        while True:                                                                        # up to the next name, but not inside brackets or quotation marks
+            e = q.search(s, e).start(); v = s[i:e]
+            if e == len(s) or bare(v) is not None or v.strip() in ("None", "null"): break
+            e += 1
+        x = bare(v)
+        if x is None and v.strip() not in ("None", "null") or k[1] not in D: return None
+        P[k[1]] = x; i = e
+    return P
 def other_python(t, T):                                                                    # f(a=1) at the start of a line or after a bracket or comma, f not offered
     out = []; i = 0; rx = re.compile(r"(?:^|[\[,;(\n])\s*([A-Za-z_][\w.]*)\s*\((?=(\s*[A-Za-z_]\w*\s*=(?!=))?)")
     while True:
@@ -336,11 +371,18 @@ def other_python(t, T):                                                         
         e = scan(t, m.end() - 1); i = e if e and (m[1] in T or m[2]) else m.end()
         if e and m[2] and m[1] not in T: out.append((m[1], {"": t[m.end() - 1:e]}))
 def soft_blobs(t, T):                                                                      # data anywhere in the text; missing brackets are put in only if nothing else can be read, stray quotation marks if that gives more calls
+    N = "|".join(sorted(map(re.escape, T), key=len, reverse=True))
+    if N and "{" in t: t = re.sub(r"(?<=[{,\s:])([\"'])(\w+)(?!\1)[\"'](?=\s*:)", r'"\2"', re.sub(r"(?<=[{,:])([\"'])(\w+)(?!\1)[\"'](?=\s*:)", r'"\2"', t)); t = re.sub(r'([\"\'])(' + N + r')\1\s*:\s*(?=[\"\']\w+[\"\']\s*:)', r'"\2":{', t); t = re.sub(r'\"(function|name)\"\s*:?\s*(' + N + r')\"', r'"\1":"\2"', t)      # "a': 1  "tool":"a": 1  "function"tool"
+    L = re.split(r"\s*</TOOLCALL>\s*<TOOLCALL>\s*|\x00", t)
+    if len(L) > 1:                                                                         # each block by itself, if that gives more calls
+        a, b = soft_blobs(" ".join(L), T), [c for x in L for c in soft_blobs(x, T)]; return b if offered(b, T) > offered(a, T) else a
     a, u = blobs_in(t, T), quotes(t) if "{" in t else t; b = blobs_in(u, T) if u != t else []
     return b if offered(b, T) > offered(a, T) else a
 def blobs_in(t, T):
+    best = []
     for mend in (False, True):
         out = []; i = 0
+        if mend and best and len(re.findall(r"[\"'](?:" + "|".join(map(re.escape, T)) + r")[\"']", t)) <= offered(best, T): return best      # every name that is written as data has been read
         while i < len(t):
             if t[i] in "[{":
                 e = None if mend else scan(t, i); s = scan(t, i, True) if mend else t[i:e] if e else None
@@ -348,11 +390,12 @@ def blobs_in(t, T):
                     try: C = data_calls(soft_json(s), T)
                     except Exception: C = []
                     if C and (not mend or offered(C, T)):
-                        if mend: return out + C
-                        out += C; i = e; continue
+                        out += C
+                        if mend: break
+                        i = e; continue
             i += 1
-        if offered(out, T): return out
-    return []
+        if offered(out, T) > offered(best, T): best = out
+    return best
 def offered(C, T): return sum(n in T for n, _ in C)
 def soft_loose(t, T):                                                                      # <tool a="x", b=["y"])  and  <tool|{"a": "x"}>  : name, then pairs or data, whatever closes it
     out = []; N = "|".join(sorted(map(re.escape, T), key=len, reverse=True))
@@ -374,14 +417,87 @@ def soft_loose(t, T):                                                           
                 i = e
         if isinstance(P, dict) and P: out.append((m[1], P))
     return out
+USUAL = "param params parameter parameters argument arguments args kwargs function functions TOOLCALL json xml python".split()
+def fill(D): return re.compile(r"(?:[\s,;:=|(\[{<>\])}\"'`/]|\b(?:" + "|".join(w for w in USUAL if w not in D) + r")\b)*")      # what may stand between a tool and its parameters: brackets, marks and the usual words
+def whole(C, tools):                                                                       # every call is to an offered tool, holds what it needs and nothing unknown, and no value has swallowed the next one
+    F = {f["name"]: f["parameters"] for f in tools}
+    return bool(C) and all(n in F and isinstance(P, dict) and all(k in P for k in F[n]["required"]) and all(k in F[n]["properties"] for k in P) and not any(isinstance(v, str) and re.search(r"(?<!\w)" + re.escape(k) + r"[\"']?\s*(?:=|:|>)\s*[\"'\[{\d]", v) for a, v in P.items() for k in F[n]["properties"] if k != a) and not any(isinstance(v, str) and re.search(r"[\"']\s*,?\s+\w+\s*=\s*[\"']", v) or isinstance(v, dict) and v and F[n]["properties"][a].get("type") != "dict" and all(k in F[n]["properties"] for k in v) for a, v in P.items()) for n, P in C)
+NOT = r"(?!(?:" + "|".join(USUAL + list(KEY_N) + [r"func\w*", "type", "id", "required", "properties", "description"]) + r")\b)"
+LEFT = re.compile(r"(?<![\w.'])" + NOT + r"[A-Za-z_][\w.]*[\"'`]?\s*[,:]?\s*(?:[\"']?(?:params?|parameters?|arguments?|args|kwargs|input)[\"']?\s*[:=]\s*)?[({\[<]+\s*[\"']?[A-Za-z_]\w*[\"']?\s*[:=]|<" + NOT + r"[A-Za-z_][\w.]*\s*/?>\s*<(?!/)|(?:^|[)\]}\"',]\s*)[({\[]\s*[\"']?" + NOT + r"[A-Za-z_]\w*[\"']?\s*[:=]")      # what looks like one more call or set of values
+VALUE = re.compile(r"[\s}\]]*,\s*(?:[\"'][^\"'\n]*[\"']|-?\d[\d.]*|True|False|true|false|None|null)\s*(?=[,)\]])")      # f({...}, 3): a value behind the data
+MORE = re.compile(r"[\s}\]]*,\s*[\"']?" + NOT + r"[A-Za-z_]\w*[\"']?\s*(?::|=(?!=))")      # ["tool", {...}, "zip": 9]: a name behind the data
+def by_name(t, T, reader):                                                                 # the second look: the name of a tool, then its parameters by name, with nothing but brackets, marks and the usual words between them
+    N = "|".join(sorted(map(re.escape, T), key=len, reverse=True)); out = []
+    if not N: return []
+    M = list(re.finditer(r"(?<![\w.])(" + N + r")(?![\w.]|-\w)", t))
+    if M and LEFT.search(t[:M[0].start()]): return []
+    for j, m in enumerate(M):
+        s = t[m.end():M[j + 1].start() if j + 1 < len(M) else len(t)]; D = T[m[1]]; P = None; z = None; i = fill(D).match(s).end(); a = re.compile(r"\s*(?:</\w+>)?\s*:?\s*(?:```\w*)?\s*").match(s).end()
+        if any(w not in D for w in re.findall(r"[(,]\s*(params?|parameters?|arguments?|args|kwargs)\s*=", s)) and s.lstrip()[:1] == "(": return []      # f(params={...}): params is a name that the tool does not have
+        if s[a:a + 1] in ("{", "["):                                                       # name, then the data
+            e = scan(s, a)
+            try: x = soft_json(s[a:e]) if e else None
+            except Exception: x = None
+            if isinstance(x, dict): x = next((x[q] for q in KEY_P if q not in D and isinstance(x.get(q), dict)), x); P = x if x and all(k in D for k in x) else None; z = e if P else None
+            elif isinstance(x, list) and x and D and next(iter(D.values())).get("type") in ("array", "tuple") and not any(isinstance(y, dict) for y in x): P = {next(iter(D)): x}; z = e
+        if P is None and re.match(r"<(?:params?|parameters?|arg|argument)\b", s[a:]):
+            C = soft_xml('<function name="' + m[1] + '">' + s[a:] + "</function>", T, reader); P = C[0][1] if len(C) == 1 else None
+        if P is None: P = pairs(s, i, D, reader, t[max(0, m.start() - 1):m.start()] == "<"); P, z = P if isinstance(P, tuple) else (P, None)
+        if P is None:
+            u = re.match(r">\s*([^<>\n]+?)\s*</" + re.escape(m[1]) + r"\s*>", t[m.end():])          # <tool>value</tool>
+            if u and t[max(0, m.start() - 1):m.start()] == "<" and D: P = {next(iter(D)): as_doc(html.unescape(u[1]), next(iter(D.values())) if reader == "B" else None)}
+        if P is False: return []                                                           # named values that cannot be read, or one that the tool does not have: no second look at this reply
+        if P is None and D and re.match(r"[\"']\s*[,:]\s*[\[{(]", s): return []      # "tool", [data that cannot be read]
+        if P and z is not None and (LEFT.search(s, z) or VALUE.match(s, z) and s[:z].lstrip()[:1] == "(" or MORE.match(s, z)): return []      # more data than has been read: a call to a tool that is not offered, a second set of values, a value without a name
+        if P and j + 1 < len(M) and t[max(0, m.start() - 2):m.start()] == t[max(0, M[j + 1].start() - 2):M[j + 1].start()] == "</" and M[j + 1][1] != m[1] and all(a in T[M[j + 1][1]] for x in (P if isinstance(P, list) else [P]) for a in x): return []      # </one>values</other>, and the values fit both: whose they are is not plain
+        if P: out += [(m[1], x) for x in (P if isinstance(P, list) else [P])]
+        elif not D and t[max(0, m.start() - 1):m.start()] == "<" and re.match(r"\s*/?>", s): out.append((m[1], {}))      # <tool> of a tool without parameters
+    return [c for c in out if c[1] or not any(n == c[0] and P for n, P in out)] + other_python(t, T)
+def pairs(s, i, D, reader, xml):
+    K = "|".join(sorted(map(re.escape, D), key=len, reverse=True)); P = {}
+    if not K: return None
+    had = []
+    z = i; key = re.compile(r"(<?)[\"']?(?<!\w)(" + K + r")(?!\w)[\"']?\s*(?:=|:|>)\s*"); i = max(0, i - 2) if not key.match(s, i) and key.match(s, max(0, i - 2)) else i
+    while True:
+        k = key.match(s, i) or key.match(s, max(0, i - 1)) or key.match(s, max(0, i - 2))
+        if not k: return False if P and re.match(r"[\s,;>|]*<?[\"']?(?!(?:params?|parameters?|arguments?|args|kwargs|functions?|TOOLCALL)\b)[A-Za-z_][\w.-]*[\"']?\s*(?:=|(?<=\w)>\s*[^\s<]|:\s*[\"'\[{\d])", s[z:]) else (had + [P], z) if P else None      # a parameter that the tool does not have: no second look. Other text behind the last value is no part of the call
+        if k[2] in P:                                                                      # the same names again: the next call
+            if k[2] != next(iter(P)) or not (xml or k[1] or re.search(r"[)\]}]", s[z:k.start(2)])): return False      # but not within the same brackets
+            had.append(P); P = {}
+        xml = xml or bool(k[1]); i = k.end(); c = s[i:i + 1]
+        if k[2] == "type" and word(s[i:i + 12].strip("\"' ")): return False                # type="dict" may be a label and no value
+        if c and c in "\"'":
+            q = re.compile(re.escape(c) + r"(?=\s*(?:[,\])}>;<\n]|/>|$)|\s+<?[\"']?(?:" + K + r")[\"']?\s*[=:>]|\s+[A-Za-z_]\w*\s*=\s*[\"'\[{\w])").search(s, i + 1)
+            if not q: return False
+            v, i = s[i + 1:q.start()], q.end(); P[k[2]] = as_doc(html.unescape(v), D[k[2]] if reader == "B" else None) if xml else re.sub(r"\\([\"'])", r"\1", v)
+        elif c and c in "[{":
+            e = scan(s, i); v = s[i:e] if e else ""
+            try: x = soft_json(v)
+            except Exception: return False
+            P[k[2]] = as_doc(v, D[k[2]] if reader == "B" else None) if xml else x; i = e
+        else:
+            q = re.compile(r",\s*<?[\"']?(?:" + K + r")[\"']?\s*[=:>]|[\])}<>\n]|$").search(s, i); v = s[i:q.start()].strip(" ,"); i = q.start()
+            if not v or re.search(r"[\"'`]", v): return False
+            P[k[2]] = as_doc(html.unescape(v), D[k[2]] if reader == "B" else None) if xml else bare(v)
+        w = re.compile(r"\s*,?\s*type\s*=\s*[\"']?([\w\[\]]+)[\"']?|(?:[\s/>]*</(?:" + K + r")\s*>(?=\s*(?:<|$)))+|\s*</" + re.escape(k[2]) + r"\s*>").match(s, i) if "type" not in D or "</" in s[i:i + 4] else None      # </a>, and a type written behind the value
+        if w and w[1] and word(w[1]) and xml: P[k[2]] = as_doc(html.unescape(v), {"type": word(w[1])} if word(w[1]) != D[k[2]].get("type") else D[k[2]])      # a type written behind the value counts, for both readers
+        i = w.end() if w else i; z = i; i = fill(D).match(s, i).end()
 def lenient(reply, tools, reader="B"):
     if isinstance(reply, (list, dict)): reply = json.dumps(reply)
     if not isinstance(reply, str) or not reply.strip(): return []
     t = re.sub(r"<think(ing)?>.*?</think\1>", " ", reply, flags=re.S); t = re.split(r"<think(?:ing)?>", re.split(r"</think(?:ing)?>", t)[-1])[0].replace("\\_", "_"); T = props(tools)      # thinking that never ends is no reply
+    C = first_look(t, T, reader)
+    L = []; [L.append(c) for c in by_name(t, T, reader) if c not in L]
+    part = lambda c, C: any(c[0] == n and c[1] != P and isinstance(P, dict) and all(a in P and P[a] == v for a, v in c[1].items()) for n, P in C)
+    if len(C) > 1 and t.count("{") > t.count("}") and part(C[-1], C[:-1]): C = C[:-1]       # the same call again, cut off by the end of the reply
+    if whole(C, tools): L = [c for c in L if c in C or not part(c, C)]                     # a part of a call that has been read is no new call
+    if whole(C, tools) and not (len(L) > len(C) and all(c in L for c in C)): return C      # the second look may also add calls to those already read
+    return L if whole(L, tools) and len(L) >= len(C) else C                                # the second look counts only if it gives whole calls, and no fewer than the first
+def first_look(t, T, reader):
     inner = re.findall(r"<TOOLCALL>(.*?)(?:</TOOLCALL>|$)", t, re.S)
     for part in (["\n".join(inner)] if inner else []) + [t]:                               # inside the tag first, then the whole reply
         for f in (soft_xml, soft_blobs, soft_python, soft_loose):
-            try: C = f(part, T, reader) if f is soft_xml else f(part, T)
+            try: C = f(part, T, reader) if f is soft_xml else f("\x00".join(inner) if f is soft_blobs and part is not t and len(inner) > 1 else part, T)
             except RecursionError: C = []                                                  # thousands of brackets in each other
             if C:
                 if f is soft_python: C = C + other_python(part, T)

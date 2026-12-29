@@ -1,0 +1,6 @@
+# The three tests of notes/rules_format_frozen.md with the reader as it was before its repair of 29 December 2026: numbers beside the result (section 7), no verdict of the test.
+#   Rscript R/fmt_before.R dev|nov     reads data/store/fmt_NAME_before.csv (python/fmt_before.py store NAME); nov only after the test, writes results/fmt_before_tests.csv
+suppressPackageStartupMessages(library(data.table)); options(width = 200); name <- commandArgs(TRUE)[1]; stopifnot(name %in% c("dev", "nov"), "only after the verdicts of the test are saved" = name == "dev" || file.exists("results/fmt_verdicts.csv"))
+for (x in as.list(parse("R/fmt_test.R"))) if (is.call(x) && identical(x[[1]], as.name("<-")) && is.name(x[[2]]) && (as.character(x[[2]]) %in% c("READ", "LIMIT", "FLOOR", "CANNOT", "ORDER") || is.call(x[[3]]) && identical(x[[3]][[1]], as.name("function")))) eval(x)      # its functions and limits, nothing else
+b <- paste0(name, "_before"); Z <- changes(b, enter(b)); R <- lapply(ORDER, function(o) test(Z, o[1], o[2])); v <- vapply(R, verdict, ""); open <- TRUE; for (i in 1:3) { if (!open) v[i] <- "not judged"; open <- open && v[i] == "pass" }
+out <- rbindlist(Map(function(x, n, w) x[, `:=`(test = n, would_be = w)], R, names(ORDER), v)); print(show(out)); fwrite(out, if (name == "nov") "results/fmt_before_tests.csv" else "data/derived/fmt/dev_before_tests.csv")

@@ -1,7 +1,7 @@
 models,reader,n,questions,average_change,movement,control
 new prompt,official,38,2194,2.8055,3.5084,3.5084
-new prompt,A,38,2194,0.6933,1.2164,2.1389
-new prompt,B,38,2194,0.6933,1.2164,2.1389
+new prompt,A,38,2194,0.3778,0.9320,2.0032
+new prompt,B,38,2194,0.3778,0.9320,2.0032
 old set-up,official,20,2194,0.1800,0.2917,0.2917
-old set-up,A,20,2194,-0.0479,0.0846,0.2693
-old set-up,B,20,2194,-0.0479,0.0846,0.2693
+old set-up,A,20,2194,-0.0456,0.0804,0.2693
+old set-up,B,20,2194,-0.0456,0.0804,0.2693

@@ -1482,11 +1482,57 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - *Consequence, by the rules:* the test is not opened. The reader may be repaired once, without any score; both reviews sign, the rules are committed again, and a new sample is drawn on a later day. After a second failure the test is not held.
 - Record: `results/fmt_reader_check_round1.json`.
 
+**X-036. What the 18 misses are, and why mending only them would not do.** `done`
+- *Correction to A-042:* 16 are right calls in damaged layouts (several values in one tag, mixed or missing quotation marks, one broken call among several, a wrong closing bracket). In the other two the layout was sound and the type of a value was at issue. About nine of the 18 are one of a kind.
+- A repair of just those nine layouts leaves others like them unseen. By my estimate the next check would then fail about every second time, and after a second failure the test is not held.
+
+**A-043. The reader is repaired once.** `both reviews: round 22`
+- *First look:* mends the layouts above. *Second look, new:* if the first look gives no whole calls, the program searches for the name of an offered tool and then its parameters by name. It counts only if every call is complete and nothing is left over. The maintainers' reader and the grader are untouched.
+- *Data used:* the 1,000 replies of round 1 and open replies: 46,800 of the nine development models and 185,209 of the update B2 (58 models). Nothing else of November was read. This is wider than the rule "repaired once from these replies", and the rules now say so.
+
+| Blindly read replies | Read | Old reader differs | New reader differs | Repair had used these blind readings? |
+|---|---|---|---|---|
+| November, round 1 | 1,000 | 18 | 2 | yes |
+| Earlier development samples | 1,600 | 9 | 6 | partly |
+| Development, new sample 1 | 400 | 24 | 3 | yes |
+| Development, new sample 2 | 337 | 56 | 4 | partly |
+| Development, new sample 3 | 166 | 25 | 2 | **no** |
+| Update B2, sample 1 | 299 | 91 | 10 | yes |
+| Update B2, sample 2 | 152 | 63 | 7 | **no** |
+
+The samples hold many replies that the repair changes, so the table says what it mends and not how often the reader errs. In the two rows with "no" the blind readings were unused, but the replies were not new to the program: earlier versions had run over them. Corrections also came after these samples had been read. In the development sample they changed nothing (the same two replies differ before and after); in the second B2 sample the last one, found by a review, changed two verdicts.
+
+- *My own faults on the way:* (1) `f(params={...})` was unwrapped, which gave credit that most blind readers did not give (14 of 90 in the first B2 sample); (2) a name repeated within the same brackets made a second call; (3) a call cut off by the end of the reply counted as one more call. All found in replies of B2, none in the development models. All corrected before the second sample.
+- *Found by a review and corrected:* the second look overlooked calls to tools that are not offered (281 of 317 made-up cases) and dropped values without a name. Its fix was checked against every sample above and taken as it stands: 7 unfair credits less in B2, 2 fair ones lost, no verdict changed in development.
+- *Instructions for the blind readers made clearer* at five points that readers had taken both ways. The program does what they now say. Two of the 18 (whole numbers in a list described as floats; `null` with a written type of text) were not repaired: the instructions now say that the program was right. Without these two, round 1 would have had 16 errors and failed too.
+- *Known and left:* the same attribute twice in one tag counts as two calls; numbers in a list written with one tag for each item stay text (no case among 621 lists of numbers in development, none in round 1); the second look can take the description of a tool for a call, so this reader must not be used on questions that want no call.
+
+**R-100. The repair moves the development numbers towards our prediction.** `development, no evidence`
+
+| Movement of a typical model, points | Maintainers' reader | B before | B after | Credit at random |
+|---|---|---|---|---|
+| All 26 prompts, 9 models | 17.4 | 2.5 | 2.0 | 5.8 |
+| Prompts for the same form, 9 models | 12.0 | 1.2 | 1.0 | 5.2 |
+| The same, 5 models that can write every form | 3.2 | 0.7 | 0.6 | 1.9 |
+| Update B2, 38 models | 3.5 | 1.2 | 0.9 | 2.0 |
+
+Any reader that misses fewer calls does this. It is one more reason why only the held-out models can decide.
+
+- For the nine development models by themselves F1 would go from undecided to pass, and F2 and F3, not judged before, would then pass too. The chances to pass drawn from development answers hardly change (F1 47%, 63%, 95%; before 45%, 61%, 94%).
+
+**D-062. Both reviews have signed the repair; the rules are committed again.** `notes/rules_format_frozen.md; supersedes the opening day of D-060 and D-061`
+- *Changed:* description of the readers (3), record of the check (5), two more sentences that must go with any result (6), the tests with the old reader shown beside (7), development numbers (8), checksums (9). *Not changed:* question, data, measure, tests, order, limits.
+- *Safeguard asked for by a review:* after the verdicts are saved, the three tests are computed once more with the reader as it was before the repair (`python/fmt_before.py`, `R/fmt_before.R`). If the verdict would have been another one, that sentence stands beside the result.
+- *Every report of a result must say* that the reader failed its first check and was repaired once.
+- *Chance to pass round 2:* about two in three (range 40 to 90%), 4 to 8 errors expected where 9 are allowed; the second review had said 95% and withdrew it. If it fails, the test is not held and no score is ever opened for it.
+- *A slip of record:* the file committed on 28 December (9386d35f8675) differs from the one the reviews signed (8ee96b50ec52) in one line, the checksum of `python/fmt_read.py`; the two readers differ in comments only. This time the signed files are committed as they are.
+- *Next:* round 2 on 30 December 2026 at the earliest, with a new sample of 1,000 replies and the same limits.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Blind reading of 1,000 replies of November, then open the test on the 26 prompts once (D-060) | Free; 29 December 2026 or later |
+| Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
 | Second program, separate check, results page, README | The opening |
 | A test on another benchmark, if F1 or F2 passes | A new benchmark and new rules |
 | Recount MedCalc-Bench by what a model sees, by calculator | Two files (about 60 MB), not in the agreed downloads |
