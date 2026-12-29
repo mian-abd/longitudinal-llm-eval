@@ -1553,8 +1553,8 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *For kinds of question:* HELM Classic, which a review pointed out. Its runs repeat the same questions with three draws of examples, 38 models from 11 makers. Checked by us from question IDs in nine runs: the questions are the same in all three draws; in bAbI, BBQ, LSAT and TruthfulQA one draw serves all kinds of question, in MMLU and RAFT it does not.
 - *Not usable:* VAR and KAF, whose models did not answer the same questions; BigCodeBench, which publishes no raw replies. No replies downloaded, no score looked at.
 
-**R-103. Part of our new hypothesis is already known.** `checked 29 December 2026; the closest text not yet read in full`
-- That much apparent sensitivity to prompts is a matter of reading or grading the reply has been shown by Hua et al. 2025 (arXiv 2509.01790), Lyu 2026 (arXiv 2610.20639), Psychias et al. 2026 (arXiv 2612.11906) and, closest, a preprint of about November 2026, "Prompt-Robustness Tests Mostly Measure Format Compliance" (12 models, 800 questions, five prompts, rules fixed in advance). The site of the last one refuses automated access, so we know it from a search summary only.
+**R-103. Part of our new hypothesis is already known.** `checked 29 December 2026`
+- That much apparent sensitivity to prompts is a matter of reading or grading the reply has been shown by Hua et al. 2025 (arXiv 2509.01790), Lyu 2026 (arXiv 2610.20639), Psychias et al. 2026 (arXiv 2612.11906) and, closest, a preprint of November 2026, "Prompt-Robustness Tests Mostly Measure Format Compliance" (Dash; 12 models, 800 questions, five prompts, rules fixed in advance). When this entry was written we knew the last one from a search summary only; it has since been read in full (R-104).
 - *Not found so far:* a control with as much credit given at random, the movement left for each of 20 or more models, and what it means for a link between versions.
 - *Consequence:* the finding "much of it is format" is not ours, whatever tonight's test gives. A second test has to say something about linking.
 
@@ -1572,13 +1572,38 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Consequence:* State of What Art is not downloaded. No public store known to us can test on a second benchmark whether reading again halves the movement. Tonight's test, if it is held and passes, therefore stays a result on one benchmark until such a store appears, authors share their replies, or a run of our own is paid for.
 - *Question 2 goes on:* HELM Classic has 40 models with all four benchmarks; what we need is about 150 MB by the public listing.
 
+**R-104. The closest preprint, read in full.** `Dash 2026, doi 10.20944/preprints202611.0378.v1; one author, not peer-reviewed; read after our rules were frozen and before any score was opened; nothing in the rules changes`
+- *What it did.* 12 models, 800 questions (ARC-Challenge, GSM8K), 5 prompts, 48,000 answers. A strict reading, and a lenient one for the replies that the strict one could not read, both fixed before the large run.
+- *What it found.* Seven strong models changed by at most 1.8 points. Five weaker ones changed by up to 33. Of 11 significant changes, 8 were no longer significant after the lenient reading and 1 changed its sign; format made up 94% of their size. One model still lost 24 points.
+
+| | The preprint | Our frozen test |
+|---|---|---|
+| Strict against tolerant reading, fixed in advance | yes | yes |
+| Change left for each model | yes, 12 models | 40 models |
+| Task | Multiple choice, school maths | Tool calls |
+| Prompts | 5, the same answer line asked for | 26, in four forms |
+| Control: as much credit at random | no | yes |
+| Blind check of the tolerant reader | no; named there as needed | yes, failed once, second check to come |
+| Uncertainty | over questions | over makers of models |
+| What it means for linking old and new scores | no | the reason for the test |
+
+- *What we no longer call new:* splitting a change into format and answer, reading again by fixed rules, and showing what is left for each model.
+- *What still looks new:* the control, uncertainty over makers, tool calls, and the link between versions. We do not claim the blind check of the reader as new: Lyu 2026 seems to have one, which is still to be verified.
+- *Its answers are not public,* only the verdicts. The author's own estimate for the 48,000 answers is about 10 dollars.
+
+**D-066. The preprint's verdicts may serve question 1 as a description, not as a test.** `proposed; nothing downloaded`
+- Strict and lenient verdicts for every model, prompt and question are public (Zenodo 23780599, one zip of 5.3 MB, CC BY 4.0). The 12 models count for 5.5 families; our limit is 4 (D-065).
+- *Limit:* we have read its table of results. A test whose outcome is known is none. Our measure and the control on these data would be a description with somebody else's reader.
+- *A real test:* the author announces a further run on harder questions. Rules frozen before it appears would be blind.
+- *When:* after the leaderboard test is reported, with rules written first, both reviews, and the owner's yes to the download.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
 | Second program, separate check, results page, README | The opening |
-| Reading again on another benchmark (question 1 of the plan) | A store with models from at least four independent families; none known (D-065) |
+| Reading again on another benchmark (question 1 of the plan) | As a description: verdicts of the closest preprint, 5.3 MB, the owner's yes (D-066). As a test: data nobody has seen yet |
 | Kinds of question, HELM Classic (question 2 of the plan) | The leaderboard test reported first; the owner's yes to about 150 MB; then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
