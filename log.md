@@ -1567,13 +1567,19 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *First numbers, by formula alone:* for bAbI a pass is likelier than not from a true error of about 3 points; a fail only if questions of one kind move much alike.
 - *Order:* first the leaderboard test, then the closest preprint in full, then the check of the files. Nothing is downloaded without the owner's yes.
 
+**D-065. Question 1 of the plan stops for its store, before any download.** `rule: plan, section 5; no score seen`
+- The rule asks that the models count for at least four families of equal size, by base model. From the list of models in the paper: 11 models on BIG-Bench Hard count for 2.8 (six of them built on LLaMA), 16 on LMentry for 2.9.
+- *Consequence:* State of What Art is not downloaded. No public store known to us can test on a second benchmark whether reading again halves the movement. Tonight's test, if it is held and passes, therefore stays a result on one benchmark until such a store appears, authors share their replies, or a run of our own is paid for.
+- *Question 2 goes on:* HELM Classic has 40 models with all four benchmarks; what we need is about 150 MB by the public listing.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
 | Second program, separate check, results page, README | The opening |
-| A test on another benchmark, whatever F1 gives (plan, D-064) | The owner's yes to a download of 405 MB, then new rules |
+| Reading again on another benchmark (question 1 of the plan) | A store with models from at least four independent families; none known (D-065) |
+| Kinds of question, HELM Classic (question 2 of the plan) | The leaderboard test reported first; the owner's yes to about 150 MB; then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

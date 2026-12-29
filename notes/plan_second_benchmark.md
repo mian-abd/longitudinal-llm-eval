@@ -2,6 +2,8 @@
 
 *Status: a plan, not rules. No replies are downloaded and no score has been looked at. It is written before the test on the function-calling leaderboard is opened ([`rules_format_frozen.md`](rules_format_frozen.md)), so that its result cannot shape it. Draft 1 rested on a store in which half of the replies we needed do not exist; both reviews found this. Draft 3 holds the changes both asked for.*
 
+> **Update, same day, after both reviews had signed: question 1 stops for this store.** The stop in section 5 needs only the names of the models. The paper's table gives them: of the 11 largest, which took BIG-Bench Hard, six are built on LLaMA, two on T5 and one each on Falcon, MPT and StarCoder. They count for 2.8 families of equal size, and at least 4 are needed. All 16 models on LMentry count for 2.9. The file is therefore not downloaded and no reader is built. Question 1 has no store at present; section 3 stays as the design for one that has replies of models from at least four independent families under several wordings. Question 2 is not touched: 40 models have all four HELM benchmarks, and the replies, settings and question lists we would need are about 150 MB.
+
 ## 1. Why, and what for
 
 Our question is what a change in a benchmark does to the scores, and what a link between old and new scores can still do. Two statements from our own data need a test on other data:
