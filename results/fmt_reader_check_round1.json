@@ -1,0 +1,14 @@
+{
+ "run": "nov",
+ "round": 1,
+ "reader_sha256": "ca278822a4e1117f585f2f9d04727b63c2fb5974020927e150cd0c5f64964b1d",
+ "replies": 1000,
+ "errors_changed": 0,
+ "of_changed": 600,
+ "errors_wrong": 18,
+ "of_wrong": 300,
+ "errors_right": 0,
+ "of_right": 100,
+ "most_errors_in_one_cell": 0,
+ "passed": false
+}

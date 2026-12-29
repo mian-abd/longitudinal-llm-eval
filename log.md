@@ -1465,6 +1465,23 @@ After the opening we saw that in B2 the entries that want a call and those that 
 - The blind reading and, if the reader passes, the opening start on 29 December 2026 at 00:07 local time, the first day the rules allow. A second start at 05:08 only finishes what the first one left undone; nothing is drawn or opened twice.
 - The rules, the programs and the order of the steps are unchanged.
 
+## 29 December 2026
+
+**A-042. The blind check of the reader failed. No score was opened.** `rules_format_frozen.md, section 5; round 1 of at most 2`
+- 1,000 replies of November were read blind (20 sheets of 50) and the 18 with another verdict, mixed with 18 others, once more by a second blind reader.
+
+| Kind of reply | Read | Confirmed errors | Limit |
+|---|---|---|---|
+| Verdict changed by reader B | 600 | 0 | 6 |
+| Wrong by both readings | 300 | **18** | 9 |
+| Right by both | 100 | 0 | - |
+
+- The second limit is broken too: no model may have three, and two have (5 and 3).
+- All 18 go the same way: the reply makes the right call in a damaged layout, and the program misses it or reads half of it. Models: CoALM 70B (5), CoALM 8B (2), CoALM 405B (1), Qwen3 0.6B (3), Mistral Nemo (2), Mistral Medium (2), Claude Haiku 4.5 (1), Kimi K2 (1), Bielik 11B (1).
+- *What the rehearsal missed:* it gave 2 of 300 on nine development models. The damaged layouts belong to models that are not among them.
+- *Consequence, by the rules:* the test is not opened. The reader may be repaired once, without any score; both reviews sign, the rules are committed again, and a new sample is drawn on a later day. After a second failure the test is not held.
+- Record: `results/fmt_reader_check_round1.json`.
+
 ### Next
 
 | | Needs |
