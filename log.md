@@ -1576,26 +1576,43 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *What it did.* 12 models, 800 questions (ARC-Challenge, GSM8K), 5 prompts, 48,000 answers. A strict reading, and a lenient one for the replies that the strict one could not read, both fixed before the large run.
 - *What it found.* Seven strong models changed by at most 1.8 points. Five weaker ones changed by up to 33. Of 11 significant changes, 8 were no longer significant after the lenient reading and 1 changed its sign; format made up 94% of their size. One model still lost 24 points.
 
-| | The preprint | Our frozen test |
+| | The preprint | Our frozen test (not opened yet) |
 |---|---|---|
 | Strict against tolerant reading, fixed in advance | yes | yes |
 | Change left for each model | yes, 12 models | 40 models |
+| Each change of each model tested | yes, 48 paired tests, corrected for their number | no, intervals only for the average over models |
+| Each change split exactly into format and answer | yes | no |
+| What it means for choosing a model | yes | no |
 | Task | Multiple choice, school maths | Tool calls |
 | Prompts | 5, the same answer line asked for | 26, in four forms |
-| Control: as much credit at random | no | yes |
+| Control: as much credit at random | no (its supplement is not read) | yes |
 | Blind check of the tolerant reader | no; named there as needed | yes, failed once, second check to come |
-| Uncertainty | over questions | over makers of models |
+| Uncertainty | over questions | over makers of models and over questions |
 | What it means for linking old and new scores | no | the reason for the test |
 
 - *What we no longer call new:* splitting a change into format and answer, reading again by fixed rules, and showing what is left for each model.
 - *What still looks new:* the control, uncertainty over makers, tool calls, and the link between versions. We do not claim the blind check of the reader as new: Lyu 2026 seems to have one, which is still to be verified.
 - *Its answers are not public,* only the verdicts. The author's own estimate for the 48,000 answers is about 10 dollars.
+- *Corrected after review, the same day:* the first version of this table left out three things that the paper does and we do not (the rows on testing, splitting and choosing), and described our unopened test as if it were done. That both readings were fixed in advance is the author's account.
 
-**D-066. The preprint's verdicts may serve question 1 as a description, not as a test.** `proposed; nothing downloaded`
+**D-066. The preprint's verdicts may serve question 1 as a description, not as a test.** `approved by the project's owner on 29 December 2026; downloaded, grades not opened`
 - Strict and lenient verdicts for every model, prompt and question are public (Zenodo 23780599, one zip of 5.3 MB, CC BY 4.0). The 12 models count for 5.5 families; our limit is 4 (D-065).
 - *Limit:* we have read its table of results. A test whose outcome is known is none. Our measure and the control on these data would be a description with somebody else's reader.
-- *A real test:* the author announces a further run on harder questions. Rules frozen before it appears would be blind.
-- *When:* after the leaderboard test is reported, with rules written first, both reviews, and the owner's yes to the download.
+- *A possible test:* the author announces two further runs, one with harder questions and one larger. Rules frozen before one of them appears would be blind. It may be too weak: the five models that move here count for 2.8 families, and we ask for 4.
+- *When:* after the leaderboard test is reported, with rules written first and both reviews.
+- *Downloaded:* one zip, 5.3 MB, its checksum is the one Zenodo states. Looked at: file names, column names, the author's code as text, and the structure without grades (12 models, 5 prompts, 800 questions, no gap, no double).
+
+**A-045. What we compute on these data is written before any grade is opened.** `notes/describe_dash.md, python/dash_store.py, R/describe_dash.R`
+- The measure, the control and the intervals are the functions of the frozen test, taken from its file unchanged. The paragraph that will be reported is fixed too, whatever comes out.
+- *Expected, because we know the paper:* a clear fall under the lenient reading. Not known: what credit at random would do.
+- *Tried on random grades:* no movement comes out where none was put in (0.3 points, and 0.5 when grades are dealt anew). The path for the real data was tried on a made-up package of the same shape. It refuses the real one until the leaderboard test is reported.
+- *Changed after two reviews, before any grade was opened:*
+  - Our measure compares a model with the others. If five of 12 fall together, models that never move seem to move too. So it is read as one number for all 12, and each model's own movement and its largest change from the baseline prompt stand beside it.
+  - The table of grades is written only after our changes agree with the author's 48. Tried with a made-up package: a table wrong by 1 point in one pair stops the program and leaves nothing behind.
+  - Most of the outcome can be worked out from the table printed in the paper, and the note now says so: about 6 points strict, 2.1 to 2.5 lenient, both intervals very probably include 0, and nearly all that is left is one model's.
+  - *The reviews disagreed* on whether the intervals belong in the paragraph. The numbers stand in the table only, because in the paragraph they read like a verdict. Where an interval includes 0, the paragraph says in words that the data do not show the effect. Both reviews signed this version.
+  - 85 of the 48,000 replies were not finished (counted without grades). They can shift one model by at most 1.0 point between two prompts, every other by at most 0.5.
+- *A stronger way, for the project's owner to decide later:* a small run of our own on this design, with models of at least eight makers. We would hold the replies, so our reader and a blind check would be possible. Not priced, not approved.
 
 ### Next
 
@@ -1603,7 +1620,7 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 |---|---|
 | Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
 | Second program, separate check, results page, README | The opening |
-| Reading again on another benchmark (question 1 of the plan) | As a description: verdicts of the closest preprint, 5.3 MB, the owner's yes (D-066). As a test: data nobody has seen yet |
+| Reading again on another benchmark (question 1 of the plan) | As a description: grades of the closest preprint, downloaded, not opened; after the leaderboard test (A-045). As a test: data nobody has seen yet |
 | Kinds of question, HELM Classic (question 2 of the plan) | The leaderboard test reported first; the owner's yes to about 150 MB; then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

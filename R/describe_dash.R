@@ -1,0 +1,24 @@
+# A description, no test: movement of single models between prompts in the grades published with Dash (2026), strict and lenient. What is computed and said: notes/describe_dash.md
+#   Rscript R/describe_dash.R dry     random grades (data/store/dash_dry.csv; writes to data/derived/fmt only)
+#   Rscript R/describe_dash.R real    results/dash_numbers.csv, dash_models.csv, dash_links.csv; python/dash_store.py real comes first and refuses before the test on the leaderboard has been reported
+# movement(), sizes(), lift(), test() and the rest are taken from R/fmt_test.R by name, unchanged
+suppressPackageStartupMessages(library(data.table)); options(width = 200); mode <- commandArgs(TRUE)[1]; stopifnot(mode %in% c("dry", "real")); out <- if (mode == "real") "results/dash_" else "data/derived/fmt/dash_dry_"
+stopifnot("R/fmt_test.R is not the frozen file" = tools::sha256sum("R/fmt_test.R") == "a3880d75275f5a60d3f3c8d9b728ac05132236bdf603ba8d27d6a9c393520349")
+LIMIT <- .5; FLOOR <- 1; CANNOT <- .25; READ <- c("official", "lenient"); src <- parse("R/fmt_test.R"); want <- c("movement", "root", "sets", "sizes", "lift", "take", "numbers", "test", "nothing", "links", "show")
+for (e in as.list(src)) if (is.call(e) && identical(e[[1]], as.name("<-")) && is.name(e[[2]]) && as.character(e[[2]]) %in% want) eval(e); stopifnot(all(vapply(want, exists, TRUE)))
+D0 <- fread(sprintf("data/store/dash_%s.csv", mode)); setnames(D0, c("strict", "condition", "question_id"), c("official", "prompt", "question"))
+enter <- function(D) {                                                                              # the shape that the functions of the test want: every question is its own unit, all prompts ask for the same form
+  D <- copy(D); m <- sort(unique(D$model)); p <- sort(unique(D$prompt)); q <- sort(unique(D$question)); D[, `:=`(i = match(model, m), j = match(prompt, p), k = match(question, q), form = "one answer line")]; stopifnot(nrow(D) == length(m) * length(p) * length(q), !anyDuplicated(D[, .(i, j, k)]))
+  fill <- function(v) { a <- array(0, c(length(m), length(p), length(q))); a[cbind(D$i, D$j, D$k)] <- 100 * v; a }
+  S <- lapply(setNames(nm = READ), function(r) fill(D[[r]])); attr(S$lenient, "up") <- fill(D$lenient > D$official); attr(S$lenient, "down") <- fill(D$lenient < D$official)
+  list(S = S, n = rep(1L, length(q)), models = m, family = D$family[match(m, D$model)], prompts = p, form = rep("one answer line", length(p)), writes = rep(TRUE, length(m)), D = D)
+}
+alone <- function(A, n) { mc <- apply(A, c(1, 3), mean); for (j in seq_len(dim(A)[2])) A[, j, ] <- A[, j, ] - mc; root(rowSums(rowSums(A, dims = 2)^2 - rowSums(A^2, dims = 2)) / ((sum(n)^2 - sum(n^2)) * (dim(A)[2] - 1))) }      # a model's own movement: only its own mean over the prompts is taken off, not what the other models do
+change <- function(D, y, m) { a <- D[, .(p = 100 * mean(get(y))), by = .(model, prompt)]; a[, d := p - p[prompt == "baseline"], by = model]; a[, .(d = d[which.max(abs(d))]), by = model][match(m, model), d] }      # the largest change from the baseline prompt in points, as the paper counts it
+part <- list("All 800 questions" = D0, "ARC-Challenge" = D0[benchmark == "ARC-Challenge"], "GSM8K" = D0[benchmark == "GSM8K"]); N <- M <- L <- NULL
+for (w in names(part)) { Z <- enter(part[[w]]); x <- test(Z, "all", "lenient"); P <- sets(Z$form, "all")
+  N <- rbind(N, x[, questions := w]); M <- rbind(M, data.table(questions = w, model = Z$models, family = Z$family, strict = sizes(Z$S$official, Z$n, P), lenient = sizes(Z$S$lenient, Z$n, P), random = sizes(lift(Z$S$official, Z$S$lenient, Z$n, P), Z$n, P), strict_alone = alone(Z$S$official, Z$n), lenient_alone = alone(Z$S$lenient, Z$n), random_alone = alone(lift(Z$S$official, Z$S$lenient, Z$n, P), Z$n), change_strict = change(part[[w]], "official", Z$models), change_lenient = change(part[[w]], "lenient", Z$models), wrong_made_right = rowSums(attr(Z$S$lenient, "up")) / rowSums(100 - Z$S$official)))
+  L <- rbind(L, links(Z)[, .(error_line = sqrt(mean(error2)), error_same_score = sqrt(mean(same2)), spread_of_models = mean(spread)), by = reader][nothing(Z), on = "reader"][, questions := w]) }
+M[, share_left := lenient_alone^2 / sum(lenient_alone^2), by = questions]                             # how much of what the lenient reading leaves is one model's, from the own movements
+print(show(dcast(N, questions + df ~ what, value.var = "estimate"))); print(show(N[what %in% c("official", "halved", "better"), .(questions, what, estimate, se_families, se_questions, low, high)])); print(show(L)); if (mode == "dry") print(show(M[questions == "All 800 questions"]))
+fwrite(N, paste0(out, "numbers.csv")); fwrite(M, paste0(out, "models.csv")); fwrite(L, paste0(out, "links.csv")); cat("written:", paste0(out, c("numbers", "models", "links"), ".csv"), "\n")
