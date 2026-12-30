@@ -10,7 +10,7 @@ cannot, and fit audits do not rescue them.
 
 > **Status, 2026-12-30.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench) and five updates of one public leaderboard for function calling.
 > One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below worked in some cases and failed in others.
-> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). The one planned after it **was not held**, because our reader of replies failed its blind check twice ([why](notes/results_format.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). The one planned after it **was not held**, because our reader of replies failed its blind check twice ([why](notes/results_format.md)). The third, on kinds of question, **passed its first part**, as expected; its second part passed by a hair and does not support more ([results](notes/results_helm.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
 ## The newest test: not confirmed
@@ -101,7 +101,7 @@ Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/ru
 - **What went wrong.** Both totals were within the limits. But our reader misread five of the eight replies of `CoALM-70B` among the 300, and two errors are allowed for one model. In these replies it mixes up the brackets of its calls. A person can still read them; our reader kept a stray bracket as part of a value, or found no call. The model had five errors in the first check too. The repair mended those five, but not these other layouts.
 - **Why we do not leave that model out.** It would change the rules after seeing the outcome. The limit for a single model was there for this case: a model that our reader cannot read would seem to move between prompts when only the reading does.
 - **What is not ours.** That much of the movement between prompts is only format or grading has been shown by others in 2025 and 2026 ([`log.md`](log.md), R-103). The closest work ([Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1); 12 models, multiple choice and school maths) also fixed a strict and a lenient reading in advance, splits every change into format and answer, and tests what is left for each model. The test would have added the control with credit at random, uncertainty over makers of models, tool calls, and what it means for comparing old and new scores.
-- **Next.** Do kinds of question move differently on a second benchmark? [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md) (draft).
+- **Next.** Do kinds of question move differently on a second benchmark? Tested below.
 
 ### The same measure on the grades of another study
 
@@ -109,24 +109,25 @@ Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/ru
 
 Paper: [Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1). All numbers and limits: [`notes/results_dash.md`](notes/results_dash.md). Written down beforehand: [`notes/describe_dash.md`](notes/describe_dash.md).
 
-### Next test, rules frozen: do all kinds of question move together?
+### Do all kinds of question move together? No, but one family of questions carries it
 
-When a set-up changes, the average may hide that some kinds of question gain while others lose. We saw that once (above) and now test it on other data: 38 older models in the public store of HELM Classic, which answered the same questions three times, each time with five other examples in the prompt. bAbI, with 20 kinds of question, decides. No score of it has been read. Rules: [`notes/rules_helm.md`](notes/rules_helm.md), frozen on 30 December 2026.
+When a set-up changes, the average may hide that some kinds of question gain while others lose. We saw that once (above) and tested it on other data: 38 older models in the public store of HELM Classic answered the same 1,000 questions of bAbI three times, each time with five other examples in the prompt. Rules frozen and pushed first ([`notes/rules_helm.md`](notes/rules_helm.md)), opened once, on 30 December 2026.
+
+![Change of each kind of question from the first to the third set of examples](figures/helm_kinds.png)
 
 ```mermaid
 flowchart TD
     A["38 models, 1,000 questions of 20 kinds,<br/>the same under three sets of examples"] --> B["For each kind: how far does the average shift<br/>of the other 19 kinds miss its own shift?"]
-    B --> C{"Typical miss, 90% interval"}
-    C -->|"all above 2 points, also without<br/>the kind that moves most"| P["Passed: the kinds moved<br/>by different amounts"]
-    C -->|"all below 2 points"| F["Failed: the kinds moved alike,<br/>to within 2 points on average"]
-    C -->|"otherwise"| U["Undecided"]
-    P --> Q{"The same among the 11 kinds that<br/>never had an example of their own"}
-    Q -->|"holds"| W["The wider statement is supported"]
-    Q -->|"fails"| N["The kinds that moved apart are among<br/>those with an example of their own"]
-    Q -->|"undecided"| O["The wider statement stays open"]
+    B --> P["<b>First part: passed</b><br/>typical miss 6.4 points (5.8 to 7.0), limit 2<br/>expected beforehand, weak evidence"]
+    P --> Q["<b>Second part: passed by 0.02 points</b><br/>11 kinds that never had an example of their own<br/>second program: undecided"]
+    Q --> W["<b>We do not lean on the second part.</b><br/>Two of the 11 ask the same question as two kinds<br/>that had examples. Without them: 1.4 points"]
 ```
 
-A pass in the first part is what we expect, so it would be weak evidence. The second part is open.
+- **What moved is one family.** Four kinds that ask where a person is fell by 19 points from the first to the third set of examples; the other 16 moved by +0.4 on average. The third set has no such example.
+- **What it means for a link.** The average shift of other questions was hardly a better forecast for one kind than no shift at all (off by 6.4 and 6.6 points). Questions that connect two versions must include the kinds whose presentation changed.
+- **What speaks against it.** By an earlier rule of ours the test would have been stopped, because a development set was too noisy; we changed that rule before opening it. The grouping of the four kinds was found afterwards. Part of the fall is the form of the reply. The models are old. That examples like the question help is known.
+
+All numbers and limits: [`notes/results_helm.md`](notes/results_helm.md).
 
 ### Our own runs: nothing bought
 

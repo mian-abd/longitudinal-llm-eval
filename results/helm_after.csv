@@ -1,0 +1,17 @@
+"reading","what","kinds","K","low","high"
+"official","all kinds",20,6.36,5.77,6.96
+"official","the four that ask where a person is, as one kind",17,4.25,3.72,4.77
+"official","without the four",16,2.53,1.84,3.24
+"official","without the four and kind 4",15,1.55,0.81,2.26
+"official","never an example of their own",11,5.34,4.61,6.1
+"official","of these, without 11",10,2.82,2.02,3.66
+"official","of these, without 1 and 11",9,1.36,0.72,1.97
+"official","of these, without 1, 11 and the three near zero",6,1.59,0.71,2.41
+"lenient","all kinds",20,5.41,4.79,6.03
+"lenient","the four that ask where a person is, as one kind",17,3.84,3.28,4.41
+"lenient","without the four",16,2.72,2.04,3.42
+"lenient","without the four and kind 4",15,1.84,1.14,2.54
+"lenient","never an example of their own",11,4.36,3.6,5.13
+"lenient","of these, without 11",10,2.29,1.49,3.11
+"lenient","of these, without 1 and 11",9,1.72,1.02,2.42
+"lenient","of these, without 1, 11 and the three near zero",6,2.27,1.37,3.18

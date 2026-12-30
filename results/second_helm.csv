@@ -1,0 +1,30 @@
+what,kinds,K,low,high
+all kinds,20,6.359812,5.707875,7.022221
+without the kind that moves most,19,5.582543,4.886009,6.293060
+kinds that never have an example of their own,11,5.344193,4.581018,6.125520
+"of these, without the kind that moves most",10,2.818823,1.932194,3.768394
+kinds that have one,9,8.061291,6.968738,9.177488
+kinds whose right answer the examples never show,6,1.242857,0.703838,1.783887
+no shift at all,20,6.570585,,
+"average shift, draws 1 and 2",20,-0.747349,,
+"average shift, draws 1 and 3",20,-3.502294,,
+"average shift, draws 2 and 3",20,-2.754945,,
+gain of a kind from an example of its own,9,4.299808,,
+draws 1 and 2,20,3.942964,3.216694,4.691515
+draws 1 and 3,20,8.746962,7.863013,9.645082
+draws 2 and 3,20,5.411590,4.483847,6.365227
+yes and no count the same,20,6.273032,5.644682,6.911496
+start of the reply counts,20,6.367118,5.714874,7.029851
+without AI21,20,6.372392,5.719410,7.035799
+without Aleph Alpha,20,6.371177,5.732411,7.019951
+without Anthropic,20,6.280346,5.620257,6.951316
+without BigScience,20,6.336097,5.691155,6.991369
+without Cohere,20,6.111032,5.459047,6.773977
+without EleutherAI,20,5.978772,5.327476,6.640920
+without Meta,20,6.211795,5.562172,6.872292
+without Microsoft,20,6.211102,5.551153,6.882041
+without OpenAI,20,7.092822,6.357833,7.839820
+without Writer,20,6.702251,6.034820,7.380110
+without Yandex,20,6.477478,5.816364,7.149142
+kinds dealt anew among questions of like level,20,1.652670,,
+kinds dealt anew freely,20,0.197955,,

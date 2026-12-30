@@ -8,6 +8,8 @@
 
 > **Third update, 30 December 2026.** The leaderboard test was not held, because our reader failed its blind check twice ([`results_format.md`](results_format.md)). The description on the published verdicts is done ([`results_dash.md`](results_dash.md)). Question 1 now needs new data and a reader that passes its check. Question 2 needs no reader of ours and comes next.
 
+> **Fourth update, same day.** Question 2 is answered as far as bAbI can: opened once, first part passed, second part passed by 0.02 points and not relied on ([`results_helm.md`](results_helm.md); log, A-051 to D-072). This plan is finished, except for question 1, which has no data.
+
 ## 1. Why, and what for
 
 Our question is what a change in a benchmark does to the scores, and what a link between old and new scores can still do. Two statements from our own data need a test on other data:

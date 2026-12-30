@@ -1757,12 +1757,29 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - Noise: s 11.4; chance to pass at a true K of 4 over 99%, to fail at a true K of 0 98%.
 - Nothing else had been computed when this was written.
 
+**A-052. Second program and separate check of bAbI.** `results/second_helm.csv, results/second_helm_compare.csv; two reviews with programs of their own`
+- *Second program:* same K in every row that is not made by chance (differences up to 0.0007). In the row "of these, without the kind that moves most" its lower limit is 1.93, ours 2.02. So its second part is **undecided**. By D-070 our frozen program decides and the page says both.
+- *Which interval is better there:* the second one. On the ten kinds' real questions, set to a true K of 2 (40,000 tables), ours passes wrongly in 6.7%, theirs in 5.0%. Ours gives a kind one noise for all draws.
+- *Verdicts recomputed from the raw replies by both reviews:* 0 of 114,000 differ. K, limits and the table by kind are the same.
+
+**R-108. What carries the two passes.** `exploratory, groups chosen after the result; python/helm_lenient.py, R/helm_after.R, results/helm_after.csv, figures/helm_kinds.png`
+- Kinds 1, 11, 12 and 13 ask where a person is, in one form of question. Examples of 12 and 13 stand in draws 1 and 2, none in draw 3. The four hold 69% of the squares and fell by 19.0 points from draw 1 to 3; the other 16 moved by +0.4.
+- Two of the four, 1 and 11, are among the 11 kinds "that never had an example of their own". Without them K is 1.36 (0.72 to 1.97): by our own limit a fail. Our guard left out one kind and two relatives got past it. The prompts were open, so we could have seen this before the freeze.
+- Not only the missing example: 11, 12 and 13 fell by 7 to 12 points from draw 1 to 2 as well, and kinds 10 and 14 lost their examples and did not fall.
+- Part is the form of the reply: with a lenient reading K is 5.41 for all kinds and 2.29 (1.49 to 3.11) for the 11 without kind 11.
+- *Broad:* 33 of 38 models, 10 of 11 makers.
+
+**D-072. What we claim from bAbI.** `both reviews agree`
+- *Claimed:* on bAbI the average shift of other kinds is a poor forecast for one kind, hardly better than no shift (6.4 against 6.6 points). Weak evidence, as said beforehand.
+- *Not claimed:* that kinds move apart when the change is not aimed at them; that kinds without a matching example are safe; a rule for which kinds move; anything on revised questions or models of 2026. It does not repeat B2 either: there the average stood still, here it fell by 3.5 points.
+- *Lesson for the next rules:* a guard must take out groups that belong together (questions of one form, categories that are related, models of one maker), not only the single largest one. Such groups are named before the freeze.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069), second program ready (D-070). bAbI is opened once the change of D-071 is pushed |
+| MMBench 1.0 to 1.1: do the identical questions speak for the removed ones, with 54 makers? | Rules being drafted; nothing read |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |
