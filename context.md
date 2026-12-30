@@ -14,11 +14,16 @@ What a revision does to a link depends on what was changed, and on whether one a
 | What was changed | All models together | One model |
 |---|---|---|
 | **The kept questions** (options, wording) | The link through them breaks: off by about 15 points on MMLU to MMLU-Pro. **Passed** frozen tests on MMLU; exploratory on GSM8K. Running ten older models again repairs it on MMLU (**passed**), not within our limit on LiveBench (**failed**) | A line forecasts one model within 2 to 8 points; exploratory |
-| **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed** | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory |
+| **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed** | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory. The same MMLU questions at two places, HELM and the first Open LLM Leaderboard: 1.8 points (0.7 to 5.2), **undecided** at a limit of 1.5 |
 | **The pool the questions come from** (kind, source) | One kind of question hardly forecasts the shift of another: bAbI, **passed**, weak evidence. Kept questions of LiveBench missed the limit, one case | MMLU-Pro: 3 to 4 times as far on questions of other sources, even with 5,222 of them; exploratory. Inside MMLU it is as much between science and the humanities (about 3 points), and nothing between random halves; exploratory. MMBench: added questions missed by 2.0 points, **undecided**. HellaSwag, ActivityNet to WikiHow: 1.9 points, **above the limit** of 1.5, narrowly; the reason (source, subject, length, few topics) stays open |
 | **Questions only, set-up kept** (a few to all of them) | Whether identical questions link as well as ten reruns: **undecided**, twice, on the function-calling leaderboard (T1) | Whole scores: 0.2 to 1.2 times the expected error (17 comparisons, in 6 of them old answers were used again); exploratory. For the untouched questions alone, bars that know which questions are shared did not always hold |
 
-So a link through kept questions, with the usual error bar for one model, needs three things as far as we can see: **the questions did not change, they are asked and graded the same way, and they come from the same pool as the questions they stand for.** We do not know that the list is complete. A missing condition does not always show either: on GSM8K the bars held although every question had been rewritten, but with 100 old questions those bars were 7 to 8 points wide on each side and could hardly fail.
+So a link through kept questions, with the usual error bar for one model, **assumes** three things: **the kept questions did not change; both versions are asked, run and graded the same way; the kept questions come from the same pool as those they stand for.** The evidence differs:
+1. *Unchanged questions:* breaking this breaks the link for averages; frozen tests on MMLU **passed**.
+2. *Same way of asking and grading:* **not confirmed for averages** (failed in 3 of 3 cases) and **not settled for single models** (undecided). We keep it as a precaution, and what we have on it is exploratory.
+3. *Same pool:* **above the limit** in one test (HellaSwag), narrowly, which does not settle it.
+
+We do not know that the list is complete. A broken assumption does not always show either: on GSM8K the bars held although every question had been rewritten, but with 100 old questions those bars were 7 to 8 points wide on each side and could hardly fail.
 
 Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md).
 
@@ -46,7 +51,10 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 | When the examples in the prompt are exchanged, the average shift of the other kinds of question misses the shift of one kind by more than 2 points (bAbI in HELM Classic) | **Passed** a frozen test (6.4 points, 5.8 to 7.0); expected beforehand, weak evidence |
 | The same among the 11 kinds that never had an example of their own | **Passed by 0.02 points, not relied on**: second program undecided; carried by two kinds that ask the same question as two kinds with examples (without them 1.4 points) |
 | On the questions that came in with MMBench 1.1, a model lies more (or less) than 2 points from where its result on the questions that stayed puts it | **Not settled**: undecided in a frozen test (1.98 points, 1.61 to 2.46) |
-| From ActivityNet to WikiHow in HellaSwag, one model typically misses its forecast by more than 1.5 points beyond the noise | **Above the limit** in a frozen test, narrowly (1.90 points, 1.57 to 2.35); expected. By its rules it cannot support the third condition: the second arm had too few topics for a verdict, and the reason stays open ([`notes/results_hellaswag.md`](notes/results_hellaswag.md)) |
+| From ActivityNet to WikiHow in HellaSwag, one model typically misses its forecast by more than 1.5 points beyond the noise | **Above the limit** in a frozen test, narrowly (1.90 points, 1.57 to 2.35); expected. By its rules it cannot support the third assumption: the second arm had too few topics for a verdict, and the reason stays open ([`notes/results_hellaswag.md`](notes/results_hellaswag.md)) |
+| The same MMLU questions, asked, run and graded at two places: one model typically misses its forecast by more, or less, than 1.5 points | **Not settled**: undecided in a frozen test (1.79 points, 0.73 to 5.19). The range comes from one maker's two models; seen afterwards, no verdict ([`notes/results_two_places.md`](notes/results_two_places.md)) |
+| The same when one organisation repeats its run with the same program (MMLU, ten makers, at least 35% right) | **Below the limit** in the same test, not by much (0.57 points, 0.26 to 1.36). Not shown to differ from the row above |
+| The same on GSM8K, HELM to the leaderboard | **Above the limit** (10.6 points), expected from a known fault of the leaderboard's stop rule; weak evidence |
 | Of two models 1 to 2 points apart on one pool, about one pair in four stands the other way round on the other (random parts: 1 to 3 in a hundred) | Exploratory, HellaSwag, found afterwards |
 | One family of questions (where is a person?) carries the movement: −19.0 points against +0.4 for the other 16 kinds | Exploratory, found afterwards |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
@@ -54,12 +62,11 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 
 ## Where things stand
 
-- **Opened, each once:** the function-calling leaderboard (28 December), bAbI, MMBench and HellaSwag (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
+- **Opened, each once:** the function-calling leaderboard (28 December), bAbI, MMBench, HellaSwag and the test on two places (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
-- **Frozen, not opened:** a test of the second condition for single models (D-084, A-062; [rules](notes/rules_two_places.md)). The same MMLU questions at two places, HELM and the first Open LLM Leaderboard, 23 models of 10 makers; repeated runs on the leaderboard as control; GSM8K as a second, weak verdict. The data were used before by Takayama and Shimizu ([2611.33493](https://arxiv.org/abs/2611.33493)); the question put to them seems new. The draft waits for this test.
 - **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
-- **Next (D-083), for the owner to decide:** a frozen test of the second condition for single models, the weakest point left, or the draft with that part marked as exploratory.
+- **Next, for the owner to decide (D-086):** start the paper draft. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
 - **Then:** the paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

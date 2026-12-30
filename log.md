@@ -1962,12 +1962,27 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *A second program* (`python/second_places.py`) was written from the text of the rules alone, before the opening. On made-up verdicts, also with the real lists, both agree to two decimals in the miss, its limits and the comparison with repeats. Its author found a contradiction in the rules (what is written if the verdict is "below" and a run fell apart); corrected before the freeze.
 - *Frozen* with the checksums of eight files, the second program among them. Both reviews signed. No score has been computed for display or shown for this test.
 
+**A-063. The test on two places opened, once (30 December 2026, 13:57).** `python/two_places_store.py real, R/two_places.R real; results/places_*.csv, results/places_verdict.txt`
+- The rules were pushed first (`6638777`), the verdict was pushed as it came out (`8eb8af4`), and only then were the rows beside it read.
+
+**R-122. MMLU at two places: undecided.** [`notes/results_two_places.md`](notes/results_two_places.md)
+- *Deciding comparison, HELM to the first Open LLM Leaderboard:* 1.79 points (0.73 to 5.19), limit 1.5; 20 models of 10 makers scored. The second condition is not settled for single models.
+- *Control, the leaderboard's own repeats with the same version of the program:* below, 0.57 (0.26 to 1.36), not by much: without one of three makers the upper limit reaches 1.5 or more.
+- *GSM8K:* above, 10.6 (6.3 to 20.0), expected from the known fault of the stop rule, weak evidence.
+- The first two are not shown to differ. The second program gives the same K, limits and verdicts. Both separate checks agree; one went back to the fetched files, and three models were compared with HELM's own published statistics.
+- *Seen afterwards, no verdict:* the wide range comes from one maker. Command R and Command R+ score 3.2 and 6.2 points lower at HELM; the other 21 models differ by at most 1.1. Without that maker 0.49 (0.32 to 0.77). Why these two, the test cannot say.
+- *Refused by the reviews and not written:* a headline that set these two models against the rest (a tendency beside "undecided"); "a repeat is safe, another place is not"; "without that maker it is like a repeat".
+
+**R-123. The closest paper, read after the opening.** Takayama and Shimizu ([2611.33493](https://arxiv.org/abs/2611.33493)) report systematic shifts of *ability* between the two places, and that the rest varies across models and subjects. With the likeliest letter instead of probabilities the averages come much closer. In their Figure 8a we read 21 of 22 models near the diagonal; the one off it should be Mistral 7B, by elimination and by its leaderboard result, which we had left out before the freeze because HELM's settings name another endpoint. They do not say which model it is, and warn in general that equal names need not mean equal weights. No error of the link, no forecast for a model left out, no repeats.
+- *Corrected after the reviews of the text:* a draft of the results page said that no repeat of a Cohere model exists. There is one on the leaderboard in 4 bit, and HELM Lite holds runs on five subjects. Not looked at.
+
+**D-086. The three conditions are now called assumptions.** "Needs three things" was too strong. The second one (asked, run and graded the same way) failed a frozen test for averages and is undecided for single models; it stays as a precaution. By D-084 no further test comes before the draft. Whether the draft starts is the owner's decision.
+
 ### Next
 
 | | Needs |
 |---|---|
-| The test on two places (D-084, A-062) | Frozen; to be opened once |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft | On hold (D-034) |
+| Paper draft (D-086) | The owner's word |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

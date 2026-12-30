@@ -74,7 +74,7 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 
 ## What a reader can do with it
 
-- **Reading a leaderboard:** the bar covers more questions of the same kind, asked in the same way. It does not cover another prompt or questions of another kind or source.
+- **Reading a leaderboard:** the bar covers more questions of the same kind, asked in the same way. It does not cover another prompt or questions of another kind or source. (Whether single models move by more than 1.5 points when another organisation asks and grades the same questions is [not settled](results_two_places.md): undecided on MMLU.)
 - **Keeping a benchmark:** leave prompt and settings alone between versions, or run both. Print the score by kind of question and by source.
 
 ## What is not ours

@@ -1,0 +1,97 @@
+arm,model,maker,first,second,change,answers_changed,scored,above_forecast,without_ending
+C,uukuguy/speechless-code-mistral-7b-v1.0,Mistral AI,62.41,62.84,0.43,1.84,TRUE,0.51,
+C,teknium/CollectiveCognition-v1.1-Mistral-7B,Mistral AI,60.97,61.16,0.19,1.2,TRUE,0.26,
+C,gpt2-xl,,26.29,26.35,0.06,0.18,,,
+C,microsoft/Orca-2-13b,Meta,59.15,59.2,0.04,0.93,TRUE,0.07,
+C,huggyllama/llama-7b,Meta,35.15,35.18,0.04,0.61,FALSE,-0.02,
+C,argilla/notus-7b-v1,Mistral AI,62.08,62.1,0.02,0.83,TRUE,0.1,
+C,huggyllama/llama-13b,Meta,46.87,46.87,0.01,0.33,TRUE,-0.01,
+C,mistralai/Mixtral-8x7B-v0.1,Mistral AI,70.37,70.38,0.01,1.82,TRUE,0.11,
+C,EleutherAI/gpt-j-6b,,26.94,26.94,0,0,,,
+C,openlm-research/open_llama_7b_v2,OpenLM Research,40.47,40.47,0,0,TRUE,-0.08,
+C,01-ai/Yi-34B-Chat,01.AI,75,74.96,-0.04,0.85,FALSE,0.04,
+C,microsoft/phi-2,Microsoft,56.74,56.67,-0.06,3.68,TRUE,-0.06,
+C,deepseek-ai/deepseek-llm-67b-chat,DeepSeek,72.3,72.1,-0.2,1.03,TRUE,-0.2,
+C,mosaicml/mpt-7b,,30.09,27.55,-2.54,21.4,,,
+G,CohereForAI/c4ai-command-r-v01,Cohere,55.1,55.7,0.6,29.6,TRUE,10.81,7.7
+G,databricks/dbrx-instruct,Databricks (MosaicML),67.1,67.5,0.4,30.6,TRUE,12.14,8
+G,meta-llama/Llama-2-7b-hf,Meta,15.4,15.2,-0.2,17.6,FALSE,1.15,16.7
+G,allenai/OLMo-7B-hf,,4.4,3.3,-1.1,6.3,,,31.8
+G,mistralai/Mistral-7B-v0.1,Mistral AI,37.7,36.4,-1.3,24.9,TRUE,5.38,13
+G,tiiuae/falcon-7b,,5.5,3.9,-1.6,7.6,,,23.8
+G,Qwen/Qwen1.5-14B,Alibaba (Qwen),69.3,67.5,-1.8,17.8,TRUE,7,4.5
+G,microsoft/phi-2,Microsoft,58.1,55.1,-3,22.2,TRUE,6.93,4.9
+G,CohereForAI/c4ai-command-r-plus,Cohere,73.8,70.8,-3,25.8,TRUE,8.45,5.5
+G,meta-llama/Llama-2-70b-hf,Meta,56.7,53.5,-3.2,28.8,TRUE,6.43,9.6
+G,google/gemma-7b,Google,55.9,52.4,-3.5,27.9,TRUE,6.54,8.5
+G,meta-llama/Meta-Llama-3-70B,Meta,80.5,75.5,-5,20.4,TRUE,5.07,6.4
+G,meta-llama/Llama-2-13b-hf,Meta,26.6,21.5,-5.1,21.1,FALSE,-1.28,15
+G,tiiuae/falcon-40b,TII,26.7,21.6,-5.1,20.1,TRUE,-2.15,14.5
+G,mistralai/Mixtral-8x7B-v0.1,Mistral AI,62.2,56.8,-5.4,27.6,TRUE,5.13,9.2
+G,meta-llama/Meta-Llama-3-8B,Meta,49.9,44.2,-5.7,28.3,TRUE,2.92,10.2
+G,Qwen/Qwen1.5-7B,Alibaba (Qwen),60,53.3,-6.7,23.3,TRUE,2.12,12.9
+G,mistralai/Mixtral-8x22B-v0.1,Mistral AI,80,72.8,-7.2,19.6,TRUE,3.05,5.3
+G,microsoft/Phi-3-medium-4k-instruct,Microsoft,87.8,78.8,-9,16,FALSE,-0.71,9.7
+G,huggyllama/llama-65b,Meta,48.9,36,-12.9,29.3,TRUE,-4.45,24.9
+G,Qwen/Qwen1.5-72B,Alibaba (Qwen),79.9,65.6,-14.3,24.7,TRUE,-6.52,17.4
+G,01-ai/Yi-34B,01.AI,64.8,50.4,-14.4,29.4,TRUE,-5.74,25.7
+G,Qwen/Qwen1.5-32B,Alibaba (Qwen),77.3,61.2,-16.1,24.7,TRUE,-7.95,21.2
+G,deepseek-ai/deepseek-llm-67b-chat,DeepSeek,79.5,62.1,-17.4,28,TRUE,-9.29,23.2
+G,01-ai/Yi-6B,01.AI,37.5,12.5,-25,31.2,TRUE,-22.32,62.2
+G,Qwen/Qwen1.5-110B-Chat,Alibaba (Qwen),81.5,30,-51.5,56.1,TRUE,-44,67.4
+M,CohereForAI/c4ai-command-r-plus,Cohere,69.21,75.45,6.23,17.52,TRUE,6.31,
+M,CohereForAI/c4ai-command-r-v01,Cohere,64.91,68.14,3.23,15.12,TRUE,3.38,
+M,Qwen/Qwen1.5-110B-Chat,Alibaba (Qwen),77.44,78.54,1.1,5.5,TRUE,0.63,
+M,Qwen/Qwen1.5-14B,Alibaba (Qwen),66.98,67.89,0.9,6.08,TRUE,0.47,
+M,microsoft/Phi-3-medium-4k-instruct,Microsoft,77.38,78.03,0.66,4.13,TRUE,0.25,
+M,meta-llama/Llama-2-7b-hf,Meta,45.34,45.88,0.54,10.09,FALSE,0.47,
+M,01-ai/Yi-6B,01.AI,62.94,63.34,0.39,6.22,TRUE,0.02,
+M,01-ai/Yi-34B,01.AI,76.15,76.42,0.27,3.89,TRUE,-0.19,
+M,meta-llama/Llama-2-70b-hf,Meta,69.06,69.19,0.13,5.81,TRUE,-0.31,
+M,microsoft/phi-2,Microsoft,56.57,56.67,0.11,7.22,TRUE,-0.23,
+M,mistralai/Mixtral-8x22B-v0.1,Mistral AI,77.34,77.45,0.11,4.64,TRUE,-0.44,
+M,meta-llama/Llama-2-13b-hf,Meta,55.37,55.46,0.09,8.41,TRUE,-0.16,
+M,meta-llama/Meta-Llama-3-8B,Meta,65.38,65.47,0.09,5.88,TRUE,-0.31,
+M,meta-llama/Meta-Llama-3-70B,Meta,78.67,78.65,-0.02,3.33,FALSE,-0.52,
+M,google/gemma-7b,Google,65.19,65.06,-0.13,5.57,TRUE,-0.58,
+M,databricks/dbrx-instruct,Databricks (MosaicML),73.37,73.09,-0.27,7.12,TRUE,-0.83,
+M,Qwen/Qwen1.5-72B,Alibaba (Qwen),77.42,77.13,-0.28,4.05,TRUE,-0.75,
+M,Qwen/Qwen1.5-32B,Alibaba (Qwen),73.94,73.62,-0.32,4.18,TRUE,-0.79,
+M,mistralai/Mixtral-8x7B-v0.1,Mistral AI,70.7,70.38,-0.32,6.58,TRUE,-0.83,
+M,deepseek-ai/deepseek-llm-67b-chat,DeepSeek,72.73,72.1,-0.63,4.15,TRUE,-1.23,
+M,allenai/OLMo-7B-hf,,28.73,27.97,-0.76,13.18,,,
+M,Qwen/Qwen1.5-7B,Alibaba (Qwen),61.19,60.39,-0.8,8.38,TRUE,-1.18,
+M,allenai/OLMo-1.7-7B-hf,Allen Institute for AI,52.86,52,-0.86,10.54,TRUE,-1.81,
+R,google/gemma-7b,Google,63.31,65.06,1.75,9.76,TRUE,1.69,
+R,gradientai/Llama-3-8B-Instruct-Gradient-1048k,Meta,60.61,62.2,1.59,13.37,TRUE,1.43,
+R,HuggingFaceH4/zephyr-7b-gemma-v0.1,Google,57.74,59.27,1.54,8.63,TRUE,1.47,
+R,01-ai/Yi-1.5-6B,01.AI,63.43,63.61,0.19,1.5,TRUE,0,
+R,google/gemma-2b,Google,40.87,41.02,0.14,2.02,FALSE,0.06,
+R,meta-llama/Meta-Llama-3-8B,Meta,65.34,65.47,0.13,1.97,TRUE,-0.01,
+R,chargoddard/internlm2-20b-llama,Shanghai AI Laboratory,66.15,66.25,0.1,1.14,TRUE,-0.06,
+R,microsoft/Phi-3-medium-128k-instruct,Microsoft,76.65,76.75,0.1,0.81,TRUE,0.01,
+R,abacusai/bigyi-15b,01.AI,63.21,63.3,0.09,1.52,TRUE,-0.09,
+R,OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,Mistral AI,70.36,70.44,0.08,1.3,TRUE,-0.07,
+R,Qwen/Qwen1.5-7B-Chat,Alibaba (Qwen),60.45,60.52,0.07,0.63,TRUE,-0.13,
+R,Qwen/Qwen1.5-14B-Chat,Alibaba (Qwen),67.47,67.5,0.03,0.61,TRUE,-0.13,
+R,BAAI/Aquila2-34B,BAAI,76.9,76.91,0.01,0.47,TRUE,-0.1,
+R,abacusai/Liberated-Qwen1.5-14B,Alibaba (Qwen),67.31,67.32,0.01,1.29,TRUE,-0.15,
+R,cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,01.AI,69.38,69.39,0.01,1.08,TRUE,-0.14,
+R,opencsg/csg-wukong-1B,,25.15,25.15,0.01,27.56,,,
+R,Artples/L-MChat-Small,Microsoft,55.84,55.84,0,0,TRUE,-0.23,
+R,Ba2han/Llama-Phi-3_DoRA,Microsoft,69.21,69.21,0,0,TRUE,-0.14,
+R,RaoFoundation/774M-03_09_2024,,25.14,25.14,0,0,,,
+R,cloudyu/Mixtral_34Bx2_MoE_60B,01.AI,78.02,78.02,0,0.71,TRUE,-0.09,
+R,freewheelin/free-evo-qwen72b-v0.8-re,Alibaba (Qwen),78.94,78.94,0,0,FALSE,-0.08,
+R,lightblue/suzume-llama-3-8B-multilingual,Meta,65.23,65.23,0,0,TRUE,-0.14,
+R,vonjack/Phi-3-mini-4k-instruct-LLaMAfied,Microsoft,67.89,67.89,0,0,TRUE,-0.15,
+R,deepseek-ai/deepseek-llm-7b-chat,DeepSeek,51.35,51.34,-0.01,1.5,TRUE,-0.35,
+R,NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,Mistral AI,71.78,71.75,-0.04,1.57,TRUE,-0.17,
+R,abacusai/bigstral-12b-32k,Mistral AI,58.58,58.54,-0.04,0.52,TRUE,-0.26,
+R,allenai/OLMo-1.7-7B-hf,Allen Institute for AI,52.05,52,-0.05,2.39,TRUE,-0.38,
+R,refuelai/Llama-3-Refueled,Meta,64.06,64,-0.06,1.19,TRUE,-0.21,
+R,abacusai/Smaug-Mixtral-v0.1,Mistral AI,69.42,69.35,-0.07,1.42,TRUE,-0.22,
+R,allenai/OLMo-1B-hf,,26.16,26.06,-0.1,6.41,,,
+R,HuggingFaceTB/cosmo-1b,,26.29,26,-0.28,6,,,
+R,google/recurrentgemma-2b,,33.4,33.05,-0.35,5.93,,,
+R,croissantllm/CroissantLLMBase,,24.97,24.39,-0.58,17.13,,,

@@ -2,9 +2,9 @@
 
 When a benchmark gets a new version, scores on the old and the new one are compared as if they were on one scale. **What really changes in the scores: for all models together, question by question, and model by model? And can old and new scores still be linked?**
 
-We answer with public results of real revisions: MMLU to MMLU-Pro and MMLU-Redux, GSM8K to GSM-Symbolic, LiveBench, LiveCodeBench, SWE-bench, CIFAR-10.1, MMBench 1.0 to 1.1, and seven updates of the Berkeley Function-Calling Leaderboard. HellaSwag, whose questions come from two pools, serves as a test of one condition.
+We answer with public results of real revisions: MMLU to MMLU-Pro and MMLU-Redux, GSM8K to GSM-Symbolic, LiveBench, LiveCodeBench, SWE-bench, CIFAR-10.1, MMBench 1.0 to 1.1, and seven updates of the Berkeley Function-Calling Leaderboard. HellaSwag, whose questions come from two pools, and MMLU and GSM8K at two places (HELM and the first Open LLM Leaderboard) serve as tests of single assumptions.
 
-> **Status, 30 December 2026.** What passed tests whose rules were public before the data were opened: *kept questions that changed break a link* and *ten older models run again repair it for group averages* (both on MMLU; the second missed its limit on LiveBench), and *other kinds of question are a poor forecast for one kind* (weak evidence). The newest one, on single models, came out above its limit, narrowly: *in HellaSwag a model typically misses its forecast from ActivityNet to WikiHow by more than 1.5 points* (1.9; the reason stays open). **Our main claim was not confirmed.** The rest of the picture for single models is exploratory.
+> **Status, 30 December 2026.** What passed tests whose rules were public before the data were opened: *kept questions that changed break a link* and *ten older models run again repair it for group averages* (both on MMLU; the second missed its limit on LiveBench), and *other kinds of question are a poor forecast for one kind* (weak evidence). On single models, one came out above its limit, narrowly: *in HellaSwag a model typically misses its forecast from ActivityNet to WikiHow by more than 1.5 points* (1.9; the reason stays open). The newest one, *the same MMLU questions at two places*, ended **undecided** (1.8 points, 0.7 to 5.2). **Our main claim was not confirmed.** The rest of the picture for single models is exploratory.
 > One page: [`context.md`](context.md). Every step and decision: [`log.md`](log.md). All results by date: [`notes/results_by_date.md`](notes/results_by_date.md).
 
 ## What to do with it
@@ -12,7 +12,7 @@ We answer with public results of real revisions: MMLU to MMLU-Pro and MMLU-Redux
 *A **link** is a rule that turns a score on one version into a score on the other. **Kept questions** are those that stand in both versions.*
 
 - **You compare across versions:** do not subtract. Draw a line through models that took both versions, as Recht et al. (2019) and Miller et al. (2021) did for image models, and say what was changed between them.
-- **You keep a benchmark:** leave prompt, settings and grader alone when questions change, or run both. Do not link through kept questions that were edited. Publish the answers per question; without them nobody can check a link.
+- **You keep a benchmark:** as a precaution, leave prompt, settings and grader alone when questions change, or run both. Do not link through kept questions that were edited. Publish the answers per question; without them nobody can check a link.
 - **You read an error bar:** it covers more questions of the same kind, asked in the same way. A lead of 1 or 2 points on one pool of questions may not hold on another: on HellaSwag about one such pair in four stood the other way round.
 
 ## What we see so far
@@ -24,7 +24,7 @@ flowchart TD
     R --> C["<b>Model by model</b>"]
     A --> A1["Large common shift: about 15 points on<br/>MMLU-Pro, 17 on MMBench's new questions.<br/>On MMLU, running about 10 older models<br/>again takes most of it out"]
     B --> B1["Kept questions that were changed<br/>put the link off by 9 to 15 points.<br/>On two benchmarks other kinds of question<br/>were a poor forecast"]
-    C --> C1["After three changes of prompt or settings<br/>single models moved 1.6 to 3.5 times as far<br/>as the usual error bar expects;<br/>without a change 0.3 to 1.2 times.<br/>From one pool of questions to another they<br/>missed by 1.9 points (HellaSwag; 1.2 the<br/>other way) and 2 to 3 (MMLU-Pro)"]
+    C --> C1["After three changes of prompt or settings<br/>single models moved 1.6 to 3.5 times as far<br/>as the usual error bar expects;<br/>without a change 0.3 to 1.2 times.<br/>From one pool of questions to another they<br/>missed by 1.9 points (HellaSwag; 1.2 the<br/>other way) and 2 to 3 (MMLU-Pro).<br/>The same MMLU questions at two<br/>places: undecided"]
 ```
 
 ### 1. All models together: kept questions that changed break the link
@@ -41,7 +41,7 @@ On LiveBench the questions that stayed were about code and typos, the ones that 
 
 ### 3. Model by model: a stable average can hide models that moved
 
-*Exploratory, except for the test on HellaSwag at the end.* Take out what moves all models alike, and ask how far one model still lies from its forecast, compared with what the textbook error expects. The function-calling leaderboard gives the fairest look, because its models answered nearly the same questions again at every update:
+*Exploratory, except for the two frozen tests at the end.* Take out what moves all models alike, and ask how far one model still lies from its forecast, compared with what the textbook error expects. The function-calling leaderboard gives the fairest look, because its models answered nearly the same questions again at every update:
 
 ![Whole scores on seven updates of one leaderboard](figures/error_bars_updates.png)
 
@@ -54,6 +54,10 @@ On LiveBench the questions that stayed were about code and typos, the ones that 
 **A frozen test of this second case, on HellaSwag, came out above its limit, narrowly.** Its questions come from ActivityNet and from WikiHow, and every model answered both in one run. From the first to the second, one model typically misses its forecast by 1.9 points beyond the noise of the questions (1.57 to 2.35, limit 1.5; 355 models). Random halves show nothing. Of two models 1 to 2 points apart on ActivityNet, about one pair in four stands the other way round on WikiHow, against 1 to 3 in a hundred between random parts (looked at afterwards). **This does not show that the source is the reason:** groups of topics inside WikiHow miss each other by 1.1 to 1.3 points too, and the planned comparison inside ActivityNet had too few topics for a verdict. Details: [`notes/results_hellaswag.md`](notes/results_hellaswag.md).
 
 ![Typical miss of one model between pools of questions, HellaSwag](figures/hellaswag_pools.png)
+
+**A frozen test of the first case ended undecided.** On MMLU, asked, run and graded by two organisations (HELM and the first Open LLM Leaderboard), the typical miss for one model was 1.8 points, but it could be anywhere from 0.7 to 5.2; the limit was 1.5 (20 models of 10 makers scored). So it is not settled for single models whether asking, running and grading must stay the same. When the leaderboard repeated its own runs with the same version of its program, the typical miss for models of ten makers was under 1.5 points, but not by much (0.6; 0.3 to 1.4). The two results are not shown to differ. More: [`notes/results_two_places.md`](notes/results_two_places.md).
+
+![Typical miss of one model, the same questions at two places](figures/places_miss.png)
 
 The formula is not wrong: it assumes questions from one pool, and says so. All 83 comparisons, what others have shown before, and what may not be concluded: [`notes/results_error_bars.md`](notes/results_error_bars.md).
 
@@ -75,7 +79,10 @@ Rules, programs and limits were pushed before the data were opened, each set was
 | Reading stored replies again halves the movement between prompts | Function calls, 26 prompts | **Not held**: our reader failed its blind check |
 | The other kinds of question miss the shift of one kind by more than 2 points | bAbI, 38 models | **Passed** (6.4), expected; a stricter second part passed by 0.02 and is not relied on |
 | On added questions a model lies more, or less, than 2 points from its forecast | MMBench 1.0 to 1.1, 134 models | **Undecided** (1.98, 1.61 to 2.46) |
-| From ActivityNet to WikiHow a model misses its forecast by more than 1.5 points | HellaSwag, 355 models | **Above the limit**, narrowly (1.90, 1.57 to 2.35), expected; by its rules it cannot support "same pool" as a condition |
+| From ActivityNet to WikiHow a model misses its forecast by more than 1.5 points | HellaSwag, 355 models | **Above the limit**, narrowly (1.90, 1.57 to 2.35), expected; by its rules it cannot support "same pool" as an assumption |
+| Asked, run and graded at another place, a model misses its forecast by more, or less, than 1.5 points | MMLU, HELM to the first Open LLM Leaderboard, 20 models | **Undecided** (1.79, 0.73 to 5.19) |
+| The same when the leaderboard repeats its own run (control) | MMLU, 25 models | **Below the limit**, not by much (0.57, 0.26 to 1.36) |
+| The same as the first on another benchmark | GSM8K, 21 models | **Above the limit** (10.6), expected from a known fault of the leaderboard's stop rule; weak evidence |
 
 ## How a test is done here
 
@@ -104,8 +111,8 @@ and whether the kept questions changed, or that there are too few shared models 
 |---|---|
 | One page, claims and their status | [`context.md`](context.md) |
 | Everything done, with every decision | [`log.md`](log.md) |
-| Results | [by date](notes/results_by_date.md), [error bars](notes/results_error_bars.md), [HellaSwag](notes/results_hellaswag.md), [MMBench](notes/results_mmbench.md), [bAbI](notes/results_helm.md), [function calls](notes/results_v6.md), [replies read again](notes/results_format.md), [grades of another study](notes/results_dash.md), [predict, then correct](notes/results_s0.md), [first two pairs](notes/results_v2.md) |
-| Frozen rules | [MMLU-Pro](notes/analysis_rules_v3.md), [function calls](notes/rules_v6_frozen.md), [replies](notes/rules_format_frozen.md), [bAbI](notes/rules_helm.md), [MMBench](notes/rules_mmbench.md), [HellaSwag](notes/rules_hellaswag.md), [our own runs, not bought](notes/rules_own_frozen.md) |
+| Results | [by date](notes/results_by_date.md), [error bars](notes/results_error_bars.md), [two places](notes/results_two_places.md), [HellaSwag](notes/results_hellaswag.md), [MMBench](notes/results_mmbench.md), [bAbI](notes/results_helm.md), [function calls](notes/results_v6.md), [replies read again](notes/results_format.md), [grades of another study](notes/results_dash.md), [predict, then correct](notes/results_s0.md), [first two pairs](notes/results_v2.md) |
+| Frozen rules | [MMLU-Pro](notes/analysis_rules_v3.md), [function calls](notes/rules_v6_frozen.md), [replies](notes/rules_format_frozen.md), [bAbI](notes/rules_helm.md), [MMBench](notes/rules_mmbench.md), [HellaSwag](notes/rules_hellaswag.md), [two places](notes/rules_two_places.md), [our own runs, not bought](notes/rules_own_frozen.md) |
 | Plan and design | [`notes/research_plan_v5.md`](notes/research_plan_v5.md), [`notes/design_v6.md`](notes/design_v6.md) |
 | Setup, data, how to run everything again | [`notes/setup_and_data.md`](notes/setup_and_data.md) |
 | Question text and replies | Never stored here; tables hold IDs and counts only |
