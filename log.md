@@ -1750,6 +1750,13 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - Li et al. (2025) come closest to our question: a set of examples shared by all questions makes the questions' scores move together, and the error of an average does not shrink with more questions. They propose other examples for every question. They report whole benchmarks only: no kinds of question, no right letters, no link between versions.
 - *So for us:* that examples move scores, and through the letters, is not ours to claim. What we have not found elsewhere is the breakdown by kind of question and what it means for carrying a shift from one part of a benchmark to another. Not found in a short search is not the same as new.
 
+**A-051. bAbI opened, once.** `30 December 2026, 03:03, after commit 80b5b3d; python/helm_store.py real, R/helm_kinds.R real; results/helm_{numbers,kinds}.csv, results/helm_verdict.txt`
+- Table of verdicts `data/derived/helm/babi.csv`: 114,000 rows, sha256 `56074b18ed6cd664d6488a0a095880e97e1c09eaad928da557dd62247768193f`.
+- *First part: pass.* K 6.36 points (5.77 to 6.96), without the kind that moves most 5.58 (4.96 to 6.22).
+- *Second part: pass, narrowly.* 11 kinds that never had an example of their own: K 5.34 (4.61 to 6.10), without the kind that moves most 2.82 (2.02 to 3.66), where 2 is the limit.
+- Noise: s 11.4; chance to pass at a true K of 4 over 99%, to fail at a true K of 0 98%.
+- Nothing else had been computed when this was written.
+
 ### Next
 
 | | Needs |
