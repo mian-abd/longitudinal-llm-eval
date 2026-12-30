@@ -14,7 +14,7 @@
 
 K is the miss of the forecast for one model beyond the noise of the questions; the forecast is a line through the models of all other makers. It is a root mean square, so a few large misses count for much.
 
-![Typical miss of one model in the three comparisons](../figures/places_miss.png)
+![The three comparisons, one point per scored model](../figures/evaluators.png)
 
 - **R:** on MMLU the typical miss for one model of these ten makers, with at least 35% right, is under 1.5 points when the same organisation repeats its run with the same program. *Below, but not by much:* without Meta, 01.AI or Alibaba, or with a floor of 45%, the upper limit reaches 1.50 to 1.79 with at least one line. Six exact copies among the 33 pairs are not the reason (0.58, 0.27 to 1.33 without them). Six small models fell under the floor, and with them four makers.
 - **G:** on GSM8K the forecast for one model typically misses by more than 1.5 points between the two places; both readers are strict, and one can cut replies. This was expected because of a known fault and is weak evidence.

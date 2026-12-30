@@ -15,6 +15,7 @@ After the R and Python setup below. Raw answers are not in this repository; each
 | MMBench | `python -I python/mmbench_blind.py`, `python/mmbench_store.py`, `Rscript R/mmbench.R`; checks: `python/second_mmbench.py`, `python/mmbench_keys.py`, `python/mmbench_corrected.py` |
 | bAbI | `Rscript R/helm_kinds.R`; see [`rules_helm.md`](rules_helm.md) |
 | Function-calling leaderboard | `python/bfcl_record.py`, `python/prep_bfcl.py`, `python/bfcl_sets.py`, `Rscript R/build_bfcl.R`, `Rscript R/open_bfcl.R`; see [`rules_v6_frozen.md`](rules_v6_frozen.md) |
+| All charts in one look, from the tables in `results/` | `Rscript R/points.R` (one row per model behind the main comparisons), then `Rscript R/figures_paper.R [NAME ...]`; look: `R/plot_style.R` |
 | Checks of the measures | `Rscript R/test_revision_measures.R` |
 | The same questions at two places (opened once; `real` refuses a second time) | `python/two_places_store.py fetch`, `blind`, `dry`, `real`; `Rscript R/two_places.R real`; `python/second_places.py`; `Rscript R/two_places_after.R`; `Rscript R/figures_places.R` |
 

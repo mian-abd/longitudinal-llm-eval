@@ -17,7 +17,12 @@ We answer with public results of real revisions: MMLU to MMLU-Pro and MMLU-Redux
 
 ## What we see so far
 
+![One point per model: MMLU-Pro in two random halves, MMLU-Pro by source, HellaSwag by source](figures/one_model.png)
+
+*One point is one model. **Top:** its accuracy on a second set of questions against its accuracy on a first, with the line through all models. **Bottom:** how far it lies from the prediction made by the models of all other makers. Grey band: the usual 95% interval, computed from the number of questions. Red triangles: models outside it. Between random halves of MMLU-Pro (a, one split) nearly all models land inside. Between its questions from MMLU and those from other sources (b) about half do, and between the two sources of HellaSwag (c) 69%. With every maker counting the same it is 97, 38 and 84%. Exploratory, except that (c) shows the data of a frozen test, which was decided on the size of the miss and not on these shares.*
+
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 flowchart TD
     R["A benchmark is revised"] --> A["<b>All models together</b>"]
     R --> B["<b>Question by question</b>"]
@@ -31,7 +36,9 @@ flowchart TD
 
 Most questions that MMLU-Pro took over from MMLU got ten options instead of four. Linking the two versions through them makes newer models look about 15 points worse than they are. **This passed tests fixed beforehand**: on 134 open models (14.7 points; rules and result were published together, see the table below) and on 42 hosted models that show their working (8.8 points, with two thirds of the kept questions changed). On 142 further models nobody here had looked at it was 15 points; that number was named beforehand, without a limit. Running ten older models on 300 new questions instead was off by 1.2 to 2.3 points on those 142, inside its limit. It missed its limit on LiveBench.
 
-![Typical link error by method, development and unseen models](figures/v3_link_error.png)
+![Error of a group average by way of linking, on three groups of models](figures/group_average.png)
+
+*Dashed line: 2.5 points, the limit fixed beforehand for reruns in (b) and (c). The recipe for reruns was chosen on (a).*
 
 ### 2. Question by question: other kinds of question can be a poor forecast
 
@@ -39,13 +46,19 @@ On LiveBench the questions that stayed were about code and typos, the ones that 
 
 On that leaderboard a changed prompt moved the average of all models by less than 1 point, three times. That is not the rule: on identical questions averages moved by 2.5 and 4.2 points on MMLU and by up to 3.5 on bAbI when examples or scoring changed ([details](notes/results_error_bars.md)).
 
-![Change of every model on identical questions, October to December 2024](figures/v6_b2_models.png)
+![Change of every model on identical questions, October to December 2024](figures/one_update.png)
+
+*One point is one model, the red diamond is the mean, and the number of questions is in brackets. Two passages of the prompt were rewritten; the models in (b) did not meet that change.*
 
 ### 3. Model by model: a stable average can hide models that moved
 
 *Exploratory, except for the two frozen tests at the end.* Take out what moves all models alike, and ask how far one model still lies from its forecast, compared with what the textbook error expects. The function-calling leaderboard gives the fairest look, because its models answered nearly the same questions again at every update:
 
-![Whole scores on seven updates of one leaderboard](figures/error_bars_updates.png)
+![Change of each model on identical questions, for seven updates of one leaderboard](figures/updates_models.png)
+
+*One point is one model, the red diamond is the mean, and the number of models is in brackets. "Not affected": models in the same update that did not meet the change. The mean change is under 1 point everywhere; single models moved further after a changed prompt or settings than without one (exploratory). In points beyond the noise of the questions: [table](notes/results_error_bars.md).*
+
+Set against what the textbook formula expects:
 
 - **Prompt or settings changed: 1.6 to 3.5 times the expected error** (3 updates). In two of them, models that did not meet the change serve as a control: those that met it missed about four times as much (90% limits 1.3 to 12 and 2.7 to 7.4). The third, August 2024, is weak: its 3.1 rests on one maker (1.3 without it), and only 5 of 34 models lie outside their bar.
 - **Not changed: 0.3 to 1.2 times** (6 comparisons). Under 1 is normal here: the formula counts a question asked twice as two.
@@ -53,13 +66,19 @@ On that leaderboard a changed prompt moved the average of all models by less tha
 
 ![Typical miss by number of questions](figures/floor.png)
 
+*Red: the forecast is for questions of the other sources, or for CIFAR-10.1 in (c). Blue: for other questions of the first set. Dashed: what the formula expects.*
+
 **A frozen test of this second case, on HellaSwag, came out above its limit, narrowly.** Its questions come from ActivityNet and from WikiHow, and every model answered both in one run. From the first to the second, one model typically misses its forecast by 1.9 points beyond the noise of the questions (1.57 to 2.35, limit 1.5; 355 models). Random halves show nothing. Of two models 1 to 2 points apart on ActivityNet, about one pair in four stands the other way round on WikiHow, against 1 to 3 in a hundred between random parts (looked at afterwards). **This does not show that the source is the reason:** groups of topics inside WikiHow miss each other by 1.1 to 1.3 points too, and the planned comparison inside ActivityNet had too few topics for a verdict. Details: [`notes/results_hellaswag.md`](notes/results_hellaswag.md).
 
-![Typical miss of one model between pools of questions, HellaSwag](figures/hellaswag_pools.png)
+![Typical miss of one model between groups of questions, HellaSwag](figures/hellaswag.png)
+
+*Black: the frozen test, with its limit as a dashed line. White: shown beside it, without a verdict.*
 
 **A frozen test of the first case ended undecided.** On MMLU, asked, run and graded by two organisations (HELM and the first Open LLM Leaderboard), the typical miss for one model was 1.8 points, but it could be anywhere from 0.7 to 5.2; the limit was 1.5 (20 models of 10 makers scored). So it is not settled for single models whether asking, running and grading must stay the same. When the leaderboard repeated its own runs with the same version of its program, the typical miss for models of ten makers was under 1.5 points, but not by much (0.6; 0.3 to 1.4). The two results are not shown to differ. More: [`notes/results_two_places.md`](notes/results_two_places.md).
 
-![Typical miss of one model, the same questions at two places](figures/places_miss.png)
+![The same questions at two places, one point per model](figures/evaluators.png)
+
+*Dashed: equal scores. The two models marked in (a) are of one maker and carry the wide range; this was seen afterwards.*
 
 The formula is not wrong: it assumes questions from one pool, and says so. All 83 comparisons, what others have shown before, and what may not be concluded: [`notes/results_error_bars.md`](notes/results_error_bars.md).
 
@@ -97,6 +116,7 @@ Rules and limits were pushed before the data were opened, and each set was opene
 ## How a test is done here
 
 ```mermaid
+%%{init: {'theme': 'neutral'}}%%
 flowchart LR
     A["Old results, already open:<br/>find a pattern"] --> B["Rules, limits and programs<br/>written and attacked<br/>by two reviews"]
     B --> C["<b>Frozen and pushed</b>"]

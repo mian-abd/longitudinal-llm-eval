@@ -2011,11 +2011,24 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-089. What we advise a reader to do.** We no longer say that the usual error bar can be trusted where prompt and settings stayed; the clean evidence for that is too thin (R-127). The advice is now: if the new questions come from elsewhere, or the prompt or the grader changed, do not rely on the usual bar for one model; forecast each model that took both versions from the others and use the size of those misses.
 
+**A-066. All charts redrawn in one look (30 December 2026).** `R/plot_style.R, R/figures_paper.R, R/points.R, README.md, notes/results_error_bars.md, notes/results_hellaswag.md, notes/results_two_places.md`
+- *Why:* the owner found that the charts looked machine-made. Six papers with well-known figures on accuracy lines, error bars and new test sets were read for how they draw and write (arXiv 1902.10811, 2107.04649, 2411.00640, 2402.14992, 2405.00332, 2304.15004), and two guides on writing papers.
+- *What they have in common:* they show the models themselves before any summary, one point per model, one result against another; black frame, few and dark colours, a second sign beside every colour, axes that name a quantity with its unit, and a caption whose first sentence says what to see. Ours had summary dots, sentences as labels and bright colours.
+- *Changed:* one style file for all charts; new charts with one point per model (`figures/one_model.png`, `figures/updates_models.png`, `figures/evaluators.png`). The front page and the three result pages above show the new ones. Pages that record a certain day keep the charts of that day.
+- The paper draft (outside this repository) was edited with the same aim: shorter, one word for one thing, and a dagger on every result whose rule was fixed in advance.
+
+**R-128. One row per model behind the main comparisons.** `R/points.R`, `results/points.csv`, `results/points_curves.csv` (exploratory)
+- For MMLU-Pro in random halves, MMLU-Pro by source and HellaSwag by source: result on the first set, on the second, the forecast from all other makers, half the width of the usual 95% bar, and whether the result lies inside. The shares agree with `results/one_scale.csv`.
+- *Seen in the new chart:* on HellaSwag 111 of 355 models lie outside their bar, 92 of them below the forecast, and 68 of these 92 are of two makers with many models (46 and 22). The line counts every maker alike, so a maker with many models can fill one side of the picture. The mean distance from the forecast is -0.7 points when every model counts alike and 0.0 when every maker does. This is why both ways of counting are always given.
+- *The random split shown is a usual one:* over 200 splits a separate program found a mean share inside of 97.9% by model and 97.4% by maker; the split shown has 97.8% and 96.9%.
+
+**D-090. Rules for charts and for restyling a text.** (1) Every chart comes from one style file and shows single models where there are any. (2) A change of style is reviewed like a change of content: the two reviews of the restyled draft found no wrong number, but asked for 19 corrections, most of them where a smoother sentence said more than the tests allow or had lost a caveat ("9 to 15 points" without saying through which questions; "everything without a dagger is exploratory", which was not so in the appendix; a caption that said all models but two agree). All are corrected.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-087) | Third version signed by both reviews on 30 December 2026; the owner decides what follows |
+| Paper draft (D-087) | Fourth version (shorter, new charts) signed by both reviews on 30 December 2026; the owner decides what follows |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

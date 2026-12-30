@@ -1,0 +1,764 @@
+panel,set,model,maker,first,second,forecast,half,inside
+other sources,open134,01-ai/Yi-1.5-34B,yi,49.163,43.393,44.508,1.572,TRUE
+other sources,open134,01-ai/Yi-1.5-34B-32K,yi,49.648,43.757,44.845,1.574,TRUE
+other sources,open134,01-ai/Yi-1.5-6B,yi,30.808,32.267,31.722,1.478,TRUE
+other sources,open134,01-ai/Yi-1.5-9B,yi,39.06,39.295,37.517,1.531,FALSE
+other sources,open134,01-ai/Yi-1.5-9B-32K,yi,37.885,37.342,36.702,1.525,TRUE
+other sources,open134,01-ai/Yi-9B,yi,36.667,34.527,35.853,1.518,TRUE
+other sources,open134,152334H/miqu-1-70b-sf,meta,45.037,38.682,41.053,1.554,FALSE
+other sources,open134,4season/final_model_test_v2,internlm-2,37.548,32.325,36.893,1.528,FALSE
+other sources,open134,AbacusResearch/Jallabi-34B,yi,50.367,42.187,45.347,1.576,FALSE
+other sources,open134,BEE-spoke-data/Meta-Llama-3-8Bee,meta,30.529,34.374,31.194,1.47,FALSE
+other sources,open134,CausalLM/34b-beta,yi,59.941,44.523,52.166,1.591,FALSE
+other sources,open134,Changgil/K2S3-v0.1,mistral,24.082,27.633,26.688,1.415,TRUE
+other sources,open134,Deci/DeciLM-7B,decilm,25.448,28.84,27.612,1.427,TRUE
+other sources,open134,Eric111/CatunaMayo,mistral,31.527,32.114,32.011,1.48,TRUE
+other sources,open134,Eric111/CatunaMayo-DPO,mistral,31.586,31.846,32.052,1.48,TRUE
+other sources,open134,Intel/neural-chat-7b-v3,mistral,26.05,28.208,28.127,1.434,TRUE
+other sources,open134,Intel/neural-chat-7b-v3-1,mistral,26.329,27.365,28.329,1.437,TRUE
+other sources,open134,Intel/neural-chat-7b-v3-2,mistral,26.138,27.365,28.191,1.435,TRUE
+other sources,open134,Intel/neural-chat-7b-v3-3,mistral,25.859,26.752,27.989,1.432,TRUE
+other sources,open134,Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,meta,36.608,39.621,35.369,1.512,FALSE
+other sources,open134,Kukedlc/NeuralSynthesis-7B-v0.1,mistral,30.308,30.735,31.159,1.471,TRUE
+other sources,open134,Kukedlc/NeuralSynthesis-7B-v0.3,mistral,30.235,30.85,31.108,1.47,TRUE
+other sources,open134,Kukedlc/NeuralSynthesis-7b-v0.4-slerp,mistral,30.191,30.735,31.077,1.47,TRUE
+other sources,open134,MTSAIR/MultiVerse_70B,qwen,52.937,42.953,46.67,1.581,FALSE
+other sources,open134,MaziyarPanahi/Calme-4x7B-MoE-v0.1,mistral,30.396,30.793,31.221,1.471,TRUE
+other sources,open134,MaziyarPanahi/Calme-4x7B-MoE-v0.2,mistral,30.338,30.889,31.18,1.471,TRUE
+other sources,open134,NYTK/PULI-LlumiX-32K,meta,14.508,19.801,19.054,1.284,TRUE
+other sources,open134,Nekochu/Luminia-13B-v3,meta,20.132,24.78,23.614,1.368,TRUE
+other sources,open134,NousResearch/Nous-Hermes-llama-2-7b,meta,16.402,23.305,20.644,1.316,FALSE
+other sources,open134,Qwen/Qwen1.5-0.5B,qwen,12.834,13.386,17.675,1.257,FALSE
+other sources,open134,Qwen/Qwen1.5-1.8B,qwen,17.004,21.18,21.245,1.328,TRUE
+other sources,open134,Qwen/Qwen1.5-110B,qwen,57.533,48.487,49.879,1.589,TRUE
+other sources,open134,Qwen/Qwen1.5-14B,qwen,36.021,36.978,35.167,1.511,FALSE
+other sources,open134,Qwen/Qwen1.5-32B,qwen,45.448,44.408,41.56,1.557,FALSE
+other sources,open134,Qwen/Qwen1.5-4B,qwen,22.878,26.848,25.837,1.403,TRUE
+other sources,open134,Qwen/Qwen1.5-7B,qwen,28.267,30.333,29.77,1.455,TRUE
+other sources,open134,Qwen/Qwen1.5-MoE-A2.7B,qwen,27.357,28.322,29.119,1.447,TRUE
+other sources,open134,Qwen/Qwen2-0.5B,qwen,15.404,19.533,19.913,1.303,TRUE
+other sources,open134,Qwen/Qwen2-1.5B,qwen,23.157,28.591,26.046,1.406,FALSE
+other sources,open134,Qwen/Qwen2-72B,qwen,61.219,52.202,52.518,1.593,TRUE
+other sources,open134,Qwen/Qwen2-7B,qwen,42.012,41.593,39.236,1.543,FALSE
+other sources,open134,RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,mistral,30.675,31.137,31.416,1.474,TRUE
+other sources,open134,Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,gemma,11.689,14.228,16.841,1.241,FALSE
+other sources,open134,Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,gemma,20.088,27.959,23.826,1.373,FALSE
+other sources,open134,TencentARC/LLaMA-Pro-8B,meta,15.242,21.85,19.678,1.297,FALSE
+other sources,open134,TencentARC/Mistral_Pro_8B_v0.1,mistral,25.698,30.199,27.872,1.431,FALSE
+other sources,open134,Weyaxi/Bagel-Hermes-34B-Slerp,yi,49.927,43.259,45.039,1.575,FALSE
+other sources,open134,abacusai/Smaug-72B-v0.1,qwen,49.457,42.034,44.283,1.571,FALSE
+other sources,open134,abacusai/bigstral-12b-32k,mistral,25.609,27.461,27.807,1.43,TRUE
+other sources,open134,abacusai/bigyi-15b,yi,30.191,29.816,31.28,1.473,TRUE
+other sources,open134,ai4bharat/Airavata,meta,13.877,19.571,18.509,1.273,TRUE
+other sources,open134,allknowingroger/LimyQstar-7B-slerp,mistral,30.749,31.406,31.468,1.474,TRUE
+other sources,open134,allknowingroger/Meme-7B-slerp,mistral,28.517,27.556,29.896,1.456,FALSE
+other sources,open134,allknowingroger/MultiCalm-7B-slerp,mistral,30.279,30.391,31.139,1.47,TRUE
+other sources,open134,allknowingroger/MultiverseEx26-7B-slerp,mistral,30.176,30.582,31.067,1.47,TRUE
+other sources,open134,allknowingroger/NeuralWestSeverus-7B-slerp,mistral,31.131,31.693,31.734,1.477,TRUE
+other sources,open134,allknowingroger/Neuralcoven-7B-slerp,mistral,32.379,33.665,32.602,1.486,TRUE
+other sources,open134,allknowingroger/Neuralmultiverse-7B-slerp,mistral,30.587,30.199,31.355,1.473,TRUE
+other sources,open134,allknowingroger/ROGERphi-7B-slerp,mistral,30.558,30.486,31.334,1.473,TRUE
+other sources,open134,allknowingroger/Strangecoven-7B-slerp,mistral,32.922,34.584,32.978,1.49,FALSE
+other sources,open134,allknowingroger/WestlakeMaziyar-7B-slerp,mistral,30.631,30.965,31.386,1.473,TRUE
+other sources,open134,allknowingroger/limyClown-7B-slerp,mistral,30.294,30.486,31.149,1.471,TRUE
+other sources,open134,automerger/YamshadowExperiment28-7B,mistral,30.529,30.697,31.314,1.472,TRUE
+other sources,open134,bigcode/starcoder2-15b,starcoder-2,18.767,29.74,22.278,1.342,FALSE
+other sources,open134,bigcode/starcoder2-3b,starcoder-2,13.436,20.184,17.785,1.253,FALSE
+other sources,open134,bigcode/starcoder2-7b,starcoder-2,13.686,19.992,18.006,1.258,FALSE
+other sources,open134,cloudyu/Mixtral_11Bx2_MoE_19B,solar,33.51,32.593,33.325,1.493,TRUE
+other sources,open134,cloudyu/Mixtral_34Bx2_MoE_60B,yi,50,44.619,45.091,1.575,TRUE
+other sources,open134,cloudyu/Mixtral_7Bx2_MoE,mistral,29.75,31.329,30.767,1.466,TRUE
+other sources,open134,deepseek-ai/deepseek-moe-16b-base,deepseek,13.172,17.503,17.601,1.249,TRUE
+other sources,open134,dzakwan/dzakwan-MoE-4x7b-Beta,mistral,30.837,31.386,31.529,1.475,TRUE
+other sources,open134,fblgit/UNA-TheBeagle-7b-v1,mistral,29.295,31.367,30.447,1.463,TRUE
+other sources,open134,fhai50032/RolePlayLake-7B,mistral,30.954,32.44,31.611,1.476,TRUE
+other sources,open134,flammenai/Mahou-1.2a-llama3-8B,meta,36.74,40.042,35.459,1.513,FALSE
+other sources,open134,flammenai/Mahou-1.2a-mistral-7B,mistral,31.747,31.482,32.164,1.482,TRUE
+other sources,open134,freewheelin/free-evo-qwen72b-v0.8-re,qwen,52.937,43.183,46.67,1.581,FALSE
+other sources,open134,google/gemma-2b,gemma,12.907,14.63,17.942,1.265,FALSE
+other sources,open134,google/gemma-7b,gemma,29.956,28.859,30.957,1.469,FALSE
+other sources,open134,huggyllama/llama-13b,meta,16.681,23.229,20.873,1.32,FALSE
+other sources,open134,huggyllama/llama-65b,meta,29.222,32.804,30.279,1.46,FALSE
+other sources,open134,huggyllama/llama-7b,meta,12.79,13.577,17.552,1.253,FALSE
+other sources,open134,iRyanBell/ARC1,meta,30.881,37.399,31.44,1.473,FALSE
+other sources,open134,ibivibiv/multimaster-7b-v6,mistral,30.749,31.214,31.468,1.474,TRUE
+other sources,open134,ibm/merlinite-7b,mistral,30.675,30.697,31.416,1.474,TRUE
+other sources,open134,jebcarter/psyonic-cetacean-20B,meta,27.592,30.506,29.126,1.446,TRUE
+other sources,open134,jsfs11/MixtureofMerges-MoE-4x7b-v4,mistral,30.22,30.448,31.098,1.47,TRUE
+other sources,open134,jsfs11/MixtureofMerges-MoE-4x7b-v5,mistral,30.646,31.406,31.396,1.473,TRUE
+other sources,open134,lmsys/vicuna-7b-v1.5,meta,18.223,25.699,22.117,1.342,FALSE
+other sources,open134,meta-llama/Llama-2-70b-hf,meta,38.12,35.944,36.394,1.521,TRUE
+other sources,open134,meta-llama/Meta-Llama-3-70B,meta,52.643,39.851,46.216,1.579,FALSE
+other sources,open134,meta-llama/Meta-Llama-3-8B,meta,31.821,32.459,32.092,1.48,TRUE
+other sources,open134,meta-llama/Meta-Llama-3-8B-Instruct,meta,34.626,37.591,34.019,1.5,FALSE
+other sources,open134,microsoft/Orca-2-13b,meta,26.916,28.246,28.644,1.44,TRUE
+other sources,open134,microsoft/Orca-2-7b,meta,21.615,25.239,24.748,1.386,TRUE
+other sources,open134,mistral-community/Mistral-7B-v0.2,mistral,28.018,31.501,29.541,1.452,FALSE
+other sources,open134,mistralai/Mistral-7B-v0.1,mistral,28.546,32.191,29.917,1.456,FALSE
+other sources,open134,mistralai/Mistral-7B-v0.3,mistral,28.018,31.501,29.541,1.452,FALSE
+other sources,open134,mistralai/Mixtral-8x22B-v0.1,mistral,49.515,42.321,44.246,1.571,FALSE
+other sources,open134,mistralai/Mixtral-8x7B-v0.1,mistral,41.336,34.795,38.71,1.539,FALSE
+other sources,open134,mlabonne/ChimeraLlama-3-8B-v2,meta,34.934,36.672,34.23,1.502,FALSE
+other sources,open134,mlabonne/ChimeraLlama-3-8B-v3,meta,35.184,38.644,34.4,1.503,FALSE
+other sources,open134,nbeerbower/llama-3-gutenberg-8B,meta,36.799,40.272,35.499,1.513,FALSE
+other sources,open134,openchat/openchat_v3.2,meta,21.336,27.978,24.537,1.382,FALSE
+other sources,open134,openchat/openchat_v3.2_super,meta,20.954,28.552,24.246,1.378,FALSE
+other sources,open134,paloalma/ECE-TW3-JRGL-V1,meta,45.419,38.031,41.31,1.556,FALSE
+other sources,open134,pankajmathur/orca_mini_v3_13b,meta,21.322,25.297,24.525,1.382,TRUE
+other sources,open134,pankajmathur/orca_mini_v3_7b,meta,17.474,25.22,21.517,1.332,FALSE
+other sources,open134,pankajmathur/orca_mini_v5_8b,meta,30.117,31.597,30.907,1.467,TRUE
+other sources,open134,pankajmathur/orca_mini_v5_8b_dpo,meta,30.529,31.98,31.194,1.47,TRUE
+other sources,open134,pankajmathur/orca_mini_v5_8b_orpo,meta,29.016,30.065,30.134,1.458,TRUE
+other sources,open134,pszemraj/Mistral-v0.3-6B,mistral,19.545,23.88,23.242,1.362,TRUE
+other sources,open134,saishf/Neural-SOVLish-Devil-8B-L3,meta,36.799,39.736,35.499,1.513,FALSE
+other sources,open134,sarvamai/OpenHathi-7B-Hi-v0.1-Base,meta,13.715,17.675,18.368,1.27,TRUE
+other sources,open134,shadowml/Mixolar-4x7b,solar,33.172,32.899,33.093,1.491,TRUE
+other sources,open134,spmurrayzzz/Mistral-Syndicate-7B,mistral,25.198,27.767,27.508,1.426,TRUE
+other sources,open134,stabilityai/stablelm-2-12b,stablelm,29.339,32.516,30.426,1.462,FALSE
+other sources,open134,stabilityai/stablelm-2-1_6b,stablelm,13.304,16.373,18.075,1.265,FALSE
+other sources,open134,stabilityai/stablelm-3b-4e1t,stablelm,13.877,20.356,18.576,1.275,FALSE
+other sources,open134,swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,meta,35.8,39.104,34.82,1.507,FALSE
+other sources,open134,teknium/CollectiveCognition-v1.1-Mistral-7B,mistral,26.167,31.233,28.212,1.435,FALSE
+other sources,open134,teknium/OpenHermes-13B,meta,20.94,27.748,24.234,1.378,FALSE
+other sources,open134,teknium/OpenHermes-7B,meta,16.52,22.999,20.74,1.317,FALSE
+other sources,open134,tiiuae/falcon-40b,falcon,22.511,28.361,25.319,1.393,FALSE
+other sources,open134,togethercomputer/GPT-JT-6B-v1,gpt-j,14.684,18.307,19.433,1.295,TRUE
+other sources,open134,togethercomputer/LLaMA-2-7B-32K,meta,15.565,20.433,19.949,1.302,TRUE
+other sources,open134,togethercomputer/RedPajama-INCITE-7B-Instruct,redpajama,12.291,13.29,18.138,1.281,FALSE
+other sources,open134,upstage/SOLAR-10.7B-v1.0,solar,32.805,35.561,32.841,1.488,FALSE
+other sources,open134,uukuguy/speechless-code-mistral-7b-v1.0,mistral,30.514,32.689,31.303,1.472,TRUE
+other sources,open134,uukuguy/speechless-coder-ds-6.7b,deepseek,13.069,22.558,17.509,1.247,FALSE
+other sources,open134,uukuguy/speechless-instruct-mistral-7b-v0.2,mistral,26.211,32.689,28.244,1.436,FALSE
+other sources,open134,uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,meta,23.554,28.246,26.199,1.407,FALSE
+other sources,open134,uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,mistral,28.943,31.157,30.198,1.46,TRUE
+other sources,open134,uukuguy/speechless-zephyr-code-functionary-7b,mistral,29.559,32.746,30.633,1.465,FALSE
+other sources,open134,yam-peleg/Hebrew-Mistral-7B,mistral,25.609,30.659,27.807,1.43,FALSE
+other sources,chat142c,01-ai/Yi-1.5-34B-Chat-16K,yi,47.944,42.187,41.511,1.531,TRUE
+other sources,chat142c,01-ai/Yi-1.5-6B-Chat,yi,30.822,33.378,30.97,1.442,FALSE
+other sources,chat142c,01-ai/Yi-1.5-9B-Chat,yi,39.31,40.329,36.234,1.492,FALSE
+other sources,chat142c,01-ai/Yi-1.5-9B-Chat-16K,yi,40.191,39.602,36.772,1.497,FALSE
+other sources,chat142c,01-ai/Yi-34B-Chat,yi,43.231,37.936,38.627,1.511,TRUE
+other sources,chat142c,Artples/L-MChat-7b,mistral,31.938,34.355,31.803,1.451,FALSE
+other sources,chat142c,Artples/L-MChat-Small,microsoft,23.01,26.771,25.821,1.377,TRUE
+other sources,chat142c,Azure99/blossom-v5-32b,qwen,43.245,41.172,38.888,1.514,FALSE
+other sources,chat142c,Azure99/blossom-v5-llama3-8b,meta,20.617,23.937,24.098,1.352,TRUE
+other sources,chat142c,Azure99/blossom-v5.1-34b,yi,47.078,43.623,40.979,1.527,FALSE
+other sources,chat142c,Ba2han/Llama-Phi-3_DoRA,microsoft,38.164,40.444,35.865,1.49,FALSE
+other sources,chat142c,BramVanroy/GEITje-7B-ultra,mistral,16.52,24.799,21.003,1.3,FALSE
+other sources,chat142c,CohereForAI/aya-23-8B,command-r,20.954,25.163,24.451,1.358,TRUE
+other sources,chat142c,CohereForAI/c4ai-command-r-plus,command-r,42.687,36.308,38.947,1.515,FALSE
+other sources,chat142c,CohereForAI/c4ai-command-r-v01,command-r,35.228,31.693,34.162,1.476,FALSE
+other sources,chat142c,Corianas/Neural-Mistral-7B,mistral,25.786,29.452,27.719,1.403,FALSE
+other sources,chat142c,Danielbrdz/Barcenas-Llama3-8b-ORPO,meta,37.181,39.755,35.125,1.483,FALSE
+other sources,chat142c,Deci/DeciLM-7B-instruct,decilm,23.994,28.801,26.333,1.383,FALSE
+other sources,chat142c,Gryphe/Pantheon-RP-1.0-8b-Llama-3,meta,30.264,31.195,30.691,1.439,TRUE
+other sources,chat142c,HuggingFaceH4/zephyr-7b-beta,mistral,26.138,29.989,27.959,1.406,FALSE
+other sources,chat142c,HuggingFaceH4/zephyr-7b-gemma-v0.1,gemma,29.192,27.537,30.322,1.436,FALSE
+other sources,chat142c,Josephgflowers/Cinder-Phi-2-V1-F16-gguf,microsoft,20.22,23.42,23.811,1.347,TRUE
+other sources,chat142c,Kquant03/CognitiveFusion2-4x7B-BF16,mistral,27.166,28.916,28.653,1.415,TRUE
+other sources,chat142c,Kukedlc/NeuralExperiment-7b-MagicCoder-v7.5,mistral,27.621,29.05,28.959,1.419,TRUE
+other sources,chat142c,Kukedlc/NeuralLLaMa-3-8b-ORPO-v0.3,meta,26.49,35.887,28.19,1.409,FALSE
+other sources,chat142c,MaziyarPanahi/Llama-3-8B-Instruct-v0.8,meta,37.269,40.176,35.18,1.484,FALSE
+other sources,chat142c,MaziyarPanahi/Llama-3-8B-Instruct-v0.9,meta,37.386,39.851,35.255,1.485,FALSE
+other sources,chat142c,NTQAI/Nxcode-CQ-7B-orpo,qwen,13.627,19.36,18.7,1.258,TRUE
+other sources,chat142c,NousResearch/Hermes-2-Pro-Llama-3-8B,meta,30.646,30.352,30.94,1.442,TRUE
+other sources,chat142c,NousResearch/Hermes-2-Pro-Mistral-7B,mistral,28.385,30.869,29.468,1.425,TRUE
+other sources,chat142c,NousResearch/Hermes-2-Theta-Llama-3-8B,meta,33.216,34.297,32.601,1.459,FALSE
+other sources,chat142c,NousResearch/Nous-Hermes-2-Mistral-7B-DPO,mistral,30.294,29.969,30.729,1.439,TRUE
+other sources,chat142c,NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,mistral,39.941,32.382,36.914,1.499,FALSE
+other sources,chat142c,NousResearch/Nous-Hermes-2-SOLAR-10.7B,solar,34.714,34.412,33.783,1.472,TRUE
+other sources,chat142c,Open-Orca/Mistral-7B-OpenOrca,mistral,25.066,28.437,27.227,1.397,TRUE
+other sources,chat142c,OpenBuddy/openbuddy-llama3-8b-v21.1-8k,meta,29.383,29.759,30.114,1.432,TRUE
+other sources,chat142c,OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,mistral,38.385,37.591,35.929,1.491,FALSE
+other sources,chat142c,Qwen/Qwen1.5-1.8B-Chat,qwen,15.551,21.275,20.266,1.287,TRUE
+other sources,chat142c,Qwen/Qwen1.5-110B-Chat,qwen,52.952,42.11,45.018,1.549,FALSE
+other sources,chat142c,Qwen/Qwen1.5-14B-Chat,qwen,35.624,36.902,34.102,1.474,FALSE
+other sources,chat142c,Qwen/Qwen1.5-32B-Chat,qwen,44.391,44.81,39.605,1.519,FALSE
+other sources,chat142c,Qwen/Qwen1.5-4B-Chat,qwen,22.452,25.929,25.401,1.371,TRUE
+other sources,chat142c,Qwen/Qwen1.5-7B-Chat,qwen,27.959,31.54,29.152,1.421,FALSE
+other sources,chat142c,Qwen/Qwen1.5-MoE-A2.7B-Chat,qwen,27.827,31.061,29.064,1.42,FALSE
+other sources,chat142c,SanjiWatsuki/Kunoichi-DPO-v2-7B,mistral,29.633,32.938,30.295,1.434,FALSE
+other sources,chat142c,SanjiWatsuki/Silicon-Maid-7B,mistral,28.767,33.531,29.722,1.428,FALSE
+other sources,chat142c,Sao10K/Fimbulvetr-11B-v2,solar,33.612,32.229,33.076,1.465,TRUE
+other sources,chat142c,SeaLLMs/SeaLLM-7B-v2.5,gemma,32.364,31.597,32.296,1.457,TRUE
+other sources,chat142c,TencentARC/LLaMA-Pro-8B-Instruct,meta,17.665,21.792,21.907,1.316,TRUE
+other sources,chat142c,VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct,meta,37.46,40.023,35.301,1.485,FALSE
+other sources,chat142c,VAGOsolutions/SauerkrautLM-7b-LaserChat,mistral,32.291,34.029,32.031,1.454,FALSE
+other sources,chat142c,VAGOsolutions/SauerkrautLM-Gemma-2b,gemma,13.01,16.871,18.896,1.271,FALSE
+other sources,chat142c,VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct,mistral,38.37,34.067,35.92,1.49,FALSE
+other sources,chat142c,VAGOsolutions/SauerkrautLM-SOLAR-Instruct,solar,32.599,30.831,32.422,1.458,FALSE
+other sources,chat142c,ValiantLabs/Llama3-70B-Fireplace,meta,52.863,43.795,45.032,1.549,TRUE
+other sources,chat142c,Weyaxi/Bagel-Hermes-2x34B,yi,48.913,41.938,42.107,1.534,TRUE
+other sources,chat142c,Weyaxi/Einstein-v4-7B,mistral,21.454,24.071,24.693,1.361,TRUE
+other sources,chat142c,Weyaxi/Einstein-v6.1-Llama3-8B,meta,31.601,30.927,31.56,1.448,TRUE
+other sources,chat142c,Weyaxi/SauerkrautLM-UNA-SOLAR-Instruct,solar,32.614,30.123,32.431,1.459,FALSE
+other sources,chat142c,Yuma42/KangalKhan-RawRuby-7B,mistral,30.543,29.816,30.893,1.441,TRUE
+other sources,chat142c,abacusai/Liberated-Qwen1.5-14B,qwen,35.125,35.121,33.786,1.471,TRUE
+other sources,chat142c,abacusai/Llama-3-Smaug-8B,meta,31.424,32.401,31.446,1.447,TRUE
+other sources,chat142c,abacusai/Smaug-34B-v0.1,yi,47.107,43.24,40.997,1.527,FALSE
+other sources,chat142c,abacusai/Smaug-Mixtral-v0.1,mistral,34.699,31.98,33.583,1.469,FALSE
+other sources,chat142c,abhishek/autotrain-llama3-70b-orpo-v2,meta,52.761,42.206,44.966,1.549,FALSE
+other sources,chat142c,adamo1139/Yi-34B-200K-AEZAKMI-v2,yi,45.8,44.255,40.197,1.522,FALSE
+other sources,chat142c,altomek/YiSM-34B-0rn,yi,48.972,44.332,42.144,1.534,FALSE
+other sources,chat142c,argilla/notus-7b-v1,mistral,28.869,31.559,29.79,1.429,FALSE
+other sources,chat142c,argilla/notux-8x7b-v1,mistral,38.076,34.68,35.734,1.489,TRUE
+other sources,chat142c,beowolx/CodeNinja-1.0-OpenChat-7B,mistral,28.869,31.827,29.79,1.429,FALSE
+other sources,chat142c,cloudyu/Yi-34Bx2-MoE-60B-DPO,yi,49.148,43.661,42.252,1.535,TRUE
+other sources,chat142c,cognitivecomputations/dolphin-2.9-llama3-8b,meta,26.769,28.935,28.377,1.411,TRUE
+other sources,chat142c,cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,yi,39.765,39.544,36.512,1.495,FALSE
+other sources,chat142c,deepseek-ai/deepseek-llm-67b-chat,deepseek,42.349,35.638,38.742,1.513,FALSE
+other sources,chat142c,deepseek-ai/deepseek-llm-7b-chat,deepseek,19.457,23.784,23.307,1.34,TRUE
+other sources,chat142c,dfurman/Llama-3-70B-Orpo-v0.1,meta,42.364,34.45,38.386,1.51,FALSE
+other sources,chat142c,dfurman/Llama-3-8B-Orpo-v0.1,meta,20.749,25.488,24.194,1.353,TRUE
+other sources,chat142c,dreamgen/WizardLM-2-7B,mistral,24.023,29.969,26.507,1.387,FALSE
+other sources,chat142c,euclaise/ReMask-3B,stablelm,12.819,14.554,18.523,1.261,FALSE
+other sources,chat142c,failspy/Llama-3-8B-Instruct-MopeyMule,meta,16.402,19.265,20.933,1.299,FALSE
+other sources,chat142c,failspy/Llama-3-8B-Instruct-abliterated,meta,23.319,32.765,26.017,1.38,FALSE
+other sources,chat142c,failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,meta,35.272,38.185,33.914,1.472,FALSE
+other sources,chat142c,failspy/Phi-3-medium-4k-instruct-abliterated-v3,microsoft,47.9,38.912,42.051,1.534,FALSE
+other sources,chat142c,failspy/llama-3-70B-Instruct-abliterated,meta,55.756,45.845,46.909,1.557,TRUE
+other sources,chat142c,fblgit/UNA-SimpleSmaug-34b-v1beta,yi,47.137,43.125,41.015,1.528,FALSE
+other sources,chat142c,fblgit/UNA-ThePitbull-21.4B-v2,internlm-2,36.417,33.512,34.893,1.482,TRUE
+other sources,chat142c,fblgit/una-cybertron-7b-v2-bf16,mistral,23.465,25.68,26.118,1.381,TRUE
+other sources,chat142c,google/gemma-1.1-7b-it,gemma,24.17,28.016,27.08,1.398,TRUE
+other sources,chat142c,google/gemma-2b-it,gemma,11.968,15.569,18.011,1.255,FALSE
+other sources,chat142c,google/gemma-7b-it,gemma,15.492,18.843,20.893,1.307,FALSE
+other sources,chat142c,google/recurrentgemma-2b-it,gemma,13.451,14.764,19.261,1.278,FALSE
+other sources,chat142c,gradientai/Llama-3-8B-Instruct-Gradient-1048k,meta,28.032,31.195,29.221,1.422,FALSE
+other sources,chat142c,invalid-coder/Sakura-SOLAR-Instruct-CarbonVillain-en-10.7B-v2-slerp,solar,32.526,30.065,32.374,1.458,FALSE
+other sources,chat142c,jeonsworld/CarbonVillain-en-10.7B-v4,solar,32.364,30.18,32.27,1.457,FALSE
+other sources,chat142c,kaist-ai/mistral-orpo-capybara-7k,mistral,28.546,31.233,29.576,1.426,FALSE
+other sources,chat142c,kekmodel/StopCarbon-10.7B-v5,solar,32.496,30.352,32.355,1.458,FALSE
+other sources,chat142c,kevin009/llamaRAGdrama,mistral,26.241,28.533,28.028,1.407,TRUE
+other sources,chat142c,lightblue/suzume-llama-3-8B-multilingual,meta,33.054,34.853,32.497,1.458,FALSE
+other sources,chat142c,lmsys/vicuna-7b-v1.3,meta,15.771,21.773,20.435,1.29,FALSE
+other sources,chat142c,meraGPT/mera-mix-4x7B,mistral,26.872,28.265,28.455,1.412,TRUE
+other sources,chat142c,meta-llama/Meta-Llama-3-70B-Instruct,meta,56.006,46.936,47.072,1.558,TRUE
+other sources,chat142c,microsoft/Phi-3-medium-128k-instruct,microsoft,50.617,42.551,43.792,1.543,TRUE
+other sources,chat142c,microsoft/Phi-3-medium-4k-instruct,microsoft,51.116,41.076,44.113,1.545,FALSE
+other sources,chat142c,migtissera/Llama-3-8B-Synthia-v3.5,meta,29.192,31.75,29.988,1.431,FALSE
+other sources,chat142c,mistralai/Mistral-7B-Instruct-v0.1,mistral,20.602,28.763,24.077,1.351,FALSE
+other sources,chat142c,mistralai/Mistral-7B-Instruct-v0.2,mistral,25.595,29.223,27.589,1.401,FALSE
+other sources,chat142c,mlabonne/AlphaMonarch-7B,mistral,22.731,27.327,25.602,1.374,FALSE
+other sources,chat142c,mlabonne/Beyonder-4x7B-v3,mistral,23.098,27.767,25.861,1.378,FALSE
+other sources,chat142c,mlabonne/Daredevil-8B-abliterated,meta,35.756,38.644,34.222,1.475,FALSE
+other sources,chat142c,mlabonne/NeuralBeagle14-7B,mistral,24.082,28.533,26.548,1.387,FALSE
+other sources,chat142c,mlabonne/OrpoLlama-3-8B,meta,26.197,28.169,27.992,1.406,TRUE
+other sources,chat142c,mmnga/Llama-3-70B-japanese-suzume-vector-v0.1,meta,56.285,46.974,47.255,1.558,TRUE
+other sources,chat142c,nlpguy/StarFusion-alpha1,mistral,31.043,33.033,31.219,1.445,FALSE
+other sources,chat142c,oobabooga/CodeBooga-34B-v0.1,meta,20.808,27.231,24.236,1.354,FALSE
+other sources,chat142c,openchat/openchat-3.5-0106,mistral,31.938,34.182,31.803,1.451,FALSE
+other sources,chat142c,openchat/openchat-3.5-1210,mistral,30.925,32.076,31.143,1.444,TRUE
+other sources,chat142c,openchat/openchat-3.6-8b-20240522,meta,31.292,33.589,31.36,1.446,FALSE
+other sources,chat142c,openchat/openchat_3.5,mistral,30.543,32.823,30.893,1.441,FALSE
+other sources,chat142c,refuelai/Llama-3-Refueled,meta,31.351,30.429,31.398,1.447,TRUE
+other sources,chat142c,rhysjones/phi-2-orange-v2,microsoft,22.658,28.801,25.571,1.374,FALSE
+other sources,chat142c,saishf/Fimbulvetr-Kuro-Lotus-10.7B,solar,34.273,33.397,33.501,1.469,TRUE
+other sources,chat142c,senseable/WestLake-7B-v2,mistral,26.608,28.993,28.277,1.41,TRUE
+other sources,chat142c,shadowml/BeagSake-7B,mistral,23.891,28.399,26.415,1.386,FALSE
+other sources,chat142c,stabilityai/stablelm-2-12b-chat,stablelm,27.313,27.384,29.035,1.421,FALSE
+other sources,chat142c,stabilityai/stablelm-2-1_6b-chat,stablelm,13.921,19.207,19.439,1.279,TRUE
+other sources,chat142c,stabilityai/stablelm-2-zephyr-1_6b,stablelm,14.596,20.452,19.987,1.288,TRUE
+other sources,chat142c,stabilityai/stablelm-zephyr-3b,stablelm,15.962,19.916,21.065,1.307,TRUE
+other sources,chat142c,teknium/OpenHermes-2.5-Mistral-7B,mistral,30.426,30.697,30.816,1.44,TRUE
+other sources,chat142c,tenyx/Llama3-TenyxChat-70B,meta,56.388,46.515,47.323,1.559,TRUE
+other sources,chat142c,upstage/SOLAR-10.7B-Instruct-v1.0,solar,32.408,30.046,32.298,1.457,FALSE
+other sources,chat142c,vicgalle/CarbonBeagle-11B,solar,33.157,32.248,32.782,1.462,TRUE
+other sources,chat142c,vicgalle/CarbonBeagle-11B-truthy,solar,34.64,32.172,33.736,1.471,FALSE
+other sources,chat142c,vicgalle/Configurable-Hermes-2-Pro-Llama-3-8B,meta,31.424,30.391,31.446,1.447,TRUE
+other sources,chat142c,vicgalle/Configurable-Yi-1.5-9B-Chat,yi,39.589,40.885,36.404,1.494,FALSE
+other sources,chat142c,vicgalle/ConfigurableBeagle-11B,solar,34.332,32.976,33.538,1.469,TRUE
+other sources,chat142c,vicgalle/ConfigurableHermes-7B,mistral,30.441,30.008,30.826,1.44,TRUE
+other sources,chat142c,vicgalle/ConfigurableSOLAR-10.7B,solar,32.335,30.946,32.251,1.457,TRUE
+other sources,chat142c,vonjack/Phi-3-mini-4k-instruct-LLaMAfied,microsoft,38.957,38.721,36.369,1.494,FALSE
+other sources,chat142c,ycros/BagelMIsteryTour-v2-8x7B,mistral,36.623,32.44,34.811,1.481,FALSE
+other sources,chat142c,zhengr/MixTAO-7Bx2-MoE-v8.1,mistral,27.548,29.663,28.909,1.418,TRUE
+random halves,open134,01-ai/Yi-1.5-34B,yi,46.144,47.174,45.549,1.768,TRUE
+random halves,open134,01-ai/Yi-1.5-34B-32K,yi,46.509,47.673,45.906,1.77,TRUE
+random halves,open134,01-ai/Yi-1.5-6B,yi,31.699,31.184,31.47,1.648,TRUE
+random halves,open134,01-ai/Yi-1.5-9B,yi,39.312,39.013,38.886,1.73,TRUE
+random halves,open134,01-ai/Yi-1.5-9B-32K,yi,37.6,37.699,37.218,1.716,TRUE
+random halves,open134,01-ai/Yi-9B,yi,35.705,35.771,35.372,1.697,TRUE
+random halves,open134,152334H/miqu-1-70b-sf,meta,41.872,42.686,41.638,1.751,TRUE
+random halves,open134,4season/final_model_test_v2,internlm-2,35.406,35.156,35.271,1.697,TRUE
+random halves,open134,AbacusResearch/Jallabi-34B,yi,46.459,47.174,45.857,1.769,TRUE
+random halves,open134,BEE-spoke-data/Meta-Llama-3-8Bee,meta,32.596,31.799,32.494,1.663,TRUE
+random halves,open134,CausalLM/34b-beta,yi,52.46,54.039,51.725,1.776,FALSE
+random halves,open134,Changgil/K2S3-v0.1,mistral,25.731,25.515,25.698,1.552,TRUE
+random halves,open134,Deci/DeciLM-7B,decilm,27.443,26.396,27.486,1.586,TRUE
+random halves,open134,Eric111/CatunaMayo,mistral,32.015,31.549,31.89,1.655,TRUE
+random halves,open134,Eric111/CatunaMayo-DPO,mistral,31.616,31.782,31.497,1.649,TRUE
+random halves,open134,Intel/neural-chat-7b-v3,mistral,26.912,27.061,26.861,1.574,TRUE
+random halves,open134,Intel/neural-chat-7b-v3-1,mistral,26.662,26.895,26.615,1.57,TRUE
+random halves,open134,Intel/neural-chat-7b-v3-2,mistral,26.612,26.729,26.566,1.569,TRUE
+random halves,open134,Intel/neural-chat-7b-v3-3,mistral,26.396,26.097,26.353,1.565,TRUE
+random halves,open134,Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,meta,37.882,37.949,37.705,1.721,TRUE
+random halves,open134,Kukedlc/NeuralSynthesis-7B-v0.1,mistral,30.369,30.618,30.269,1.631,TRUE
+random halves,open134,Kukedlc/NeuralSynthesis-7B-v0.3,mistral,30.269,30.735,30.17,1.63,TRUE
+random halves,open134,Kukedlc/NeuralSynthesis-7b-v0.4-slerp,mistral,30.319,30.535,30.219,1.631,TRUE
+random halves,open134,MTSAIR/MultiVerse_70B,qwen,48.354,48.853,47.933,1.774,TRUE
+random halves,open134,MaziyarPanahi/Calme-4x7B-MoE-v0.1,mistral,30.485,30.652,30.383,1.633,TRUE
+random halves,open134,MaziyarPanahi/Calme-4x7B-MoE-v0.2,mistral,30.585,30.568,30.481,1.635,TRUE
+random halves,open134,NYTK/PULI-LlumiX-32K,meta,17.005,16.606,17.091,1.339,TRUE
+random halves,open134,Nekochu/Luminia-13B-v3,meta,22.374,21.925,22.405,1.482,TRUE
+random halves,open134,NousResearch/Nous-Hermes-llama-2-7b,meta,19.382,19.415,19.446,1.407,TRUE
+random halves,open134,Qwen/Qwen1.5-0.5B,qwen,13.381,12.766,13.514,1.217,TRUE
+random halves,open134,Qwen/Qwen1.5-1.8B,qwen,18.551,19.082,18.63,1.384,TRUE
+random halves,open134,Qwen/Qwen1.5-110B,qwen,53.79,53.424,53.286,1.773,TRUE
+random halves,open134,Qwen/Qwen1.5-14B,qwen,36.553,36.32,36.337,1.708,TRUE
+random halves,open134,Qwen/Qwen1.5-32B,qwen,45.462,44.531,45.089,1.767,TRUE
+random halves,open134,Qwen/Qwen1.5-4B,qwen,25.066,24.136,25.051,1.539,TRUE
+random halves,open134,Qwen/Qwen1.5-7B,qwen,29.771,28.557,29.676,1.622,TRUE
+random halves,open134,Qwen/Qwen1.5-MoE-A2.7B,qwen,28.191,27.36,28.124,1.597,TRUE
+random halves,open134,Qwen/Qwen2-0.5B,qwen,16.922,17.47,17.02,1.337,TRUE
+random halves,open134,Qwen/Qwen2-1.5B,qwen,25.814,25.216,25.787,1.554,TRUE
+random halves,open134,Qwen/Qwen2-72B,qwen,56.715,57.896,56.172,1.764,TRUE
+random halves,open134,Qwen/Qwen2-7B,qwen,41.822,41.838,41.512,1.75,TRUE
+random halves,open134,RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,mistral,30.818,30.934,30.711,1.638,TRUE
+random halves,open134,Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,gemma,12.583,12.999,12.676,1.184,TRUE
+random halves,open134,Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,gemma,24.269,22.739,24.294,1.524,FALSE
+random halves,open134,TencentARC/LLaMA-Pro-8B,meta,18.152,18.068,18.228,1.373,TRUE
+random halves,open134,TencentARC/Mistral_Pro_8B_v0.1,mistral,27.41,27.892,27.353,1.583,TRUE
+random halves,open134,Weyaxi/Bagel-Hermes-34B-Slerp,yi,46.393,47.673,45.792,1.769,FALSE
+random halves,open134,abacusai/Smaug-72B-v0.1,qwen,45.828,46.642,45.448,1.768,TRUE
+random halves,open134,abacusai/bigstral-12b-32k,mistral,26.479,26.346,26.435,1.566,TRUE
+random halves,open134,abacusai/bigyi-15b,yi,30.751,29.305,30.546,1.635,TRUE
+random halves,open134,ai4bharat/Airavata,meta,15.874,16.822,15.97,1.303,TRUE
+random halves,open134,allknowingroger/LimyQstar-7B-slerp,mistral,31.084,30.984,30.973,1.642,TRUE
+random halves,open134,allknowingroger/Meme-7B-slerp,mistral,28.092,28.108,28.025,1.595,TRUE
+random halves,open134,allknowingroger/MultiCalm-7B-slerp,mistral,30.236,30.419,30.137,1.629,TRUE
+random halves,open134,allknowingroger/MultiverseEx26-7B-slerp,mistral,30.219,30.485,30.121,1.629,TRUE
+random halves,open134,allknowingroger/NeuralWestSeverus-7B-slerp,mistral,31.283,31.466,31.169,1.645,TRUE
+random halves,open134,allknowingroger/Neuralcoven-7B-slerp,mistral,32.812,33.062,32.675,1.665,TRUE
+random halves,open134,allknowingroger/Neuralmultiverse-7B-slerp,mistral,30.436,30.402,30.334,1.632,TRUE
+random halves,open134,allknowingroger/ROGERphi-7B-slerp,mistral,30.718,30.336,30.612,1.637,TRUE
+random halves,open134,allknowingroger/Strangecoven-7B-slerp,mistral,33.162,34.126,33.019,1.67,TRUE
+random halves,open134,allknowingroger/WestlakeMaziyar-7B-slerp,mistral,30.868,30.685,30.76,1.639,TRUE
+random halves,open134,allknowingroger/limyClown-7B-slerp,mistral,30.269,30.485,30.17,1.63,TRUE
+random halves,open134,automerger/YamshadowExperiment28-7B,mistral,30.469,30.735,30.367,1.633,TRUE
+random halves,open134,bigcode/starcoder2-15b,starcoder-2,23.172,23.886,23.166,1.499,TRUE
+random halves,open134,bigcode/starcoder2-3b,starcoder-2,16.439,16.29,16.505,1.32,TRUE
+random halves,open134,bigcode/starcoder2-7b,starcoder-2,16.29,16.556,16.357,1.315,TRUE
+random halves,open134,cloudyu/Mixtral_11Bx2_MoE_19B,solar,33.045,33.178,32.885,1.668,TRUE
+random halves,open134,cloudyu/Mixtral_34Bx2_MoE_60B,yi,47.141,48.188,46.523,1.771,TRUE
+random halves,open134,cloudyu/Mixtral_7Bx2_MoE,mistral,29.904,30.967,29.81,1.624,TRUE
+random halves,open134,deepseek-ai/deepseek-moe-16b-base,deepseek,14.661,15.442,14.648,1.256,TRUE
+random halves,open134,dzakwan/dzakwan-MoE-4x7b-Beta,mistral,31.267,30.884,31.153,1.644,TRUE
+random halves,open134,fblgit/UNA-TheBeagle-7b-v1,mistral,29.92,30.469,29.826,1.625,TRUE
+random halves,open134,fhai50032/RolePlayLake-7B,mistral,31.582,31.616,31.464,1.649,TRUE
+random halves,open134,flammenai/Mahou-1.2a-llama3-8B,meta,38.298,38.049,38.114,1.725,TRUE
+random halves,open134,flammenai/Mahou-1.2a-mistral-7B,mistral,31.799,31.466,31.677,1.652,TRUE
+random halves,open134,freewheelin/free-evo-qwen72b-v0.8-re,qwen,48.388,49.019,47.966,1.775,TRUE
+random halves,open134,google/gemma-2b,gemma,13.464,13.846,13.555,1.218,TRUE
+random halves,open134,google/gemma-7b,gemma,30.07,28.89,30.046,1.629,TRUE
+random halves,open134,huggyllama/llama-13b,meta,19.781,19.265,19.841,1.418,TRUE
+random halves,open134,huggyllama/llama-65b,meta,30.951,30.602,30.871,1.641,TRUE
+random halves,open134,huggyllama/llama-7b,meta,13.231,13.032,13.345,1.21,TRUE
+random halves,open134,iRyanBell/ARC1,meta,33.61,33.81,33.494,1.676,TRUE
+random halves,open134,ibivibiv/multimaster-7b-v6,mistral,31.034,30.868,30.924,1.641,TRUE
+random halves,open134,ibm/merlinite-7b,mistral,30.436,30.934,30.334,1.632,TRUE
+random halves,open134,jebcarter/psyonic-cetacean-20B,meta,28.939,28.773,28.888,1.61,TRUE
+random halves,open134,jsfs11/MixtureofMerges-MoE-4x7b-v4,mistral,30.269,30.369,30.17,1.63,TRUE
+random halves,open134,jsfs11/MixtureofMerges-MoE-4x7b-v5,mistral,30.801,31.15,30.694,1.638,TRUE
+random halves,open134,lmsys/vicuna-7b-v1.5,meta,21.576,21.36,21.616,1.463,TRUE
+random halves,open134,meta-llama/Llama-2-70b-hf,meta,37.583,36.769,37.41,1.718,TRUE
+random halves,open134,meta-llama/Meta-Llama-3-70B,meta,46.742,47.44,46.441,1.771,TRUE
+random halves,open134,meta-llama/Meta-Llama-3-8B,meta,32.563,31.632,32.461,1.663,TRUE
+random halves,open134,meta-llama/Meta-Llama-3-8B-Instruct,meta,36.27,35.555,36.115,1.706,TRUE
+random halves,open134,microsoft/Orca-2-13b,meta,27.643,27.344,27.609,1.588,TRUE
+random halves,open134,microsoft/Orca-2-7b,meta,23.438,22.939,23.456,1.506,TRUE
+random halves,open134,mistral-community/Mistral-7B-v0.2,mistral,29.538,29.521,29.45,1.619,TRUE
+random halves,open134,mistralai/Mistral-7B-v0.1,mistral,29.82,30.436,29.728,1.623,TRUE
+random halves,open134,mistralai/Mistral-7B-v0.3,mistral,29.538,29.521,29.45,1.619,TRUE
+random halves,open134,mistralai/Mixtral-8x22B-v0.1,mistral,46.011,46.775,45.677,1.769,TRUE
+random halves,open134,mistralai/Mixtral-8x7B-v0.1,mistral,38.298,38.697,38.078,1.724,TRUE
+random halves,open134,mlabonne/ChimeraLlama-3-8B-v2,meta,35.904,35.472,35.755,1.702,TRUE
+random halves,open134,mlabonne/ChimeraLlama-3-8B-v3,meta,36.951,36.42,36.787,1.712,TRUE
+random halves,open134,nbeerbower/llama-3-gutenberg-8B,meta,38.431,38.182,38.245,1.726,TRUE
+random halves,open134,openchat/openchat_v3.2,meta,24.169,24.269,24.179,1.521,TRUE
+random halves,open134,openchat/openchat_v3.2_super,meta,24.186,24.318,24.195,1.522,TRUE
+random halves,open134,paloalma/ECE-TW3-JRGL-V1,meta,42.005,42.42,41.769,1.751,TRUE
+random halves,open134,pankajmathur/orca_mini_v3_13b,meta,23.703,22.39,23.719,1.511,TRUE
+random halves,open134,pankajmathur/orca_mini_v3_7b,meta,20.479,21.193,20.531,1.436,TRUE
+random halves,open134,pankajmathur/orca_mini_v5_8b,meta,31.283,30.236,31.199,1.645,TRUE
+random halves,open134,pankajmathur/orca_mini_v5_8b_dpo,meta,31.765,30.552,31.675,1.652,TRUE
+random halves,open134,pankajmathur/orca_mini_v5_8b_orpo,meta,29.471,29.471,29.412,1.618,TRUE
+random halves,open134,pszemraj/Mistral-v0.3-6B,mistral,21.592,21.26,21.613,1.463,TRUE
+random halves,open134,saishf/Neural-SOVLish-Devil-8B-L3,meta,38.098,38.049,37.918,1.723,TRUE
+random halves,open134,sarvamai/OpenHathi-7B-Hi-v0.1-Base,meta,15.991,14.877,16.086,1.307,TRUE
+random halves,open134,shadowml/Mixolar-4x7b,solar,32.896,33.211,32.738,1.666,TRUE
+random halves,open134,spmurrayzzz/Mistral-Syndicate-7B,mistral,26.23,26.396,26.189,1.562,TRUE
+random halves,open134,stabilityai/stablelm-2-12b,stablelm,30.369,31.067,30.268,1.631,TRUE
+random halves,open134,stabilityai/stablelm-2-1_6b,stablelm,14.412,14.86,14.503,1.253,TRUE
+random halves,open134,stabilityai/stablelm-3b-4e1t,stablelm,16.888,16.489,16.958,1.334,TRUE
+random halves,open134,swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,meta,36.885,37.583,36.722,1.712,TRUE
+random halves,open134,teknium/CollectiveCognition-v1.1-Mistral-7B,mistral,28.624,28.108,28.549,1.604,TRUE
+random halves,open134,teknium/OpenHermes-13B,meta,24.053,23.737,24.064,1.519,TRUE
+random halves,open134,teknium/OpenHermes-7B,meta,18.816,19.847,18.886,1.391,TRUE
+random halves,open134,tiiuae/falcon-40b,falcon,25.366,24.734,25.398,1.547,TRUE
+random halves,open134,togethercomputer/GPT-JT-6B-v1,gpt-j,16.373,16.14,16.502,1.321,TRUE
+random halves,open134,togethercomputer/LLaMA-2-7B-32K,meta,17.803,17.553,17.882,1.363,TRUE
+random halves,open134,togethercomputer/RedPajama-INCITE-7B-Instruct,redpajama,12.55,12.899,12.582,1.179,TRUE
+random halves,open134,upstage/SOLAR-10.7B-v1.0,solar,33.91,34.092,33.735,1.679,TRUE
+random halves,open134,uukuguy/speechless-code-mistral-7b-v1.0,mistral,31.4,31.516,31.284,1.646,TRUE
+random halves,open134,uukuguy/speechless-coder-ds-6.7b,deepseek,16.888,17.487,16.863,1.33,TRUE
+random halves,open134,uukuguy/speechless-instruct-mistral-7b-v0.2,mistral,28.973,29.072,28.893,1.61,TRUE
+random halves,open134,uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,meta,25.615,25.565,25.607,1.55,TRUE
+random halves,open134,uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,mistral,29.704,30.103,29.613,1.621,TRUE
+random halves,open134,uukuguy/speechless-zephyr-code-functionary-7b,mistral,30.884,31.001,30.776,1.639,TRUE
+random halves,open134,yam-peleg/Hebrew-Mistral-7B,mistral,28.441,27.161,28.369,1.601,TRUE
+ActivityNet to WikiHow,hellaswag,0-hero/Matter-0.2-7B-DPO,Mistral AI,73.111,87.954,88.981,1.748,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-34B,01.AI,75.547,91.146,91.351,1.474,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-34B-32K,01.AI,74.869,90.631,90.732,1.548,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-34B-Chat-16K,01.AI,76.041,91.513,91.785,1.422,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-6B,01.AI,67.499,82.953,82.18,2.413,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-6B-Chat,01.AI,69.134,83.512,84.372,2.216,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-9B,01.AI,69.812,85.41,85.232,2.134,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-9B-32K,01.AI,69.442,84.792,84.767,2.179,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-9B-Chat,01.AI,70.922,85.718,86.577,2.001,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-1.5-9B-Chat-16K,01.AI,70.891,85.689,86.54,2.005,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-34B-Chat,01.AI,74.221,88.895,90.116,1.62,TRUE
+ActivityNet to WikiHow,hellaswag,01-ai/Yi-9B,01.AI,69.411,83.306,84.728,2.182,TRUE
+ActivityNet to WikiHow,hellaswag,152334H/miqu-1-70b-sf,Meta,78.538,93.411,93.774,1.168,TRUE
+ActivityNet to WikiHow,hellaswag,4season/final_model_test_v2,Shanghai AI Laboratory,82.794,94.705,96.447,0.784,FALSE
+ActivityNet to WikiHow,hellaswag,AbacusResearch/Jallabi-34B,01.AI,73.574,88.69,89.474,1.692,TRUE
+ActivityNet to WikiHow,hellaswag,Artples/L-MChat-7b,Mistral AI,74.499,89.41,90.365,1.591,TRUE
+ActivityNet to WikiHow,hellaswag,Artples/L-MChat-Small,Microsoft,65.618,80.806,79.28,2.654,TRUE
+ActivityNet to WikiHow,hellaswag,Azure99/blossom-v5-32b,Alibaba (Qwen),73.08,88.528,88.915,1.755,TRUE
+ActivityNet to WikiHow,hellaswag,Azure99/blossom-v5-llama3-8b,Meta,73.543,87.586,89.456,1.694,FALSE
+ActivityNet to WikiHow,hellaswag,Azure99/blossom-v5.1-34b,01.AI,75.609,90.705,91.406,1.468,TRUE
+ActivityNet to WikiHow,hellaswag,BAAI/Aquila2-34B,BAAI,70.336,87.41,85.705,2.09,TRUE
+ActivityNet to WikiHow,hellaswag,BEE-spoke-data/Meta-Llama-3-8Bee,Meta,70.552,86.689,86.152,2.044,TRUE
+ActivityNet to WikiHow,hellaswag,Ba2han/Llama-Phi-3_DoRA,Microsoft,67.746,84.483,82.35,2.401,TRUE
+ActivityNet to WikiHow,hellaswag,BramVanroy/GEITje-7B-ultra,Mistral AI,66.728,79.688,81.066,2.508,TRUE
+ActivityNet to WikiHow,hellaswag,CausalLM/34b-beta,01.AI,75.887,88.16,91.651,1.438,FALSE
+ActivityNet to WikiHow,hellaswag,Changgil/K2S3-v0.1,Mistral AI,70.028,84.233,85.479,2.11,TRUE
+ActivityNet to WikiHow,hellaswag,CohereForAI/aya-23-8B,Cohere,68.116,82.762,82.874,2.354,TRUE
+ActivityNet to WikiHow,hellaswag,CohereForAI/c4ai-command-r-plus,Cohere,76.904,93.234,92.383,1.35,TRUE
+ActivityNet to WikiHow,hellaswag,CohereForAI/c4ai-command-r-v01,Cohere,75.763,92.367,91.411,1.47,TRUE
+ActivityNet to WikiHow,hellaswag,Corianas/Neural-Mistral-7B,Mistral AI,75.856,90.234,91.607,1.444,TRUE
+ActivityNet to WikiHow,hellaswag,Danielbrdz/Barcenas-Llama3-8b-ORPO,Meta,77.767,91.16,93.2,1.243,FALSE
+ActivityNet to WikiHow,hellaswag,Deci/DeciCoder-1b,Deci,39.285,27.18,28.948,3.198,TRUE
+ActivityNet to WikiHow,hellaswag,Deci/DeciLM-7B,Deci,71.57,87.733,87.239,1.935,TRUE
+ActivityNet to WikiHow,hellaswag,Deci/DeciLM-7B-instruct,Deci,72.556,87.057,88.329,1.82,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/gpt-j-6b,EleutherAI,60.715,70.79,71.294,3.183,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/gpt-neo-2.7B,EleutherAI,53.901,57.361,58.182,3.682,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/gpt-neox-20b,EleutherAI,64.724,77.614,78.006,2.75,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/pythia-1.4b,EleutherAI,52.081,53.228,54.452,3.742,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/pythia-12b,EleutherAI,62.257,71.819,73.98,3.025,TRUE
+ActivityNet to WikiHow,hellaswag,EleutherAI/pythia-6.9b-deduped,EleutherAI,60.222,70.304,70.409,3.231,TRUE
+ActivityNet to WikiHow,hellaswag,Eric111/CatunaMayo,Mistral AI,78.014,92.617,93.362,1.223,TRUE
+ActivityNet to WikiHow,hellaswag,Eric111/CatunaMayo-DPO,Mistral AI,78.631,92.911,93.817,1.163,TRUE
+ActivityNet to WikiHow,hellaswag,Gryphe/Pantheon-RP-1.0-8b-Llama-3,Meta,72.741,89.204,88.625,1.786,TRUE
+ActivityNet to WikiHow,hellaswag,HuggingFaceFW/ablation-model-fineweb-v1,Hugging Face,58.649,69.966,67.419,3.378,TRUE
+ActivityNet to WikiHow,hellaswag,HuggingFaceH4/zephyr-7b-beta,Mistral AI,74.499,89.043,90.365,1.591,TRUE
+ActivityNet to WikiHow,hellaswag,HuggingFaceH4/zephyr-7b-gemma-v0.1,Google,73.235,88.366,89.068,1.739,TRUE
+ActivityNet to WikiHow,hellaswag,HuggingFaceTB/cosmo-1b,Hugging Face,51.619,56.729,53.376,3.753,TRUE
+ActivityNet to WikiHow,hellaswag,Intel/neural-chat-7b-v3,Mistral AI,74.9,87.292,90.743,1.547,FALSE
+ActivityNet to WikiHow,hellaswag,Intel/neural-chat-7b-v3-1,Mistral AI,74.345,88.013,90.217,1.608,FALSE
+ActivityNet to WikiHow,hellaswag,Intel/neural-chat-7b-v3-2,Mistral AI,74.314,88.498,90.187,1.612,FALSE
+ActivityNet to WikiHow,hellaswag,Intel/neural-chat-7b-v3-3,Mistral AI,75.979,89.69,91.714,1.431,FALSE
+ActivityNet to WikiHow,hellaswag,Josephgflowers/Cinder-Phi-2-V1-F16-gguf,Microsoft,63.922,78.865,76.637,2.849,TRUE
+ActivityNet to WikiHow,hellaswag,Kquant03/CognitiveFusion2-4x7B-BF16,Mistral AI,79.957,93.573,94.724,1.039,FALSE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralExperiment-7b-MagicCoder-v7.5,Mistral AI,77.767,92.793,93.175,1.247,TRUE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,Meta,75.948,89.557,91.715,1.43,FALSE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralLLaMa-3-8b-ORPO-v0.3,Meta,75.609,89.337,91.418,1.466,FALSE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralSynthesis-7B-v0.1,Mistral AI,79.864,93.617,94.664,1.047,TRUE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralSynthesis-7B-v0.3,Mistral AI,79.926,93.587,94.704,1.042,FALSE
+ActivityNet to WikiHow,hellaswag,Kukedlc/NeuralSynthesis-7b-v0.4-slerp,Mistral AI,79.833,93.573,94.644,1.05,FALSE
+ActivityNet to WikiHow,hellaswag,Kunhao/pile-7b-250b-tokens,Kunhao,48.258,45.345,46.545,3.752,TRUE
+ActivityNet to WikiHow,hellaswag,LLM360/Amber,LLM360,63.83,78.541,76.526,2.857,TRUE
+ActivityNet to WikiHow,hellaswag,LLM360/K2,LLM360,74.807,90.91,90.561,1.57,TRUE
+ActivityNet to WikiHow,hellaswag,MTSAIR/MultiVerse_70B,Alibaba (Qwen),82.239,93.323,96.057,0.846,FALSE
+ActivityNet to WikiHow,hellaswag,MaziyarPanahi/Calme-4x7B-MoE-v0.1,Mistral AI,78.816,93.264,93.949,1.145,TRUE
+ActivityNet to WikiHow,hellaswag,MaziyarPanahi/Calme-4x7B-MoE-v0.2,Mistral AI,78.908,93.264,94.014,1.136,TRUE
+ActivityNet to WikiHow,hellaswag,MaziyarPanahi/Llama-3-8B-Instruct-v0.8,Meta,78.693,92.102,93.884,1.153,FALSE
+ActivityNet to WikiHow,hellaswag,MaziyarPanahi/Llama-3-8B-Instruct-v0.9,Meta,79.093,92.499,94.167,1.115,FALSE
+ActivityNet to WikiHow,hellaswag,NTQAI/Nxcode-CQ-7B-orpo,Alibaba (Qwen),52.852,54.346,56,3.721,TRUE
+ActivityNet to WikiHow,hellaswag,NYTK/PULI-LlumiX-32K,Meta,67.068,78.776,81.591,2.464,FALSE
+ActivityNet to WikiHow,hellaswag,Nekochu/Luminia-13B-v3,Meta,68.825,79.541,83.988,2.251,FALSE
+ActivityNet to WikiHow,hellaswag,NousResearch/Hermes-2-Pro-Llama-3-8B,Meta,74.406,87.425,90.307,1.597,FALSE
+ActivityNet to WikiHow,hellaswag,NousResearch/Hermes-2-Pro-Mistral-7B,Mistral AI,73.019,87.395,88.885,1.758,TRUE
+ActivityNet to WikiHow,hellaswag,NousResearch/Hermes-2-Theta-Llama-3-8B,Meta,73.574,86.88,89.487,1.691,FALSE
+ActivityNet to WikiHow,hellaswag,NousResearch/Nous-Hermes-2-Mistral-7B-DPO,Mistral AI,74.931,89.719,90.772,1.544,TRUE
+ActivityNet to WikiHow,hellaswag,NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,Mistral AI,76.226,92.572,91.926,1.405,TRUE
+ActivityNet to WikiHow,hellaswag,NousResearch/Nous-Hermes-2-SOLAR-10.7B,Mistral AI,75.825,89.219,91.58,1.447,FALSE
+ActivityNet to WikiHow,hellaswag,NousResearch/Nous-Hermes-llama-2-7b,Meta,69.935,83.233,85.401,2.117,FALSE
+ActivityNet to WikiHow,hellaswag,NucleusAI/nucleus-22B-token-500B,Nucleus.AI,63.676,72.114,76.415,2.863,FALSE
+ActivityNet to WikiHow,hellaswag,Open-Orca/Mistral-7B-OpenOrca,Mistral AI,74.684,88.425,90.541,1.571,FALSE
+ActivityNet to WikiHow,hellaswag,OpenBuddy/openbuddy-llama3-8b-v21.1-8k,Meta,69.627,83.071,85.016,2.155,TRUE
+ActivityNet to WikiHow,hellaswag,OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,Mistral AI,74.622,88.895,90.482,1.577,FALSE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-0.5B,Alibaba (Qwen),48.998,49.081,48.001,3.762,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-1.8B,Alibaba (Qwen),56.152,63.936,62.673,3.562,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-1.8B-Chat,Alibaba (Qwen),55.597,62.127,61.571,3.596,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-110B,Alibaba (Qwen),75.979,92.97,91.684,1.435,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-110B-Chat,Alibaba (Qwen),74.961,89.307,90.769,1.544,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-14B,Alibaba (Qwen),70.367,86.189,85.858,2.074,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-14B-Chat,Alibaba (Qwen),71.94,87.204,87.686,1.887,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-32B,Alibaba (Qwen),73.851,90.322,89.701,1.668,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-32B-Chat,Alibaba (Qwen),75.609,90.204,91.358,1.474,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-4B,Alibaba (Qwen),62.72,75.805,74.767,2.974,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-4B-Chat,Alibaba (Qwen),61.98,73.423,73.509,3.054,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-7B,Alibaba (Qwen),68.794,83.145,83.874,2.263,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-7B-Chat,Alibaba (Qwen),69.812,82.733,85.175,2.14,FALSE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-MoE-A2.7B,Alibaba (Qwen),67.931,84.851,82.718,2.367,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen1.5-MoE-A2.7B-Chat,Alibaba (Qwen),69.904,85.616,85.29,2.129,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen2-0.5B,Alibaba (Qwen),49.245,48.492,48.514,3.765,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen2-1.5B,Alibaba (Qwen),60.099,69.804,70.182,3.243,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen2-72B,Alibaba (Qwen),76.812,92.264,92.388,1.348,TRUE
+ActivityNet to WikiHow,hellaswag,Qwen/Qwen2-7B,Alibaba (Qwen),69.134,84.924,84.315,2.222,TRUE
+ActivityNet to WikiHow,hellaswag,RWKV/rwkv-4-14b-pile,RWKV,63.121,74.864,75.413,2.932,TRUE
+ActivityNet to WikiHow,hellaswag,RWKV/rwkv-4-1b5-pile,RWKV,51.496,52.611,53.228,3.754,TRUE
+ActivityNet to WikiHow,hellaswag,RWKV/rwkv-4-3b-pile,RWKV,55.504,61.641,61.396,3.601,TRUE
+ActivityNet to WikiHow,hellaswag,RWKV/rwkv-4-430m-pile,RWKV,44.588,37.829,39.028,3.614,TRUE
+ActivityNet to WikiHow,hellaswag,RWKV/rwkv-4-7b-pile,RWKV,59.852,69.393,69.721,3.267,TRUE
+ActivityNet to WikiHow,hellaswag,RaoFoundation/774M-03_09_2024,RaoFoundation,51.033,55.243,52.147,3.761,TRUE
+ActivityNet to WikiHow,hellaswag,RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,Mistral AI,79.34,93.734,94.314,1.095,TRUE
+ActivityNet to WikiHow,hellaswag,Salesforce/codegen-16B-nl,Salesforce,63.336,75.938,75.768,2.908,TRUE
+ActivityNet to WikiHow,hellaswag,Salesforce/codegen-6B-multi,Salesforce,45.853,38.844,41.602,3.678,TRUE
+ActivityNet to WikiHow,hellaswag,Salesforce/codegen-6B-nl,Salesforce,61.116,72.158,71.991,3.144,TRUE
+ActivityNet to WikiHow,hellaswag,SanjiWatsuki/Kunoichi-DPO-v2-7B,Mistral AI,77.675,92.102,93.104,1.256,TRUE
+ActivityNet to WikiHow,hellaswag,SanjiWatsuki/Silicon-Maid-7B,Mistral AI,76.812,91.146,92.417,1.344,TRUE
+ActivityNet to WikiHow,hellaswag,Sao10K/Fimbulvetr-11B-v2,Mistral AI,77.983,92.469,93.339,1.226,TRUE
+ActivityNet to WikiHow,hellaswag,SeaLLMs/SeaLLM-7B-v2.5,Google,71.354,86.395,87.017,1.957,TRUE
+ActivityNet to WikiHow,hellaswag,Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,Google,61.209,71.834,72.184,3.133,TRUE
+ActivityNet to WikiHow,hellaswag,Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,Google,67.191,77.761,81.691,2.456,FALSE
+ActivityNet to WikiHow,hellaswag,TencentARC/LLaMA-Pro-8B,Meta,68.393,82.453,83.417,2.304,TRUE
+ActivityNet to WikiHow,hellaswag,TencentARC/LLaMA-Pro-8B-Instruct,Meta,69.781,80.409,85.209,2.136,FALSE
+ActivityNet to WikiHow,hellaswag,TencentARC/Mistral_Pro_8B_v0.1,Mistral AI,71.076,87.395,86.736,1.985,TRUE
+ActivityNet to WikiHow,hellaswag,TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T,TinyLlama (SUTD),56.059,62.333,62.488,3.568,TRUE
+ActivityNet to WikiHow,hellaswag,VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct,Meta,80.604,93.617,95.155,0.978,FALSE
+ActivityNet to WikiHow,hellaswag,VAGOsolutions/SauerkrautLM-7b-LaserChat,Mistral AI,74.067,88.116,89.947,1.639,FALSE
+ActivityNet to WikiHow,hellaswag,VAGOsolutions/SauerkrautLM-Gemma-2b,Google,62.72,75.555,74.779,2.974,TRUE
+ActivityNet to WikiHow,hellaswag,VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct,Mistral AI,76.781,92.984,92.391,1.347,TRUE
+ActivityNet to WikiHow,hellaswag,VAGOsolutions/SauerkrautLM-SOLAR-Instruct,Mistral AI,79.124,93.161,94.165,1.116,TRUE
+ActivityNet to WikiHow,hellaswag,ValiantLabs/Llama3-70B-Fireplace,Meta,76.442,89.087,92.137,1.378,FALSE
+ActivityNet to WikiHow,hellaswag,Weyaxi/Bagel-Hermes-2x34B,01.AI,75.671,89.837,91.461,1.461,FALSE
+ActivityNet to WikiHow,hellaswag,Weyaxi/Bagel-Hermes-34B-Slerp,01.AI,76.472,90.072,92.152,1.376,FALSE
+ActivityNet to WikiHow,hellaswag,Weyaxi/Einstein-v4-7B,Mistral AI,73.451,88.66,89.33,1.709,TRUE
+ActivityNet to WikiHow,hellaswag,Weyaxi/Einstein-v6.1-Llama3-8B,Meta,72.525,87.13,88.395,1.811,TRUE
+ActivityNet to WikiHow,hellaswag,Weyaxi/SauerkrautLM-UNA-SOLAR-Instruct,Mistral AI,78.538,92.955,93.75,1.171,TRUE
+ActivityNet to WikiHow,hellaswag,Writer/palmyra-base,Writer,53.407,56.332,57.162,3.702,TRUE
+ActivityNet to WikiHow,hellaswag,Writer/palmyra-large,Writer,63.583,75.791,76.175,2.88,TRUE
+ActivityNet to WikiHow,hellaswag,Yuma42/KangalKhan-RawRuby-7B,Mistral AI,75.856,90.146,91.607,1.444,FALSE
+ActivityNet to WikiHow,hellaswag,abacusai/Liberated-Qwen1.5-14B,Alibaba (Qwen),70.305,85.586,85.783,2.081,TRUE
+ActivityNet to WikiHow,hellaswag,abacusai/Llama-3-Smaug-8B,Meta,70.953,84.38,86.628,1.996,FALSE
+ActivityNet to WikiHow,hellaswag,abacusai/Smaug-34B-v0.1,01.AI,78.569,90.66,93.787,1.166,FALSE
+ActivityNet to WikiHow,hellaswag,abacusai/Smaug-72B-v0.1,Alibaba (Qwen),80.419,93.484,94.996,1.001,FALSE
+ActivityNet to WikiHow,hellaswag,abacusai/Smaug-Mixtral-v0.1,Mistral AI,78.631,92.058,93.817,1.163,FALSE
+ActivityNet to WikiHow,hellaswag,abacusai/bigstral-12b-32k,Mistral AI,74.437,88.719,90.306,1.598,TRUE
+ActivityNet to WikiHow,hellaswag,abacusai/bigyi-15b,01.AI,65.649,80.659,79.496,2.635,TRUE
+ActivityNet to WikiHow,hellaswag,abhishek/autotrain-llama3-70b-orpo-v1,Meta,77.058,90.249,92.644,1.315,FALSE
+ActivityNet to WikiHow,hellaswag,abhishek/autotrain-llama3-70b-orpo-v2,Meta,77.089,90.381,92.668,1.311,FALSE
+ActivityNet to WikiHow,hellaswag,adamo1139/Yi-34B-200K-AEZAKMI-v2,01.AI,76.257,90.072,91.97,1.399,FALSE
+ActivityNet to WikiHow,hellaswag,ahxt/LiteLlama-460M-1T,ahxt (LiteLlama),43.54,35.932,36.993,3.552,TRUE
+ActivityNet to WikiHow,hellaswag,ai4bharat/Airavata,Meta,62.905,72.29,75.15,2.949,TRUE
+ActivityNet to WikiHow,hellaswag,allenai/OLMo-1.7-7B-hf,Allen Institute for AI,67.16,84.13,81.541,2.47,FALSE
+ActivityNet to WikiHow,hellaswag,allenai/OLMo-1B-hf,Allen Institute for AI,56.028,67.216,62.339,3.573,FALSE
+ActivityNet to WikiHow,hellaswag,allenai/OLMo-7B-hf,Allen Institute for AI,66.482,82.468,80.567,2.551,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/LimyQstar-7B-slerp,Mistral AI,75.856,91.631,91.607,1.444,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/Meme-7B-slerp,Mistral AI,76.873,90.69,92.467,1.337,FALSE
+ActivityNet to WikiHow,hellaswag,allknowingroger/MultiCalm-7B-slerp,Mistral AI,79.833,93.543,94.644,1.05,FALSE
+ActivityNet to WikiHow,hellaswag,allknowingroger/MultiverseEx26-7B-slerp,Mistral AI,79.895,93.587,94.684,1.044,FALSE
+ActivityNet to WikiHow,hellaswag,allknowingroger/NeuralWestSeverus-7B-slerp,Mistral AI,77.767,92.764,93.175,1.247,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/Neuralcoven-7B-slerp,Mistral AI,76.75,91.558,92.366,1.35,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/Neuralmultiverse-7B-slerp,Mistral AI,79.463,93.631,94.397,1.084,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/ROGERphi-7B-slerp,Mistral AI,76.01,91.043,91.741,1.427,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/Strangecoven-7B-slerp,Mistral AI,76.75,91.44,92.366,1.35,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/WestlakeMaziyar-7B-slerp,Mistral AI,79.155,93.264,94.186,1.113,TRUE
+ActivityNet to WikiHow,hellaswag,allknowingroger/limyClown-7B-slerp,Mistral AI,79.679,93.617,94.542,1.064,TRUE
+ActivityNet to WikiHow,hellaswag,altomek/YiSM-34B-0rn,01.AI,77.089,91.234,92.658,1.313,FALSE
+ActivityNet to WikiHow,hellaswag,argilla/notus-7b-v1,Mistral AI,74.715,89.66,90.57,1.567,TRUE
+ActivityNet to WikiHow,hellaswag,argilla/notux-8x7b-v1,Mistral AI,76.904,92.881,92.492,1.334,TRUE
+ActivityNet to WikiHow,hellaswag,automerger/YamshadowExperiment28-7B,Mistral AI,80.08,93.617,94.804,1.028,FALSE
+ActivityNet to WikiHow,hellaswag,beowolx/CodeNinja-1.0-OpenChat-7B,Mistral AI,73.173,88.645,89.045,1.74,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoder2-15b,BigCode,57.478,67.245,65.245,3.469,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoder2-3b,BigCode,49.029,46.948,48.082,3.763,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoder2-7b,BigCode,51.218,52.243,52.626,3.758,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoderbase,BigCode,47.857,46.904,45.656,3.743,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoderbase-1b,BigCode,40.888,31.166,31.831,3.344,TRUE
+ActivityNet to WikiHow,hellaswag,bigcode/starcoderbase-7b,BigCode,46.007,42.845,41.861,3.683,TRUE
+ActivityNet to WikiHow,hellaswag,bigscience/bloom,BigScience,64.107,82.277,76.949,2.827,FALSE
+ActivityNet to WikiHow,hellaswag,bigscience/bloom-1b1,BigScience,44.187,42.109,38.107,3.587,FALSE
+ActivityNet to WikiHow,hellaswag,bigscience/bloom-560m,BigScience,42.923,34.402,35.621,3.503,TRUE
+ActivityNet to WikiHow,hellaswag,bigscience/bloom-7b1,BigScience,55.103,65.289,60.49,3.627,FALSE
+ActivityNet to WikiHow,hellaswag,bit-dny/MindLLM,Beijing Inst. of Technology,40.703,30.96,31.54,3.331,TRUE
+ActivityNet to WikiHow,hellaswag,budecosystem/boomer-1b,Bud Ecosystem,39.223,27.931,28.881,3.195,TRUE
+ActivityNet to WikiHow,hellaswag,cerebras/Cerebras-GPT-1.3B,Cerebras,44.187,35.844,38.249,3.591,TRUE
+ActivityNet to WikiHow,hellaswag,cerebras/Cerebras-GPT-13B,Cerebras,55.473,62.171,61.343,3.602,TRUE
+ActivityNet to WikiHow,hellaswag,cerebras/Cerebras-GPT-2.7B,Cerebras,49.861,49.022,49.853,3.767,TRUE
+ActivityNet to WikiHow,hellaswag,cerebras/Cerebras-GPT-6.7B,Cerebras,55.566,61.171,61.527,3.597,TRUE
+ActivityNet to WikiHow,hellaswag,chargoddard/internlm2-20b-llama,Shanghai AI Laboratory,74.561,87.204,90.552,1.567,FALSE
+ActivityNet to WikiHow,hellaswag,chargoddard/internlm2-7b-llama,Shanghai AI Laboratory,72.032,85.263,87.96,1.856,FALSE
+ActivityNet to WikiHow,hellaswag,cloudyu/Mixtral_11Bx2_MoE_19B,Mistral AI,78.785,93.087,93.927,1.148,TRUE
+ActivityNet to WikiHow,hellaswag,cloudyu/Mixtral_34Bx2_MoE_60B,01.AI,76.257,89.704,91.97,1.399,FALSE
+ActivityNet to WikiHow,hellaswag,cloudyu/Mixtral_7Bx2_MoE,Mistral AI,77.274,92.308,92.79,1.296,TRUE
+ActivityNet to WikiHow,hellaswag,cloudyu/Yi-34Bx2-MoE-60B-DPO,01.AI,76.164,89.366,91.891,1.409,FALSE
+ActivityNet to WikiHow,hellaswag,cognitivecomputations/dolphin-2.9-llama3-8b,Meta,72.433,84.424,88.295,1.822,FALSE
+ActivityNet to WikiHow,hellaswag,cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,01.AI,71.816,85.41,87.603,1.895,FALSE
+ActivityNet to WikiHow,hellaswag,cognitivecomputations/yayi2-30b-llama,Wenge Research,53.562,53.273,57.58,3.693,FALSE
+ActivityNet to WikiHow,hellaswag,croissantllm/CroissantLLMBase,CroissantLLM,51.804,55.096,53.807,3.749,TRUE
+ActivityNet to WikiHow,hellaswag,databricks/dbrx-base,Databricks (MosaicML),76.318,95.043,91.803,1.424,FALSE
+ActivityNet to WikiHow,hellaswag,deepseek-ai/deepseek-coder-6.7b-base,DeepSeek,52.297,54.008,54.872,3.737,TRUE
+ActivityNet to WikiHow,hellaswag,deepseek-ai/deepseek-llm-67b-base,DeepSeek,75.856,92.469,91.53,1.455,TRUE
+ActivityNet to WikiHow,hellaswag,deepseek-ai/deepseek-llm-67b-chat,DeepSeek,76.01,91.94,91.665,1.438,TRUE
+ActivityNet to WikiHow,hellaswag,deepseek-ai/deepseek-llm-7b-chat,DeepSeek,70.336,83.689,85.769,2.083,TRUE
+ActivityNet to WikiHow,hellaswag,deepseek-ai/deepseek-moe-16b-base,DeepSeek,68.64,85.086,83.62,2.287,TRUE
+ActivityNet to WikiHow,hellaswag,devingulliver/llama-pile-350b,devingulliver,54.98,57.376,60.411,3.628,TRUE
+ActivityNet to WikiHow,hellaswag,dfurman/Llama-3-70B-Orpo-v0.1,Meta,76.318,93.587,92.033,1.391,FALSE
+ActivityNet to WikiHow,hellaswag,dfurman/Llama-3-8B-Orpo-v0.1,Meta,71.138,88.013,86.844,1.974,TRUE
+ActivityNet to WikiHow,hellaswag,dreamgen/WizardLM-2-7B,Mistral AI,73.882,87.954,89.764,1.66,FALSE
+ActivityNet to WikiHow,hellaswag,duoqi/Nanbeige-16B-Base-Llama,Nanbeige,68.178,84.115,82.974,2.345,TRUE
+ActivityNet to WikiHow,hellaswag,dzakwan/dzakwan-MoE-4x7b-Beta,Mistral AI,79.402,93.381,94.355,1.09,TRUE
+ActivityNet to WikiHow,hellaswag,euclaise/ReMask-3B,Stability AI,66.266,80.203,80.314,2.571,TRUE
+ActivityNet to WikiHow,hellaswag,failspy/Llama-3-8B-Instruct-MopeyMule,Meta,66.759,79.806,81.15,2.501,TRUE
+ActivityNet to WikiHow,hellaswag,failspy/Llama-3-8B-Instruct-abliterated,Meta,66.019,77.835,80.068,2.589,TRUE
+ActivityNet to WikiHow,hellaswag,failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,Meta,69.349,82.747,84.665,2.188,TRUE
+ActivityNet to WikiHow,hellaswag,failspy/Phi-3-medium-4k-instruct-abliterated-v3,Microsoft,73.821,90.44,89.569,1.684,TRUE
+ActivityNet to WikiHow,hellaswag,failspy/llama-3-70B-Instruct-abliterated,Meta,77.428,90.146,92.937,1.277,FALSE
+ActivityNet to WikiHow,hellaswag,fblgit/UNA-SimpleSmaug-34b-v1beta,01.AI,78.569,90.631,93.787,1.166,FALSE
+ActivityNet to WikiHow,hellaswag,fblgit/UNA-TheBeagle-7b-v1,Mistral AI,77.953,92.793,93.316,1.229,TRUE
+ActivityNet to WikiHow,hellaswag,fblgit/UNA-ThePitbull-21.4B-v2,Shanghai AI Laboratory,83.01,95.985,96.555,0.767,TRUE
+ActivityNet to WikiHow,hellaswag,fblgit/una-cybertron-7b-v2-bf16,Mistral AI,75.825,90.631,91.58,1.447,TRUE
+ActivityNet to WikiHow,hellaswag,fhai50032/RolePlayLake-7B,Mistral AI,77.737,92.043,93.151,1.25,TRUE
+ActivityNet to WikiHow,hellaswag,flammenai/Mahou-1.2a-llama3-8B,Meta,74.746,88.366,90.629,1.56,FALSE
+ActivityNet to WikiHow,hellaswag,flammenai/Mahou-1.2a-mistral-7B,Mistral AI,78.693,92.646,93.861,1.157,FALSE
+ActivityNet to WikiHow,hellaswag,freewheelin/free-evo-qwen72b-v0.8-re,Alibaba (Qwen),82.701,95.455,96.302,0.809,FALSE
+ActivityNet to WikiHow,hellaswag,google/gemma-1.1-7b-it,Google,69.01,79.541,84.152,2.237,FALSE
+ActivityNet to WikiHow,hellaswag,google/gemma-2b,Google,62.226,76.32,73.945,3.027,TRUE
+ActivityNet to WikiHow,hellaswag,google/gemma-2b-it,Google,57.848,65.01,66.005,3.438,TRUE
+ActivityNet to WikiHow,hellaswag,google/gemma-7b,Google,71.385,87.763,87.052,1.954,TRUE
+ActivityNet to WikiHow,hellaswag,google/gemma-7b-it,Google,65.402,75.085,79.07,2.669,FALSE
+ActivityNet to WikiHow,hellaswag,google/recurrentgemma-2b,Google,62.658,77.158,74.676,2.98,TRUE
+ActivityNet to WikiHow,hellaswag,google/recurrentgemma-2b-it,Google,58.187,55.346,66.651,3.411,FALSE
+ActivityNet to WikiHow,hellaswag,gpt2-xl,OpenAI,51.156,51.463,52.564,3.759,TRUE
+ActivityNet to WikiHow,hellaswag,gradientai/Llama-3-8B-Instruct-Gradient-1048k,Meta,69.134,84.218,84.388,2.214,TRUE
+ActivityNet to WikiHow,hellaswag,h2oai/h2o-danube-1.8b-base,H2O.ai,61.61,73.378,72.81,3.097,TRUE
+ActivityNet to WikiHow,hellaswag,h2oai/h2o-danube2-1.8b-base,H2O.ai,63.244,77.585,75.578,2.921,TRUE
+ActivityNet to WikiHow,hellaswag,hiyouga/Baichuan2-7B-Base-LLaMAfied,Baichuan,65.002,77.482,78.441,2.717,TRUE
+ActivityNet to WikiHow,hellaswag,huggyllama/llama-13b,Meta,70.614,85.866,86.226,2.036,TRUE
+ActivityNet to WikiHow,hellaswag,huggyllama/llama-65b,Meta,75.116,91.322,90.972,1.519,TRUE
+ActivityNet to WikiHow,hellaswag,huggyllama/llama-7b,Meta,67.869,82.556,82.708,2.367,TRUE
+ActivityNet to WikiHow,hellaswag,iRyanBell/ARC1,Meta,68.116,80.365,83.044,2.337,FALSE
+ActivityNet to WikiHow,hellaswag,ibivibiv/multimaster-7b-v6,Mistral AI,79.248,93.308,94.25,1.104,TRUE
+ActivityNet to WikiHow,hellaswag,ibm/merlinite-7b,Mistral AI,74.283,89.395,90.157,1.615,TRUE
+ActivityNet to WikiHow,hellaswag,invalid-coder/Sakura-SOLAR-Instruct-CarbonVillain-en-10.7B-v2-slerp,Mistral AI,78.662,93.073,93.839,1.16,TRUE
+ActivityNet to WikiHow,hellaswag,itsliupeng/openllama-7b-base,itsliupeng,65.557,81.571,79.194,2.66,TRUE
+ActivityNet to WikiHow,hellaswag,jebcarter/psyonic-cetacean-20B,Meta,77.243,90.469,92.792,1.296,FALSE
+ActivityNet to WikiHow,hellaswag,jeonsworld/CarbonVillain-en-10.7B-v4,Mistral AI,78.816,93.087,93.949,1.145,TRUE
+ActivityNet to WikiHow,hellaswag,jsfs11/MixtureofMerges-MoE-4x7b-v4,Mistral AI,79.772,93.175,94.603,1.056,FALSE
+ActivityNet to WikiHow,hellaswag,jsfs11/MixtureofMerges-MoE-4x7b-v5,Mistral AI,79.587,93.484,94.48,1.073,TRUE
+ActivityNet to WikiHow,hellaswag,kaist-ai/mistral-orpo-capybara-7k,Mistral AI,73.882,90.807,89.764,1.66,TRUE
+ActivityNet to WikiHow,hellaswag,kekmodel/StopCarbon-10.7B-v5,Mistral AI,78.816,93.087,93.949,1.145,TRUE
+ActivityNet to WikiHow,hellaswag,kevin009/llamaRAGdrama,Mistral AI,79.402,93.323,94.355,1.09,TRUE
+ActivityNet to WikiHow,hellaswag,lightblue/suzume-llama-3-8B-multilingual,Meta,69.997,84.012,85.477,2.11,TRUE
+ActivityNet to WikiHow,hellaswag,lmsys/vicuna-7b-v1.3,Meta,68.578,80.894,83.663,2.281,FALSE
+ActivityNet to WikiHow,hellaswag,lmsys/vicuna-7b-v1.5,Meta,69.689,81.071,85.094,2.147,FALSE
+ActivityNet to WikiHow,hellaswag,meraGPT/mera-mix-4x7B,Mistral AI,79.587,93.734,94.48,1.073,TRUE
+ActivityNet to WikiHow,hellaswag,meta-llama/Llama-2-70b-hf,Meta,76.596,92.484,92.265,1.362,TRUE
+ActivityNet to WikiHow,hellaswag,meta-llama/Meta-Llama-3-70B,Meta,76.164,93.617,91.901,1.407,FALSE
+ActivityNet to WikiHow,hellaswag,meta-llama/Meta-Llama-3-70B-Instruct,Meta,76.935,89.866,92.544,1.327,FALSE
+ActivityNet to WikiHow,hellaswag,meta-llama/Meta-Llama-3-8B,Meta,70.768,87.704,86.409,2.018,TRUE
+ActivityNet to WikiHow,hellaswag,meta-llama/Meta-Llama-3-8B-Instruct,Meta,69.781,82.733,85.209,2.136,FALSE
+ActivityNet to WikiHow,hellaswag,microsoft/Orca-2-13b,Meta,72.587,83.321,88.461,1.804,FALSE
+ActivityNet to WikiHow,hellaswag,microsoft/Orca-2-7b,Meta,69.411,79.423,84.744,2.181,FALSE
+ActivityNet to WikiHow,hellaswag,microsoft/Phi-3-medium-128k-instruct,Microsoft,73.173,90.513,88.908,1.758,TRUE
+ActivityNet to WikiHow,hellaswag,microsoft/Phi-3-medium-4k-instruct,Microsoft,73.204,91.749,88.94,1.754,FALSE
+ActivityNet to WikiHow,hellaswag,microsoft/Phi-3-mini-4k-instruct,Microsoft,68.856,86.204,83.841,2.267,FALSE
+ActivityNet to WikiHow,hellaswag,microsoft/phi-1_5,Microsoft,59.019,66.069,68.109,3.346,TRUE
+ActivityNet to WikiHow,hellaswag,microsoft/phi-2,Microsoft,63.861,80.188,76.538,2.856,FALSE
+ActivityNet to WikiHow,hellaswag,migtissera/Llama-3-8B-Synthia-v3.5,Meta,72.31,85.057,88.161,1.836,FALSE
+ActivityNet to WikiHow,hellaswag,mistral-community/Mistral-7B-v0.2,Mistral AI,71.261,88.719,86.951,1.963,TRUE
+ActivityNet to WikiHow,hellaswag,mistralai/Mistral-7B-Instruct-v0.1,Mistral AI,66.667,79.909,80.977,2.516,TRUE
+ActivityNet to WikiHow,hellaswag,mistralai/Mistral-7B-Instruct-v0.2,Mistral AI,75.362,89.425,91.168,1.497,FALSE
+ActivityNet to WikiHow,hellaswag,mistralai/Mistral-7B-v0.1,Mistral AI,71.261,89.057,86.951,1.963,FALSE
+ActivityNet to WikiHow,hellaswag,mistralai/Mistral-7B-v0.3,Mistral AI,71.138,88.645,86.808,1.978,TRUE
+ActivityNet to WikiHow,hellaswag,mistralai/Mixtral-8x22B-v0.1,Mistral AI,77.182,94.249,92.716,1.306,FALSE
+ActivityNet to WikiHow,hellaswag,mistralai/Mixtral-8x7B-v0.1,Mistral AI,74.221,92.293,90.098,1.622,FALSE
+ActivityNet to WikiHow,hellaswag,mlabonne/AlphaMonarch-7B,Mistral AI,79.494,93.793,94.418,1.081,TRUE
+ActivityNet to WikiHow,hellaswag,mlabonne/Beyonder-4x7B-v3,Mistral AI,79.463,93.337,94.397,1.084,TRUE
+ActivityNet to WikiHow,hellaswag,mlabonne/ChimeraLlama-3-8B-v2,Meta,72.063,85.174,87.891,1.865,FALSE
+ActivityNet to WikiHow,hellaswag,mlabonne/ChimeraLlama-3-8B-v3,Meta,72.649,86.204,88.527,1.797,FALSE
+ActivityNet to WikiHow,hellaswag,mlabonne/Daredevil-8B-abliterated,Meta,75.301,88.719,91.141,1.499,FALSE
+ActivityNet to WikiHow,hellaswag,mlabonne/NeuralBeagle14-7B,Mistral AI,78.23,93.161,93.524,1.201,TRUE
+ActivityNet to WikiHow,hellaswag,mlabonne/OrpoLlama-3-8B,Meta,71.014,87.851,86.7,1.988,TRUE
+ActivityNet to WikiHow,hellaswag,mmnga/Llama-3-70B-japanese-suzume-vector-v0.1,Meta,77.212,89.91,92.767,1.299,FALSE
+ActivityNet to WikiHow,hellaswag,mosaicml/mpt-30b,Databricks (MosaicML),71.014,87.866,86.425,2.02,TRUE
+ActivityNet to WikiHow,hellaswag,mosaicml/mpt-7b,Databricks (MosaicML),66.512,82.792,80.513,2.557,TRUE
+ActivityNet to WikiHow,hellaswag,mtgv/MobileLLaMA-1.4B-Base,Meituan,53.5,57.626,57.326,3.699,TRUE
+ActivityNet to WikiHow,hellaswag,nbeerbower/llama-3-gutenberg-8B,Meta,77.459,90.763,92.962,1.274,FALSE
+ActivityNet to WikiHow,hellaswag,nlpguy/StarFusion-alpha1,Mistral AI,74.191,89.793,90.068,1.625,TRUE
+ActivityNet to WikiHow,hellaswag,oobabooga/CodeBooga-34B-v0.1,Meta,70.583,80.953,86.189,2.04,FALSE
+ActivityNet to WikiHow,hellaswag,openai-community/gpt2-large,OpenAI,48.196,44.389,46.43,3.751,TRUE
+ActivityNet to WikiHow,hellaswag,openchat/openchat-3.5-0106,Mistral AI,73.327,87.513,89.204,1.723,TRUE
+ActivityNet to WikiHow,hellaswag,openchat/openchat-3.5-1210,Mistral AI,74.9,89.704,90.743,1.547,TRUE
+ActivityNet to WikiHow,hellaswag,openchat/openchat-3.6-8b-20240522,Meta,71.261,85.439,86.986,1.959,TRUE
+ActivityNet to WikiHow,hellaswag,openchat/openchat_3.5,Mistral AI,73.111,89.131,88.981,1.748,TRUE
+ActivityNet to WikiHow,hellaswag,openchat/openchat_v3.2,Meta,73.574,86.91,89.487,1.691,FALSE
+ActivityNet to WikiHow,hellaswag,openchat/openchat_v3.2_super,Meta,73.327,86.88,89.236,1.719,FALSE
+ActivityNet to WikiHow,hellaswag,opencsg/csg-wukong-1B,OpenCSG,54.271,61.156,58.84,3.667,TRUE
+ActivityNet to WikiHow,hellaswag,openlm-research/open_llama_13b,OpenLM Research,66.913,79.203,81.261,2.493,TRUE
+ActivityNet to WikiHow,hellaswag,openlm-research/open_llama_3b,OpenLM Research,58.279,64.73,66.79,3.405,TRUE
+ActivityNet to WikiHow,hellaswag,openlm-research/open_llama_3b_v2,OpenLM Research,62.257,76.055,73.96,3.026,TRUE
+ActivityNet to WikiHow,hellaswag,openlm-research/open_llama_7b,OpenLM Research,61.455,70.863,72.579,3.11,TRUE
+ActivityNet to WikiHow,hellaswag,openlm-research/open_llama_7b_v2,OpenLM Research,65.526,81.438,79.22,2.658,TRUE
+ActivityNet to WikiHow,hellaswag,paloalma/ECE-TW3-JRGL-V1,Meta,78.138,93.131,93.479,1.207,TRUE
+ActivityNet to WikiHow,hellaswag,pankajmathur/orca_mini_v3_13b,Meta,73.605,86.527,89.518,1.687,FALSE
+ActivityNet to WikiHow,hellaswag,pankajmathur/orca_mini_v3_7b,Meta,70.675,83.909,86.3,2.029,FALSE
+ActivityNet to WikiHow,hellaswag,pankajmathur/orca_mini_v5_8b,Meta,73.142,85.895,89.046,1.74,FALSE
+ActivityNet to WikiHow,hellaswag,pankajmathur/orca_mini_v5_8b_dpo,Meta,73.79,86.439,89.704,1.666,FALSE
+ActivityNet to WikiHow,hellaswag,pankajmathur/orca_mini_v5_8b_orpo,Meta,70.398,84.483,85.967,2.062,TRUE
+ActivityNet to WikiHow,hellaswag,pszemraj/Mistral-v0.3-6B,Mistral AI,63.121,75.717,75.469,2.928,TRUE
+ActivityNet to WikiHow,hellaswag,refuelai/Llama-3-Refueled,Meta,69.966,83.439,85.439,2.114,TRUE
+ActivityNet to WikiHow,hellaswag,rhysjones/phi-2-orange-v2,Microsoft,65.865,81.306,79.65,2.625,TRUE
+ActivityNet to WikiHow,hellaswag,saishf/Fimbulvetr-Kuro-Lotus-10.7B,Mistral AI,78.323,92.425,93.592,1.192,TRUE
+ActivityNet to WikiHow,hellaswag,saishf/Neural-SOVLish-Devil-8B-L3,Meta,75.547,89.175,91.363,1.473,FALSE
+ActivityNet to WikiHow,hellaswag,sarvamai/OpenHathi-7B-Hi-v0.1-Base,Meta,66.112,78.262,80.205,2.578,TRUE
+ActivityNet to WikiHow,hellaswag,senseable/WestLake-7B-v2,Mistral AI,79.063,93.22,94.122,1.121,TRUE
+ActivityNet to WikiHow,hellaswag,shadowml/BeagSake-7B,Mistral AI,78.353,93.175,93.615,1.189,TRUE
+ActivityNet to WikiHow,hellaswag,shadowml/Mixolar-4x7b,Mistral AI,78.754,93.058,93.905,1.151,TRUE
+ActivityNet to WikiHow,hellaswag,spmurrayzzz/Mistral-Syndicate-7B,Mistral AI,71.446,88.337,87.164,1.941,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-2-12b,Stability AI,72.865,89.793,88.647,1.785,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-2-12b-chat,Stability AI,76.503,90.469,92.095,1.385,FALSE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-2-1_6b,Stability AI,60.962,74.982,71.699,3.161,FALSE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-2-1_6b-chat,Stability AI,62.195,72.599,73.843,3.034,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-2-zephyr-1_6b,Stability AI,61.209,73.158,72.134,3.136,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-3b-4e1t,Stability AI,64.755,81.277,78.026,2.748,FALSE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-base-alpha-3b,Stability AI,45.853,40.521,41.547,3.676,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-base-alpha-7b,Stability AI,51.341,51.993,52.881,3.757,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-base-alpha-7b-v2,Stability AI,66.543,82.1,80.719,2.538,TRUE
+ActivityNet to WikiHow,hellaswag,stabilityai/stablelm-zephyr-3b,Stability AI,65.742,78.173,79.536,2.633,TRUE
+ActivityNet to WikiHow,hellaswag,teknium/CollectiveCognition-v1.1-Mistral-7B,Mistral AI,72.895,89.484,88.755,1.772,TRUE
+ActivityNet to WikiHow,hellaswag,teknium/OpenHermes-13B,Meta,72.649,86.733,88.527,1.797,TRUE
+ActivityNet to WikiHow,hellaswag,teknium/OpenHermes-2.5-Mistral-7B,Mistral AI,74.067,88.998,89.947,1.639,TRUE
+ActivityNet to WikiHow,hellaswag,teknium/OpenHermes-7B,Meta,69.226,82.659,84.507,2.203,TRUE
+ActivityNet to WikiHow,hellaswag,tenyx/Llama3-TenyxChat-70B,Meta,77.459,90.381,92.962,1.274,FALSE
+ActivityNet to WikiHow,hellaswag,tiiuae/falcon-11B,TII,71.816,88.204,87.471,1.911,TRUE
+ActivityNet to WikiHow,hellaswag,tiiuae/falcon-40b,TII,73.851,90.734,89.629,1.677,TRUE
+ActivityNet to WikiHow,hellaswag,tiiuae/falcon-7b,TII,67.962,82.983,82.678,2.372,TRUE
+ActivityNet to WikiHow,hellaswag,tiiuae/falcon-rw-1b,TII,56.121,67.113,62.56,3.565,FALSE
+ActivityNet to WikiHow,hellaswag,togethercomputer/GPT-JT-6B-v1,EleutherAI,61.579,69.804,72.813,3.096,TRUE
+ActivityNet to WikiHow,hellaswag,togethercomputer/LLaMA-2-7B-32K,Meta,67.931,80.056,82.793,2.36,FALSE
+ActivityNet to WikiHow,hellaswag,togethercomputer/RedPajama-INCITE-7B-Base,Together,63.583,75.467,76.181,2.88,TRUE
+ActivityNet to WikiHow,hellaswag,togethercomputer/RedPajama-INCITE-7B-Instruct,Together,64.107,75.791,77.026,2.821,TRUE
+ActivityNet to WikiHow,hellaswag,togethercomputer/RedPajama-INCITE-Base-3B-v1,Together,58.773,67.628,67.732,3.363,TRUE
+ActivityNet to WikiHow,hellaswag,upstage/SOLAR-10.7B-Instruct-v1.0,Mistral AI,78.353,92.837,93.615,1.189,TRUE
+ActivityNet to WikiHow,hellaswag,upstage/SOLAR-10.7B-v1.0,Mistral AI,72.957,90.16,88.82,1.765,TRUE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-code-mistral-7b-v1.0,Mistral AI,72.71,89.043,88.559,1.794,TRUE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-coder-ds-6.7b,DeepSeek,51.465,52.934,53.153,3.754,TRUE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-instruct-mistral-7b-v0.2,Mistral AI,71.57,86.807,87.304,1.927,TRUE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,Meta,74.653,86.542,90.542,1.57,FALSE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,Mistral AI,74.622,89.057,90.482,1.577,TRUE
+ActivityNet to WikiHow,hellaswag,uukuguy/speechless-zephyr-code-functionary-7b,Mistral AI,72.279,89.41,88.094,1.844,TRUE
+ActivityNet to WikiHow,hellaswag,vicgalle/CarbonBeagle-11B,Mistral AI,79.525,93.411,94.439,1.078,TRUE
+ActivityNet to WikiHow,hellaswag,vicgalle/CarbonBeagle-11B-truthy,Mistral AI,79.988,93.764,94.744,1.036,TRUE
+ActivityNet to WikiHow,hellaswag,vicgalle/Configurable-Hermes-2-Pro-Llama-3-8B,Meta,74.807,87.631,90.687,1.553,FALSE
+ActivityNet to WikiHow,hellaswag,vicgalle/Configurable-Yi-1.5-9B-Chat,01.AI,71.755,86.439,87.534,1.903,TRUE
+ActivityNet to WikiHow,hellaswag,vicgalle/ConfigurableBeagle-11B,Mistral AI,79.618,93.249,94.501,1.07,FALSE
+ActivityNet to WikiHow,hellaswag,vicgalle/ConfigurableHermes-7B,Mistral AI,74.468,88.998,90.336,1.595,TRUE
+ActivityNet to WikiHow,hellaswag,vicgalle/ConfigurableSOLAR-10.7B,Mistral AI,78.477,92.587,93.705,1.177,TRUE
+ActivityNet to WikiHow,hellaswag,vilm/Mixsmol-4x400M-v0.1-epoch2,Ontocord,39.809,29.166,29.915,3.25,TRUE
+ActivityNet to WikiHow,hellaswag,vonjack/Phi-3-mini-4k-instruct-LLaMAfied,Microsoft,68.671,86.248,83.598,2.29,FALSE
+ActivityNet to WikiHow,hellaswag,yam-peleg/Hebrew-Mistral-7B,Mistral AI,68.979,86.395,84.151,2.237,FALSE
+ActivityNet to WikiHow,hellaswag,ycros/BagelMIsteryTour-v2-8x7B,Mistral AI,77.274,92.175,92.79,1.296,TRUE
+ActivityNet to WikiHow,hellaswag,zhengr/MixTAO-7Bx2-MoE-v8.1,Mistral AI,79.587,93.808,94.48,1.073,TRUE

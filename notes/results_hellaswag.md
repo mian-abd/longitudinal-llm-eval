@@ -1,6 +1,6 @@
 # HellaSwag: from one pool of questions to another
 
-*Opened once, on 30 December 2026. Rules, frozen first: [`rules_hellaswag.md`](rules_hellaswag.md). Programs: `python/hellaswag_store.py`, `R/hellaswag.R`; charts: `R/figures_hellaswag.R`. All rows: `results/hellaswag_numbers.csv`.*
+*Opened once, on 30 December 2026. Rules, frozen first: [`rules_hellaswag.md`](rules_hellaswag.md). Programs: `python/hellaswag_store.py`, `R/hellaswag.R`; charts: `R/figures_paper.R`, `R/figures_hellaswag.R`. All rows: `results/hellaswag_numbers.csv`.*
 
 ## The result
 
@@ -10,7 +10,7 @@
 
 **How firm it is.** About 2 points is steady: 1.6 to 2.0 in every variant of this direction that we ran. That it is more than 1.5 is not. There are 4 makers without any one of which the lower limit falls just under 1.5 (Google, Nucleus.AI, BigScience, Wenge Research: 1.48 at the lowest; 5 makers and 1.45 with the parabola). It is also under 1.5 among base models alone (1.38), among fine-tuned models alone (1.17), with at most 250 questions of a WikiHow label (1.33), and without the questions nearly all models miss (1.45).
 
-![Typical miss of one model between pools of questions](../figures/hellaswag_pools.png)
+![Typical miss of one model between pools of questions](../figures/hellaswag.png)
 
 - 357 models of 45 makers took part, 355 of 44 were scored. 2 were near chance and left out; 2 lie outside the range of the other makers. One file of 360 did not go with the others and had been left out before.
 - Random halves of all questions, 200 draws: 0 above, 200 below, K² 0.01 on average. The stop rule did not apply.

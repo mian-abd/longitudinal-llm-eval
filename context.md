@@ -66,7 +66,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
 - **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
-- **Now (D-087, A-064):** the paper draft is written and signed by both reviews, outside this repository. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
+- **Now (D-087, A-066):** the paper draft is written, outside this repository; fourth version, signed by both reviews on 30 December 2026. All charts have one look (`R/figures_paper.R`, D-090). No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
 - **Then:** the finished paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

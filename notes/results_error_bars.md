@@ -1,6 +1,6 @@
 # How far does one model move when a benchmark is revised, and does the usual error bar say so?
 
-*30 December 2026. **Exploratory: everything here was looked at after the data had been opened. It is a description and no test.** Programs: `R/error_bars.R` (83 comparisons, `results/error_bars.csv`; controls, `results/error_bars_controls.csv`), `R/floor.R` (`results/floor.csv`), `R/updates_points.R` (`results/updates_points.csv`), `R/one_scale.R` (`results/one_scale.csv`), charts `R/figures_error_bars.R`.*
+*30 December 2026. **Exploratory: everything here was looked at after the data had been opened. It is a description and no test.** Programs: `R/error_bars.R` (83 comparisons, `results/error_bars.csv`; controls, `results/error_bars_controls.csv`), `R/floor.R` (`results/floor.csv`), `R/updates_points.R` (`results/updates_points.csv`), `R/one_scale.R` (`results/one_scale.csv`), charts `R/figures_paper.R` (the first versions: `R/figures_error_bars.R`).*
 
 ## The question
 
@@ -16,7 +16,9 @@ The forecast for a model is a line through the models of all *other* makers. Wha
 
 This is the fairest look we have: the models answered nearly the same questions again, three times under a changed prompt or other settings and six times without such a change.
 
-![Whole scores on the function-calling leaderboard](../figures/error_bars_updates.png)
+![Whole scores on the function-calling leaderboard: K in points, with its range over makers](../figures/updates.png)
+
+*The chart shows the miss beyond the noise of the questions in points (second table below); red crosses: without the maker that misses most. The first table sets the miss against the textbook formula.*
 
 | | Comparisons | Miss over expected error | Without the maker that misses most | Models outside their 95% bar |
 |---|---|---|---|---|
@@ -44,7 +46,7 @@ A minus sign means less than the noise of the questions. In points the contrast 
 
 ## 2. All comparisons
 
-![All 83 comparisons](../figures/error_bars.png)
+![All 83 comparisons](../figures/all_comparisons.png)
 
 | What was compared | Comparisons | Miss over expected error |
 |---|---|---|
@@ -58,7 +60,7 @@ A minus sign means less than the noise of the questions. In points the contrast 
 | MMLU-Pro, one run: from the MMLU questions to those of other sources | 2 | 3.1 and 4.1 |
 | Only the questions that were corrected or reworded | 12 | 0.9 to 8 |
 
-**The rows on whole scores are no fair contrast by themselves.** In six of the 17 the old answers were used again or only graded again, so the shared questions could not move (open dots). In two of the five, MMLU to MMLU-Pro, nearly all questions changed as well. In points the two rows overlap: the miss beyond the noise of the questions is at most 2.1 in the 17 and 1.5 to 4.9 in the five. That is why section 1 comes first.
+**The rows on whole scores are no fair contrast by themselves.** In six of the 17 the old answers were used again or only graded again, so the shared questions could not move (crosses). In two of the five, MMLU to MMLU-Pro, nearly all questions changed as well. In points the two rows overlap: the miss beyond the noise of the questions is at most 2.1 in the 17 and 1.5 to 4.9 in the five. That is why section 1 comes first.
 
 ## 3. Questions from another source
 
