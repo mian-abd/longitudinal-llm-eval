@@ -1614,14 +1614,40 @@ Any reader that misses fewer calls does this. It is one more reason why only the
   - 85 of the 48,000 replies were not finished (counted without grades). They can shift one model by at most 1.0 point between two prompts, every other by at most 0.5.
 - *A stronger way, for the project's owner to decide later:* a small run of our own on this design, with models of at least eight makers. We would hold the replies, so our reader and a blind check would be possible. Not priced, not approved.
 
+## 30 December 2026
+
+**A-046. Second and last blind check of the reader: not passed.** `rules: notes/rules_format_frozen.md, section 5; results/fmt_reader_check.json; no score from the 26 prompts computed`
+- *Before the draw:* the rules were last committed on 29 December, all 13 checksums matched, nothing had been opened.
+- *Sample:* 1,000 replies of November not used in round 1. 20 sheets of 50, each read by one reader who saw only the tools and the raw reply. No reader used a program to find the calls (their commands were looked through). The verdicts differed in 7 replies. A second blind reader got these 7 mixed with 10 others and agreed with the first in all 7.
+
+| | Errors | Allowed | For one model, most | Allowed |
+|---|---|---|---|---|
+| 600 whose verdict our reader changes | 0 | 6 | 0 for one model and form | 1 |
+| 300 that stay wrong | 7 | 9 | **5** (`CoALM-70B`) | 2 |
+| 100 that stay right | 0 | | | |
+
+- *The errors.* Six are right calls that the reader missed; one is open to dispute, which changes nothing about the outcome. The five of `CoALM-70B` are calls whose brackets are mixed up: in four the reader found the call but kept a stray bracket as part of a value, in one it found no call. Of the other two, one writes a set of pairs as `<item key= value=>`, which the reader does not know. The disputed one is a Python list inside an XML tag with its numbers in quotation marks; rule 5 of the reading instructions can be read both ways. The same model had 5 errors in round 1. The repaired reader gets all five of those right; the new ones are other layouts.
+- *The reader before the repair:* on this sample it gives another verdict in 47 of the 600, and in none of the others. No error is among the 47.
+
+**D-067. The test on reading replies is not held.** `by the rules; final for this reader and these data`
+- The limit for a single model decided it. Both totals were inside their limits.
+- *What we do not do:* leave `CoALM-70B` out. Without it there would be 2 errors among 292, and the check would have passed. With it, the reader misread five of its eight replies among the 300, as in round 1. But the rules were fixed with this model in them, its trouble was known from round 1, and a limit that is dropped when it bites is none. We also do not repair the reader again, draw a third sample, or compute the scores "just to see".
+- *What stays open:* whether reading again halves the movement of single models. F1, F2 and F3 are not tested. The statement "part of the movement is whether the grader can read the reply" still rests on one update (B2), looked at afterwards.
+- *What stays closed:* the scores of November and December 2025 from the 26 prompts.
+- *What we learned about method:* before round 2 nobody had read more of this model than its 25 replies in round 1. It is not among the nine development models or in B2, and mending the layouts seen in one sample says little about the next sample. A development set needs models of the kind that is hard to read, not only any nine.
+- *Expected beforehand:* a pass in about two of three cases, with 4 to 8 errors among the 300 (D-062). The total came as expected. A review had also said that the limit for one model fails about as often as the total, because errors sit in few models. That is what happened.
+- *Written by the program of A-044:* `notes/results_format.md` and the section in the README. One sentence was corrected afterwards, in the program too. It said that no score of these models was opened. But 37 of the 40 models have scores on the leaderboard's other questions of the same days, and those were opened on 28 December (cases B5 and B6). Only the scores from the 26 prompts are unopened. Both reviews had signed the wrong sentence on 29 December, and one of them found it now. The same is meant wherever this log says "no score" about this test (A-042, D-062).
+
+**A-047. The last sentence of the paragraph in `notes/describe_dash.md` is changed, before any grade is opened.** `both reviews`
+- It said that the numbers neither confirm nor contradict our test on the leaderboard. There is no result to compare now. It says instead that they do not replace that test, which was not held.
+- The programs and everything else in the note stay as signed on 29 December.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Second and last blind check of the reader (1,000 new replies of November); if it passes, open the test on the 26 prompts once (D-062) | 30 December 2026 or later |
-| Second program, separate check, results page, README | The opening |
-| Reading again on another benchmark (question 1 of the plan) | As a description: grades of the closest preprint, downloaded, not opened; after the leaderboard test (A-045). As a test: data nobody has seen yet |
-| Kinds of question, HELM Classic (question 2 of the plan) | The leaderboard test reported first; the owner's yes to about 150 MB; then new rules |
+| Reading again on another benchmark (question 1 of the plan) | As a description: grades of the closest preprint, downloaded, not opened (A-045); can start now. As a test: data nobody has seen yet, and a reader that passes its check |
+| Kinds of question, HELM Classic (question 2 of the plan) | The owner's yes to about 150 MB; then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

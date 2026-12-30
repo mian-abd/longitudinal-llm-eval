@@ -2,7 +2,7 @@
 
 *One page. Details: [`log.md`](log.md) (everything done). Plan, agreed: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 Exact design: [`notes/design_v6.md`](notes/design_v6.md). Rules, frozen 2026-12-27: [`notes/rules_v6_frozen.md`](notes/rules_v6_frozen.md).*
-Last updated: 2026-12-29.
+Last updated: 2026-12-30.
 
 **How much evidence there is.** Three benchmarks (MMLU, GSM8K, LiveBench), three pools of models, about 80 to 90 independent models, almost all short right-or-wrong questions.
 Six "sets" below are these three benchmarks seen in different ways.
@@ -24,7 +24,7 @@ Six "sets" below are these three benchmarks seen in different ways.
 | When the set-up changes, identical questions move by 2 points or more on average (T2, a check) | **Failed** in 3 of 3 cases on that leaderboard (0.8, 0.1, 0.0 points) |
 | When the set-up changes, ten reruns link better than identical questions (T3) | **Failed** in 2 of 2 eligible cases on that leaderboard (−0.5, −1.2 points) |
 | After a change of the prompt, opposite movements by kind of question and by model cancel in the average (B2) | Exploratory, one case; expected beforehand, tested afterwards |
-| Reading stored replies again at least halves the movement of single models between prompts (F1 to F3) | **Not opened.** Our reader failed its first blind check, was repaired once, and is checked again |
+| Reading stored replies again, with missing types filled in from the tools' descriptions, at least halves the movement of single models between prompts and does better than credit at random (F1: all 26 prompts; F2: prompts that ask for the same form; F3: as F2, without filling in types) | **Not tested.** Our reader failed its blind check twice |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change
@@ -50,15 +50,11 @@ A second program, written from the text alone and without sight of the first, gi
 
 **What the average hides** (exploratory, one case, B2; R-093, R-094). Questions that want a tool call rose by 2.8 points, those that want none fell by 6.9; models without the new prompt stayed (+0.2, −0.1). The loss is broad (33 of 38 models) and mostly behaviour (more calls where none is wanted). More than half of the gain is form, and that part comes from three models: the leaderboard's reader often cannot read a call in a code block or in quotation marks, and counts it as wrong where a call is wanted and as right where none is.
 11.0% of the pairs of models changed places (0.5% without the new prompt). New hypothesis: *a stable average can hide opposite movements by kind of question and by model, and part of the movement is whether the grader can read the reply.*
-**Next test: rules frozen on 28 December 2026, corrected on 29 December, not opened** ([`notes/rules_format_frozen.md`](notes/rules_format_frozen.md); D-058 to D-062). The same store holds the same 200 questions under 26 prompts. How much of the movement of single models between prompts is left when every call they wrote is read again?
-- *Two readers of ours.* A reads every call as written; B also fills in a type where the reply names none, although the prompt asked for it.
-- *Tests,* on 40 models of November 2025: F1 all 26 prompts (B), F2 prompts for the same form (B, nearest to a real update), F3 the same with A. Pass only if the movement is at least halved and falls further than with as much credit given at random.
-- *Development, no evidence* (9 other models): all 26 prompts 17.4 points, 6.5 with A, 2.0 with B, 5.8 at random. For the five general ones 6.9, 6.8, 1.3 and 4.2: there everything hangs on the filled-in types.
-- *Limits:* new models only, same questions and prompts as in development, so a pass is no proven repair. It has no questions that want no call. For prompts of the same form no pass is the likeliest result.
-- *Before any score:* blind reading of 1,000 replies. **Round 1 failed** (29 December): 0 errors among 600 changed verdicts, but 18 among 300 wrong ones, where 9 are allowed; almost all were right calls in damaged layouts that it missed. The reader was repaired once, also with open replies (A-043). Round 2, with a new sample, comes on 30 December at the earliest; if it fails, the test is not held.
-- *Safeguard:* the tests are also computed with the reader before the repair and shown beside.
-- *Written already, before any score:* the results page and its charts, by a program that puts the sentence of the rules behind each verdict (`python/format_page.py`; A-044).
-- *Not ours:* that much of the movement between prompts is only format has been shown by others in 2025 and 2026 (R-103). The closest preprint (12 models, multiple choice and school maths) also splits every change into format and answer and tests what is left for each model (R-104). What may be new is the control with credit at random, uncertainty over makers of models, tool calls, and what it means for a link.
+**The test on reading replies was not held** (30 December 2026; [`notes/results_format.md`](notes/results_format.md); rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md); D-058 to D-062, D-067). It asked how much of the movement of single models between 26 prompts is left when every call they wrote is read again, on 40 models of November 2025.
+- *Why not:* our reader had to agree with a blind reading of 1,000 replies before any score was opened. It failed on 29 December (18 errors among 300 replies, 9 allowed) and was repaired once. On 30 December it made 0 errors among 600 and 7 among 300, both within the limits, but 5 of the 7 are of one model (`CoALM-70B`), where 2 are allowed. The rules give no third check.
+- *What it says about our question:* nothing. No score from the 26 prompts was computed for November or December 2025, and none will be.
+- *What is left:* development numbers of nine other models (log, D-058 to A-043). They were used to build and repair the reader and are no evidence.
+- *Not ours:* that much of the movement between prompts is only format has been shown by others in 2025 and 2026 (R-103). The closest preprint (12 models, multiple choice and school maths) also splits every change into format and answer and tests what is left for each model (R-104). The test would have added the control with credit at random, uncertainty over makers of models, tool calls, and what it means for a link.
 
 **After that: a second benchmark (draft plan, no rules; one small file downloaded, not opened).** [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md). Two questions about links. (1) Does reading again make a link better for single models? No public store can test it blindly: the best one has models from only 2.8 independent families, where we ask for 4 (D-065). The verdicts published with the closest preprint allow a description, no test: downloaded, not opened, and what will be computed and said is written down ([`notes/describe_dash.md`](notes/describe_dash.md); D-066, A-045). (2) Does the shift of some kinds of question predict that of another kind? Candidate: HELM Classic, about 40 older models, three draws of examples; bAbI decides. MedCalc-Bench was recounted and is not used: 154 of its 433 changes reach a model, and three fifths of those are the same few reworded words (R-101).
 

@@ -8,9 +8,9 @@ questions kept across a revision (the anchors) can link old and new scores, with
 linking methods of educational measurement. In the cases studied so far they mostly
 cannot, and fit audits do not rescue them.
 
-> **Status, 2026-12-28.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench) and five updates of one public leaderboard for function calling.
+> **Status, 2026-12-30.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench) and five updates of one public leaderboard for function calling.
 > One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below worked in some cases and failed in others.
-> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). The one planned after it **was not held**, because our reader of replies failed its blind check twice ([why](notes/results_format.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
 ## The newest test: not confirmed
@@ -81,32 +81,27 @@ flowchart TB
 
 So: a stable average does not mean that nothing changed. Compare models only within one dated run. Full results, with everything that speaks against them: [`notes/results_v6.md`](notes/results_v6.md).
 
-### Next test: how much of it is only reading? Not opened: our reader is being checked again
+### Does it go away when the replies are read again? Not tested: our reader failed twice
 
-If part of a model's movement is only that the grader could not read its reply, stored replies can be read again for free. The same leaderboard asked 200 questions under 26 prompts and published every reply. The new test asks how much of the movement of single models is left when every call they wrote is read.
+If part of a model's movement is only that the grader could not read its reply, stored replies can be read again for free. The same leaderboard asked 200 questions under 26 prompts and published every reply. The test would have asked, on 40 models whose scores under these prompts we had not seen, how much of the movement of single models is left when every call they wrote is read. Before any score, other readers write down by eye what 1,000 replies say, and our program must agree.
 
 ```mermaid
 flowchart LR
-    A["Replies of 9 models,<br/>August 2025:<br/>development"] --> B["Two readers of ours:<br/><b>A</b> every call as written<br/><b>B</b> also fills in missing types"]
-    B --> C["<b>Rules frozen</b><br/>28 December 2026"]
-    C --> D["Blind check 1, 29 December:<br/><b>not passed</b><br/>18 errors in 300, 9 allowed"]
-    D --> F["<b>One repair</b>, signed by<br/>both reviews. No score seen"]
-    F --> G["Blind check 2:<br/>1,000 new replies,<br/>same limits"]
-    G -->|"passed"| E["<b>40 other models, opened once</b><br/>movement at least halved, and<br/>better than credit at random?"]
-    G -->|"failed"| H["The test is not held"]
+    A["Replies of 9 models,<br/>August 2025:<br/>development"] --> C["<b>Rules frozen</b><br/>28 December 2026"]
+    C --> D["Blind check 1:<br/><b>not passed</b><br/>18 errors in 300, 9 allowed"]
+    D --> F["<b>One repair</b>, signed by<br/>both reviews. No score from<br/>these prompts seen"]
+    F --> G["Blind check 2:<br/><b>not passed</b><br/>7 errors in 300, 9 allowed;<br/>0 in 600, 6 allowed;<br/>most for one model: 5, 2 allowed"]
+    G --> E["<b>Test not held.</b><br/>No score from these<br/>prompts was opened"]
 ```
 
-![Typical movement of a model between prompts in the development data, for four readings](figures/v6_format_dev.png)
+**The test was not held.** The program that reads the replies failed its first blind check (18 errors among 300 replies, 9 allowed) and was repaired once; in the second check it made 7 errors among 300 and 0 among 600 (9 and 6 allowed), with at most 5 of the 300 for one model (2 allowed) and at most 0 of the 600 for one model and form (1 allowed). By the rules there is no third check, and no score from these 26 prompts was opened for November or December 2025.
 
-- **Not a result.** The repair of our reader used these replies, and it moves every number towards our prediction. They cannot confirm it.
-- **Why it is not open yet.** Before any score, other readers write down by eye what 1,000 replies say, and our program must agree. It never gave credit wrongly there (0 of 600), but it missed 18 right calls, 16 of them in damaged layouts. It was repaired once. If it fails again, the test is not held. The tests will also be shown with the reader before the repair.
-- **More credit alone shrinks movement,** because there is less room below 100. So a reader must beat a control that changes as many verdicts at random.
-- **For general models nearly all of the fall between forms comes from one rule:** filling in the type of a value where the reply names none. The prompts ask for that type, so whether to forgive it is a judgement, and both readings are tested.
-- **What it cannot show.** Questions and prompts are those of the development data; only the models are new. "Undecided" is the likeliest result for prompts that ask for the same form.
-- **What is not ours.** That much of the movement between prompts is only format or grading has been shown by others in 2025 and 2026 ([`log.md`](log.md), R-103). The closest work ([Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1); 12 models, multiple choice and school maths) also fixed a strict and a lenient reading in advance, splits every change into format and answer, and tests what is left for each model. What may be new is the control with credit at random, uncertainty over makers of models, tool calls, and what it means for comparing old and new scores.
-- **Already written.** The results page and its charts come from a program finished before any score is seen (`python/format_page.py`), so the wording cannot follow the result. A second benchmark is being planned: [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md) (draft).
+Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md).
 
-Rules: [`notes/rules_format_frozen.md`](notes/rules_format_frozen.md). Steps and numbers: [`log.md`](log.md), D-058 to D-062.
+- **What went wrong.** Both totals were within the limits. But our reader misread five of the eight replies of `CoALM-70B` among the 300, and two errors are allowed for one model. In these replies it mixes up the brackets of its calls. A person can still read them; our reader kept a stray bracket as part of a value, or found no call. The model had five errors in the first check too. The repair mended those five, but not these other layouts.
+- **Why we do not leave that model out.** It would change the rules after seeing the outcome. The limit for a single model was there for this case: a model that our reader cannot read would seem to move between prompts when only the reading does.
+- **What is not ours.** That much of the movement between prompts is only format or grading has been shown by others in 2025 and 2026 ([`log.md`](log.md), R-103). The closest work ([Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1); 12 models, multiple choice and school maths) also fixed a strict and a lenient reading in advance, splits every change into format and answer, and tests what is left for each model. The test would have added the control with credit at random, uncertainty over makers of models, tool calls, and what it means for comparing old and new scores.
+- **Next.** A second benchmark: [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md) (draft).
 
 ### Our own runs: nothing bought
 
