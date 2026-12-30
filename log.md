@@ -1949,11 +1949,24 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Signed by both reviews:* the rules (fourth draft). `R/two_places.R` and the download program are signed by the statistics review, the second one with its own patch: missing question texts, or a kept run that is not the same when fetched again, now stop the blind check before anything is written, and it can be made only once.
 - Next: the owner agrees to the download (about 160 MB; the letters for the check of the keys add some 30 MB), a trial on one run of each sort, blind checks, freeze.
 
+**D-085. The files for the test on two places may be fetched.** The owner agreed on 30 December 2026: public result files of HELM and of the first Open LLM Leaderboard, about 160 MB.
+
+**R-121. How each place asks, looked up before the freeze.** `prompts of 6 MMLU subjects and the GSM8K settings; no score read`
+- MMLU: both show the same five examples of the development part, in another order. HELM writes "Question:" before each question, the leaderboard does not. GSM8K: other examples, other stop rule, other way of finding the answer.
+- Four MMLU questions have the right option twice. HELM accepts either letter, the leaderboard one of them, so they are left out at both places.
+- 28 MMLU questions stand twice in the benchmark with the same key; runs are matched by text and place.
+
+**A-062. Files fetched, checked without showing a score, rules frozen.** `python/two_places_store.py, notes/rules_two_places.md, results/places_models.csv, places_questions.csv, places_checksums.csv`
+- A trial with one run of each sort came first. It showed that HELM's files can be fetched packed (a ninth of the size), and that the leaderboard keeps the bare question for GSM8K, so none was found until the matching was corrected (then all). The checksum of HELM's question files in the public list is that of the packed file and changes with the time of packing; the mark used now is the checksum and length of the content (8 of 8 files unpacked and compared: the same).
+- *Blind checks, once:* all 14,042 and 1,000 questions found, the 4 above left out, no row missing, both kept runs fetched again the same, no two different models with one row, no mixed-up model, 6 exact copies among the 33 repeats. In GSM8K 8 of 26 leaderboard runs have more than one reply in five without the asked ending. No model left out: 23, 33, 26 and 14 models as planned.
+- *A second program* (`python/second_places.py`) was written from the text of the rules alone, before the opening. On made-up verdicts, also with the real lists, both agree to two decimals in the miss, its limits and the comparison with repeats. Its author found a contradiction in the rules (what is written if the verdict is "below" and a run fell apart); corrected before the freeze.
+- *Frozen* with the checksums of eight files, the second program among them. Both reviews signed. No score has been computed for display or shown for this test.
+
 ### Next
 
 | | Needs |
 |---|---|
-| The test on two places (D-084, A-061) | Both reviews' signatures; the owner's yes to about 160 MB of public files |
+| The test on two places (D-084, A-062) | Frozen; to be opened once |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
