@@ -1864,6 +1864,12 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **A-055. Front page, one page and error-bar page signed and pushed.** Two rounds of two reviews. Corrected in the second: the kind of question in place of the source; the row for questions alone; limits beside "four times as much"; the sentence on Perlitz et al.
 
+**D-079. The HellaSwag test, as far as it can be fixed before the data.** `results/hellaswag_models.csv, python/hellaswag_store.py; no verdict read, nothing downloaded but file lists and footers`
+- *Deciding number:* K, the typical miss for one model beyond the noise of the questions, limit 1.5 points for both arms. The ratio to the textbook error stands beside it, because it grows with the number of questions. A limit of 2, as on MMBench, would sit on the values we expect; 1.5 is informed by opened data and a weaker claim. At 1.5 MMBench would have been above; its verdict stays undecided.
+- *Two lines must agree,* the straight one and a parabola. With made-up models of one single ability and 25% guessing, the straight line alone misses by up to 2.7 points from an easy to a hard set of questions.
+- *Models:* 360 of 46 makers who trained their own base models mainly on English, chosen by name; about 30 makers are expected to be left after models near chance are taken out, at least 25 are needed.
+- *Open until the question file is here:* the arm with other topics of the same sources needs enough topics on each side. The rule for that is written before they are counted.
+
 ### Next
 
 | | Needs |
