@@ -1870,6 +1870,11 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Models:* 360 of 46 makers who trained their own base models mainly on English, chosen by name; about 30 makers are expected to be left after models near chance are taken out, at least 25 are needed.
 - *Open until the question file is here:* the arm with other topics of the same sources needs enough topics on each side. The rule for that is written before they are counted.
 
+**A-056. The program of the HellaSwag test is written and tried.** `R/hellaswag.R try, on made-up data; no download, no verdict read`
+- On opened data (questions of other sources in MMLU-Pro) its straight line gives what `R/single_model_miss.R` gives (2.91 and 2.13), and the parabola 2.77 and 2.13. Models outside the range of all other makers are not scored: 2 and 5 there.
+- *Fixed before any count of the questions:* which form the arm with other topics takes. The official split if both sides hold at least 50 effective topics; otherwise halves of the ActivityNet topics if each holds 30; otherwise no such arm, and condition 3 cannot come out as supported.
+- *Corrected:* 19 models stood in the list with size 0. Their size is now taken from the name or left empty.
+
 ### Next
 
 | | Needs |
