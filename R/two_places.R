@@ -57,7 +57,7 @@ run_arm <- function(a) {
   O <- setNames(mclapply(LINES, function(l) pieces(A, B, f, l, deals = 100), mc.cores = 2), LINES); o <- rbindlist(lapply(LINES, function(l) cbind(line = l, limits(O[[l]])))); v <- judge(o); p <- pairs_of(f)
   # stop rule: at each question the two places change sides with chance one half, for all models alike. It checks only the size of the noise
   control <- rbindlist(mclapply(seq_len(DRAWS), function(d) { set.seed(d); s <- runif(ncol(A)) < .5; X <- A; Y <- B; X[, s] <- B[, s]; Y[, s] <- A[, s]; z <- both(X, Y, f, deals = 4)
-    data.table(arm = a, draw = d, K2_straight = z$K[1] * abs(z$K[1]), K2_parabola = z$K[2] * abs(z$K[2]), miss2_parabola = z$miss[2]^2, verdict = judge(z), t(sapply(steps, function(s) turned(X, Y, p, s)[2]))) }, mc.cores = CORES))
+    data.table(arm = a, draw = d, K2_straight = z$K[1] * abs(z$K[1]), K2_parabola = z$K[2] * abs(z$K[2]), verdict = judge(z), t(sapply(steps, function(s) turned(X, Y, p, s)[2]))) }, mc.cores = CORES))
   setnames(control, c("V1", "V2", "V3"), paste0("turned_", c("1_2", "2_4", "4_8"))); faulty <- sum(control$verdict == "above") > DRAWS / 20 || abs(mean(control$K2_straight)) > .5 || abs(mean(control$K2_parabola)) > .5
   # beside, without a verdict
   all_m <- rep(TRUE, length(f)); all_q <- rep(TRUE, ncol(A)); row <- function(name, m = all_m, q = all_q, X = A, Y = B, g = f, logits = FALSE) list(name = name, m = m, q = q, X = X, Y = Y, g = g, logits = logits); yes <- function(z) !is.na(z) & z == "yes"
@@ -66,29 +66,30 @@ run_arm <- function(a) {
     if (any(br)) list(other("with the broken runs", kb)), lapply(unique(f), function(z) row(paste("without", z), m = f != z)),
     list(row("base models", m = i$kind == "base"), row("fine-tuned models", m = i$kind != "base"), row("target runs of one version of the program", m = yes(i$main_version))),
     if (a %in% c("M", "G")) list(row("without HELM runs with other settings", m = !yes(i$helm_other)), row("without models whose replies are often not in the asked form", m = !yes(i$form_often_missing))),
-    if (a %in% c("R", "C")) list(row("same weights version and number format", m = yes(i$same_weights)), row("runs on different days", m = yes(i$other_day))),
+    if (a %in% c("R", "C")) list(row("without exact copies", m = rowSums(A != B) > 0), row("number format unchanged", m = yes(i$same_format)), row("number format changed", m = !yes(i$same_format)), row("commit of the weights unchanged", m = yes(i$same_commit)), row("commit of the weights changed", m = !yes(i$same_commit)), row("runs on different days", m = yes(i$other_day))),
     if (a != "G") lapply(unique(D$q$group), function(z) row(paste("subjects:", z), q = D$q$group == z)))
   rows <- rbindlist(mclapply(todo, function(t) { if (uniqueN(t$g[t$m]) < 6 || sum(t$q) < 100) return(data.table(row = t$name, line = "not shown: too few makers or questions")); z <- both(t$X[t$m, t$q], t$Y[t$m, t$q], t$g[t$m], deals = 10, logits = t$logits)
     if (t$logits) { k <- c("miss", "noise", "K", "low", "high"); z[, (k) := lapply(.SD, `*`, 100), .SDcols = k] }; cbind(row = t$name, z) }, mc.cores = CORES), fill = TRUE)
   list(A = A, B = B, f = f, O = O, o = o, v = if (a == "C") "no verdict" else if (faulty) "not used: stop rule" else v, faulty = faulty, control = control, head = cbind(head, verdict = if (a == "C") "no verdict" else if (faulty) "not used: stop rule" else v), rows = rbind(cbind(row = if (a == "C") "beside" else "decides", o), rows, fill = TRUE)[, arm := a],
        bars = bars(A, B, O$straight)[, arm := a], turned = cbind(arm = a, data.table(apart = c("1 to 2", "2 to 4", "4 to 8"), t(sapply(steps, function(z) turned(A, B, p, z))), swapped = colMeans(control[, .(turned_1_2, turned_2_4, turned_4_8)], na.rm = TRUE))),
-       models = data.table(arm = a, model = i$model, maker = f, scored = O$straight$ok, miss_straight = O$straight$e, miss_parabola = O$parabola$e, noise = sqrt(O$straight$v)),
-       chance = mean(c(control$miss2_parabola, O$parabola$M) >= O$parabola$M)) }
+       models = data.table(arm = a, model = i$model, maker = f, scored = O$straight$ok, miss_straight = O$straight$e, miss_parabola = O$parabola$e, noise = sqrt(O$straight$v))) }
 R <- setNames(lapply(c("M", "R", "G", "C"), run_arm), c("M", "R", "G", "C")); held <- Filter(function(z) !is.null(z$o), R)
 
 # ---- is the miss between the two places larger than that of a repeat? K squared of M less K squared of R, scored on the makers both have, each maker left out of both at once
-more <- NULL; if (!is.null(R$M$o) && !is.null(R$R$o)) { who <- intersect(unique(R$M$f), unique(R$R$f)); if (length(who) >= 6) { set.seed(20261231)
+more <- NULL; if (!is.null(R$M$o) && !is.null(R$R$o)) { who <- intersect(unique(R$M$f), unique(R$R$f)); if (length(who) >= 7) { set.seed(20261231)
   more <- rbindlist(lapply(LINES, function(l) { m <- pieces(R$M$A, R$M$B, R$M$f, l, 100, who = who); r <- pieces(R$R$A, R$R$B, R$R$f, l, 100, who = who); d <- (m$M - m$N) - (r$M - r$N); s <- spread_j(m$j - r$j)
     data.table(line = l, makers = length(who), K_places = root(m$M - m$N), K_repeat = root(r$M - r$N), difference_of_squares = d, lower = d - qt(.95, length(who) - 1) * s) })) } }
-larger <- (!is.null(R$R$o) && R$R$head$verdict == "below") || (!is.null(more) && all(more$lower > 0))      # R below and M above: the two limits already lie apart
+larger <- !isTRUE(R$R$faulty) && ((!is.null(R$R$o) && R$R$head$verdict == "below") || (!is.null(more) && all(more$lower > 0)))      # R below and M above: the two limits already lie apart. A comparison stopped by the stop rule is not used here either
 
-# ---- what is written (rules, section 7)
-vm <- R$M$head$verdict; vr <- R$R$head$verdict; vg <- R$G$head$verdict; apart <- if (R$M$head$broken) sprintf("apart from %d broken run(s) (%s), the", R$M$head$broken, R$M$head$broken_names) else "the"
-says <- c(if (vm == "above" && larger) paste0("On MMLU ", apart, " forecast for one model fails when the letter is written in one place and the likeliest letter is taken in the other. Condition 2 was needed here for single models.") else
-  if (vm == "above") paste0("On MMLU ", apart, " forecast for one model fails between the two places, but this is not shown to be more than a repeat gives. Condition 2 is not called needed.") else
-  if (vm == "below") "On MMLU condition 2 was not needed here for single models of these makers." else "Condition 2 is not settled for single models.",
-  if (vr == "below") "On MMLU the forecast holds when the same organisation repeats its run with the same program." else "A repeat by the same organisation is not shown to be safe.",
-  if (vg == "above") "Two published verdicts on the same GSM8K questions do not agree for single models; both readers are strict, and one cuts replies. This was expected because of a known fault and is weak evidence." else if (vg == "below") "On GSM8K single models of these makers move by less than 1.5 points between the two places." else "GSM8K: not settled.")
+# ---- what is written (rules, section 7). Broken runs are named in every sentence
+vm <- R$M$head$verdict; vr <- R$R$head$verdict; vg <- R$G$head$verdict; but <- function(a, s) { h <- R[[a]]$head; if (h$broken) sprintf("Apart from %d broken run(s) (%s), %s", h$broken, h$broken_names, s) else paste0(toupper(substr(s, 1, 1)), substring(s, 2)) }
+says <- c(if (vm == "above" && larger) but("M", "on MMLU the forecast for one model typically misses by more than 1.5 points when another organisation asks, runs and grades the same questions. Condition 2 was needed here for single models.") else
+  if (vm == "above") but("M", "on MMLU the forecast for one model typically misses by more than 1.5 points between the two places, but this is not shown to be more than a repeat gives. Condition 2 is not called needed.") else
+  if (vm == "below") paste(but("M", "on MMLU the typical miss for one model of these makers is under 1.5 points between the two places."), if (R$M$head$broken) "For the broken runs the change of set-up mattered." else "Condition 2 was not needed here for single models.") else "Condition 2 is not settled for single models.",
+  if (vr == "below") but("R", "on MMLU the typical miss for one model of these makers is under 1.5 points when the same organisation repeats its run with the same program.") else
+  if (vr == "above") but("R", "on MMLU the typical miss for one model is over 1.5 points even when the same organisation repeats its run with the same program, often in another number format or after a new commit.") else "Whether a repeat by the same organisation is safe is not settled.",
+  if (vg == "above") but("G", "on GSM8K the forecast for one model typically misses by more than 1.5 points between the two places; both readers are strict, and one can cut replies. This was expected because of a known fault and is weak evidence.") else
+  if (vg == "below") but("G", "on GSM8K the typical miss for one model of these makers is under 1.5 points between the two places.") else "GSM8K: not settled.")
 f3 <- function(d) { k <- names(which(sapply(d, is.double))); d <- copy(d); d[, (k) := lapply(.SD, round, 3), .SDcols = k]; d }; put <- function(d, n) fwrite(f3(d), file.path(out, n)); all_of <- function(k) rbindlist(lapply(held, `[[`, k), fill = TRUE)
 put(rbindlist(lapply(R, `[[`, "head"), fill = TRUE), "places_arms.csv"); rows <- all_of("rows"); setcolorder(rows, "arm"); put(all_of("control"), "places_control.csv"); put(all_of("bars"), "places_bars.csv"); tt <- all_of("turned"); setnames(tt, c("V1", "V2"), c("pairs", "other_way_round")); put(tt, "places_turned.csv"); put(all_of("models"), "places_models_out.csv"); if (!is.null(more)) put(more, "places_more_than_repeat.csv")
 text <- c(if (mode != "real") "MADE-UP VERDICTS, only to try the program", unlist(lapply(names(R), function(a) { h <- R[[a]]$head; z <- R[[a]]$o; k <- R[[a]]$control; c(sprintf("%s: %s%s", a, h$verdict, if (is.null(z)) "" else paste0("; ", paste(sprintf("%s line %.2f points (%.2f to %.2f)", z$line, z$K, z$low, z$high), collapse = ", "))),
