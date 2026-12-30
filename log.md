@@ -1903,11 +1903,29 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *By the rules this does not settle the third condition:* WikiHow has 5.2 effective labels, and a miss of about this size was expected from few topics alone.
 - Written down before the side rows were read; the second program and the separate checks follow.
 
+**A-060. The HellaSwag result is checked.** `python/second_hellaswag.py, results/hellaswag_second.csv; two separate checks`
+- *Second program,* from the text of the rules alone: above, 1.90 (1.56 to 2.35), parabola 1.89 (1.54 to 2.38), 0 of 200 random halves above.
+- *Separate checks:* both reproduced K. The averages of all 359 models equal those of the raw columns; 357 agree with the leaderboard to 0.1 points, two models of one maker lie 4 points below it (probably another run; without the maker K is 1.90).
+- *The sentence both reviews ask for:* above the limit, but narrowly. About 2 points is steady (1.6 to 2.0 in every variant of this direction), that it is more than 1.5 is not: there are 4 makers without any one of which the lower limit falls just under 1.5 (5 with the parabola; lowest 1.45).
+
+**R-117. What the HellaSwag result says, and what it does not.** `results/hellaswag_numbers.csv; notes/results_hellaswag.md; all but the first line exploratory`
+- From one pool to the other a single model misses its forecast by about 2 points beyond the noise. The third condition is not settled by it.
+- Between two groups of topics inside WikiHow it is 1.1 to 1.3 points, between halves of ActivityNet's activities 0.2. So the source is not shown to be the reason.
+- *Corrected:* the guess that few topics alone would give about 1.8 points came from MMLU's subjects and looks too high here.
+- *The usual error bar:* the miss is 1.36 times the textbook error (1.17 to 1.59) and 84% of the models lie inside their 95% bar. Inside one pool the ratio is about 0.6, because models find the same questions hard and the formula does not know it.
+
+**R-118. Close models swap places between the pools.** `R/hellaswag_after.R, results/hellaswag_after.csv; exploratory, thought of after the opening`
+- Of pairs from different makers 1 to 2 points apart on ActivityNet, 25% stand the other way round on WikiHow (22% with makers alike, standard error about 5), against 1 to 3% between random parts of the same sizes.
+- Fine-tuned models lie lower on WikiHow, against the forecast, than base models of the same maker: 10 of 12 makers, 1.4 points (standard error 0.5). Taking this out leaves K at 1.9.
+- Length cannot be separated: 12 against 32 words, only 179 questions a side match. Inside one source a gap of 7 to 8 words gives 0.6 to 0.8 points, so it may be a large part.
+
+**D-082. The third condition stays a working thesis.** HellaSwag could refute it and did not; by its rules it cannot support it. MMBench did not decide, bAbI is weak evidence on averages, MMLU-Pro and MMLU are exploratory. The word "passed" is not used for HellaSwag, because it would read as support. It is written as "from another pool", never as "from another source".
+
 ### Next
 
 | | Needs |
 |---|---|
-| Check the HellaSwag result (A-059) | The second program and two separate checks |
+| Read the closest papers on error bars in full, second search of the literature | Time |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

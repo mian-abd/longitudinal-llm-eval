@@ -15,14 +15,14 @@ What a revision does to a link depends on what was changed, and on whether one a
 |---|---|---|
 | **The kept questions** (options, wording) | The link through them breaks: off by about 15 points on MMLU to MMLU-Pro. **Passed** frozen tests on MMLU; exploratory on GSM8K. Running ten older models again repairs it on MMLU (**passed**), not within our limit on LiveBench (**failed**) | A line forecasts one model within 2 to 8 points; exploratory |
 | **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed** | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory |
-| **The pool the questions come from** (kind, source) | One kind of question hardly forecasts the shift of another: bAbI, **passed**, weak evidence. Kept questions of LiveBench missed the limit, one case | MMLU-Pro: 3 to 4 times as far on questions of other sources, even with 5,222 of them; exploratory. Inside MMLU it is as much between science and the humanities (about 3 points), and nothing between random halves; exploratory. MMBench: added questions missed by 2.0 points, **undecided** |
+| **The pool the questions come from** (kind, source) | One kind of question hardly forecasts the shift of another: bAbI, **passed**, weak evidence. Kept questions of LiveBench missed the limit, one case | MMLU-Pro: 3 to 4 times as far on questions of other sources, even with 5,222 of them; exploratory. Inside MMLU it is as much between science and the humanities (about 3 points), and nothing between random halves; exploratory. MMBench: added questions missed by 2.0 points, **undecided**. HellaSwag, ActivityNet to WikiHow: 1.9 points, **above the limit** of 1.5, narrowly; the reason (source, subject, length, few topics) stays open |
 | **Questions only, set-up kept** (a few to all of them) | Whether identical questions link as well as ten reruns: **undecided**, twice, on the function-calling leaderboard (T1) | Whole scores: 0.2 to 1.2 times the expected error (17 comparisons, in 6 of them old answers were used again); exploratory. For the untouched questions alone, bars that know which questions are shared did not always hold |
 
 So a link through kept questions, with the usual error bar for one model, needs three things as far as we can see: **the questions did not change, they are asked and graded the same way, and they come from the same pool as the questions they stand for.** We do not know that the list is complete. A missing condition does not always show either: on GSM8K the bars held although every question had been rewritten, but with 100 old questions those bars were 7 to 8 points wide on each side and could hardly fail.
 
 Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md).
 
-**How much evidence there is.** Nine benchmarks or leaderboards; MMLU counts several times. Most questions are short and graded right or wrong. The models of the large makers are missing from several sets.
+**How much evidence there is.** Ten benchmarks or leaderboards; MMLU counts several times. Most questions are short and graded right or wrong. The models of the large makers are missing from several sets.
 
 ## Claims and their status
 
@@ -46,16 +46,18 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 | When the examples in the prompt are exchanged, the average shift of the other kinds of question misses the shift of one kind by more than 2 points (bAbI in HELM Classic) | **Passed** a frozen test (6.4 points, 5.8 to 7.0); expected beforehand, weak evidence |
 | The same among the 11 kinds that never had an example of their own | **Passed by 0.02 points, not relied on**: second program undecided; carried by two kinds that ask the same question as two kinds with examples (without them 1.4 points) |
 | On the questions that came in with MMBench 1.1, a model lies more (or less) than 2 points from where its result on the questions that stayed puts it | **Not settled**: undecided in a frozen test (1.98 points, 1.61 to 2.46) |
+| From ActivityNet to WikiHow in HellaSwag, one model typically misses its forecast by more than 1.5 points beyond the noise | **Above the limit** in a frozen test, narrowly (1.90 points, 1.57 to 2.35); expected. By its rules it cannot support the third condition: the second arm had too few topics for a verdict, and the reason stays open ([`notes/results_hellaswag.md`](notes/results_hellaswag.md)) |
+| Of two models 1 to 2 points apart on one pool, about one pair in four stands the other way round on the other (random parts: 1 to 3 in a hundred) | Exploratory, HellaSwag, found afterwards |
 | One family of questions (where is a person?) carries the movement: −19.0 points against +0.4 for the other 16 kinds | Exploratory, found afterwards |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
 | Whole scores with an unchanged set-up: the usual error bar was wide enough for single models. It was too narrow in two of three updates of the leaderboard that changed prompt or settings, and on the questions of other sources in MMLU-Pro | Exploratory (83 comparisons, [`notes/results_error_bars.md`](notes/results_error_bars.md)) |
 
 ## Where things stand
 
-- **Opened, each once:** the function-calling leaderboard (28 December), bAbI and MMBench (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
+- **Opened, each once:** the function-calling leaderboard (28 December), bAbI, MMBench and HellaSwag (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
-- **Opened today, being checked (A-059):** HellaSwag, whose questions come from two sources in one run. From ActivityNet to WikiHow the typical miss for one model is 1.9 points (1.57 to 2.35), over the limit of 1.5: **above**. By the frozen rules this does not settle the third condition, because the second arm had too few topics for a verdict and WikiHow has few topics too (D-081). Rules: [`notes/rules_hellaswag.md`](notes/rules_hellaswag.md).
+- **Next:** reading the closest papers on error bars in full, a second search of the literature, then the owner's word on starting the draft.
 - **Then:** the paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

@@ -10,6 +10,8 @@ The forecast for a model is a line through the models of all *other* makers. Wha
 
 **The number we use: the typical miss divided by what the textbook formula expects.** 1 means as large as expected, 2 means twice as large.
 
+**Added on 30 December 2026:** a frozen test of one point of this page, on HellaSwag, came out above its limit: [`results_hellaswag.md`](results_hellaswag.md). Its numbers are not among the 83 comparisons here.
+
 ## 1. One leaderboard, seven updates
 
 This is the fairest look we have: the models answered nearly the same questions again, three times under a changed prompt or other settings and six times without such a change.

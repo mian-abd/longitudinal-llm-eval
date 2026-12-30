@@ -1,0 +1,9 @@
+arm,line,scored,makers,M,N,miss,noise,K,low,high,verdict,mean_K2,above
+O,straight,355.0,45,4.397,0.8,2.097,0.894,1.897,1.564,2.352,above,,
+O,parabola,355.0,45,4.371,0.783,2.091,0.885,1.894,1.542,2.38,above,,
+S,straight,355.0,45,0.997,0.95,0.998,0.974,0.218,-0.078,0.34,none by the rules,,
+S,parabola,355.0,45,0.972,0.914,0.986,0.956,0.242,0.055,0.359,none by the rules,,
+"S, at most 50 of an activity",straight,355.0,45,1.313,1.273,1.146,1.128,0.201,0.053,0.294,none by the rules,,
+"S, at most 50 of an activity",parabola,355.0,45,1.264,1.221,1.124,1.105,0.207,0.065,0.301,none by the rules,,
+"stop rule, mean of 200 halves",straight,,45,0.441,0.436,,,,,,passed,0.005,0.0
+"stop rule, mean of 200 halves",parabola,,45,0.405,0.404,,,,,,passed,0.001,0.0
