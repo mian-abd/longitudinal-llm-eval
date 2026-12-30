@@ -1729,12 +1729,20 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Lesson:* L had been checked on made-up tables only. The rehearsal on real files found the fault at once. No sentence about a number should be fixed before the number has been seen on real development data.
 - *Opening:* from 31 December, once, by `python/helm_store.py real` and directly after it `R/helm_kinds.R real`. The guards were tried in a copy with dummy files. They refuse today, and tomorrow if anything is not committed, not pushed or changed.
 
+**D-070. What counts as agreement of the two programs, settled before bAbI is opened.** `python/second_helm.py, python/compare_helm.py, results/second_helm_bbq.csv, python/helm_page.py`
+- The second program was written from sections 1 to 8 of the rules, without sight of the first program or its numbers. Compared on made-up verdicts, on BBQ, and on bAbI's real numbers, stories and answers with made-up verdicts.
+- *K:* the same in every row that is not made by chance, but one. That row is "yes and no count the same". Kind 10 also has the answer "maybe", and the rules do not say what it should count. The first program gives it the same weight as yes and no, the second one leaves it its share: 3.07 against 2.98 in the rehearsal.
+- *Limits of the interval:* they differ by up to 0.04 points on tables like bAbI and by 0.27 on BBQ. The first program takes one noise per kind, the second one per kind and draw. The rules leave this open.
+- *So:* **the frozen first program decides.** If the second gives another verdict for one of the two parts, the results page says so beside the verdict, with both intervals. The rehearsal had such a case for the 11 kinds: a lower limit of 2.00 against 1.99.
+- *A weakness the second author found:* if a single kind carries all the movement and is also much noisier than the rest, their interval, which works like ours, covers the truth in 81 to 85% instead of 90%. The condition without the kind that moves most guards the pass, not the fail.
+- The results page is written by a program that was finished before the opening and tried with every possible verdict.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069). A second program written from the rules, then bAbI from 31 December, once |
+| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069), second program ready (D-070). bAbI from 31 December, once |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |
