@@ -29,7 +29,7 @@ flowchart TD
 
 ### 1. All models together: kept questions that changed break the link
 
-Most questions that MMLU-Pro took over from MMLU got ten options instead of four. Linking the two versions through them makes newer models look about 15 points worse than they are. **This passed a test fixed beforehand**, on 142 models nobody here had looked at. Running ten older models on 300 new questions instead was off by 1.2 to 2.3 points there. It missed its limit on LiveBench.
+Most questions that MMLU-Pro took over from MMLU got ten options instead of four. Linking the two versions through them makes newer models look about 15 points worse than they are. **This passed tests fixed beforehand**: on 134 open models (14.7 points; rules and result were published together, see the table below) and on 42 hosted models that show their working (8.8 points, with two thirds of the kept questions changed). On 142 further models nobody here had looked at it was 15 points; that number was named beforehand, without a limit. Running ten older models on 300 new questions instead was off by 1.2 to 2.3 points on those 142, inside its limit. It missed its limit on LiveBench.
 
 ![Typical link error by method, development and unseen models](figures/v3_link_error.png)
 
@@ -63,16 +63,24 @@ The formula is not wrong: it assumes questions from one pool, and says so. All 8
 
 ## Every test with rules fixed first
 
-Rules, programs and limits were pushed before the data were opened, each set was opened once, and a second program had to agree in the newer ones.
+Rules and limits were pushed before the data were opened, and each set was opened once. *One exception:* for the 134 open models the rules were written before the comparison was run, but went online in the same commit as the result, so nobody can check the order from here. In the newer tests the programs were frozen too, and a second program had to agree. Between freeze and opening lay a day for the function-calling leaderboard, and minutes to hours for the others.
 
 | Asked | Data | Verdict |
 |---|---|---|
-| Kept questions that changed break a link | MMLU to MMLU-Pro, 142 chat models | **Passed**: off by about 15 points |
-| Ten options cost hosted models as much | 42 hosted models | **Passed** |
-| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro; LiveBench | **Passed** on the first, **failed** on the second |
-| Reruns order close pairs of models better than unchanged questions | 42 hosted models | **Failed** |
-| A light revision links within 0.10 logits | MMLU-Redux | **Failed** (0.19) |
-| Kept questions link within 4 points | LiveBench | **Failed** on one of two splits |
+| Kept questions that changed break a link (error beyond 0.10 logits) | MMLU to MMLU-Pro, 134 open models | **Passed**: −1.06 logits, 14.7 points |
+| The same | 4 to 10 options, 42 hosted models | **Passed**: −0.82 logits, 8.8 points |
+| The same, for milder changes (new names and numbers) | GSM8K to GSM-Symbolic, 37 hosted models, answers without working | **Broken too**: −1.25 logits, 10 points; we had predicted a mild shift |
+| Ten options make a question harder (over 0.10 logits) | 134 open models; 42 hosted models | **Passed** twice (1.24; 1.22) |
+| The harm falls as models get better | 134 open models | **Not supported** (−0.09, −0.20 to 0.01) |
+| Some way of linking stays within 0.10 logits on both splits | 134 open models | **None did**; ten reruns came closest (0.09 and 0.12), screens for odd questions failed by far |
+| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro, 142 chat models; 42 hosted models | **Passed** twice (1.2 and 2.3; 0.9 and 1.5) |
+| The same within 4 points | LiveBench, 38 models | **Failed** (5.2 and 3.5) |
+| Reruns order close pairs of models better than unchanged questions | 142 chat models; 42 hosted models | **Passed** on the first, not robust; **failed** on the second |
+| The error we stated for ten reruns is right within half to one and a half times | 142 chat models | **Yes** for averages; for single models it was twice as large as stated |
+| A light revision links within 0.10 logits | MMLU-Redux | **Failed** (0.19 and 0.11) |
+| Dropping odd questions is no better there | MMLU-Redux | **Supported** |
+| Kept questions link within 4 points | LiveBench | **Failed** on one of two splits (2.4 and 5.0) |
+| They come closer than reading the new questions as the old ones | LiveBench | **Passed** (against 22 to 24 points) |
 | Same set-up: identical questions do as well as ten reruns | Function calls, 2 updates | **Undecided**, twice |
 | Changed set-up: identical questions move by 2 points on average | Function calls, 3 updates | **Failed**, three times |
 | Changed set-up: ten reruns do better | Function calls, 2 updates | **Failed**, twice |

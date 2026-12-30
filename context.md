@@ -13,7 +13,7 @@ What a revision does to a link depends on what was changed, and on whether one a
 
 | What was changed | All models together | One model |
 |---|---|---|
-| **The kept questions** (options, wording) | The link through them breaks: off by about 15 points on MMLU to MMLU-Pro. **Passed** frozen tests on MMLU; exploratory on GSM8K. Running ten older models again repairs it on MMLU (**passed**), not within our limit on LiveBench (**failed**) | A line forecasts one model within 2 to 8 points; exploratory |
+| **The kept questions** (options, wording) | The link through them breaks: off by about 15 points on MMLU to MMLU-Pro. **Passed** frozen tests on MMLU (134 open and 42 hosted models); by its frozen table also broken on GSM8K, for answers without working only. Running ten older models again repairs it on MMLU (**passed**), not within our limit on LiveBench (**failed**) | A line forecasts one model within 2 to 8 points; exploratory |
 | **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed** | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory. The same MMLU questions at two places, HELM and the first Open LLM Leaderboard: 1.8 points (0.7 to 5.2), **undecided** at a limit of 1.5 |
 | **The pool the questions come from** (kind, source) | One kind of question hardly forecasts the shift of another: bAbI, **passed**, weak evidence. Kept questions of LiveBench missed the limit, one case | MMLU-Pro: 3 to 4 times as far on questions of other sources, even with 5,222 of them; exploratory. Inside MMLU it is as much between science and the humanities (about 3 points), and nothing between random halves; exploratory. MMBench: added questions missed by 2.0 points, **undecided**. HellaSwag, ActivityNet to WikiHow: 1.9 points, **above the limit** of 1.5, narrowly; the reason (source, subject, length, few topics) stays open |
 | **Questions only, set-up kept** (a few to all of them) | Whether identical questions link as well as ten reruns: **undecided**, twice, on the function-calling leaderboard (T1) | Whole scores: 0.2 to 1.2 times the expected error (17 comparisons, in 6 of them old answers were used again); exploratory. For the untouched questions alone, bars that know which questions are shared did not always hold |
@@ -33,7 +33,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 
 | Claim | Status |
 |---|---|
-| Kept questions that changed break a link (about 15 points on MMLU to MMLU-Pro; 1.24 logits per question) | **Passed** frozen tests, twice, on MMLU |
+| Kept questions that changed break a link (about 15 points on MMLU to MMLU-Pro; 1.24 logits per question) | **Passed** frozen tests on MMLU: 134 open models (14.7 points; rules and result published in one commit) and 42 hosted ones (8.8 points). On 142 unseen chat models 15 points, a number named beforehand without a limit |
 | Ten options cost hosted models about as much (1.22 logits) | **Passed** a frozen test |
 | Rerunning 10 older models links group averages within 2.5 points | **Passed** on MMLU (1.2 and 2.3; not robust when whole families are resampled). **Failed** its limit on LiveBench |
 | Reruns order close pairs of models better than unchanged questions | **Failed** |

@@ -1978,11 +1978,18 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-086. The three conditions are now called assumptions.** "Needs three things" was too strong. The second one (asked, run and graded the same way) failed a frozen test for averages and is undecided for single models; it stays as a precaution. By D-084 no further test comes before the draft. Whether the draft starts is the owner's decision.
 
+**D-087. The draft of the paper starts (30 December 2026).** The owner gave the word. It is written outside this repository. Every number in it is looked up again in the result tables by a program.
+
+**R-124. Two corrections found while the tests were listed for the paper.** `README.md, context.md`
+- *Wrong set named.* The front page said that "kept questions that changed break a link" passed a frozen test on the 142 unseen chat models. The rules for that set (`notes/analysis_rules_v3.md`, R1 to R3) hold no such test: the error of that link was to be shown beside, without a limit. It was 15.2 and 15.0 points. The tests with a limit are H3 on the 134 open models, D3 on the 42 hosted ones and the table for GSM8K to GSM-Symbolic. The finding stands, the place was wrong.
+- *Order of the first rules cannot be checked from outside.* `notes/analysis_rules.md` and the first results went online in one commit (`fd0cab7`). The rules were written before the comparison was run, as noted at the time (D-019), but the history of this repository does not prove it. For every later test the rules are in an earlier commit than the result: a day earlier for the function-calling leaderboard, minutes to hours for the others.
+- The table of tests on the front page left out several rules of the first days, among them two that were not supported. It now lists them.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-086) | The owner's word |
+| Paper draft (D-087) | Started on 30 December 2026 |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |
