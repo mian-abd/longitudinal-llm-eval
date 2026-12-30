@@ -249,8 +249,8 @@ def fetch():
         done += list(ex.map(lambda r: board(*r, again=True), kept))
     # one run of every way the questions are packed is read with its texts
     seen = {}
-    for model, run, what in todo:
-        p = os.path.join(RAW, "board", name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
+    for place, (model, run, what) in [("board", r) for r in todo] + [("again", r) for r in kept]:
+        p = os.path.join(RAW, place, name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
         if os.path.exists(p):
             seen.setdefault((what, tuple(sorted(info_of(p).items()))), (model, run, what))
     print("ways the questions are packed:", collections.Counter(k[0] for k in seen))
@@ -289,7 +289,7 @@ def order_of(q, g):
         if not f.endswith(".parquet"):
             continue
         t, what = pq.read_table(os.path.join(folder, f)).to_pandas(), "gsm8k" if f.startswith("gsm8k__") else "mmlu"
-        mark = info_of(os.path.join(RAW, "board", f))
+        mark = info_of(os.path.join(folder, f))
         for s, z in t.groupby("subject"):
             if (what, s, mark[s]) in out:
                 continue
@@ -311,7 +311,9 @@ def board_verdicts(model, run, what, order, key, folder="board"):
     v = np.full(N if what == "mmlu" else 1319, np.nan)
     for s, z in d.groupby("subject"):
         at = order.get((what, s, mark[s]))
-        if at is None or (at < 0).any() or len(set(at)) != len(z):
+        if at is None:                                          # the file with the questions of this way of packing is not there
+            return None, "no texts", p, None
+        if (at < 0).any() or len(set(at)) != len(z):
             return None, "questions not found", p, None
         v[at] = pd.to_numeric(z.sort_values("row").right, errors="coerce")
         if what == "mmlu":                                      # does the verdict follow from the likeliest letter and our key?
@@ -414,6 +416,8 @@ def mixed_up(rows, m, arm):
 
 
 def blind():
+    if os.path.exists(os.path.join(ROOT, SUMS)):                # check 4 is made once, on the list as it was before the checks
+        raise SystemExit("done already; for a new start take the list of models of the last commit and remove " + SUMS)
     m = models()
     q, drawn, rows, state, order, found, keep = load(m)
     print("questions of HELM found by text among ours: MMLU %d of %d, GSM8K %d of %d; with another key there, left out at both places: MMLU %d, GSM8K %d" % (found["M"], N, found["G"], G, (~keep["M"]).sum(), (~keep["G"]).sum()))
@@ -424,15 +428,20 @@ def blind():
         if os.path.exists(p):
             marks[x.arm].add(json.dumps(info_of(p), sort_keys=True))
     print("different question files among the HELM runs (1 is right):", {k: len(v) for k, v in marks.items()})
-    lost = state[state.state == "no file"]
+    lost = state[state.state.isin(["no file", "no texts"])]
     if len(lost) or any(len(v) != 1 for v in marks.values()) or found["M"] != N or found["G"] != G:
         raise SystemExit("stopped, nothing written: files missing for %s" % (sorted(set(lost.model)) or "none"))
     key = np.array([r["answer"] for r in q])
     text = pd.factorize(pd.Series([r["subject"] + squeeze(r["question"] + "|".join(r["choices"])) for r in q]))[0]     # 28 questions stand twice: which of the two is which cannot be told
+    same_again = 0
     for f in sorted(os.listdir(os.path.join(RAW, "again"))):    # two runs of the first study, fetched anew
         model, run = f[:-8].rsplit("__", 1)
         a, b = (board_verdicts(model.replace("__", "/", 1), run, "mmlu", order, key, folder=w) for w in ("board", "again"))
-        print("kept run fetched anew:", model, run[:10], "same" if a[1] == b[1] == "ok" and (np.bincount(text, a[0]) == np.bincount(text, b[0])).all() else "NOT THE SAME (%s)" % b[1])
+        ok = a[1] == b[1] == "ok" and (np.bincount(text, a[0]) == np.bincount(text, b[0])).all()
+        same_again += ok
+        print("kept run fetched anew:", model, run[:10], "same" if ok else "NOT THE SAME (%s)" % b[1])
+    if same_again != 2:
+        raise SystemExit("stopped, nothing written: %d of 2 kept runs are the same when fetched anew" % same_again)
     out = [{"set": "mmlu", "position": i, "item": r["row_idx"], "subject": r["subject"], "group": "STEM" if r["subject"] in STEM else "humanities" if r["subject"] in HUMANITIES else "social sciences" if r["subject"] in SOCIAL else "other"} for i, r in enumerate([r for r, k in zip(q, keep["M"]) if k])]
     out += [{"set": "gsm8k", "position": i, "item": int(k), "subject": "gsm8k", "group": "all"} for i, k in enumerate(drawn[keep["G"]])]
     pd.DataFrame(out).to_csv(os.path.join(ROOT, QUESTIONS), index=False)
@@ -450,7 +459,7 @@ def blind():
         n, bad = mixed_up(rows, m, arm)
         print("%s: own row outside the best 20%%: %d; left out as mixed up: %d %s" % (arm, n, len(bad), bad))
         if arm == "M" and len(bad) > 4:
-            print("NOT HELD: more than 4 models left out as mixed up")
+            raise SystemExit("NOT HELD: more than 4 models left out as mixed up")
         why.update({(arm, b): "mixed up (check 4)" for b in bad})
     for t in twins:
         why.update({x: "same row as another model (check 3)" for x in t})
