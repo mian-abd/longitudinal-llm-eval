@@ -1691,6 +1691,24 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *So:* draws 1 and 2 show nearly the same kinds, draw 3 others. 11 of the 20 kinds never have an example of their own.
 - *One technical difference:* on the three multiple-choice benchmarks five models were asked for one token and 33 for up to five. On bAbI all have the same settings.
 
+**D-068. Rules for the test on kinds of question, written before any verdict is read.** `notes/rules_helm.md, python/helm_store.py, R/helm_kinds.R; both reviews signed for opening the development benchmarks`
+- *Question:* if the five examples in the prompt are exchanged, how far does the average shift of the other kinds of question miss the shift of one kind (K, in points)? bAbI decides, limit 2 points.
+- *First draft not signed by either review.* What was wrong with it, and what changed:
+
+| Objection | Now |
+|---|---|
+| One kind that jumps by 14 points passes the test alone | A pass must hold without the kind that moves most |
+| That a kind gains from an example of its own is expected, so a pass is little news | A second part, judged only after a pass, asks the 11 kinds that never have one |
+| The interval took kinds and draws for samples. If few kinds move it covers the truth in 42 to 74% instead of 90%, and a wrong fail comes in up to 40% | K speaks for these 20 kinds and these three draws; only the questions are a sample. Wrong verdicts 5 to 6% each way, whatever the pattern |
+| s from the development benchmarks is a poor stand-in for bAbI | bAbI's own noise, measured from differences within kinds, decides whether there is a verdict. This changes section 5 of the plan |
+| "Should not be carried", "may be used for each kind": neither follows | New sentences, with the error of carrying no shift at all beside K |
+| Nothing of what stands beside K was programmed | All of it is, and runs on made-up verdicts |
+| The guards did not ask whether the rules are pushed or the data unchanged | They do |
+
+- *Tried and dropped:* a common shift on the scale of log odds as a control for difficulty. On opened tables (B2 and others) it made the error larger. Instead the labels of the kinds are dealt anew among questions of like level.
+- *The reviews differed* on what K is a sample of. The first accepted the second's answer because it removes the wrong verdicts the first had found. On two sentences the wording of both was combined.
+- *Expected:* first part, a pass is likelier than no verdict, and weak evidence. Second part open.
+
 ### Next
 
 | | Needs |
