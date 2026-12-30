@@ -2009,6 +2009,8 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **A-065. Third version of the paper draft, signed by both reviews (30 December 2026).** Four rounds in all. Shorter main text; the table of all data sets and the overview table moved to the appendix. 347 numbers read out of the draft and 150 headline numbers agree with `results/`. Not done: setting it in the template of a venue, a reading by a person outside the project, and a last search of the literature before it is submitted.
 
+**D-089. What we advise a reader to do.** We no longer say that the usual error bar can be trusted where prompt and settings stayed; the clean evidence for that is too thin (R-127). The advice is now: if the new questions come from elsewhere, or the prompt or the grader changed, do not rely on the usual bar for one model; forecast each model that took both versions from the others and use the size of those misses.
+
 ### Next
 
 | | Needs |
