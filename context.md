@@ -35,7 +35,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 |---|---|
 | Kept questions that changed break a link (about 15 points on MMLU to MMLU-Pro; 1.24 logits per question) | **Passed** frozen tests on MMLU: 134 open models (14.7 points; rules and result published in one commit) and 42 hosted ones (8.8 points). On 142 unseen chat models 15 points, a number named beforehand without a limit |
 | Ten options cost hosted models about as much (1.22 logits) | **Passed** a frozen test |
-| Rerunning 10 older models links group averages within 2.5 points | **Passed** on MMLU (1.2 and 2.3; not robust when whole families are resampled). **Failed** its limit on LiveBench |
+| Rerunning 10 older models links group averages within 2.5 points | **Passed** on MMLU, 142 chat models (1.2 and 2.3; not robust when whole families are resampled). On the 42 hosted models the limit was met (0.9 and 1.5), but the rule also asked for the order of close pairs and **failed** as a whole. **Failed** its limit on LiveBench |
 | Reruns order close pairs of models better than unchanged questions | **Failed** |
 | A light revision (MMLU-Redux) links within 0.10 logits through kept questions | **Failed** (0.19) |
 | Kept questions link LiveBench within 4 points | **Failed** on one of two splits |
@@ -66,7 +66,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
 - **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
-- **Now (D-087, A-064):** the paper draft is written and under review, outside this repository. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
+- **Now (D-087, A-064):** the paper draft is written and signed by both reviews, outside this repository. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
 - **Then:** the finished paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

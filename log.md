@@ -2002,11 +2002,18 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Random halves:* now 400 draws instead of 40; the share inside had moved between 97% and 98% with the draw.
 - *Source and subject go together in MMLU-Pro:* 3,723 of the 6,810 questions from MMLU (55%) are in five subjects without a single question of another source.
 
+**R-127. Corrections from the last round of reviews.** `README.md, context.md, notes/results_error_bars.md`
+- *Ten reruns on the 42 hosted models:* the front page said "passed". The frozen rule D2 asked for two things, averages within 2.5 points (met, 0.9 and 1.5) and close pairs in better order than through the unchanged questions (not met, 62% and 55% against 74% and 66%). As a whole it failed, as `notes/results_v3.md` had always said. Front page and context page now say so.
+- *CIFAR-10.1 is one case, not two:* the two versions share about nine pictures in ten (compared by label and by the pattern of right and wrong of the 30 models: 93% of 352 telling patterns of v4 also stand in v6, 1% in CIFAR-10).
+- *What the usual error bar is good for:* our clean evidence that it holds is thin, random halves of one set and CIFAR-10.1. Most of the 17 comparisons with an unchanged set-up share many questions.
+
+**A-065. Third version of the paper draft, signed by both reviews (30 December 2026).** Four rounds in all. Shorter main text; the table of all data sets and the overview table moved to the appendix. 347 numbers read out of the draft and 150 headline numbers agree with `results/`. Not done: setting it in the template of a venue, a reading by a person outside the project, and a last search of the literature before it is submitted.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-087) | Second version written on 30 December 2026, under review |
+| Paper draft (D-087) | Third version signed by both reviews on 30 December 2026; the owner decides what follows |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

@@ -75,7 +75,7 @@ Rules and limits were pushed before the data were opened, and each set was opene
 | Ten options make a question harder (over 0.10 logits) | 134 open models; 42 hosted models | **Passed** twice (1.24; 1.22) |
 | The harm falls as models get better | 134 open models | **Not supported** (−0.09, −0.20 to 0.01) |
 | Some way of linking stays within 0.10 logits on both splits | 134 open models | **None did**; ten reruns came closest (0.09 and 0.12), screens for odd questions failed by far |
-| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro, 142 chat models; 42 hosted models | **Passed** twice (1.2 and 2.3; 0.9 and 1.5) |
+| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro, 142 chat models; 42 hosted models | **Passed** on the first (1.2 and 2.3). Met on the second (0.9 and 1.5), but the rule there also asked for the next line but one, so **as a whole it failed** |
 | The same within 4 points | LiveBench, 38 models | **Failed** (5.2 and 3.5) |
 | Reruns order close pairs of models better than unchanged questions | 142 chat models; 42 hosted models | **Passed** on the first, not robust; **failed** on the second |
 | The error we stated for ten reruns is right within half to one and a half times | 142 chat models | **Yes** for averages; for single models it was twice as large as stated |
