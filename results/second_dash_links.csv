@@ -1,0 +1,7 @@
+questions,reader,error_same_score,error_line
+all,official,11.42416117,20.41058062
+all,lenient,5.055087165,4.745280256
+ARC-Challenge,official,17.18887116,21.8078204
+ARC-Challenge,lenient,6.069647848,6.069951825
+GSM8K,official,15.72527822,44.56225283
+GSM8K,lenient,4.910660173,6.187159775

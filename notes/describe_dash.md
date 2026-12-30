@@ -1,6 +1,6 @@
 # A description on somebody else's data: what we will compute (29 December 2026)
 
-*Written after we had read the paper with its table of results, and before we opened any grade in the data or the result of our own test on the leaderboard. So this is a description and never a test. It gets no verdict.*
+*Written after we had read the paper with its table of results, and before we opened any grade in the data or the result of our own test on the leaderboard. So this is a description and never a test. It gets no verdict. Computed on 30 December 2026, after the leaderboard test had been reported as not held: [`results_dash.md`](results_dash.md).*
 
 ## 1. Why
 

@@ -1642,11 +1642,33 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - It said that the numbers neither confirm nor contradict our test on the leaderboard. There is no result to compare now. It says instead that they do not replace that test, which was not held.
 - The programs and everything else in the note stay as signed on 29 December.
 
+**R-105. The same measure on the grades published by Dash (2026).** `description, results known before; notes/results_dash.md, results/dash_*.csv; no verdict`
+- *Order:* the note was committed (3801884) before the grades were read. Our strict and lenient changes equal the author's for all 48 pairs.
+
+| All 800 questions, points | Estimate | 90% interval |
+|---|---|---|
+| Strict reading | 5.9 | 2.9 to 8.9 |
+| Lenient reading | 2.0 | −1.3 to 5.3 |
+| As much credit at random | 2.5 | 0.7 to 4.3 |
+| D, half of strict minus lenient | 1.0 | −2.3 to 4.3 |
+| E, random minus lenient | 0.5 | −1.2 to 2.3 |
+
+- *What it shows:* the fall that the author had reported. The data do not show that the movement is at least halved, or that reading again does better than credit at random. Both intervals include 0, as expected beforehand. 95% of what is left, counted in squares, is one model's.
+- *Against us, found afterwards by the reviews:*
+  - The error of a link that takes the same score falls from 11.4 to 5.1 points with the lenient reading, and to 5.1 with as much credit at random. So this fall is no argument that reading again makes a link better. **Every later table of link errors needs this control beside it.** The rules for the leaderboard test had planned only the spread between models beside it.
+  - Reading again can uncover movement. One model has 0 to 1% on GSM8K under every prompt with the strict reading and 8 to 38% with the lenient one. We had expected movement only to fall.
+- *Slightly outside what we had worked out before:* lenient 2.0 (2.1 to 2.5) and D 1.0 (0.5 to 0.9).
+
+**A-048. How the description was checked.** `python/second_dash.py, python/dash_page.py`
+- A second program, written from the text without sight of the first, agrees on all 57 rows (largest gap 5e-9).
+- A separate check recomputed the 177 numbers of the three tables from the package. None differs.
+- The page is written by a program that takes the fixed paragraph from the note and only puts the numbers in. Sentences asked for by the reviews were added; those that rest on something seen afterwards say so. Both reviews signed.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Reading again on another benchmark (question 1 of the plan) | As a description: grades of the closest preprint, downloaded, not opened (A-045); can start now. As a test: data nobody has seen yet, and a reader that passes its check |
+| Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Kinds of question, HELM Classic (question 2 of the plan) | The owner's yes to about 150 MB; then new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

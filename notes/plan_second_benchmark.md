@@ -6,6 +6,8 @@
 
 > **Second update, same day: the closest preprint has been read in full.** It has no control with credit at random and says nothing about links between versions, so the condition in section 5 does not apply. It does bring data for question 1: its author publishes the strict and the lenient verdict for every model, prompt and question (Zenodo 23780599, 5.3 MB, CC BY 4.0), without the replies. The 12 models count for 5.5 families, above our limit of 4. *But we have read its table of results, so this can only be a description and never a test.* What it could add is our measure and our control on a second benchmark, with a reader that is not ours. The author also announces two further runs, one with harder questions and one larger; rules frozen before one of them appears would be blind, though perhaps too weak. What we will compute on the published verdicts, and the conditions for such a test: [`describe_dash.md`](describe_dash.md).
 
+> **Third update, 30 December 2026.** The leaderboard test was not held, because our reader failed its blind check twice ([`results_format.md`](results_format.md)). The description on the published verdicts is done ([`results_dash.md`](results_dash.md)). Question 1 now needs new data and a reader that passes its check. Question 2 needs no reader of ours and comes next.
+
 ## 1. Why, and what for
 
 Our question is what a change in a benchmark does to the scores, and what a link between old and new scores can still do. Two statements from our own data need a test on other data:

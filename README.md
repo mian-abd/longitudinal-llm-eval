@@ -101,7 +101,13 @@ Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/ru
 - **What went wrong.** Both totals were within the limits. But our reader misread five of the eight replies of `CoALM-70B` among the 300, and two errors are allowed for one model. In these replies it mixes up the brackets of its calls. A person can still read them; our reader kept a stray bracket as part of a value, or found no call. The model had five errors in the first check too. The repair mended those five, but not these other layouts.
 - **Why we do not leave that model out.** It would change the rules after seeing the outcome. The limit for a single model was there for this case: a model that our reader cannot read would seem to move between prompts when only the reading does.
 - **What is not ours.** That much of the movement between prompts is only format or grading has been shown by others in 2025 and 2026 ([`log.md`](log.md), R-103). The closest work ([Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1); 12 models, multiple choice and school maths) also fixed a strict and a lenient reading in advance, splits every change into format and answer, and tests what is left for each model. The test would have added the control with credit at random, uncertainty over makers of models, tool calls, and what it means for comparing old and new scores.
-- **Next.** A second benchmark: [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md) (draft).
+- **Next.** Do kinds of question move differently on a second benchmark? [`notes/plan_second_benchmark.md`](notes/plan_second_benchmark.md) (draft).
+
+### The same measure on the grades of another study
+
+*A description, not a test.* We knew the results of Dash (2026) before we computed this, and both readings are that author's. Measured against the other models, the typical movement of a model between five prompts is 5.9 points with the strict reading, 2.0 with the lenient one, which reads again only what the strict one could not read, and 2.5 with as much credit at random. By themselves 5 of the 12 models move by more than 2 points with the strict reading and 1 with the lenient one; counted in squares, 95% of what is left is one model's. That most of the large changes are format is that author's finding; ours are only the control and the intervals over makers. These data do not show whether the movement is at least halved. These data do not show whether reading again does better than credit at random. These numbers do not replace our test on the leaderboard, which was not held: other tasks, another reader, and no prediction made before.
+
+Paper: [Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1). All numbers and limits: [`notes/results_dash.md`](notes/results_dash.md). Written down beforehand: [`notes/describe_dash.md`](notes/describe_dash.md).
 
 ### Our own runs: nothing bought
 
