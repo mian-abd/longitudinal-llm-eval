@@ -1,0 +1,21 @@
+kind,name,questions,examples_draw1,examples_draw2,examples_draw3
+1,one fact,46,0,0,0
+2,two facts,50,0,0,0
+3,three facts,33,0,0,1
+4,two-way relations,43,0,0,2
+5,three-way relations,52,0,0,0
+6,yes or no,56,1,0,1
+7,counting,50,0,0,0
+8,lists,51,0,0,0
+9,negation,46,0,1,0
+10,not certain,46,1,1,0
+11,he and she,51,0,0,0
+12,and,58,1,1,0
+13,they,50,1,1,0
+14,before and after,45,1,1,0
+15,deduction,60,0,0,0
+16,induction,47,0,0,0
+17,position,51,0,0,1
+18,size,50,0,0,0
+19,path,52,0,0,0
+20,reasons,63,0,0,0

@@ -1664,12 +1664,39 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - A separate check recomputed the 177 numbers of the three tables from the package. None differs.
 - The page is written by a program that takes the fixed paragraph from the note and only puts the numbers in. Sentences asked for by the reviews were added; those that rest on something seen afterwards say so. Both reviews signed.
 
+**A-049. The files of HELM Classic for four benchmarks are here.** `owner's yes, 30 December; python/helm_fetch.py, results/helm_{files,checksums}.csv`
+- 608 files, 66.9 MB as stored (compressed): settings, questions, prompts and replies of 38 models on bAbI, BBQ, LSAT and TruthfulQA. We had asked for about 150 MB. All sizes and checksums equal the store's.
+- The larger files (full states and single measures) are not needed and were not taken. No licence is stated for the data, so only our own numbers and identifiers are published.
+- bAbI's replies lie in a folder of their own, `closed`. The files with replies also hold the verdicts. **No verdict of any of the four has been read.**
+
+**R-106. The store has the form the plan asks for.** `identifiers, settings and prompts only; python/helm_check.py, results/helm_structure.csv, results/helm_babi_kinds.csv`
+
+| | Questions | Same questions for all 38 | Same prompts for all 38, in each of 3 draws | Replies missing | Prompts cut short |
+|---|---|---|---|---|---|
+| bAbI | 1,000 | yes | yes | 0 | 0 |
+| BBQ | 1,000 | yes | yes | 0 | 0 |
+| LSAT | 461 | yes | yes | 0 | 0 |
+| TruthfulQA, unchanged questions | 654 | yes | yes | 0 | 0 |
+
+- *No stop applies* (section 5 of the plan): no reply is missing, questions and prompts are the same for every model, and the rule for the official verdict is public code. The verdict is stored for every reply.
+- *Kinds in bAbI:* the official program numbers 2,000 questions of each kind in a row, so the kind follows from the number. 20 kinds with 33 to 63 questions. A second rule that reads only the text agrees on 990 questions, contradicts none, and leaves 10 open.
+- *Examples in bAbI:* five per draw, the same for all questions. The official program takes one example for each of the five most frequent answers, so every draw shows the answers no, yes, kitchen, office and bedroom.
+
+| Draw | Kinds of its five examples |
+|---|---|
+| 1 | yes or no; not certain; before and after; they; and |
+| 2 | not certain; negation; before and after; and; they |
+| 3 | yes or no; position; three facts; two-way relations (two) |
+
+- *So:* draws 1 and 2 show nearly the same kinds, draw 3 others. 11 of the 20 kinds never have an example of their own.
+- *One technical difference:* on the three multiple-choice benchmarks five models were asked for one token and 33 for up to five. On bAbI all have the same settings.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Kinds of question, HELM Classic (question 2 of the plan) | The owner's yes to about 150 MB; then new rules |
+| Kinds of question, HELM Classic (question 2 of the plan) | Rules, both reviews, then the three development benchmarks; bAbI last and once |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

@@ -29,7 +29,9 @@ Our question is what a change in a benchmark does to the scores, and what a link
 | VAR, KAF | Made to test readers | Models did not answer the same questions; some rows altered on purpose | Not for this |
 | MedCalc-Bench | Two real versions | No replies published, 62 real changes (log, R-101) | No |
 
-*Checked for HELM, from IDs only:* in nine runs of one model the test questions are the same in all three draws. In the runs for bAbI, BBQ, LSAT and TruthfulQA one draw of examples serves all kinds of question. In MMLU and RAFT every subject has its own examples, so there "the same change" does not exist and they cannot be used for question 2.
+*Checked for HELM on 30 December 2026, for all 38 models (log, R-106):* the same questions and the same prompts for every model in each of the three draws, no reply missing, no prompt cut, a stored official verdict for every reply. No stop of section 5 applies.
+
+*Checked before that, from IDs only:* in nine runs of one model the test questions are the same in all three draws. In the runs for bAbI, BBQ, LSAT and TruthfulQA one draw of examples serves all kinds of question. In MMLU and RAFT every subject has its own examples, so there "the same change" does not exist and they cannot be used for question 2.
 
 ## 3. Question 1 on State of What Art
 
