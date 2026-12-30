@@ -1,0 +1,13 @@
+M: undecided; straight line 1.79 points (0.73 to 5.19), parabola line 1.85 points (0.75 to 5.42)
+   20 models of 10 makers scored, 0 broken, 1 under the floor, 2 outside the range, 0 exact copies, 7.0% of the answers changed; raw miss 1.81, common change 0.37, correlation 0.980; stop rule: mean K squared -0.00 and -0.00, above in 0 of 200
+R: below; straight line 0.57 points (0.26 to 1.36), parabola line 0.56 points (0.26 to 1.34)
+   25 models of 10 makers scored, 0 broken, 6 under the floor, 2 outside the range, 6 exact copies, 2.1% of the answers changed; raw miss 0.58, common change 0.22, correlation 0.997; stop rule: mean K squared -0.00 and -0.00, above in 0 of 200
+G: above; straight line 10.62 points (6.27 to 19.98), parabola line 9.81 points (5.85 to 18.20)
+   21 models of 10 makers scored, 0 broken, 2 under the floor, 3 outside the range, 0 exact copies, 26.0% of the answers changed; raw miss 10.74, common change -7.89, correlation 0.748; stop rule: mean K squared 0.03 and -0.02, above in 0 of 200
+C: no verdict; straight line 0.12 points (-0.09 to 0.55), parabola line 0.13 points (-0.11 to 0.72)
+   9 models of 5 makers scored, 0 broken, 3 under the floor, 2 outside the range, 2 exact copies, 1.2% of the answers changed; raw miss 0.17, common change -0.02, correlation 1.000; stop rule: mean K squared -0.00 and -0.00, above in 0 of 200
+M against R on 8 common makers, straight line: K 0.86 against 0.64, difference of the squares 0.34, lower limit -0.82
+M against R on 8 common makers, parabola line: K 0.94 against 0.62, difference of the squares 0.49, lower limit -0.42
+Condition 2 is not settled for single models.
+On MMLU the typical miss for one model of these makers is under 1.5 points when the same organisation repeats its run with the same program.
+On GSM8K the forecast for one model typically misses by more than 1.5 points between the two places; both readers are strict, and one can cut replies. This was expected because of a known fault and is weak evidence.

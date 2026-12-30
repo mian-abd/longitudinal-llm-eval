@@ -1,0 +1,182 @@
+arm,row,line,models,not_scored,makers,questions,miss,noise,K,low,high,common_change,correlation,spread_from,spread_to
+M,decides,straight,20,2,10,14038,1.808,0.244,1.791,0.729,5.187,0.366,0.98,7.713,7.999
+M,decides,parabola,20,2,10,14038,1.87,0.253,1.853,0.748,5.417,0.366,0.98,7.713,7.999
+M,the other direction,straight,20,2,10,14038,1.732,0.241,1.715,0.688,5.034,-0.366,0.98,7.999,7.713
+M,the other direction,parabola,20,2,10,14038,1.758,0.246,1.741,0.72,4.937,-0.366,0.98,7.999,7.713
+M,in logits times 100,straight,20,2,10,14038,8.724,1.143,8.649,3.514,25.159,0.366,0.98,7.713,7.999
+M,in logits times 100,parabola,20,2,10,14038,9.059,1.154,8.985,3.603,26.589,0.366,0.98,7.713,7.999
+M,maker: who released the model,straight,20,2,10,14038,1.808,0.247,1.791,0.728,5.188,0.366,0.98,7.713,7.999
+M,maker: who released the model,parabola,20,2,10,14038,1.87,0.249,1.854,0.749,5.419,0.366,0.98,7.713,7.999
+M,floor 25%,straight,21,2,10,14038,1.811,0.238,1.795,0.738,5.153,0.377,0.986,9.035,9.261
+M,floor 25%,parabola,21,2,10,14038,1.794,0.242,1.778,0.733,5.076,0.377,0.986,9.035,9.261
+M,floor 45%,straight,20,2,10,14038,1.808,0.241,1.792,0.73,5.187,0.366,0.98,7.713,7.999
+M,floor 45%,parabola,20,2,10,14038,1.87,0.252,1.853,0.748,5.417,0.366,0.98,7.713,7.999
+M,without 01.AI,straight,18,2,9,14038,1.933,0.252,1.916,0.758,5.78,0.37,0.978,7.821,8.144
+M,without 01.AI,parabola,18,2,9,14038,2.019,0.261,2.002,0.775,6.181,0.37,0.978,7.821,8.144
+M,without Meta,straight,14,3,8,14038,1.946,0.24,1.931,0.767,5.815,0.529,0.959,6.435,6.589
+M,without Meta,parabola,14,3,8,14038,2.1,0.243,2.085,0.817,6.418,0.529,0.959,6.435,6.589
+M,without Microsoft,straight,18,2,9,14038,1.96,0.245,1.945,0.778,5.813,0.365,0.975,7.316,7.604
+M,without Microsoft,parabola,18,2,9,14038,1.996,0.254,1.98,0.782,5.989,0.365,0.975,7.316,7.604
+M,without Mistral AI,straight,18,2,9,14038,1.913,0.248,1.897,0.759,5.648,0.419,0.979,7.806,8.162
+M,without Mistral AI,parabola,18,2,9,14038,1.984,0.269,1.965,0.768,5.985,0.419,0.979,7.806,8.162
+M,without Alibaba (Qwen),straight,15,2,9,14038,1.92,0.242,1.905,0.752,5.766,0.394,0.976,7.856,8.212
+M,without Alibaba (Qwen),parabola,15,2,9,14038,1.991,0.251,1.975,0.773,6.042,0.394,0.976,7.856,8.212
+M,without Google,straight,19,2,9,14038,1.938,0.248,1.922,0.773,5.695,0.421,0.979,7.889,8.168
+M,without Google,parabola,19,2,9,14038,2.018,0.258,2.002,0.789,6.066,0.421,0.979,7.889,8.168
+M,without Databricks (MosaicML),straight,19,2,9,14038,1.9,0.244,1.884,0.753,5.623,0.437,0.98,7.83,8.152
+M,without Databricks (MosaicML),parabola,19,2,9,14038,1.97,0.262,1.953,0.765,5.939,0.437,0.98,7.83,8.152
+M,without DeepSeek,straight,19,2,9,14038,1.871,0.25,1.855,0.729,5.615,0.477,0.98,7.852,8.179
+M,without DeepSeek,parabola,19,2,9,14038,1.935,0.263,1.917,0.738,5.928,0.477,0.98,7.852,8.179
+M,without Allen Institute for AI,straight,18,3,9,14038,1.829,0.226,1.815,0.721,5.469,0.503,0.966,6.324,6.443
+M,without Allen Institute for AI,parabola,18,3,9,14038,1.937,0.234,1.923,0.743,5.988,0.503,0.966,6.324,6.443
+M,without Cohere,straight,18,2,9,14038,0.543,0.23,0.492,0.321,0.774,-0.119,0.998,8.109,8.292
+M,without Cohere,parabola,18,2,9,14038,0.603,0.235,0.555,0.319,0.987,-0.119,0.998,8.109,8.292
+M,base models,straight,14,2,7,14038,0.519,0.235,0.463,0.175,1.042,-0.097,0.999,8.143,8.252
+M,base models,parabola,14,2,7,14038,0.544,0.247,0.484,0.181,1.092,-0.097,0.999,8.143,8.252
+M,fine-tuned models,not shown: too few makers or questions,,,,,,,,,,,,,
+M,target runs of one version of the program,straight,15,2,8,14038,1.946,0.238,1.931,0.764,5.854,0.522,0.961,6.501,6.641
+M,target runs of one version of the program,parabola,15,2,8,14038,2.103,0.245,2.088,0.809,6.507,0.522,0.961,6.501,6.641
+M,without HELM runs with other settings,straight,17,2,9,14038,0.532,0.231,0.48,0.296,0.787,-0.146,0.998,8.032,8.145
+M,without HELM runs with other settings,parabola,17,2,9,14038,0.588,0.227,0.542,0.312,0.963,-0.146,0.998,8.032,8.145
+M,without models whose replies are often not in the asked form,straight,20,2,10,14038,1.808,0.244,1.791,0.729,5.186,0.366,0.98,7.713,7.999
+M,without models whose replies are often not in the asked form,parabola,20,2,10,14038,1.87,0.25,1.854,0.749,5.418,0.366,0.98,7.713,7.999
+M,subjects: STEM,straight,19,3,10,3152,2.119,0.544,2.048,0.742,5.906,0.298,0.968,7.726,8.016
+M,subjects: STEM,parabola,19,3,10,3152,2.211,0.575,2.135,0.762,6.209,0.298,0.968,7.726,8.016
+M,subjects: other,straight,20,2,10,3107,1.333,0.45,1.254,0.355,3.742,0.347,0.986,6.978,7.282
+M,subjects: other,parabola,20,2,10,3107,1.416,0.46,1.339,0.359,4.204,0.347,0.986,6.978,7.282
+M,subjects: social sciences,straight,20,2,10,3075,1.436,0.425,1.371,0.447,4.052,0.253,0.986,7.608,7.745
+M,subjects: social sciences,parabola,20,2,10,3075,1.536,0.443,1.47,0.453,4.558,0.253,0.986,7.608,7.745
+M,subjects: humanities,straight,20,2,10,4704,2.53,0.456,2.489,1.245,5.6,0.48,0.968,8.021,8.457
+M,subjects: humanities,parabola,20,2,10,4704,2.551,0.49,2.503,1.306,5.35,0.48,0.968,8.021,8.457
+R,decides,straight,25,2,10,14038,0.583,0.13,0.568,0.262,1.358,0.222,0.997,7.007,6.904
+R,decides,parabola,25,2,10,14038,0.574,0.133,0.558,0.255,1.338,0.222,0.997,7.007,6.904
+R,the other direction,straight,25,2,10,14038,0.582,0.132,0.566,0.26,1.358,-0.222,0.997,6.904,7.007
+R,the other direction,parabola,25,2,10,14038,0.569,0.136,0.552,0.251,1.326,-0.222,0.997,6.904,7.007
+R,in logits times 100,straight,25,2,10,14038,2.472,0.573,2.405,1.097,5.775,0.222,0.997,7.007,6.904
+R,in logits times 100,parabola,25,2,10,14038,2.439,0.576,2.37,1.079,5.692,0.222,0.997,7.007,6.904
+R,maker: who released the model,straight,25,2,21,14038,0.583,0.129,0.568,0.381,0.902,0.256,0.997,7.007,6.904
+R,maker: who released the model,parabola,25,2,21,14038,0.58,0.135,0.564,0.386,0.874,0.256,0.997,7.007,6.904
+R,floor 25%,straight,30,2,12,14038,0.42,0.211,0.363,0.078,0.877,0.087,0.999,14.894,14.972
+R,floor 25%,parabola,30,2,12,14038,0.42,0.194,0.372,0.127,0.842,0.087,0.999,14.894,14.972
+R,floor 45%,straight,24,2,9,14038,0.621,0.136,0.606,0.271,1.5,0.249,0.997,6.517,6.377
+R,floor 45%,parabola,24,2,9,14038,0.62,0.138,0.605,0.266,1.516,0.249,0.997,6.517,6.377
+R,without Alibaba (Qwen),straight,21,2,9,14038,0.616,0.136,0.6,0.266,1.503,0.246,0.997,6.988,6.887
+R,without Alibaba (Qwen),parabola,21,2,9,14038,0.604,0.137,0.588,0.258,1.474,0.246,0.997,6.988,6.887
+R,without 01.AI,straight,21,2,9,14038,0.617,0.133,0.602,0.267,1.51,0.239,0.997,7.012,6.914
+R,without 01.AI,parabola,21,2,9,14038,0.607,0.133,0.592,0.264,1.477,0.239,0.997,7.012,6.914
+R,without Mistral AI,straight,21,2,9,14038,0.613,0.135,0.598,0.275,1.447,0.249,0.997,7.226,7.12
+R,without Mistral AI,parabola,21,2,9,14038,0.601,0.139,0.585,0.264,1.423,0.249,0.997,7.226,7.12
+R,without Meta,straight,21,2,9,14038,0.572,0.122,0.559,0.195,1.764,0.201,0.998,7.595,7.515
+R,without Meta,parabola,21,2,9,14038,0.572,0.123,0.558,0.191,1.788,0.201,0.998,7.595,7.515
+R,without Google,straight,22,2,8,14038,0.293,0.107,0.272,0.062,0.849,0.074,0.999,6.544,6.493
+R,without Google,parabola,22,2,8,14038,0.288,0.109,0.267,0.049,0.85,0.074,0.999,6.544,6.493
+R,without Microsoft,straight,21,2,9,14038,0.616,0.141,0.599,0.274,1.447,0.244,0.997,6.835,6.714
+R,without Microsoft,parabola,21,2,9,14038,0.604,0.14,0.587,0.265,1.432,0.244,0.997,6.835,6.714
+R,without Shanghai AI Laboratory,straight,24,2,9,14038,0.618,0.137,0.602,0.276,1.455,0.236,0.997,7.156,7.05
+R,without Shanghai AI Laboratory,parabola,24,2,9,14038,0.607,0.131,0.593,0.273,1.431,0.236,0.997,7.156,7.05
+R,without DeepSeek,straight,24,2,9,14038,0.612,0.137,0.597,0.271,1.453,0.249,0.997,6.517,6.377
+R,without DeepSeek,parabola,24,2,9,14038,0.611,0.132,0.597,0.274,1.445,0.249,0.997,6.517,6.377
+R,without BAAI,straight,24,2,9,14038,0.614,0.137,0.599,0.274,1.448,0.246,0.997,6.717,6.62
+R,without BAAI,parabola,24,2,9,14038,0.605,0.14,0.588,0.267,1.426,0.246,0.997,6.717,6.62
+R,without Allen Institute for AI,straight,24,2,9,14038,0.608,0.129,0.594,0.273,1.444,0.253,0.997,6.582,6.442
+R,without Allen Institute for AI,parabola,24,2,9,14038,0.607,0.131,0.592,0.272,1.432,0.253,0.997,6.582,6.442
+R,base models,straight,5,2,5,14038,0.781,0.157,0.765,0.148,4.016,0.423,0.992,5.724,5.934
+R,base models,parabola,5,2,5,14038,0.776,0.164,0.758,-0.111,8.37,0.423,0.992,5.724,5.934
+R,fine-tuned models,straight,18,2,6,14038,0.689,0.149,0.672,0.33,1.54,0.354,0.997,6.175,5.988
+R,fine-tuned models,parabola,18,2,6,14038,0.702,0.148,0.687,0.318,1.678,0.354,0.997,6.175,5.988
+R,target runs of one version of the program,straight,25,2,10,14038,0.583,0.132,0.568,0.261,1.357,0.222,0.997,7.007,6.904
+R,target runs of one version of the program,parabola,25,2,10,14038,0.574,0.134,0.558,0.254,1.34,0.222,0.997,7.007,6.904
+R,without exact copies,straight,20,2,10,14038,0.596,0.141,0.579,0.274,1.334,0.246,0.996,6.882,6.768
+R,without exact copies,parabola,20,2,10,14038,0.586,0.138,0.57,0.272,1.305,0.246,0.996,6.882,6.768
+R,number format unchanged,not shown: too few makers or questions,,,,,,,,,,,,,
+R,number format changed,straight,19,2,10,14038,0.624,0.143,0.607,0.318,1.272,0.267,0.996,7.069,6.953
+R,number format changed,parabola,19,2,10,14038,0.612,0.144,0.595,0.32,1.209,0.267,0.996,7.069,6.953
+R,commit of the weights unchanged,straight,11,2,8,14038,0.586,0.125,0.573,0.181,1.973,0.202,0.998,7.076,6.965
+R,commit of the weights unchanged,parabola,11,2,8,14038,0.599,0.138,0.583,0.178,2.012,0.202,0.998,7.076,6.965
+R,commit of the weights changed,straight,12,2,6,14038,0.731,0.166,0.712,0.398,1.423,0.469,0.993,5.103,4.875
+R,commit of the weights changed,parabola,12,2,6,14038,0.746,0.165,0.728,0.403,1.475,0.469,0.993,5.103,4.875
+R,runs on different days,straight,15,2,6,14038,0.726,0.147,0.711,0.304,1.919,0.398,0.993,4.813,4.659
+R,runs on different days,parabola,15,2,6,14038,0.741,0.145,0.727,0.31,1.981,0.398,0.993,4.813,4.659
+R,subjects: STEM,straight,25,2,10,3152,0.689,0.328,0.606,0.052,1.66,0.265,0.997,7.271,7.211
+R,subjects: STEM,parabola,25,2,10,3152,0.669,0.331,0.581,-0.091,1.638,0.265,0.997,7.271,7.211
+R,subjects: other,straight,25,2,10,3107,0.482,0.242,0.417,-0.101,1.247,0.123,0.998,6.333,6.232
+R,subjects: other,parabola,25,2,10,3107,0.483,0.249,0.414,-0.113,1.24,0.123,0.998,6.333,6.232
+R,subjects: social sciences,straight,25,2,10,3075,0.351,0.225,0.27,0.078,0.522,0.168,0.999,7.098,7.003
+R,subjects: social sciences,parabola,25,2,10,3075,0.361,0.23,0.278,0.099,0.516,0.168,0.999,7.098,7.003
+R,subjects: humanities,straight,25,2,10,4704,0.867,0.233,0.835,0.453,1.654,0.295,0.994,7.627,7.483
+R,subjects: humanities,parabola,25,2,10,4704,0.861,0.238,0.828,0.449,1.635,0.295,0.994,7.627,7.483
+G,decides,straight,21,3,10,1000,10.74,1.609,10.618,6.273,19.983,-7.891,0.748,15.844,16.983
+G,decides,parabola,21,3,10,1000,9.946,1.63,9.812,5.853,18.202,-7.891,0.748,15.844,16.983
+G,the other direction,straight,22,2,10,1000,9.764,1.543,9.641,5.874,17.477,7.226,0.822,17.566,19.145
+G,the other direction,parabola,22,2,10,1000,10.019,1.657,9.881,6.053,17.771,7.226,0.822,17.566,19.145
+G,in logits times 100,straight,21,3,10,1000,50.273,7.14,49.764,30.144,91.098,-7.891,0.748,15.844,16.983
+G,in logits times 100,parabola,21,3,10,1000,47.442,7.55,46.837,27.658,88.004,-7.891,0.748,15.844,16.983
+G,maker: who released the model,straight,21,3,11,1000,10.306,1.603,10.18,6.174,18.518,-8.159,0.748,15.844,16.983
+G,maker: who released the model,parabola,21,3,11,1000,9.76,1.608,9.627,6.169,16.399,-8.159,0.748,15.844,16.983
+G,floor 5%,straight,23,2,10,1000,10.668,1.649,10.54,6.201,19.91,-7.756,0.823,19.254,18.96
+G,floor 5%,parabola,23,2,10,1000,10.384,1.635,10.254,5.911,19.818,-7.756,0.823,19.254,18.96
+G,floor 20%,straight,21,2,10,1000,10.793,1.638,10.668,6.308,20.049,-7.891,0.748,15.844,16.983
+G,floor 20%,parabola,21,2,10,1000,10.021,1.628,9.888,5.999,17.992,-7.891,0.748,15.844,16.983
+G,without 01.AI,straight,19,3,9,1000,9.683,1.599,9.55,5.415,18.834,-6.579,0.71,15.611,15.051
+G,without 01.AI,parabola,19,3,9,1000,8.285,1.561,8.137,4.154,17.902,-6.579,0.71,15.611,15.051
+G,without Meta,straight,16,2,8,1000,12.111,1.672,11.995,7.393,21.59,-8.389,0.623,14.009,16.095
+G,without Meta,parabola,16,2,8,1000,10.716,1.657,10.587,6.191,20.203,-8.389,0.623,14.009,16.095
+G,without Mistral AI,straight,18,3,9,1000,11.392,1.675,11.268,6.609,21.468,-8.253,0.717,15.537,17.275
+G,without Mistral AI,parabola,18,3,9,1000,10.546,1.634,10.419,6.27,19.227,-8.253,0.717,15.537,17.275
+G,without TII,straight,20,3,9,1000,11.665,1.633,11.55,7.176,20.585,-8.201,0.685,13.975,15.846
+G,without TII,parabola,20,3,9,1000,10.692,1.703,10.556,6.448,19.124,-8.201,0.685,13.975,15.846
+G,without Microsoft,straight,19,3,9,1000,9.213,1.679,9.059,5.495,16.46,-7.506,0.913,16.009,17.058
+G,without Microsoft,parabola,19,3,9,1000,8.764,1.727,8.592,4.718,17.388,-7.506,0.913,16.009,17.058
+G,without Google,straight,20,3,9,1000,11.24,1.614,11.124,6.461,21.454,-8.379,0.751,16.192,17.424
+G,without Google,parabola,20,3,9,1000,10.644,1.686,10.51,6.36,19.255,-8.379,0.751,16.192,17.424
+G,without Alibaba (Qwen),straight,16,3,9,1000,8.873,1.674,8.714,4.639,18.306,-6.759,0.92,15.961,17.836
+G,without Alibaba (Qwen),parabola,16,3,9,1000,8.437,1.666,8.27,4.02,19.099,-6.759,0.92,15.961,17.836
+G,without Databricks (MosaicML),straight,20,3,9,1000,10.665,1.578,10.547,5.97,20.943,-8.813,0.751,16.212,17.06
+G,without Databricks (MosaicML),parabola,20,3,9,1000,10.047,1.609,9.917,5.681,19.356,-8.813,0.751,16.212,17.06
+G,without DeepSeek,straight,20,3,9,1000,10.795,1.626,10.672,5.174,25.293,-6.835,0.745,15.728,17.275
+G,without DeepSeek,parabola,20,3,9,1000,10.326,1.683,10.188,5.361,21.896,-6.835,0.745,15.728,17.275
+G,without Cohere,straight,19,3,9,1000,10.99,1.602,10.872,6.245,21.232,-8.635,0.749,16.386,17.313
+G,without Cohere,parabola,19,3,9,1000,10.317,1.647,10.185,5.978,19.328,-8.635,0.749,16.386,17.313
+G,base models,straight,15,3,7,1000,7.872,1.621,7.704,3.252,20.776,-7.561,0.916,15.803,16.725
+G,base models,parabola,15,3,7,1000,8.189,1.789,7.991,3.207,22.413,-7.561,0.916,15.803,16.725
+G,fine-tuned models,not shown: too few makers or questions,,,,,,,,,,,,,
+G,target runs of one version of the program,straight,14,2,8,1000,8.796,1.431,8.679,4.411,19.508,-6.76,0.241,10.117,11.513
+G,target runs of one version of the program,parabola,14,2,8,1000,8.886,1.582,8.744,4.511,19.198,-6.76,0.241,10.117,11.513
+G,without HELM runs with other settings,straight,16,3,7,1000,7.851,1.556,7.695,3.246,20.9,-7.48,0.927,16.3,17.436
+G,without HELM runs with other settings,parabola,16,3,7,1000,7.987,1.655,7.814,3.068,22.627,-7.48,0.927,16.3,17.436
+G,without models whose replies are often not in the asked form,straight,15,3,8,1000,4.433,1.627,4.123,2.557,6.935,-3.658,0.972,15.355,14.56
+G,without models whose replies are often not in the asked form,parabola,15,3,8,1000,3.458,1.595,3.068,1.412,6.126,-3.658,0.972,15.355,14.56
+C,beside,straight,9,2,5,14038,0.167,0.111,0.125,-0.09,0.548,-0.016,1,10.167,10.161
+C,beside,parabola,9,2,5,14038,0.176,0.12,0.128,-0.106,0.724,-0.016,1,10.167,10.161
+C,the other direction,straight,9,2,5,14038,0.167,0.119,0.118,-0.1,0.566,0.016,1,10.161,10.167
+C,the other direction,parabola,9,2,5,14038,0.177,0.114,0.135,-0.097,0.715,0.016,1,10.161,10.167
+C,in logits times 100,straight,9,2,5,14038,0.749,0.469,0.584,-0.364,2.407,-0.016,1,10.167,10.161
+C,in logits times 100,parabola,9,2,5,14038,0.778,0.517,0.581,-0.443,3.004,-0.016,1,10.167,10.161
+C,maker: who released the model,straight,9,2,8,14038,0.206,0.101,0.179,0.031,0.46,0.055,1,10.167,10.161
+C,maker: who released the model,parabola,9,2,8,14038,0.188,0.101,0.159,-0.03,0.418,0.055,1,10.167,10.161
+C,floor 25%,straight,12,2,7,14038,1.068,0.189,1.051,0.377,3.37,-0.373,0.999,15.565,15.914
+C,floor 25%,parabola,12,2,7,14038,1.075,0.197,1.057,0.375,3.404,-0.373,0.999,15.565,15.914
+C,floor 45%,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without Microsoft,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without Meta,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without Mistral AI,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without DeepSeek,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without 01.AI,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without OpenLM Research,not shown: too few makers or questions,,,,,,,,,,,,,
+C,base models,not shown: too few makers or questions,,,,,,,,,,,,,
+C,fine-tuned models,not shown: too few makers or questions,,,,,,,,,,,,,
+C,target runs of one version of the program,not shown: too few makers or questions,,,,,,,,,,,,,
+C,without exact copies,not shown: too few makers or questions,,,,,,,,,,,,,
+C,number format unchanged,not shown: too few makers or questions,,,,,,,,,,,,,
+C,number format changed,not shown: too few makers or questions,,,,,,,,,,,,,
+C,commit of the weights unchanged,not shown: too few makers or questions,,,,,,,,,,,,,
+C,commit of the weights changed,not shown: too few makers or questions,,,,,,,,,,,,,
+C,runs on different days,not shown: too few makers or questions,,,,,,,,,,,,,
+C,subjects: STEM,straight,9,2,5,3152,0.343,0.306,0.154,-0.264,0.889,-0.078,0.999,9.478,9.444
+C,subjects: STEM,parabola,9,2,5,3152,0.372,0.31,0.206,-0.278,1.296,-0.078,0.999,9.478,9.444
+C,subjects: other,straight,9,2,5,3107,0.234,0.199,0.123,-0.176,0.729,-0.071,1,10.314,10.311
+C,subjects: other,parabola,9,2,5,3107,0.22,0.22,0.013,-0.206,0.796,-0.071,1,10.314,10.311
+C,subjects: social sciences,straight,9,2,5,3075,0.201,0.186,0.075,-0.173,0.764,0.033,1,12.019,12.009
+C,subjects: social sciences,parabola,9,2,5,3075,0.218,0.207,0.067,-0.196,0.953,0.033,1,12.019,12.009
+C,subjects: humanities,straight,9,2,5,4704,0.136,0.196,-0.141,-0.191,0.517,0.031,1,9.465,9.48
+C,subjects: humanities,parabola,9,2,5,4704,0.13,0.204,-0.158,-0.199,0.451,0.031,1,9.465,9.48

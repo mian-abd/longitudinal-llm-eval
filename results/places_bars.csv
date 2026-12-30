@@ -1,0 +1,9 @@
+bar,ratio,ratio_low,ratio_high,inside_95,arm
+textbook,3.278,0.948,11.34,68,M
+paired,7.41,2.382,23.047,30,M
+textbook,1.036,0.354,3.031,87.5,R
+paired,4.483,2.164,9.285,50,R
+textbook,5.288,3.673,7.613,17.833,G
+paired,6.676,4.646,9.592,14.5,G
+textbook,0.291,0.135,0.628,100,C
+paired,1.502,0.638,3.535,70,C
