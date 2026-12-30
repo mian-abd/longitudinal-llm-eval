@@ -1,6 +1,6 @@
 # How far does one model move when a benchmark is revised, and does the usual error bar say so?
 
-*30 December 2026. **Exploratory: everything here was looked at after the data had been opened. It is a description and no test.** Programs: `R/error_bars.R` (83 comparisons, `results/error_bars.csv`; controls, `results/error_bars_controls.csv`), `R/floor.R` (`results/floor.csv`), charts `R/figures_error_bars.R`.*
+*30 December 2026. **Exploratory: everything here was looked at after the data had been opened. It is a description and no test.** Programs: `R/error_bars.R` (83 comparisons, `results/error_bars.csv`; controls, `results/error_bars_controls.csv`), `R/floor.R` (`results/floor.csv`), `R/updates_points.R` (`results/updates_points.csv`), `R/one_scale.R` (`results/one_scale.csv`), charts `R/figures_error_bars.R`.*
 
 ## The question
 
@@ -26,6 +26,21 @@ This is the fairest look we have: the models answered nearly the same questions 
 - **Two updates carry their own control.** Some models did not meet the change. Those that met it missed 3.9 times as much in December 2024 (90% limits 1.3 to 12) and 4.4 times as much in August 2025 (2.7 to 7.4), compared with the textbook error in both groups.
 - *August 2024* is weak: 3.1 (0.7 to 13), 1.3 without one maker, 5 of 34 models outside their 95% bar, and no control. In December 2024 it is 22 of 38 models, in August 2025 7 of 31.
 - *Why the unchanged updates lie below 1:* the formula counts a question asked twice as two new questions. **Held against noise that knows which questions are shared, the contrast is weaker:** 2.6 to 5.2 times for the changed updates, 1.1 to 3.4 for the unchanged ones. The 3.4 (December 2025, when nothing was changed) rests mostly on one maker. So single models move somewhat even when nothing was changed, and in general more when the prompt was.
+
+**The same updates in points** (`results/updates_points.csv`; how far one model typically lies from its forecast, beyond the noise of the questions; range over makers):
+
+| Update | Models, makers | Typical miss | Without the maker that misses most |
+|---|---|---|---|
+| August 2024, changed | 34, 12 | 4.9 (2.1 to 12.9) | 1.5 |
+| December 2024, changed | 38, 11 | 3.6 (2.0 to 6.8) | 2.3 |
+| December 2024, models that did not meet the change | 20, 6 | 0.9 (−0.1 to 2.9) | 0.3 |
+| August 2025, changed | 31, 9 | 1.5 (0.9 to 2.6) | 1.2 |
+| August 2025, models that did not meet the change | 21, 9 | 0.2 (−0.3 to 1.6) | −0.2 |
+| Four other updates, not changed | 37 to 81, 8 to 14 | 0.1, 0.3, 0.6 and 1.2 | −0.1 to 0.3 |
+
+A minus sign means less than the noise of the questions. In points the contrast with the controls is as large as in the ratio: 3.7 against 0.9 points in December 2024 (3.9 times, 90% limits 1.3 to 12) and 1.6 against 0.4 in August 2025 (4.3 times, 2.7 to 6.8), noise included.
+
+**On averages, the same leaderboard is not the rule.** There a changed prompt moved the average of all models by less than 1 point, three times. Elsewhere averages did move on identical questions: by 2.5 points (134 open models) and 4.2 points (142 models) from the first Open LLM Leaderboard to the second, by 0.7, 2.8 and 3.5 points between three draws of examples on bAbI, and by 7.9 points between two places on GSM8K, where a known fault plays a part. Whether an average moves cannot be said beforehand.
 
 ## 2. All comparisons
 
@@ -56,7 +71,7 @@ In MMLU-Pro the same prompt and the same run gave the answers to the questions t
 
 ![Typical miss by number of questions](../figures/floor.png)
 
-For forecasting one model on questions of other sources, more questions *from the same sources* help only down to a floor: 2.9 and 2.1 points in MMLU-Pro. (For rankings on HELM, Perlitz et al. 2024 found something close: a fraction of the questions gives the right order of models, while another set of tasks would likely change it.) The textbook error goes on shrinking (0.7 points there, a bar of ±1.4). On CIFAR-10.1, whose pictures were collected by the recipe of the old ones, the miss goes on falling as the formula says, up to its 2,000 pictures.
+For forecasting one model on questions of other sources, more questions *from the same sources* help only down to a floor: 2.9 and 2.1 points in MMLU-Pro. (Related, for rankings on HELM: Perlitz et al. 2024 found that a fraction of the questions gives a similar ranking of models, while another set of tasks would likely change it.) The textbook error goes on shrinking (0.7 points there, a bar of ±1.4). On CIFAR-10.1, whose pictures were collected by the recipe of the old ones, the miss goes on falling as the formula says, up to its 2,000 pictures.
 
 **It need not be another source.** Inside MMLU, one benchmark in one run, about half of the twelve pairs of its official groups of subjects forecast each other no better (`R/mmlu_groups.R`, `results/mmlu_groups.csv`; the miss beyond the noise of the questions, in points):
 
@@ -71,6 +86,24 @@ For forecasting one model on questions of other sources, more questions *from th
 So what counts seems to be the kind of question, and a broad mix of kinds averages much of it out. Whether the source adds anything of its own we cannot tell.
 
 Mixing several sources in the old part helped a little (4.6 to 3.6 points on average with the same number of questions), and not more than the best single source.
+
+## 4. One scale for all of it
+
+*Added on 30 December 2026. Typical miss for one model in points of the second set of questions, beyond the noise of the questions, with the range over makers; and the share of models whose real result lies inside the usual 95% bar, makers counted alike (`R/one_scale.R`, `results/one_scale.csv`). Exploratory, except where a frozen test is named.*
+
+| From, to | Models | Typical miss | Inside the 95% bar |
+|---|---|---|---|
+| MMLU-Pro, random halves | 134; 140 | 0; 0 | 98%; 98% |
+| MMLU-Pro, questions from MMLU to those of other sources | 134; 140 | 3.0 (2.3 to 4.2); 2.2 (2.0 to 2.6) | 38%; 43% |
+| MMLU, science to humanities | 134; 140 | 3.2 (2.1 to 5.0); 2.8 (2.1 to 3.9) | 44%; 53% |
+| HellaSwag, ActivityNet to WikiHow (frozen: above 1.5, narrowly) | 355 | 1.9 (1.6 to 2.4) | 84% |
+| HellaSwag, WikiHow to ActivityNet (beside) | 355 | 1.3 (1.0 to 1.5) | 83% |
+| MMBench, common to added questions (frozen: undecided at 2) | 134 | 2.0 (1.6 to 2.5) | 90% |
+| MMLU-Pro, unchanged to changed kept questions | 134; 140; 42 | 2.5 (1.2 to 4.4); 1.1 (−0.9 to 2.3); 3.0 (−1.1 to 6.4) | 90%; 93%; 96% |
+
+- **The bar does not fail everywhere to the same degree.** On HellaSwag it held 84% of the models, on MMLU-Pro 38% and 43%. A bar that is already wide (few questions) hides a miss of the same size.
+- Points of different rows are points of different sets of questions; they are not a ranking of benchmarks.
+- The last row is about single models only. For averages, changed kept questions put the link off by 9 to 15 points.
 
 ## What a reader can do with it
 

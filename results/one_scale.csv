@@ -1,0 +1,25 @@
+what,status,models,makers,from,to,miss,noise,K,low,high,inside,ratio,spread
+"MMLU-Pro, one run: unchanged to changed kept questions, 134 open models",exploratory,134,14,388,6094,3.26,2.03,2.54,1.17,4.42,89.7,1.41,10.88
+"MMLU-Pro, one run: questions from MMLU to questions of other sources, 134 open models",exploratory,134,14,6810,5222,3.06,0.61,3,2.28,4.15,38.46,4.29,7.5
+"MMLU, one run: science to humanities, 134 open models",exploratory,134,14,3153,4705,3.31,0.98,3.16,2.11,5.01,43.73,2.85,10.58
+"MMLU-Pro, one run: random halves, 134 open models",control,134,14,6016,6016,0.66,,-0.1,,,97.59,,
+"MMLU-Pro, one run: unchanged to changed kept questions, 140 chat models",exploratory,140,12,388,6094,2.32,2.04,1.1,-0.89,2.32,93.33,0.93,10.37
+"MMLU-Pro, one run: questions from MMLU to questions of other sources, 140 chat models",exploratory,140,12,6810,5222,2.3,0.58,2.23,1.99,2.55,42.64,3.16,7.02
+"MMLU, one run: science to humanities, 140 chat models",exploratory,140,12,3153,4705,2.94,0.89,2.8,2.11,3.9,53.06,2.64,9.37
+"MMLU-Pro, one run: random halves, 140 chat models",control,140,12,6016,6016,0.65,,-0.08,,,98.45,,
+"MMLU-Pro, one run: unchanged to changed kept questions, 42 hosted models",exploratory,42,9,199,390,4.35,3.12,3.03,-1.07,6.39,95.83,1.06,13.76
+"HellaSwag, one run: ActivityNet to WikiHow",frozen: above 1.5,355,44,3243,6799,2.1,0.89,1.9,1.57,2.35,83.7,1.36,14.42
+"HellaSwag, one run: WikiHow to ActivityNet",beside,355,44,6799,3243,1.35,0.52,1.25,1.05,1.52,82.95,1.51,9.44
+"MMBench, one run: common to added questions","frozen: undecided, 2",134,41,2509,708,2.4,1.36,1.98,1.61,2.46,89.62,1.21,9.91
+"MMLU, two places","frozen: undecided, 1.5",20,10,14038,14038,1.81,0.24,1.79,0.73,5.19,68,3.28,8
+"MMLU, one place, run again",frozen: below 1.5,25,10,14038,14038,0.58,0.13,0.57,0.26,1.36,87.5,1.04,6.9
+"GSM8K, two places",frozen: above 1.5,21,10,1000,1000,10.74,1.61,10.62,6.27,19.98,17.83,5.29,16.98
+"Function calls, bfcl_b0, prompt or settings changed",exploratory,34,12,1390,1390,4.95,0.94,4.86,2.06,12.89,91.44,3.07,12.03
+"Function calls, bfcl_b2, prompt or settings changed",exploratory,38,11,3600,3623,3.66,0.82,3.57,2.04,6.81,49.96,3.45,12.88
+"Function calls, bfcl_b2_control, not changed",exploratory,20,6,3600,3623,0.93,0.38,0.85,-0.06,2.94,96.67,0.88,12.84
+"Function calls, bfcl_b4, prompt or settings changed",exploratory,31,9,3622,3624,1.62,0.63,1.49,0.88,2.58,84.52,1.61,12.16
+"Function calls, bfcl_b4_control, not changed",exploratory,21,9,3622,3624,0.38,0.3,0.23,-0.28,1.63,100,0.36,17.23
+"Function calls, bfcl_b1, not changed",exploratory,37,8,3600,3600,0.79,0.57,0.55,-0.31,1.38,98.21,0.71,11.23
+"Function calls, bfcl_b3, not changed",exploratory,63,12,3623,3623,0.3,0.26,0.14,-0.11,0.28,100,0.27,13.16
+"Function calls, bfcl_b5, not changed",exploratory,81,14,3625,3625,0.48,0.36,0.31,-0.2,0.76,98.06,0.48,9.97
+"Function calls, bfcl_b6, not changed",exploratory,72,14,3625,3625,1.22,0.36,1.16,0.43,3.11,89.29,1.22,10.18

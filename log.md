@@ -1985,11 +1985,21 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Order of the first rules cannot be checked from outside.* `notes/analysis_rules.md` and the first results went online in one commit (`fd0cab7`). The rules were written before the comparison was run, as noted at the time (D-019), but the history of this repository does not prove it. For every later test the rules are in an earlier commit than the result: a day earlier for the function-calling leaderboard, minutes to hours for the others.
 - The table of tests on the front page left out several rules of the first days, among them two that were not supported. It now lists them.
 
+**A-064. The paper draft is written and reviewed (30 December 2026).** Outside this repository. First full version, then a second one after two reviews, a cold reading, a check of every number against `results/` and a check of the sources cited. The reviews asked for a common scale for all comparisons of single models and for the leaderboard in points; both were missing here and are added: `R/updates_points.R`, `R/one_scale.R`.
+
+**R-125. Two tables and one correction.** [`notes/results_error_bars.md`](notes/results_error_bars.md) (exploratory)
+- *Leaderboard in points* (`results/updates_points.csv`): after a changed prompt or other settings one model typically lies 4.9, 3.6 and 1.5 points from its forecast beyond the noise of the questions; without a change 0.1 to 1.2. Against the models that did not meet the change: 3.9 times (90% limits 1.3 to 12) and 4.3 times (2.7 to 6.8), noise included. One maker carries much of the first.
+- *One scale for all* (`results/one_scale.csv`): typical miss in points and the share of models inside the usual 95% bar. MMLU-Pro, other sources: 38% and 43%, makers counted alike. HellaSwag: 84%. MMBench: 90%. So the bar does not fail everywhere to the same degree, and the pages that named only MMLU-Pro were one-sided.
+- *Correction:* the pages read as if a changed prompt leaves the average alone. That holds for three updates of one leaderboard. On identical questions averages did move elsewhere: 2.5 and 4.2 points on MMLU, 0.7, 2.8 and 3.5 on bAbI, 7.9 on GSM8K between two places (known fault). Front page, context page and results page now say so.
+- *Wording:* Perlitz et al. (2024) report "a similar ranking" from a fraction of the questions, not "the right order"; and theirs is about rankings, so "something close" to our floor said too much.
+
+**D-088. Points before ratios.** Single models are reported first in points beyond the noise of the questions, with the ratio to the usual error beside it: a ratio grows with the number of questions, a miss in points does not. The share inside the bar is left out where the same questions were asked twice, because the bar is not made for that case.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-087) | Started on 30 December 2026 |
+| Paper draft (D-087) | Second version written on 30 December 2026, under review |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

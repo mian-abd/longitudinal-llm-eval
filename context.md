@@ -14,7 +14,7 @@ What a revision does to a link depends on what was changed, and on whether one a
 | What was changed | All models together | One model |
 |---|---|---|
 | **The kept questions** (options, wording) | The link through them breaks: off by about 15 points on MMLU to MMLU-Pro. **Passed** frozen tests on MMLU (134 open and 42 hosted models); by its frozen table also broken on GSM8K, for answers without working only. Running ten older models again repairs it on MMLU (**passed**), not within our limit on LiveBench (**failed**) | A line forecasts one model within 2 to 8 points; exploratory |
-| **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed** | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory. The same MMLU questions at two places, HELM and the first Open LLM Leaderboard: 1.8 points (0.7 to 5.2), **undecided** at a limit of 1.5 |
+| **Prompt or settings** | Hardly anything on the function-calling leaderboard, under 1 point in 3 cases: our main claim **failed**. Elsewhere averages did move: 2.5 and 4.2 points on MMLU, up to 3.5 on bAbI, 7.9 on GSM8K (known fault); exploratory | On the same leaderboard 1.6 to 3.5 times as far from the forecast as the textbook error expects (3 updates), without a change 0.3 to 1.2 times (6 comparisons); exploratory. The same MMLU questions at two places, HELM and the first Open LLM Leaderboard: 1.8 points (0.7 to 5.2), **undecided** at a limit of 1.5 |
 | **The pool the questions come from** (kind, source) | One kind of question hardly forecasts the shift of another: bAbI, **passed**, weak evidence. Kept questions of LiveBench missed the limit, one case | MMLU-Pro: 3 to 4 times as far on questions of other sources, even with 5,222 of them; exploratory. Inside MMLU it is as much between science and the humanities (about 3 points), and nothing between random halves; exploratory. MMBench: added questions missed by 2.0 points, **undecided**. HellaSwag, ActivityNet to WikiHow: 1.9 points, **above the limit** of 1.5, narrowly; the reason (source, subject, length, few topics) stays open |
 | **Questions only, set-up kept** (a few to all of them) | Whether identical questions link as well as ten reruns: **undecided**, twice, on the function-calling leaderboard (T1) | Whole scores: 0.2 to 1.2 times the expected error (17 comparisons, in 6 of them old answers were used again); exploratory. For the untouched questions alone, bars that know which questions are shared did not always hold |
 
@@ -66,8 +66,8 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
 - **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
-- **Next, for the owner to decide (D-086):** start the paper draft. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
-- **Then:** the paper, built on this table, with every test that failed.
+- **Now (D-087, A-064):** the paper draft is written and under review, outside this repository. No further test comes before it (D-084). The second assumption goes in as a precaution: a frozen test on averages that failed, one on single models that ended undecided.
+- **Then:** the finished paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.
 

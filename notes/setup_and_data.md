@@ -10,7 +10,7 @@ After the R and Python setup below. Raw answers are not in this repository; each
 |---|---|
 | All opened revisions: changes, links, tables | `sh R/revision_all.sh` |
 | Typical miss for one model, every revision | `Rscript R/single_models.R`, `Rscript R/single_models_prompts.R` |
-| Error bars against real revisions, and the floor | `python -I python/mmlu_pro_sources.py`, then `Rscript R/error_bars.R`, `Rscript R/floor.R`, `Rscript R/figures_error_bars.R` |
+| Error bars against real revisions, and the floor | `python -I python/mmlu_pro_sources.py`, then `Rscript R/error_bars.R`, `Rscript R/floor.R`, `Rscript R/updates_points.R`, `Rscript R/one_scale.R`, `Rscript R/figures_error_bars.R` |
 | One model between groups of MMLU's subjects | `python -I python/mmlu_subjects.py`, then `Rscript R/mmlu_groups.R` |
 | MMBench | `python -I python/mmbench_blind.py`, `python/mmbench_store.py`, `Rscript R/mmbench.R`; checks: `python/second_mmbench.py`, `python/mmbench_keys.py`, `python/mmbench_corrected.py` |
 | bAbI | `Rscript R/helm_kinds.R`; see [`rules_helm.md`](rules_helm.md) |
