@@ -51,9 +51,9 @@
 
 ## Against the usual error bar (exploratory)
 
-| | Miss over the textbook error | Models inside their 95% bar |
+| | Miss over the textbook error | Results inside the 95% bar, every maker counting alike |
 |---|---|---|
-| ActivityNet to WikiHow | 1.36 (1.17 to 1.59) | 84% |
+| ActivityNet to WikiHow | 1.36 (1.17 to 1.59) | 84% (69% when every model counts alike) |
 | Inside ActivityNet, some activities to others | 0.61 (0.58 to 0.64) | 100% |
 
 Between the pools the usual bar is too narrow here. Inside one pool it is wider than needed, because all models find much the same questions hard, and the textbook formula does not know that. The miss between the pools is 2.4 times its own noise. This is no fault of the formula: it was not made for questions of another pool.

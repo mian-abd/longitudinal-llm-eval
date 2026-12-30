@@ -1995,6 +1995,10 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-088. Points before ratios.** Single models are reported first in points beyond the noise of the questions, with the ratio to the usual error beside it: a ratio grows with the number of questions, a miss in points does not. The share inside the bar is left out where the same questions were asked twice, because the bar is not made for that case.
 
+**R-126. Shares inside the error bar are now counted two ways.** `R/one_scale.R`, [`notes/results_error_bars.md`](notes/results_error_bars.md), section 4
+- A review found that shares given as "of the models" counted every maker (or line of base models) alike. By model they differ: MMLU-Pro 52% and 41% (by maker 38% and 43%), HellaSwag 69% (84%), MMBench 88% (90%). Front page and results page now give both.
+- The common scale now also holds the comparisons where the bar held (CIFAR-10.1, LiveBench) and those with the largest misses (LiveBench 7.6 points, LiveCodeBench 7.1). Without them the table was one-sided.
+
 ### Next
 
 | | Needs |

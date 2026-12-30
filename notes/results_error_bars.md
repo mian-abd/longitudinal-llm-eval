@@ -64,7 +64,7 @@ A minus sign means less than the noise of the questions. In points the contrast 
 
 In MMLU-Pro the same prompt and the same run gave the answers to the questions taken from MMLU and to 5,222 questions of other sources (a STEM website, TheoremQA, SciBench).
 
-- Textbook 95% bars around the forecast from the MMLU questions held the real result for **34%** of 134 open models and **44%** of 140 chat models, every line of base models counting the same. Counted by maker it is 38% and 43%.
+- Textbook 95% bars around the forecast from the MMLU questions held the real result for **34%** of 134 open models and **44%** of 140 chat models, every line of base models counting the same. Counted by maker it is 38% and 43%, and with every model counting the same 52% and 41%.
 - With the same questions dealt at random it is 98 to 99%.
 
 **More questions do not repair it.**
@@ -89,21 +89,26 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 
 ## 4. One scale for all of it
 
-*Added on 30 December 2026. Typical miss for one model in points of the second set of questions, beyond the noise of the questions, with the range over makers; and the share of models whose real result lies inside the usual 95% bar, makers counted alike (`R/one_scale.R`, `results/one_scale.csv`). Exploratory, except where a frozen test is named.*
+*Added on 30 December 2026. Typical miss for one model in points of the second set of questions, beyond the noise of the questions, with the range over makers; and the share of results inside the usual 95% bar, counted twice: every maker the same, and every model the same (`R/one_scale.R`, `results/one_scale.csv`). Exploratory, except where a frozen test is named.*
 
-| From, to | Models | Typical miss | Inside the 95% bar |
-|---|---|---|---|
-| MMLU-Pro, random halves | 134; 140 | 0; 0 | 98%; 98% |
-| MMLU-Pro, questions from MMLU to those of other sources | 134; 140 | 3.0 (2.3 to 4.2); 2.2 (2.0 to 2.6) | 38%; 43% |
-| MMLU, science to humanities | 134; 140 | 3.2 (2.1 to 5.0); 2.8 (2.1 to 3.9) | 44%; 53% |
-| HellaSwag, ActivityNet to WikiHow (frozen: above 1.5, narrowly) | 355 | 1.9 (1.6 to 2.4) | 84% |
-| HellaSwag, WikiHow to ActivityNet (beside) | 355 | 1.3 (1.0 to 1.5) | 83% |
-| MMBench, common to added questions (frozen: undecided at 2) | 134 | 2.0 (1.6 to 2.5) | 90% |
-| MMLU-Pro, unchanged to changed kept questions | 134; 140; 42 | 2.5 (1.2 to 4.4); 1.1 (−0.9 to 2.3); 3.0 (−1.1 to 6.4) | 90%; 93%; 96% |
+| From, to | Models | Typical miss | Inside, by maker | Inside, by model |
+|---|---|---|---|---|
+| MMLU-Pro, random halves | 134; 140 | 0; 0 | 98%; 98% | 98%; 98% |
+| MMLU-Pro, questions from MMLU to those of other sources | 134; 140 | 3.0 (2.3 to 4.2); 2.2 (2.0 to 2.6) | 38%; 43% | 52%; 41% |
+| MMLU, science to humanities | 134; 140 | 3.2 (2.1 to 5.0); 2.8 (2.1 to 3.9) | 44%; 53% | 35%; 66% |
+| HellaSwag, ActivityNet to WikiHow (frozen: above 1.5, narrowly) | 355 | 1.90 (1.57 to 2.35) | 84% | 69% |
+| HellaSwag, WikiHow to ActivityNet (beside) | 355 | 1.25 (1.05 to 1.52) | 83% | 65% |
+| MMBench, common to added questions (frozen: undecided at 2) | 134 | 1.98 (1.61 to 2.46) | 90% | 88% |
+| LiveBench, kept to 50 added questions | 38 | 7.6 (4.3 to 12.8) | 95% | 92% |
+| LiveCodeBench, kept questions to later months | 28 | 7.1 (2.2 to 19.7) | 87% | 79% |
+| CIFAR-10 to CIFAR-10.1, collected by the old recipe, two versions | 30 | 0.6 (−0.3 to 1.5); 0.6 (−0.4 to 1.5) | 95%; 97% | 90%; 93% |
+| MMLU-Pro, unchanged to changed kept questions | 134; 140; 42 | 2.5 (1.2 to 4.4); 1.1 (−0.9 to 2.3); 3.0 (−1.1 to 6.4) | 90%; 93%; 96% | 88%; 96%; 95% |
 
-- **The bar does not fail everywhere to the same degree.** On HellaSwag it held 84% of the models, on MMLU-Pro 38% and 43%. A bar that is already wide (few questions) hides a miss of the same size.
-- Points of different rows are points of different sets of questions; they are not a ranking of benchmarks.
-- The last row is about single models only. For averages, changed kept questions put the link off by 9 to 15 points.
+- **The bar does not fail everywhere to the same degree.** Where new questions were collected by the old recipe (CIFAR-10.1) it held. On LiveBench it held too, because with 50 new questions it is very wide.
+- **How one counts matters.** With every maker counting alike HellaSwag stands at 84%, with every model at 69%. So makers with many models have more of their results outside. Shares should be read with both numbers.
+- Points of different rows are points of different sets of questions; they are not a ranking of benchmarks. With a parabola instead of a line the MMLU-Pro row gives 2.9 and 2.2 points.
+- For MMBench we cannot tell whether all answers come from one run.
+- The last row is about single models only, and its two sets of questions also differ in subject. For averages, changed kept questions put the link off by 9 to 15 points.
 
 ## What a reader can do with it
 

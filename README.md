@@ -49,7 +49,7 @@ On that leaderboard a changed prompt moved the average of all models by less tha
 
 - **Prompt or settings changed: 1.6 to 3.5 times the expected error** (3 updates). In two of them, models that did not meet the change serve as a control: those that met it missed about four times as much (90% limits 1.3 to 12 and 2.7 to 7.4). The third, August 2024, is weak: its 3.1 rests on one maker (1.3 without it), and only 5 of 34 models lie outside their bar.
 - **Not changed: 0.3 to 1.2 times** (6 comparisons). Under 1 is normal here: the formula counts a question asked twice as two.
-- **Questions of another kind or source** are the second case. In MMLU-Pro, 95% bars around the forecast from the MMLU questions held the real result on the others for 34% and 44% of the models; on HellaSwag, below, they held 84%. More questions from the same sources do not repair it. It need not be another source: inside MMLU, science questions forecast one model's result on the humanities no better (about 3 points off, beyond the noise of the questions).
+- **Questions of another kind or source** are the second case. In MMLU-Pro, 95% bars around the forecast from the MMLU questions held 38% and 43% of the real results on the others when every maker counts alike, 52% and 41% when every model does; on HellaSwag, below, 84% and 69%. More questions from the same sources do not repair it. It need not be another source: inside MMLU, science questions forecast one model's result on the humanities no better (about 3 points off, beyond the noise of the questions).
 
 ![Typical miss by number of questions](figures/floor.png)
 
