@@ -1,0 +1,8 @@
+arm O (other source): above; straight line 1.90 points (1.57 to 2.35), parabola line 1.89 points (1.54 to 2.38)
+arm S (inside ActivityNet, other activities): not held, too few topics; beside, without a verdict; straight line 0.21 points (0.03 to 0.32), parabola line 0.21 points (-0.04 to 0.32)
+The forecast for one model fails from ActivityNet to WikiHow; random halves do not show it. Condition 3 is not settled: WikiHow has only 5.2 effective labels, so few topics alone can do this, and so can what its texts are about and how long they are.
+models 357 of 45 makers, 2 left out near chance; not scored because outside the range of the other makers: O 2, S 2
+effective topics in the poorer half of ActivityNet: 23.7 (30 needed)
+miss over the textbook error, arm O: 1.36 (1.17 to 1.59); 84% of the models inside their 95% bar, makers counted alike
+the same, arm S: 0.61 (0.58 to 0.64); 100%
+random halves, 200 draws: K squared 0.01 (straight) and 0.01 (parabola) on average; above 0, below 200, undecided 0

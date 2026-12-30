@@ -1,0 +1,105 @@
+kind,row,line,models,not_scored,makers,common,target,miss,noise,K,low,high,spread,spread_from
+decides,O: ActivityNet to WikiHow,straight,355,2,44,3243,6799,2.097,0.892,1.898,1.566,2.351,14.416,9.44
+decides,O: ActivityNet to WikiHow,parabola,355,2,44,3243,6799,2.091,0.885,1.894,1.542,2.379,14.416,9.44
+beside,"S: inside ActivityNet, some activities to others",straight,355,2,44,1590,1653,0.995,0.971,0.213,0.028,0.319,9.471,9.429
+beside,"S: inside ActivityNet, some activities to others",parabola,355,2,44,1590,1653,0.976,0.953,0.208,-0.045,0.317,9.471,9.429
+beside,K squared of O minus K squared of S,straight,,,,,,,,3.555,2.237,4.874,,
+beside,K squared of O minus K squared of S,parabola,,,,,,,,3.544,2.149,4.939,,
+beside,"O, without 738 questions that at most a tenth of the models get right (not blind)",straight,354,3,44,2811,6493,2.026,0.925,1.803,1.452,2.284,15.025,10.694
+beside,"O, without 738 questions that at most a tenth of the models get right (not blind)",parabola,354,3,44,2811,6493,2.033,0.915,1.816,1.455,2.312,15.025,10.694
+beside,"O, without division by length (acc)",straight,355,2,45,3243,6799,2.068,0.736,1.933,1.547,2.485,11.912,7.197
+beside,"O, without division by length (acc)",parabola,355,2,45,3243,6799,1.903,0.724,1.76,1.471,2.158,11.912,7.197
+beside,"S, without division by length (acc)",straight,355,2,45,1593,1650,0.817,0.785,0.224,0.055,0.334,7.213,7.212
+beside,"S, without division by length (acc)",parabola,355,2,45,1593,1650,0.795,0.777,0.171,-0.131,0.299,7.213,7.212
+beside,"O, in logits times 100",straight,355,2,44,3243,6799,13.542,4.884,12.631,10.359,15.821,14.416,9.44
+beside,"O, in logits times 100",parabola,355,2,44,3243,6799,13.274,4.724,12.405,10.064,15.724,14.416,9.44
+beside,"S, in logits times 100",straight,355,2,44,1593,1650,4.525,4.301,1.404,0.65,2,9.439,9.463
+beside,"S, in logits times 100",parabola,355,2,44,1593,1650,4.388,4.227,1.177,-0.197,1.801,9.439,9.463
+beside,"O, without the maker that misses most: Nucleus.AI",straight,354,2,43,3243,6799,2.013,0.885,1.808,1.484,2.25,14.427,9.448
+beside,"O, without the maker that misses most: Nucleus.AI",parabola,354,2,43,3243,6799,1.995,0.881,1.79,1.451,2.256,14.427,9.448
+beside,"S, without the maker that misses most: Nucleus.AI",straight,354,2,43,1593,1650,1.015,0.968,0.305,0.13,0.439,9.448,9.471
+beside,"S, without the maker that misses most: Nucleus.AI",parabola,354,2,43,1593,1650,0.984,0.949,0.259,-0.044,0.396,9.448,9.471
+beside,"O, without 01.AI",straight,330,2,43,3243,6799,2.098,0.878,1.905,1.563,2.377,14.825,9.675
+beside,"O, without 01.AI",parabola,330,2,43,3243,6799,2.101,0.891,1.903,1.541,2.404,14.825,9.675
+beside,"S, without 01.AI",straight,330,2,43,1593,1650,1.025,0.969,0.335,0.178,0.467,9.674,9.698
+beside,"S, without 01.AI",parabola,330,2,43,1593,1650,0.997,0.951,0.299,0.119,0.433,9.674,9.698
+beside,"O, without Alibaba (Qwen)",straight,330,2,43,3243,6799,2.11,0.894,1.912,1.575,2.373,14.446,9.423
+beside,"O, without Alibaba (Qwen)",parabola,330,2,43,3243,6799,2.108,0.871,1.92,1.564,2.413,14.446,9.423
+beside,"S, without Alibaba (Qwen)",straight,330,2,43,1593,1650,1.025,0.968,0.337,0.181,0.469,9.422,9.447
+beside,"S, without Alibaba (Qwen)",parabola,330,2,43,1593,1650,0.995,0.95,0.297,0.106,0.435,9.422,9.447
+beside,"O, without BigCode",straight,349,2,43,3243,6799,2.114,0.906,1.911,1.576,2.368,13.763,9.094
+beside,"O, without BigCode",parabola,349,2,43,3243,6799,2.109,0.888,1.912,1.557,2.403,13.763,9.094
+beside,"S, without BigCode",straight,349,2,43,1593,1650,1.022,0.967,0.332,0.171,0.466,9.096,9.116
+beside,"S, without BigCode",parabola,349,2,43,1593,1650,0.993,0.948,0.293,0.102,0.43,9.096,9.116
+beside,"O, without DeepSeek",straight,349,2,43,3243,6799,2.117,0.9,1.916,1.582,2.373,14.358,9.414
+beside,"O, without DeepSeek",parabola,349,2,43,3243,6799,2.109,0.879,1.917,1.563,2.406,14.358,9.414
+beside,"S, without DeepSeek",straight,349,2,43,1593,1650,1.027,0.969,0.34,0.188,0.47,9.414,9.437
+beside,"S, without DeepSeek",parabola,349,2,43,1593,1650,0.997,0.95,0.3,0.125,0.433,9.414,9.437
+beside,"O, without EleutherAI",straight,348,2,43,3243,6799,2.109,0.897,1.909,1.572,2.37,14.369,9.405
+beside,"O, without EleutherAI",parabola,348,2,43,3243,6799,2.1,0.888,1.903,1.545,2.398,14.369,9.405
+beside,"S, without EleutherAI",straight,348,2,43,1593,1650,1.025,0.969,0.332,0.172,0.465,9.404,9.428
+beside,"S, without EleutherAI",parabola,348,2,43,1593,1650,0.995,0.951,0.293,0.101,0.429,9.404,9.428
+beside,"O, without Google",straight,343,2,43,3243,6799,2.029,0.868,1.834,1.506,2.284,14.534,9.524
+beside,"O, without Google",parabola,343,2,43,3243,6799,2.021,0.883,1.818,1.466,2.303,14.534,9.524
+beside,"S, without Google",straight,343,2,43,1593,1650,1.023,0.966,0.338,0.183,0.469,9.524,9.547
+beside,"S, without Google",parabola,343,2,43,1593,1650,0.992,0.947,0.297,0.114,0.432,9.524,9.547
+beside,"O, without Meta",straight,279,3,43,3243,6799,2.099,0.898,1.898,1.546,2.382,15.84,10.234
+beside,"O, without Meta",parabola,279,3,43,3243,6799,2.104,0.905,1.9,1.535,2.405,15.84,10.234
+beside,"S, without Meta",straight,280,2,43,1593,1650,1.027,0.968,0.343,0.192,0.472,10.243,10.269
+beside,"S, without Meta",parabola,280,2,43,1593,1650,0.997,0.949,0.308,0.138,0.44,10.243,10.269
+beside,"O, without Microsoft",straight,344,2,43,3243,6799,2.099,0.91,1.891,1.551,2.356,14.589,9.552
+beside,"O, without Microsoft",parabola,344,2,43,3243,6799,2.087,0.892,1.887,1.529,2.382,14.589,9.552
+beside,"S, without Microsoft",straight,344,2,43,1593,1650,1.024,0.968,0.333,0.174,0.465,9.55,9.576
+beside,"S, without Microsoft",parabola,344,2,43,1593,1650,0.993,0.949,0.294,0.107,0.429,9.55,9.576
+beside,"O, without Mistral AI",straight,248,2,43,3243,6799,2.107,0.908,1.902,1.563,2.365,15.524,9.739
+beside,"O, without Mistral AI",parabola,248,2,43,3243,6799,2.109,0.883,1.916,1.559,2.408,15.524,9.739
+beside,"S, without Mistral AI",straight,248,2,43,1593,1650,1.025,0.967,0.341,0.187,0.471,9.746,9.755
+beside,"S, without Mistral AI",parabola,248,2,43,1593,1650,0.995,0.95,0.296,0.109,0.432,9.746,9.755
+beside,"O, without OpenLM Research",straight,350,2,43,3243,6799,2.099,0.902,1.896,1.555,2.363,14.475,9.467
+beside,"O, without OpenLM Research",parabola,350,2,43,3243,6799,2.092,0.883,1.897,1.538,2.392,14.475,9.467
+beside,"S, without OpenLM Research",straight,350,2,43,1593,1650,1.02,0.967,0.324,0.156,0.458,9.468,9.489
+beside,"S, without OpenLM Research",parabola,350,2,43,1593,1650,0.989,0.948,0.281,0.069,0.419,9.468,9.489
+beside,"O, without RWKV",straight,350,2,43,3243,6799,2.12,0.859,1.939,1.609,2.39,14.18,9.312
+beside,"O, without RWKV",parabola,350,2,43,3243,6799,2.114,0.902,1.912,1.555,2.405,14.18,9.312
+beside,"S, without RWKV",straight,350,2,43,1593,1650,1.022,0.967,0.331,0.168,0.465,9.311,9.337
+beside,"S, without RWKV",parabola,350,2,43,1593,1650,0.993,0.948,0.294,0.102,0.431,9.311,9.337
+beside,"O, without Stability AI",straight,344,2,43,3243,6799,2.105,0.88,1.912,1.577,2.372,14.349,9.405
+beside,"O, without Stability AI",parabola,344,2,43,3243,6799,2.101,0.871,1.912,1.554,2.408,14.349,9.405
+beside,"S, without Stability AI",straight,344,2,43,1593,1650,1.023,0.967,0.334,0.176,0.466,9.404,9.429
+beside,"S, without Stability AI",parabola,344,2,43,1593,1650,0.992,0.948,0.293,0.103,0.429,9.404,9.429
+beside,"O, base models",straight,118,2,43,3243,6799,1.987,0.912,1.766,1.376,2.309,18.181,10.126
+beside,"O, base models",parabola,118,2,43,3243,6799,2.014,0.895,1.804,1.414,2.35,18.181,10.126
+beside,"S, base models",straight,118,2,43,1593,1650,1.011,0.947,0.356,0.217,0.48,10.14,10.154
+beside,"S, base models",parabola,118,2,43,1593,1650,0.986,0.926,0.337,0.198,0.459,10.14,10.154
+beside,"O, fine-tuned models",straight,235,2,13,3243,6799,1.929,0.681,1.804,1.167,2.901,6.416,5.177
+beside,"O, fine-tuned models",parabola,235,2,13,3243,6799,1.87,0.689,1.738,1.146,2.732,6.416,5.177
+beside,"S, fine-tuned models",straight,235,2,13,1593,1650,0.945,0.977,-0.248,-0.396,0.266,5.194,5.195
+beside,"S, fine-tuned models",parabola,235,2,13,1593,1650,0.956,0.972,-0.175,-0.387,0.374,5.194,5.195
+beside,"O, without merged models",straight,299,2,44,3243,6799,2.095,0.902,1.891,1.557,2.349,14.951,9.498
+beside,"O, without merged models",parabola,299,2,44,3243,6799,2.094,0.882,1.898,1.548,2.382,14.951,9.498
+beside,"S, without merged models",straight,299,2,44,1593,1650,1.021,0.966,0.333,0.176,0.463,9.502,9.518
+beside,"S, without merged models",parabola,299,2,44,1593,1650,0.992,0.948,0.293,0.105,0.428,9.502,9.518
+beside,"O, without models with a second, quantised run",straight,350,2,44,3243,6799,2.098,0.887,1.901,1.571,2.353,14.479,9.485
+beside,"O, without models with a second, quantised run",parabola,350,2,44,3243,6799,2.09,0.883,1.895,1.541,2.382,14.479,9.485
+beside,"S, without models with a second, quantised run",straight,350,2,44,1593,1650,1.023,0.968,0.333,0.18,0.463,9.485,9.509
+beside,"S, without models with a second, quantised run",parabola,350,2,44,1593,1650,0.993,0.949,0.293,0.111,0.427,9.485,9.509
+beside,"O, only the models used for MMLU",straight,274,2,15,3243,6799,1.998,0.716,1.866,1.421,2.538,7.93,6.012
+beside,"O, only the models used for MMLU",parabola,274,2,15,3243,6799,2.142,0.767,2,1.264,3.277,7.93,6.012
+beside,"S, only the models used for MMLU",straight,273,3,15,1593,1650,0.932,0.964,-0.25,-0.366,0.184,5.961,5.956
+beside,"S, only the models used for MMLU",parabola,273,3,15,1593,1650,0.951,0.966,-0.172,-0.438,0.466,5.961,5.956
+beside,"S, at most 50 questions of an activity (thought of after the topics were counted)",straight,355,2,44,1192,1217,1.132,1.121,0.155,-0.123,0.269,9.493,9.515
+beside,"S, at most 50 questions of an activity (thought of after the topics were counted)",parabola,355,2,44,1192,1217,1.111,1.099,0.16,-0.113,0.271,9.493,9.515
+beside,"O, at most 250 questions of a WikiHow label",straight,355,2,44,3243,2901,1.917,0.968,1.654,1.333,2.084,14.251,9.44
+beside,"O, at most 250 questions of a WikiHow label",parabola,355,2,44,3243,2901,1.848,0.941,1.59,1.219,2.098,14.251,9.44
+beside,WikiHow to ActivityNet,straight,355,2,44,6799,3243,1.353,0.52,1.249,1.05,1.523,9.44,14.416
+beside,WikiHow to ActivityNet,parabola,355,2,44,6799,3243,1.371,0.509,1.273,1.062,1.565,9.44,14.416
+beside,"official split, in-domain to zero-shot topics, sources weighted alike",straight,355,2,44,5001,5041,1.05,0.535,0.904,0.683,1.207,13.152,12.712
+beside,"official split, in-domain to zero-shot topics, sources weighted alike",parabola,355,2,44,5001,5041,0.965,0.517,0.815,0.608,1.096,13.152,12.712
+beside,official split inside activitynet,straight,355,2,44,1809,1434,1.043,0.947,0.438,-0.313,0.826,9.292,9.573
+beside,official split inside activitynet,parabola,355,2,44,1809,1434,1.055,0.941,0.478,-0.267,0.859,9.292,9.573
+beside,official split inside wikihow,straight,355,2,44,3192,3607,1.286,0.644,1.114,0.878,1.434,14.766,14.035
+beside,official split inside wikihow,parabola,355,2,44,3192,3607,1.221,0.619,1.052,0.803,1.394,14.766,14.035
+beside,"inside WikiHow, things to people",straight,355,2,44,1409,1565,1.612,0.976,1.283,0.868,1.831,14.695,13.986
+beside,"inside WikiHow, things to people",parabola,355,2,44,1409,1565,1.545,0.941,1.225,0.776,1.822,14.695,13.986
+beside,"inside WikiHow, people to things",straight,355,2,44,1565,1409,1.53,0.947,1.202,0.797,1.732,13.986,14.695
+beside,"inside WikiHow, people to things",parabola,355,2,44,1565,1409,1.457,0.901,1.144,0.731,1.687,13.986,14.695

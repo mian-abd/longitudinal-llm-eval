@@ -55,7 +55,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Opened, each once:** the function-calling leaderboard (28 December), bAbI and MMBench (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
-- **Next (A-058):** one frozen test of the third condition, on HellaSwag, whose questions come from two sources in one run: does the forecast for one model miss by more than 1.5 points from ActivityNet to WikiHow? It can refute the condition there or leave it open; it cannot support it, because the second arm has too few topics (D-081). Rules: [`notes/rules_hellaswag.md`](notes/rules_hellaswag.md).
+- **Opened today, being checked (A-059):** HellaSwag, whose questions come from two sources in one run. From ActivityNet to WikiHow the typical miss for one model is 1.9 points (1.57 to 2.35), over the limit of 1.5: **above**. By the frozen rules this does not settle the third condition, because the second arm had too few topics for a verdict and WikiHow has few topics too (D-081). Rules: [`notes/rules_hellaswag.md`](notes/rules_hellaswag.md).
 - **Then:** the paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

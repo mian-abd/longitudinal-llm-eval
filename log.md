@@ -1896,11 +1896,18 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - Deciding number: K from ActivityNet to WikiHow, limit 1.5 points, straight line and parabola must agree. The whole program ran on the real questions and models with made-up verdicts before the freeze.
 - Neither signature is fully blind: both reviews remember averages by source of a few early models from the paper of the benchmark. The rules say so.
 
+**A-059. HellaSwag test opened once, 30 December 2026, 07:38.** `python/hellaswag_store.py real, R/hellaswag.R real; results/hellaswag_verdict.txt, results/hellaswag_numbers.csv, results/hellaswag_control.csv, results/hellaswag_curve.csv`
+- **Verdict: above.** From ActivityNet to WikiHow the typical miss for one model is 1.90 points beyond the noise of the questions (1.57 to 2.35; with the parabola 1.89, 1.54 to 2.38). Limit 1.5.
+- Random halves of the same questions: 0 of 200 draws above, K² 0.01 on average, so the stop rule does not apply.
+- 357 models of 45 makers; 2 left out near chance, 2 not scored because they lie outside the range of the other makers.
+- *By the rules this does not settle the third condition:* WikiHow has 5.2 effective labels, and a miss of about this size was expected from few topics alone.
+- Written down before the side rows were read; the second program and the separate checks follow.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Open the HellaSwag test (A-058) | Nothing; the same day |
+| Check the HellaSwag result (A-059) | The second program and two separate checks |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
