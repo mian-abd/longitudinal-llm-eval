@@ -46,6 +46,8 @@ Our question is what a change in a benchmark does to the scores, and what a link
 
 ## 4. Question 2 on HELM Classic
 
+> **Replaced on 30 December 2026 by the frozen rules in [`rules_helm.md`](rules_helm.md)** (log, D-068, D-069). What differs from this section: K speaks for these 20 kinds and three draws only, with another interval; a pass must hold without the kind that moves most and has a second part; bAbI's own noise decides whether there is a verdict.
+
 - *Comparison:* two draws of examples are two set-ups. For every kind of question inside one benchmark: how well does the average shift of the other kinds predict its shift?
 - *Test G2, one benchmark decides: bAbI*, because it has the most kinds (about 20). BBQ, LSAT and TruthfulQA are for development and are shown beside. (BBQ split into questions with and without a knowable answer is nearest to B2, but two kinds and three draws leave 2 degrees of freedom: a pass would need a K of about 4.5.)
 - *The number:* K = typical error of this prediction for one change of examples, in points, from all three draws, for the average over the 38 models at hand, without the noise of the questions (which does not fall with more models, because all answer the same questions). It speaks for this table of models, not for others; leaving out one maker at a time is shown beside. Passes if K is above 2 points with its whole 90% interval, fails if it is below 2 with its whole interval, otherwise undecided.

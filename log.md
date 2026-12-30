@@ -1709,12 +1709,32 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *The reviews differed* on what K is a sample of. The first accepted the second's answer because it removes the wrong verdicts the first had found. On two sentences the wording of both was combined.
 - *Expected:* first part, a pass is likelier than no verdict, and weak evidence. Second part open.
 
+**A-050. The three development benchmarks are opened; bAbI is not.** `after commit 0b7cfd2; results/helm_dev.csv, results/helm_bbq_{numbers,kinds}.csv`
+
+| | s, points | Pass at a true K of 4 | Fail at a true K of 0 |
+|---|---|---|---|
+| BBQ | 20.8 | 95% | 45% |
+| LSAT | 8.7 | over 99% | over 99% |
+| TruthfulQA | 9.7 | over 99% | over 99% |
+
+- **By the plan's old rule the test would have been stopped** (largest s, both chances at least one half). The rule had been changed and pushed before the opening (D-068). The rules say so, and the results page will say so beside the verdict: who prefers the old rule should read the result as a description.
+- *Why BBQ is so noisy, found afterwards:* the right letter. Questions with A as the right answer were right in 34.5, 17.5 and 48.9% in the three draws, B in 46.4, 64.6 and 33.2%. With kind and letter held fixed s is 8.7. The average over all questions moved by about 2 points at most.
+- *Rehearsal on BBQ's four kinds:* K 4.95 (3.92 to 6.02). In draw 3 questions with a knowable answer gained 2 to 5 points, the others lost 6 to 7. Development data, no evidence.
+- *Stored verdicts recomputed from the replies:* equal, except 87 of BBQ's 114,000. Three old models wrote the right words instead of the letter there, which the official program counts as wrong.
+
+**D-069. Rules for the test on kinds of question frozen.** `notes/rules_helm.md (a58c852f9eff), R/helm_kinds.R (de501caad2ac), python/helm_store.py (72c37e40aa89); both reviews signed these three files`
+- *Two faults found on the development data and corrected before the freeze; the verdicts do not depend on them:*
+  - A sentence behind a pass was to say how much of the movement is difficulty (L). On BBQ it would have been false: with all movement of the kinds taken out L is still about 6, because the right letter moves both the level of a question and its change. The sentence is out, L stays in the table with a warning.
+  - The rules said that the examples of bAbI rule out a favour for an answer just seen, because they show the same five answers in every draw. They rule out only what the letters did in BBQ. Such a favour can change all the same, and in bAbI the sort of answer goes with the kind. So a pass cannot tell kind from difficulty or from sort of answer, and the fixed sentence says so. One more row stands beside: the six kinds whose right answer the examples never show.
+- *Lesson:* L had been checked on made-up tables only. The rehearsal on real files found the fault at once. No sentence about a number should be fixed before the number has been seen on real development data.
+- *Opening:* from 31 December, once, by `python/helm_store.py real` and directly after it `R/helm_kinds.R real`. The guards were tried in a copy with dummy files. They refuse today, and tomorrow if anything is not committed, not pushed or changed.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Kinds of question, HELM Classic (question 2 of the plan) | Rules, both reviews, then the three development benchmarks; bAbI last and once |
+| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069). A second program written from the rules, then bAbI from 31 December, once |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

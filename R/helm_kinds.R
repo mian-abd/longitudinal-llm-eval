@@ -7,6 +7,7 @@
 
 LIMIT <- 2; LEVEL <- .90
 YESNO <- c(6, 9, 10, 17, 18)                                 # kinds of bAbI answered by yes or no
+UNSEEN <- c(5, 7, 8, 15, 16, 19)                              # whose right answer is never one of the five in the examples
 root <- function(x) sqrt(pmax(x, 0))
 
 # ---- the measure ---------------------------------------------------------------------------
@@ -120,6 +121,7 @@ all_numbers <- function(d, own = NULL) {
     second <- if (first != "pass") "not judged" else if (!fair(no$v)) "no verdict, too noisy" else if (no$verdict == "pass" && but$verdict != "pass") "undecided" else no$verdict
     add("kinds that never have an example of their own", no); add("of these, without the kind that moves most", but)
     add("kinds that have one", measure(w, !w$kind %in% never))
+    add("kinds whose right answer the examples never show", measure(w, w$kind %in% UNSEEN))
   }
   one("no shift at all", no_shift(o))
   for (t in pairs_of(3)) one(paste("average shift, draws", name_of(t)), mean(o$means[, t[2]] - o$means[, t[1]]))

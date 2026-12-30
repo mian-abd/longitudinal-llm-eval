@@ -109,6 +109,25 @@ Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/ru
 
 Paper: [Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1). All numbers and limits: [`notes/results_dash.md`](notes/results_dash.md). Written down beforehand: [`notes/describe_dash.md`](notes/describe_dash.md).
 
+### Next test, rules frozen: do all kinds of question move together?
+
+When a set-up changes, the average may hide that some kinds of question gain while others lose. We saw that once (above) and now test it on other data: 38 older models in the public store of HELM Classic, which answered the same questions three times, each time with five other examples in the prompt. bAbI, with 20 kinds of question, decides. No score of it has been read. Rules: [`notes/rules_helm.md`](notes/rules_helm.md), frozen on 30 December 2026.
+
+```mermaid
+flowchart TD
+    A["38 models, 1,000 questions of 20 kinds,<br/>the same under three sets of examples"] --> B["For each kind: how far does the average shift<br/>of the other 19 kinds miss its own shift?"]
+    B --> C{"Typical miss, 90% interval"}
+    C -->|"all above 2 points, also without<br/>the kind that moves most"| P["Passed: the kinds moved<br/>by different amounts"]
+    C -->|"all below 2 points"| F["Failed: the kinds moved alike,<br/>to within 2 points on average"]
+    C -->|"otherwise"| U["Undecided"]
+    P --> Q{"The same among the 11 kinds that<br/>never had an example of their own"}
+    Q -->|"holds"| W["The wider statement is supported"]
+    Q -->|"fails"| N["The kinds that moved apart are among<br/>those with an example of their own"]
+    Q -->|"undecided"| O["The wider statement stays open"]
+```
+
+A pass in the first part is what we expect, so it would be weak evidence. The second part is open.
+
 ### Our own runs: nothing bought
 
 A leaderboard shows what its maintainers happened to change. In our own runs we would ask every model both versions under both prompts, so the change of questions and the change of prompt can be told apart. Two real revisions: BIRD (questions to SQL) and three science subjects of AGIEval. The rules, with the rule for what is bought, were frozen on 27 December 2026, before the leaderboard was opened: [`notes/rules_own_frozen.md`](notes/rules_own_frozen.md).
