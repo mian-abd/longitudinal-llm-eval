@@ -1,0 +1,221 @@
+model,maker,released,same_as,chose
+360VL-70B,Qihoo 360,2024-05,,0
+AKI,Sony,2025-03,,0
+Aquila-VL-2B,BAAI,2024-10,,0
+Aria,Rhymes AI,2024-10,,0
+BailingMM-Pro-0120,Ant Group,2025-01,,0
+BlueLM_V,vivo,,,0
+Bunny-llama3-8B,BAAI,2024-06,,0
+Claude3-5V_Sonnet,Anthropic,2024-06,,0
+Claude3-5V_Sonnet_20241022,Anthropic,2024-10,,0
+Claude3-7V_Sonnet,Anthropic,2025-02,,0
+Claude3V_Haiku,Anthropic,2024-03,,0
+Claude3V_Opus,Anthropic,2024-03,,0
+Claude3V_Sonnet,Anthropic,2024-03,,0
+CloudWalk,CloudWalk,,,0
+Eagle-X5-13B,NVIDIA,2024-08,,0
+Eagle-X5-34B-Chat,NVIDIA,2024-09,,0
+Eagle-X5-7B,NVIDIA,2024-08,,0
+Falcon2-VLM-11B,TII,2024-05,,0
+GLM4V,Zhipu,,,0
+GLM4V_PLUS,Zhipu,2024-08,,0
+GLM4V_PLUS_20250111,Zhipu,2025-01,,0
+GPT4V,OpenAI,2023-11,,0
+GPT4V_20240409,OpenAI,2024-04,,1
+GPT4V_20240409_HIGH,OpenAI,2024-04,GPT4V_20240409,0
+GPT4V_HIGH,OpenAI,2023-11,GPT4V,0
+GPT4o,OpenAI,2024-05,,0
+GPT4o_20240806,OpenAI,2024-08,,0
+GPT4o_HIGH,OpenAI,2024-05,GPT4o,0
+GPT4o_MINI,OpenAI,2024-07,,0
+GeminiFlash1-5,Google,2024-05,,0
+GeminiPro1-0,Google,2023-12,,1
+GeminiPro1-5,Google,,,0
+GeminiPro2-0,Google,2025-02,,0
+GeminiProVision,Google,2023-12,GeminiPro1-0,0
+Gemma3-12B,Google,2025-03,,0
+Gemma3-27B,Google,2025-03,,0
+Gemma3-4B,Google,2025-03,,0
+HunYuan-Standard-Vision,Tencent,,,0
+Idefics3-8B-Llama3,Hugging Face,2024-08,,0
+InternVL-Chat-V1-1,Shanghai AI Lab,2024-01,,0
+InternVL2-1B,Shanghai AI Lab,2024-07,,0
+InternVL2-26B,Shanghai AI Lab,2024-07,,0
+InternVL2-2B,Shanghai AI Lab,2024-07,,0
+InternVL2-40B,Shanghai AI Lab,2024-07,,0
+InternVL2-4B,Shanghai AI Lab,2024-07,,0
+InternVL2-76B,Shanghai AI Lab,2024-07,,0
+InternVL2-8B,Shanghai AI Lab,2024-07,,0
+InternVL2-8B-MPO,Shanghai AI Lab,2024-11,,0
+InternVL2-8B-MPO-CoT,Shanghai AI Lab,2024-11,InternVL2-8B-MPO,0
+InternVL2_5-1B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-26B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-2B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-38B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-4B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-78B,Shanghai AI Lab,2024-12,,0
+InternVL2_5-78B-MPO,Shanghai AI Lab,2024-12,,0
+InternVL2_5-8B-MPO,Shanghai AI Lab,2024-12,,0
+JTVL,China Mobile,,,0
+Janus-1.3B,DeepSeek,2024-10,,0
+Janus-Pro-7B,DeepSeek,2025-01,,0
+Kosmos2,Microsoft,2023-06,,0
+Llama-3-MixSenseV1_1,Zero-Vision,2024-07,,0
+Llama-3-VILA1.5-8b,NVIDIA,2024-05,,0
+Llama-3.2-11B-Vision-Instruct,Meta,2024-09,,0
+Llama-3.2-90B-Vision-Instruct,Meta,2024-09,,0
+MMAlaya,DataCanvas,2024-01,,0
+MMAlaya2,DataCanvas,2024-08,,0
+MUG-U-7B,Shopee,2025-02,,0
+Mantis-8B-Fuyu,TIGER-Lab,2024-05,,0
+Mantis-8B-Idefics2,TIGER-Lab,2024-05,,0
+Mantis-8B-clip-llama3,TIGER-Lab,2024-05,,0
+Mantis-8B-siglip-llama3,TIGER-Lab,2024-05,,0
+Mini-InternVL-Chat-2B-V1-5,Shanghai AI Lab,2024-05,,0
+Mini-InternVL-Chat-4B-V1-5,Shanghai AI Lab,2024-05,,0
+MiniCPM-Llama3-V-2_5,OpenBMB,2024-05,,0
+MiniCPM-V,OpenBMB,2024-02,,0
+MiniCPM-V-2_6,OpenBMB,2024-08,,0
+MiniCPM-o-2_6,OpenBMB,2025-01,,0
+MiniGPT-4-v1-13B,KAUST,2023-04,,0
+MiniGPT-4-v1-7B,KAUST,2023-04,,0
+MiniGPT-4-v2,KAUST,2023-10,,0
+Moondream1,Moondream,2024-01,,0
+Moondream2,Moondream,2024-03,,0
+NVLM,NVIDIA,2024-10,,0
+OmChat,Om AI Lab,2024-08,,0
+OmniLMM_12B,OpenBMB,2024-02,,0
+Ovis1.5-Gemma2-9B,Alibaba,2024-07,,0
+Ovis1.5-Llama3-8B,Alibaba,2024-07,,0
+Ovis1.6-Gemma2-27B,Alibaba,2024-11,,0
+Ovis1.6-Gemma2-9B,Alibaba,2024-09,,0
+Ovis1.6-Llama3.2-3B,Alibaba,2024-10,,0
+Ovis2-16B,Alibaba,2025-01,,0
+Ovis2-1B,Alibaba,2025-01,,0
+Ovis2-2B,Alibaba,2025-01,,0
+Ovis2-34B,Alibaba,2025-01,,0
+Ovis2-4B,Alibaba,2025-01,,0
+Ovis2-8B,Alibaba,2025-01,,0
+POINTS-Qwen-2.5-7B-Chat,Tencent,2024-10,,0
+POINTS-Yi-1.5-9B-Chat,Tencent,2024-10,,0
+POINTSV15-Qwen-2.5-7B-Chat,Tencent,2024-12,,0
+PandaGPT_13B,Cambridge and others,2023-05,,0
+Parrot,Alibaba,2024-08,,0
+Phi-3-Vision,Microsoft,2024-05,,0
+Phi-3.5-Vision,Microsoft,2024-08,,0
+Phi-4-Vision,Microsoft,2025-02,,0
+Pixtral-12B,Mistral AI,2024-09,,0
+Qwen-VL-Max-0809,Alibaba,2024-08,Qwen2-VL-72B-Instruct,0
+Qwen-VL-Plus-0809,Alibaba,2024-08,Qwen2-VL-7B-Instruct,0
+Qwen2-VL-2B-Instruct,Alibaba,2024-08,,0
+Qwen2-VL-72B-Instruct,Alibaba,2024-09,,0
+Qwen2-VL-7B-Instruct,Alibaba,2024-08,,0
+Qwen2.5-VL-3B,Alibaba,2025-01,Qwen2.5-VL-3B-Instruct,0
+Qwen2.5-VL-3B-Instruct,Alibaba,2025-01,,0
+Qwen2.5-VL-72B,Alibaba,2025-01,Qwen2.5-VL-72B-Instruct,0
+Qwen2.5-VL-72B-Instruct,Alibaba,2025-01,,0
+Qwen2.5-VL-7B,Alibaba,2025-01,Qwen2.5-VL-7B-Instruct,0
+Qwen2.5-VL-7B-Instruct,Alibaba,2025-01,,0
+QwenVLMax,Alibaba,2024-01,,1
+QwenVLPlus,Alibaba,2023-12,,0
+RBDash_72b,RBDash team,,,0
+RekaEdge,Reka,2024-02,,0
+RekaFlash,Reka,2024-02,,0
+SAIL-VL-2B,ByteDance,2024-12,,0
+Slime-13B,CASIA,2024-06,,0
+Slime-7B,CASIA,2024-06,,0
+Slime-8B,CASIA,2024-06,,0
+SmolVLM,Hugging Face,2024-11,,0
+SmolVLM-256M,Hugging Face,2025-01,,0
+SmolVLM-500M,Hugging Face,2025-01,,0
+SmolVLM-DPO,Hugging Face,2024-11,,0
+SmolVLM-Synthetic,Hugging Face,2024-11,,0
+SmolVLM2,Hugging Face,2025-02,,0
+SmolVLM2-256M,Hugging Face,2025-02,,0
+SmolVLM2-500M,Hugging Face,2025-02,,0
+Step1.5V-mini,StepFun,,,0
+Step1V,StepFun,2024-03,,0
+Step1o,StepFun,2025-01,,0
+Taiyi,Megvii,,,0
+TeleMM,China Telecom,,,0
+VILA1.5-13b,NVIDIA,2024-05,,0
+VILA1.5-3b,NVIDIA,2024-05,,0
+VILA1.5-40b,NVIDIA,2024-05,,0
+VXVERSE,XVERSE,2024-04,,0
+Vintern-3B-beta,5CD-AI,2024-10,,0
+VisualGLM_6b,Zhipu,2023-05,,0
+WeMM,Tencent,2024-06,,0
+XComposer,Shanghai AI Lab,2023-09,,0
+XComposer2,Shanghai AI Lab,2024-01,,1
+XComposer2d5,Shanghai AI Lab,2024-07,,0
+XinYuan-VL-2B-Instruct,Cylingo,2024-09,,0
+Yi-Vision,01.AI,2024-05,,0
+Yi_VL_34B,01.AI,2024-01,,0
+Yi_VL_6B,01.AI,2024-01,,0
+abab6.5s,MiniMax,2024-04,,0
+abab7-preview,MiniMax,2024-11,,0
+bailingMM,Ant Group,,,0
+bailingMM-Lite,Ant Group,,,0
+cambrian_13b,NYU,2024-06,,0
+cambrian_34b,NYU,2024-06,,0
+cambrian_8b,NYU,2024-06,,0
+chameleon_30b,Meta,2024-06,,0
+chameleon_7b,Meta,2024-06,,0
+cogvlm-chat,Zhipu,2023-11,,0
+cogvlm2-llama3-chat-19B,Zhipu,2024-05,,0
+deepseek_vl2,DeepSeek,2024-12,,0
+deepseek_vl2_small,DeepSeek,2024-12,,0
+deepseek_vl2_tiny,DeepSeek,2024-12,,0
+deepseek_vl_1.3b,DeepSeek,2024-03,,0
+deepseek_vl_7b,DeepSeek,2024-03,,0
+emu2_chat,BAAI,2023-12,,0
+emu3_chat,BAAI,2024-09,,0
+flamingov2,OpenFlamingo,2023-06,,0
+glm-4v-9b,Zhipu,2024-06,,0
+grok-2-vision-1212,xAI,2024-12,,0
+h2ovl-mississippi-1b,H2O.ai,2024-10,,0
+h2ovl-mississippi-2b,H2O.ai,2024-10,,0
+idefics2_8b,Hugging Face,2024-04,,0
+idefics_80b_instruct,Hugging Face,2023-08,,0
+idefics_9b_instruct,Hugging Face,2023-08,,0
+instructblip_13b,Salesforce,2023-05,,0
+instructblip_7b,Salesforce,2023-05,,0
+llava-internlm-7b,Shanghai AI Lab,2023-12,,0
+llava-internlm2-20b,Shanghai AI Lab,2024-01,,0
+llava-internlm2-7b,Shanghai AI Lab,2024-01,,0
+llava-v1.5-13b-xtuner,Shanghai AI Lab,2023-12,,0
+llava-v1.5-7b-xtuner,Shanghai AI Lab,2023-12,,0
+llava_next_interleave_7b,LLaVA,2024-06,,0
+llava_next_interleave_7b_dpo,LLaVA,2024-06,,0
+llava_next_llama3,LLaVA,2024-05,,0
+llava_next_mistral_7b,LLaVA,2024-01,,0
+llava_next_qwen_32b,LLaVA,2024-07,,0
+llava_next_vicuna_13b,LLaVA,2024-01,,0
+llava_next_vicuna_7b,LLaVA,2024-01,,0
+llava_next_yi_34b,LLaVA,2024-01,,0
+llava_onevision_qwen2_0.5b_ov,LLaVA,2024-08,,0
+llava_onevision_qwen2_0.5b_si,LLaVA,2024-08,,0
+llava_onevision_qwen2_72b_ov,LLaVA,2024-08,,0
+llava_onevision_qwen2_7b_ov,LLaVA,2024-08,,0
+llava_onevision_qwen2_7b_si,LLaVA,2024-08,,0
+llava_v1.5_13b,LLaVA,2023-10,,1
+llava_v1.5_7b,LLaVA,2023-10,,0
+llava_v1_7b,LLaVA,2023-04,,0
+mPLUG-Owl2,Alibaba,2023-11,,0
+minimonkey,HUST,2024-08,,0
+molmo-7B-D-0924,Allen AI,2024-09,,0
+molmo-7B-O-0924,Allen AI,2024-09,,0
+molmoE-1B-0924,Allen AI,2024-09,,0
+monkey,HUST,2023-11,,0
+moonshot-v1-8k,Moonshot AI,2025-01,,0
+ola,Tencent,2025-02,,0
+qwen_base,Alibaba,2023-08,,0
+qwen_chat,Alibaba,2023-08,,0
+ross-qwen2-7b,CASIA,2024-12,,0
+sharecaptioner,Shanghai AI Lab,2023-12,,0
+sharegpt4v_13b,Shanghai AI Lab,2023-12,,0
+sharegpt4v_7b,Shanghai AI Lab,2023-11,,0
+varco-vision-hf,NCSOFT,2024-11,,0
+vita_qwen2,VITA-MLLM,2024-12,,0
+xgen-mm-phi3-dpo-r-v1.5,Salesforce,2024-08,,0
+xgen-mm-phi3-interleave-r-v1.5,Salesforce,2024-08,,0

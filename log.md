@@ -1774,12 +1774,37 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Not claimed:* that kinds move apart when the change is not aimed at them; that kinds without a matching example are safe; a rule for which kinds move; anything on revised questions or models of 2026. It does not repeat B2 either: there the average stood still, here it fell by 3.5 points.
 - *Lesson for the next rules:* a guard must take out groups that belong together (questions of one form, categories that are related, models of one maker), not only the single largest one. Such groups are named before the freeze.
 
+**R-109. One measure on every revision opened so far: how far a single model lies from where its other result puts it.** `exploratory; R/single_model_miss.R, R/single_models.R, results/single_models.csv, figures/single_models.png`
+- *Measure (K):* foretell a model's share right on some questions from its share on others, by a line through the models of all other makers. K is the typical miss in points, with the noise of the questions taken off and every maker counting the same.
+- *New questions of another kind or a later period:* 3.8 and 2.3 (MMLU to MMLU-Pro, two pools), 7.1 (LiveCodeBench), 7.6 (LiveBench). *New questions made like the old ones:* 0.6 twice (CIFAR-10.1).
+- *Whole scores:* 0.0 to 2.1 in 14 sets with an unchanged set-up (8 clearly under 2, none clearly over), 1.5 to 4.9 in 5 sets with a changed one.
+- *Does the kind of question explain the large misses?* Open. Weighting the old questions to the subjects of the new ones hardly changes them (3.8 to 3.5, 2.3 to 1.9, 7.1 to 7.0, 7.6 to 7.1). But the subjects on file are coarse: on LiveBench none of the new questions belongs to a task that stayed.
+- *Limits:* three to five benchmarks, few makers, points of different size. Without one maker the 7.1 becomes 3.3.
+
+**D-073. The test on MMBench 1.0 to 1.1 gets another question than planned.** `notes/rules_mmbench.md`
+- *Planned:* do identical questions speak for the removed ones as well as ten reruns (T1 of design v6)? Both reviews turned this down. The identical questions are 78% of the new version and most replies are copies, so that comparison could not come out against them. On made-up replies it "held" in 16 of 16 cases, even with large effects. **T1 stays undecided.**
+- *Now:* how far off are we for one model on the questions that came in, if we know its result on those that stayed? One deciding number, K, with a limit of 2 points: below, above or undecided.
+- *Why the added questions and not the removed ones:* the removed ones were found with the help of model replies and are known to be faulty.
+- *This changes what `context.md` said:* that MMBench stays closed because it cannot test our claim. It still cannot. It tests part of the main question ("model by model").
+- *What would have kept the old plan:* replies that were given again for both versions, or a new version in which the identical questions are a small part.
+
+**D-074. What the two reviews changed before the freeze.** `three rounds; drafts 1 to 4`
+- *A stop rule that threw true results away.* Our control dealt out common questions with the categories of the new ones. Where makers really differ by category it said "above" in 94 of 100 made-up cases, and the rule would have voided the test. Now a random control decides, in both directions, and the control by category only describes.
+- *A control that could not fail.* "Above" never came out of it, even with no noise taken off. Now a mean far from 0 stops the test as well.
+- *"Carried by" said too much.* At a true K of 3 a guard falls in about a quarter of cases in which nothing carries the result. The sentence now gives only the limit.
+- *No prediction.* We had written "above". CIFAR-10.1 speaks against it, so the rules now give both sides and predict nothing.
+- *A guard more:* the common questions weighted to the categories of the new ones. In trials it tells the two cases apart: it fell in 5 of 100 cases when the changed mix had no part in the miss, and always when the mix was the whole cause.
+- *Who is left out:* every model of OpenAI, Anthropic, Google, Meta, Mistral and xAI, because on more than 2% of the questions of some part their replies name no option. Said in the rules and on the results page.
+- *A hole in our own guard:* the measuring program did not check the checksums, and the store did not notice files missing from the repository. Both do now.
+- *Makers and release months* were collected from public sources without sight of a score (135 models, 41 makers; some months only likely). Version 1.1 came out on 29 April 2024.
+- *Read before the freeze:* MMBench-Live (arXiv 2607.01813), in full except for its figures. It reports correlations over six models, no error for a single model and no link.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| MMBench 1.0 to 1.1: do the identical questions speak for the removed ones, with 54 makers? | Rules being drafted; nothing read |
+| MMBench 1.0 to 1.1: how far off is one model on the new questions? | Rules frozen; opened next |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

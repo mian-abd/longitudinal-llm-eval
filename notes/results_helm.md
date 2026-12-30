@@ -23,7 +23,7 @@ On bAbI, exchanging the five examples in the prompt (three sets of examples) mov
 
 - **One family of questions moved.** The four kinds that ask where a person is hold 69% of the squares. From draw 1 to draw 3 they fell by 19.0 points on average; the other 16 kinds moved by +0.4. The average of all kinds fell by 3.5 because of the four.
 - **Carrying the average shift is hardly better than carrying none:** it misses one kind by 6.4 points, no shift at all by 6.6.
-- **It is broad over models.** The four fell against the other 16 in 33 of 38 models and in 10 of 11 makers.
+- **It is broad over models.** The four fell against the other 16 in 33 of 38 models and in 10 of 11 makers (draw 3 against the mean of draws 1 and 2; from draw 1 to draw 3 in 35 and in 11).
 - **It is not only the missing example.** "He and she", "and" and "they" also fell by 7 to 12 points from draw 1 to draw 2, and both show such examples. "Not certain" and "before and after" lost their own examples and did not fall. We have no rule for which kinds will move.
 - **Part of it is the form of the reply.** In draw 3, 11% of the replies to the four kinds are not one bare place (0.1% and 0.6% in draws 1 and 2). If a reply counts that names the right answer and no other answer of its kind, 3,196 of the 114,000 change to right and K is 5.4 (4.8 to 6.0) for all kinds, 2.3 (1.5 to 3.1) for the 11 without "he and she". The first part would still pass, the second would be undecided. The row "start of the reply counts" below does not see this, because such replies do not start with the place.
 - **Three of the quiet kinds could hardly fall:** counting, deduction and path stand at 0 to 8% right.

@@ -109,7 +109,7 @@ Details: [`notes/results_format.md`](notes/results_format.md). Rules: [`notes/ru
 
 Paper: [Dash 2026](https://doi.org/10.20944/preprints202611.0378.v1). All numbers and limits: [`notes/results_dash.md`](notes/results_dash.md). Written down beforehand: [`notes/describe_dash.md`](notes/describe_dash.md).
 
-### Do all kinds of question move together? No, but one family of questions carries it
+### Do all kinds of question move together? On bAbI no, because one family of questions moved
 
 When a set-up changes, the average may hide that some kinds of question gain while others lose. We saw that once (above) and tested it on other data: 38 older models in the public store of HELM Classic answered the same 1,000 questions of bAbI three times, each time with five other examples in the prompt. Rules frozen and pushed first ([`notes/rules_helm.md`](notes/rules_helm.md)), opened once, on 30 December 2026.
 
@@ -124,7 +124,7 @@ flowchart TD
 ```
 
 - **What moved is one family.** Four kinds that ask where a person is fell by 19 points from the first to the third set of examples; the other 16 moved by +0.4 on average. The third set has no such example.
-- **What it means for a link.** The average shift of other questions was hardly a better forecast for one kind than no shift at all (off by 6.4 and 6.6 points). Questions that connect two versions must include the kinds whose presentation changed.
+- **What it means for a link.** On bAbI the average shift of the other kinds was hardly a better forecast for one kind than no shift at all (off by 6.4 and 6.6 points). This suggests that questions connecting two versions should include the kinds whose presentation changed. We have not tested that.
 - **What speaks against it.** By an earlier rule of ours the test would have been stopped, because a development set was too noisy; we changed that rule before opening it. The grouping of the four kinds was found afterwards. Part of the fall is the form of the reply. The models are old. That examples like the question help is known.
 
 All numbers and limits: [`notes/results_helm.md`](notes/results_helm.md).

@@ -1,0 +1,18 @@
+# One model at a time: how far a revision moves it, for the exchanged questions alone and for the whole score. Reads results/ only.
+#   Rscript R/figures_single.R       Output: figures/single_models.png
+x <- readLines("R/figures_v3.R"); eval(parse(text = x[2:grep("^save <- function", x)]))
+d <- fread("results/single_models.csv")
+name <- c(open134 = "MMLU to MMLU-Pro, 134 open models", chat142c = "MMLU to MMLU-Pro, 140 chat models", hosted42 = "MMLU, 4 to 10 options, 42 hosted models", redux134 = "MMLU-Redux", livebench = "LiveBench", livecodebench = "LiveCodeBench",
+  swebench_verified = "SWE-bench to Verified", swebench_lite = "SWE-bench to Lite", cifar_v4 = "CIFAR-10 to 10.1 (v4)", cifar_v6 = "CIFAR-10 to 10.1 (v6)", bfcl_b0 = "Function calls, August 2024", bfcl_b1 = "Function calls, October 2024", bfcl_b2 = "Function calls, December 2024: prompt",
+  bfcl_b2_control = "Function calls, December 2024: models whose prompt stayed", bfcl_b3 = "Function calls, December 2024: questions", bfcl_b4 = "Function calls, August 2025: tool texts", bfcl_b4_control = "Function calls, August 2025: models whose texts stayed", bfcl_b5 = "Function calls, a wrong hint removed", bfcl_b6 = "Function calls, full rerun")
+part <- d[from_to %in% c("identical to added, new version", "identical to removed, old version", "identical to changed, new version")][order(set, factor(from_to, c("identical to added, new version", "identical to changed, new version", "identical to removed, old version")))][, .SD[1], set]
+z <- rbind(part[, what := "Only the questions that were added, changed or removed"], d[from_to == "whole score, old to new version"][, what := "Whole score"], fill = TRUE)[set %in% names(name)]
+new <- "results/mmbench_numbers.csv"; if (file.exists(new)) { m <- fread(new); name <- c(name, mmbench = "MMBench 1.0 to 1.1 (tested, rules frozen first)")
+  z <- rbind(z, m[kind == "decides"][, `:=`(set = "mmbench", setup = "same", what = "Only the questions that were added, changed or removed")], m[row == "whole old score to whole new score, line"][, `:=`(set = "mmbench", setup = "same", what = "Whole score")], fill = TRUE) }
+z[, `:=`(K0 = pmax(K, 0), lo = pmax(low, 0), hi = pmax(high, 0), label = name[set], panel = factor(setup, c("same", "changed"), c("Same prompt\nand settings", "Prompt or\nsettings changed")))]
+o <- z[what == "Whole score"][order(K0), label]; z[, label := factor(label, rev(o))]; TOP <- 14
+p <- ggplot(z, aes(K0, label, colour = what)) + geom_vline(xintercept = 2, colour = soft, linewidth = .4, linetype = "22") + geom_linerange(aes(xmin = lo, xmax = pmin(hi, TOP)), linewidth = .6, alpha = .45, position = position_dodge(width = .6)) +
+  geom_point(size = 2.8, position = position_dodge(width = .6)) + facet_grid(panel ~ ., scales = "free_y", space = "free_y") + scale_colour_manual(values = setNames(c(orange, blue), c("Only the questions that were added, changed or removed", "Whole score"))) +
+  scale_x_continuous(breaks = seq(0, 14, 2), limits = c(0, TOP), expand = c(0, .3)) + labs(title = "The whole score hides how far the exchanged questions move a single model", subtitle = "Typical distance of one model, in points, from where its other result puts it (noise of the questions taken off)", x = NULL, y = NULL,
+    caption = "Dashed line: the limit of 2 points used in this project. Lines: 95% limits over makers of models, cut at 14. A dot at 0: not above noise.\nExploratory, except where the label says that rules were frozen first. Same-maker models are kept out of the line that foretells.") + base + theme(panel.grid.major.y = element_blank(), strip.text.y = element_text(angle = 0, hjust = 0))
+save(p, "single_models.png", 10, 7.6)
