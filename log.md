@@ -1799,12 +1799,17 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Makers and release months* were collected from public sources without sight of a score (135 models, 41 makers; some months only likely). Version 1.1 came out on 29 April 2024.
 - *Read before the freeze:* MMBench-Live (arXiv 2607.01813), in full except for its figures. It reports correlations over six models, no error for a single model and no link.
 
+**A-053. MMBench opened, once.** `30 December 2026, 04:05, after commit 91fa56c; python/mmbench_store.py real, R/mmbench.R real; results/mmbench_{numbers,groups,control}.csv, results/mmbench_verdict.txt`
+- Tables of verdicts: English `94e824fcc6ad554ca547163d7bf96a4b94b891dc89220d1606cb8ebfbd73dd1f`, Chinese `9c5bdfa254b98c36392bb642a1a42fab88f05569f650dba29b9f48892e0fb9b0` (sha256).
+- *Verdict: undecided.* K 1.98 points (1.61 to 2.46), limit 2. 134 models of 41 makers; one left out near chance.
+- *The random control passed:* K squared 0.02 on average, "above" in 0 of 200 draws.
+- Nothing else had been explained or added when this was written.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| MMBench 1.0 to 1.1: how far off is one model on the new questions? | Rules frozen; opened next |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |
