@@ -7,6 +7,7 @@
 Rules: notes/rules_two_places.md. Models and runs: results/places_models.csv (from names, dates and settings, before any verdict was read).
 """
 import collections
+import gzip
 import io
 import concurrent.futures as cf
 import hashlib
@@ -40,15 +41,24 @@ HUMANITIES = set("formal_logic high_school_european_history high_school_us_histo
 SOCIAL = set("econometrics high_school_geography high_school_government_and_politics high_school_macroeconomics high_school_microeconomics high_school_psychology human_sexuality professional_psychology public_relations security_studies sociology us_foreign_policy".split())
 STEM = set("abstract_algebra anatomy astronomy college_biology college_chemistry college_computer_science college_mathematics college_physics computer_security conceptual_physics electrical_engineering elementary_mathematics high_school_biology high_school_chemistry high_school_computer_science high_school_mathematics high_school_physics high_school_statistics machine_learning".split())
 norm = lambda s: s.replace(":", "-")
+SENT = []                                                      # bytes that came over the line, for the count at the end
 TAIL, PIECE = 16384, 1000                                        # bytes read at the end of a file; bytes of the packed questions that go into its mark
 squeeze = lambda s: re.sub(r"\s+", "", s)
 name_of = lambda model, run: "%s__%s.parquet" % (model.replace("/", "__"), run)
 
 
-def get(url):
+def get(url, last=0):
+    """A file, unpacked; or, with last, the last bytes of it as they are stored."""
     for attempt in range(8):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "python"}), timeout=60).read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "python", "Accept-Encoding": "gzip", **({"Range": "bytes=-%d" % last} if last else {})}), timeout=60) as reply:
+                b, packed = reply.read(), reply.headers.get("Content-Encoding") == "gzip"
+            SENT.append(len(b))
+            if last:
+                if not packed or len(b) != last:
+                    raise ValueError("not a packed file, or not its end")
+                return b
+            return gzip.decompress(b) if packed else b
         except OSError as e:
             if attempt == 7 or getattr(e, "code", 0) in (401, 403, 404):
                 raise
@@ -166,10 +176,9 @@ def helm_paths(x, subjects):
     return {"gsm8k": x.helm_prefix} if x.arm == "G" else {s: x.helm_prefix.replace("us_foreign_policy", s) for s in subjects}
 
 
-def listing(prefix):
-    """Name, size and checksum of the files of one HELM run."""
-    d = json.loads(get("https://storage.googleapis.com/storage/v1/b/crfm-helm-public/o?fields=items(name,size,md5Hash)&prefix=" + urllib.parse.quote(prefix, safe="")))
-    return {i["name"].split("/")[-1]: i["md5Hash"] for i in d.get("items", [])}
+def content(path):
+    """Checksum and length of the unpacked content: the last 8 bytes of a packed file. The checksum in the list of files is that of the packed file and differs with the time of packing."""
+    return get(HELM + urllib.parse.quote(path), last=8).hex()
 
 
 def helm(x, subjects):
@@ -179,7 +188,7 @@ def helm(x, subjects):
     try:
         def one(sp):
             s, p = sp
-            q = listing(p)["instances.json"]
+            q = content(p + "instances.json")
             b = get(HELM + urllib.parse.quote(p + "display_predictions.json"))
             z = json.loads(b)
             d = {i["instance_id"]: i for i in z}
@@ -203,7 +212,7 @@ def helm(x, subjects):
         if x.arm == "G":
             d = d.drop(columns="reply")                         # no reply text is kept
         save(pa.Table.from_pandas(d, preserve_index=False), path, {g[0]: g[1] for g in got})
-        return x.model, sum(g[3] for g in got), ""
+        return x.model, 0, ""                                   # its bytes are counted in get()
     except Exception as e:
         return x.model, 0, "%s: %s" % (type(e).__name__, str(e)[:80])
 
@@ -218,7 +227,6 @@ def items():
 
 def helm_texts(m, subjects):
     """The questions of HELM as one run holds them: text, options, key."""
-    done = 0
     for arm in ("M", "G"):
         x = next(m[(m.arm == arm) & (m.used == "yes")].itertuples())
         path = os.path.join(RAW, "texts", "helm_%s.json" % arm)
@@ -226,11 +234,9 @@ def helm_texts(m, subjects):
             continue
         with cf.ThreadPoolExecutor(8) as ex:
             got = list(ex.map(lambda sp: (sp[0], get(HELM + urllib.parse.quote(sp[1] + "instances.json"))), sorted(helm_paths(x, subjects).items())))
-        done += sum(len(b) for _, b in got)
         os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             json.dump({s: [{"id": i["id"], "text": i["input"]["text"], "split": i.get("split"), "options": [r["output"]["text"] for r in i["references"]], "right": [k for k, r in enumerate(i["references"]) if "correct" in r["tags"]]} for i in json.loads(b)] for s, b in got}, f)
-    return done
 
 
 def fetch():
@@ -240,7 +246,7 @@ def fetch():
     todo = runs(m)
     if "try" in sys.argv:                                       # one small run of each sort, to try the program on real files
         todo, m = [r for r in todo if not (r[2] == "mmlu" and here(*r[:2]))][:1] + [r for r in todo if r[2] == "gsm8k"][:1], pd.concat([m[(m.arm == a) & (m.used == "yes")].head(1) for a in "MG"])
-    got, bad = helm_texts(m, subjects), []
+    helm_texts(m, subjects)
     with cf.ThreadPoolExecutor(4) as ex:
         done = list(ex.map(lambda r: board(*r), todo)) + list(ex.map(lambda x: helm(x, subjects), [x for x in m[(m.used == "yes") & m.arm.isin(["M", "G"])].itertuples()]))
     kept = [r for r in runs(m) if r[2] == "mmlu" and here(*r[:2])]
@@ -257,7 +263,7 @@ def fetch():
     with cf.ThreadPoolExecutor(4) as ex:
         done += list(ex.map(lambda r: board(*r, texts=True), seen.values()))
     bad = [d for d in done if d[2]]
-    print("files asked for %d, not usable %d, fetched %.1f MB" % (len(done), len(bad), (got + sum(d[1] for d in done)) / 1e6))
+    print("files asked for %d, not usable %d, fetched %.1f MB" % (len(done), len(bad), (sum(SENT) + sum(d[1] for d in done)) / 1e6))
     for d in bad:
         print("  ", d[0], d[2])
 
@@ -293,7 +299,8 @@ def order_of(q, g):
         for s, z in t.groupby("subject"):
             if (what, s, mark[s]) in out:
                 continue
-            w = [(r["row_idx"], squeeze(r["question"] + "\nAnswer:")) for r in g] if what == "gsm8k" else [(r["row_idx"], tail(r)) for r in q if r["subject"] == s]
+            z = z.assign(text=z.text.str.replace(r"\s*Answer:\s*$", "", regex=True)) if what == "gsm8k" else z      # the leaderboard keeps the bare question
+            w = [(r["row_idx"], squeeze(r["question"])) for r in g] if what == "gsm8k" else [(r["row_idx"], tail(r)) for r in q if r["subject"] == s]
             out[what, s, mark[s]] = places_of(z.sort_values("row").text, w)
     return out
 
