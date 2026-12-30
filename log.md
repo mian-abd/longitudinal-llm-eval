@@ -1998,6 +1998,9 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 **R-126. Shares inside the error bar are now counted two ways.** `R/one_scale.R`, [`notes/results_error_bars.md`](notes/results_error_bars.md), section 4
 - A review found that shares given as "of the models" counted every maker (or line of base models) alike. By model they differ: MMLU-Pro 52% and 41% (by maker 38% and 43%), HellaSwag 69% (84%), MMBench 88% (90%). Front page and results page now give both.
 - The common scale now also holds the comparisons where the bar held (CIFAR-10.1, LiveBench) and those with the largest misses (LiveBench 7.6 points, LiveCodeBench 7.1). Without them the table was one-sided.
+- *Whole scores added:* in the 17 comparisons with unchanged prompt and settings the bar held 89 to 100% of the results by maker; from MMLU to MMLU-Pro 47% and 50%, with a typical miss of 1.9 and 2.1 points where the formula expects 0.5 and 0.6. The page had shown this only as ratios. Asked for by the second review of the draft.
+- *Random halves:* now 400 draws instead of 40; the share inside had moved between 97% and 98% with the draw.
+- *Source and subject go together in MMLU-Pro:* 3,723 of the 6,810 questions from MMLU (55%) are in five subjects without a single question of another source.
 
 ### Next
 

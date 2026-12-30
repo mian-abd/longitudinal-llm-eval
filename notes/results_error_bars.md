@@ -93,7 +93,7 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 
 | From, to | Models | Typical miss | Inside, by maker | Inside, by model |
 |---|---|---|---|---|
-| MMLU-Pro, random halves | 134; 140 | 0; 0 | 98%; 98% | 98%; 98% |
+| MMLU-Pro, random halves (400 draws) | 134; 140 | 0; 0 | 98%; 98% | 98%; 99% |
 | MMLU-Pro, questions from MMLU to those of other sources | 134; 140 | 3.0 (2.3 to 4.2); 2.2 (2.0 to 2.6) | 38%; 43% | 52%; 41% |
 | MMLU, science to humanities | 134; 140 | 3.2 (2.1 to 5.0); 2.8 (2.1 to 3.9) | 44%; 53% | 35%; 66% |
 | HellaSwag, ActivityNet to WikiHow (frozen: above 1.5, narrowly) | 355 | 1.90 (1.57 to 2.35) | 84% | 69% |
@@ -102,9 +102,11 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 | LiveBench, kept to 50 added questions | 38 | 7.6 (4.3 to 12.8) | 95% | 92% |
 | LiveCodeBench, kept questions to later months | 28 | 7.1 (2.2 to 19.7) | 87% | 79% |
 | CIFAR-10 to CIFAR-10.1, collected by the old recipe, two versions | 30 | 0.6 (−0.3 to 1.5); 0.6 (−0.4 to 1.5) | 95%; 97% | 90%; 93% |
+| MMLU to MMLU-Pro, whole scores: questions and set-up both changed | 134; 140 | 1.8 (1.4 to 2.5); 2.0 (1.5 to 2.8) | 47%; 50% | 54%; 48% |
 | MMLU-Pro, unchanged to changed kept questions | 134; 140; 42 | 2.5 (1.2 to 4.4); 1.1 (−0.9 to 2.3); 3.0 (−1.1 to 6.4) | 90%; 93%; 96% | 88%; 96%; 95% |
 
 - **The bar does not fail everywhere to the same degree.** Where new questions were collected by the old recipe (CIFAR-10.1) it held. On LiveBench it held too, because with 50 new questions it is very wide.
+- **Whole scores.** In the 17 comparisons with unchanged prompt and settings the bar held 89 to 100% of the results by maker (90 to 100% by model). Much of this is built in: most of these pairs share many questions, which the formula counts as two draws; in six old answers were used again; in seven the questions are few and the bar is ±4 to ±8 points. The cleanest case is CIFAR-10.1. From MMLU to MMLU-Pro, where questions and prompt changed together, it held about half. The comparisons differ in too many ways to say why.
 - **How one counts matters.** With every maker counting alike HellaSwag stands at 84%, with every model at 69%. So makers with many models have more of their results outside. Shares should be read with both numbers.
 - Points of different rows are points of different sets of questions; they are not a ranking of benchmarks. With a parabola instead of a line the MMLU-Pro row gives 2.9 and 2.2 points.
 - For MMBench we cannot tell whether all answers come from one run.
