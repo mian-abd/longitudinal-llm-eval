@@ -22,14 +22,17 @@ We answer with public results of real revisions: MMLU to MMLU-Pro and MMLU-Redux
 *One point is one model. **Top:** its accuracy on a second set of questions against its accuracy on a first, with the line through all models. **Bottom:** how far it lies from the prediction made by the models of all other makers. Grey band: the usual 95% interval, computed from the number of questions. Red triangles: models outside it. Between random halves of MMLU-Pro (a, one split) nearly all models land inside. Between its questions from MMLU and those from other sources (b) about half do, and between the two sources of HellaSwag (c) 69%. With every maker counting the same it is 97, 38 and 84%. Exploratory, except that (c) shows the data of a frozen test, which was decided on the size of the miss and not on these shares.*
 
 ```mermaid
-%%{init: {'theme': 'neutral'}}%%
-flowchart TD
-    R["A benchmark is revised"] --> A["<b>All models together</b>"]
-    R --> B["<b>Question by question</b>"]
-    R --> C["<b>Model by model</b>"]
-    A --> A1["Large common shift: about 15 points on<br/>MMLU-Pro, 17 on MMBench's new questions.<br/>On MMLU, running about 10 older models<br/>again takes most of it out"]
-    B --> B1["Kept questions that were changed<br/>put the link off by 9 to 15 points.<br/>On two benchmarks other kinds of question<br/>were a poor forecast"]
-    C --> C1["After three changes of prompt or settings<br/>single models moved 1.6 to 3.5 times as far<br/>as the usual error bar expects;<br/>without a change 0.3 to 1.2 times.<br/>From one pool of questions to another they<br/>missed by 1.9 points (HellaSwag; 1.2 the<br/>other way) and 2 to 3 (MMLU-Pro).<br/>The same MMLU questions at two<br/>places: undecided"]
+%%{init: {'theme': 'neutral', 'flowchart': {'wrappingWidth': 460, 'nodeSpacing': 18}}}%%
+flowchart LR
+    R["A benchmark<br/>is revised"] --> A["All models<br/>together"]
+    R --> B["Question<br/>by question"]
+    R --> C["Model<br/>by model"]
+    A --> A1["Edited kept questions: link off by 9 to 15 points"]
+    A --> A2["Ten older models run again: within the limit<br/>on MMLU, not on LiveBench"]
+    B --> B1["Other kinds of question: a poor forecast<br/>on LiveBench and bAbI"]
+    C --> C1["Another pool: 1.9 points on HellaSwag (narrowly<br/>above the limit), 2 to 3 on MMLU-Pro (exploratory)"]
+    C --> C2["Changed prompt or settings: 1.5 to 4.9 points,<br/>unchanged 0.1 to 1.2 (exploratory)"]
+    C --> C3["Same questions at two places: undecided"]
 ```
 
 ### 1. All models together: kept questions that changed break the link
