@@ -57,6 +57,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Opened, each once:** the function-calling leaderboard (28 December), bAbI, MMBench and HellaSwag (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
+- **In preparation, nothing opened:** a frozen test of the second condition for single models (D-084, A-061). The same MMLU questions at two places, HELM and the first Open LLM Leaderboard, 23 models of 10 makers; repeated runs on the leaderboard as control; GSM8K as a second, weak verdict. The data were used before by Takayama and Shimizu ([2611.33493](https://arxiv.org/abs/2611.33493)); the question put to them seems new. The draft waits for this test.
 - **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
 - **Next (D-083), for the owner to decide:** a frozen test of the second condition for single models, the weakest point left, or the draft with that part marked as exploratory.
 - **Then:** the paper, built on this table, with every test that failed.

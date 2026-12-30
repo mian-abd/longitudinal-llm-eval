@@ -1930,11 +1930,27 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-083. What is still weak before a paper.** Of the three conditions, the second (asked and graded the same way) has no frozen test for single models. The numbers from the function-calling leaderboard (1.6 to 3.5 times the expected error) were found after opening. Either such a test is made first, on results nobody here has looked at, or the paper calls this part exploratory. The owner decides.
 
+**D-084. One more frozen test before the draft (answers D-083).** The owner chose it on 30 December 2026: a test of the second condition for single models, on free public results nobody here has looked at. The draft waits for it. There is no third benchmark after this one.
+
+**R-120. Which results could test it.** `names of runs and models, settings and file sizes only; no score read`
+- *Left out:* a study of 18 formats that publishes averages only; the second Open LLM Leaderboard with and without a chat template (14 pairs with the same weights, none at the same precision); a Czech collection that keeps one prompt per task; prompt variants of MMLU for 15 models of 4 makers; a gated store, whose terms we do not accept for the owner; HELM MATH with and without worked solutions (outcome known).
+- *BigCodeBench, first choice, dropped after a review:* 118 models of 15 makers under two prompts, but the second prompt rewrites the task. That is a change of the questions (condition 1), not of the way they are asked. Rules and program were written and are not used.
+- *Chosen:* the same questions at two places, HELM and the first Open LLM Leaderboard. MMLU: 23 models of 10 makers at both, 14,042 questions. GSM8K: 26 models of 11 makers, 1,000 questions.
+- *The control the first draft lacked:* 64 models of 15 makers ran MMLU twice or more on the leaderboard with the same version of its program; 33 of 14 makers are used. In only 4 of them the version of the weights and the number format are both unchanged, so it is "the same organisation, the same program", not a pure repeat.
+- *Others were there before us:* Takayama and Shimizu ([2611.33493](https://arxiv.org/abs/2611.33493), 24 November 2026) use MMLU of the same two places in one model of abilities and difficulties, with 22 models at both, 21 of them ours. The paper was read for us by its methods only, and its results stay closed until our test is opened. In the parts read there is no error bar for one model's difference and no forecast. So the data are not new, only the question put to them. Psychias et al. ([2612.11906](https://arxiv.org/abs/2612.11906), 7 December 2026) run a few models under several set-ups; averages.
+
+**A-061. Rules and programs for the test on two places, not frozen.** `R/two_places.R, R/two_places_try.R, python/two_places_store.py, results/places_models.csv`
+- MMLU between the two places decides; repeats on the leaderboard are the control; GSM8K is a second, weak verdict, because the leaderboard's stop rule is known to have cut replies.
+- *From the reviews of two drafts:* one model whose run fell apart at one place is enough to give "above" (94% in trials with made-up verdicts), so such runs are named and left out of the line; repeats count only with the same version of the program; HELM's settings for its MMLU run of Mistral 7B name another endpoint (`mistral-tiny`), so that model is out.
+- *Chances, made-up models, the real numbers of models and makers:* MMLU gives "above" in 26% of cases if single models move by 2 points, 63% at 2.5, 92% at 3, and "below" in 22% at 1 point. It may well end undecided.
+- *Tried on made-up files in the real shape, with planted faults* (two models swapped, a copied row, a missing file, broken texts): all found. The trial showed two errors of the program: a column name that clashed, and five questions too short to be matched by their last 40 letters.
+- Next: both reviews sign, the owner agrees to the download (about 130 MB), blind checks, freeze.
+
 ### Next
 
 | | Needs |
 |---|---|
-| A frozen test of the second condition for single models (D-083) | The owner's word; results of the same models and questions under two prompts that nobody here has looked at |
+| The test on two places (D-084, A-061) | Both reviews' signatures; the owner's yes to about 130 MB of public files |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
