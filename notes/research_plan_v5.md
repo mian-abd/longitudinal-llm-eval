@@ -190,7 +190,7 @@ Withdrawn: the MATH-Perturb study (same pool of models, problems probably seen i
 6. **Every method tried is shown.**
 7. **Nothing enters README before an independent check.**
 8. **A repair counts only after it passes on a new benchmark.**
-9. **Slower.** No test on the day its rules are written.
+9. **Slower.** No test on the day its rules are written. *(Dropped by the owner on 30 December 2026, D-071: a test is opened when its rules are pushed and both reviews have signed.)*
 
 ## 9. What a paper could say, if the tests hold
 

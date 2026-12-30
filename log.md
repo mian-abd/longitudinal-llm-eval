@@ -1737,12 +1737,25 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *A weakness the second author found:* if a single kind carries all the movement and is also much noisier than the rest, their interval, which works like ours, covers the truth in 81 to 85% instead of 90%. The condition without the kind that moves most guards the pass, not the fail.
 - The results page is written by a program that was finished before the opening and tried with every possible verdict.
 
+**D-071. The waiting day is dropped, by decision of the owner.** `notes/rules_helm.md, python/helm_store.py, python/helm_page.py`
+- *What changed:* the frozen rules let bAbI be opened on the next day at the earliest. Now it may be opened as soon as the rules are pushed. Changed after the freeze and before any verdict or reply of bAbI was read. Question, data, measure, limits, sentences and the measuring program (`R/helm_kinds.R`, de501caad2ac) are untouched.
+- *Why:* the day costs time and enters no number. What keeps a result honest is that rules and programs are fixed and pushed before anyone sees the data, and that the data are opened once. Both stay, and the program still checks both.
+- *What is lost:* a pause in which someone may notice a fault in the rules. In its place both reviews were asked, before the opening, for every doubt they would have used the day for. Neither had one left. The guards were tried again in a copy with dummy files: they refuse everything they refused before, except the date. The step that builds bAbI's table was run on its real questions with made-up replies.
+- *One weakness measured meanwhile* (simulated questions, 1,500 runs a case): if one kind carries all the movement and is 2 to 3 times as noisy as the rest, a wrong fail comes in 9 to 10% of cases at a true K of 2, in 3% at 2.5 and in under 1% at 3, instead of 5% at 2. No wrong pass. The rules stay. If the first part fails and one noisy kind holds most of the squares, the page says this beside the verdict.
+- *Said on the results page,* beside the verdict. It is a change of a frozen rule and not the correction of a fault, the only change the rules allowed. A reader should be able to weigh that.
+- *From now on:* no waiting days (rule 9 of section 8 in `notes/research_plan_v5.md`). A test is opened when its rules are pushed and both reviews have signed.
+
+**R-107. The side finding in BBQ is mostly known: examples push answers to some letters.** `read: arXiv 2602.17445 and 2509.12678, full text without the figures; 2102.09690 from search results only`
+- Zhao et al. (2021) showed that models prefer answers that are frequent among the examples or stand last. Nowak et al. (2026) treat the letters of the examples as one of three biases of multiple choice, on 13 models. Neither gives scores by the right letter for several draws of examples beside an average that hardly moves.
+- Li et al. (2025) come closest to our question: a set of examples shared by all questions makes the questions' scores move together, and the error of an average does not shrink with more questions. They propose other examples for every question. They report whole benchmarks only: no kinds of question, no right letters, no link between versions.
+- *So for us:* that examples move scores, and through the letters, is not ours to claim. What we have not found elsewhere is the breakdown by kind of question and what it means for carrying a shift from one part of a benchmark to another. Not found in a short search is not the same as new.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069), second program ready (D-070). bAbI from 31 December, once |
+| Kinds of question, HELM Classic (question 2 of the plan) | Rules frozen (D-069), second program ready (D-070). bAbI is opened once the change of D-071 is pushed |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | Send the results to collaborators | The owner |

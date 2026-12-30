@@ -91,6 +91,6 @@ Our question is what a change in a benchmark does to the scores, and what a link
 3. With the owner's yes: the file of State of What Art (405 MB, licence CDLA-Permissive-2.0) is downloaded. First only file names, columns and counts: do all models have raw replies to the same questions under the same wordings, and is the rule of the official grader given exactly? On the development tasks our copy of it is compared with the published averages; on the held-out tasks only after the freeze. Its README, `paraphrases accuracies` and `metric results` hold scores and stay closed, except to the program that compares averages. It opens the development tasks before the freeze and the held-out tasks after it, before any number of G1, and prints only whether they agree within a limit named in the rules.
 4. With the owner's yes: the files of HELM Classic for the four benchmarks. First IDs only, for all 38 models: the same questions and the same examples in each draw? How many questions of each kind? Then the replies of the three development benchmarks. bAbI stays closed.
 5. Reader and measures on the development tasks; then the chance of a verdict for G1 and G2; go or stop. Both reviews, rules and programs frozen and pushed.
-6. Blind check, then each test once, not on the day of the freeze. Second program, separate check, results page.
+6. Blind check, then each test once, not on the day of the freeze (the waiting day was dropped on 30 December 2026, D-071). Second program, separate check, results page.
 
 No paid model runs, no accounts.

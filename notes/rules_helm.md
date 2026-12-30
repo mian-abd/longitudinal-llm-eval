@@ -1,6 +1,8 @@
 # Rules for the test on kinds of question (G2, HELM Classic)
 
-*Frozen on 30 December 2026. No verdict or reply of bAbI has been read. The three development benchmarks were opened after these rules and programs had been pushed (commit 0b7cfd2); since then sections 9 and 10, this paragraph and one sentence in section 5 were added, and two faults were corrected: what was said about difficulty (L; sections 4, 6 and 9) and about answers just seen (sections 2, 4, 6 and 9, with one more row in the program). No verdict depends on either. After the freeze only faults may be corrected, with a dated commit, both reviews and a log entry. bAbI may be opened on the day after the last commit of this file at the earliest, and once.*
+*Frozen on 30 December 2026. No verdict or reply of bAbI has been read. The three development benchmarks were opened after these rules and programs had been pushed (commit 0b7cfd2); since then sections 9 and 10, this paragraph and one sentence in section 5 were added, and two faults were corrected: what was said about difficulty (L; sections 4, 6 and 9) and about answers just seen (sections 2, 4, 6 and 9, with one more row in the program). No verdict depends on either. After the freeze only faults may be corrected, with a dated commit, both reviews and a log entry. bAbI is opened once, and only after the last commit of this file has been pushed.*
+
+*Changed on 30 December 2026, after the freeze and before any verdict or reply of bAbI was read: until then bAbI could be opened on the next day at the earliest. The owner of the project dropped the waiting day to save time. This corrects no fault, so it departs from the sentence above and from our plan (v5, section 8). The day was a pause for second thoughts and has no part in any number. Question, data, measure, limits, sentences and the measuring program are as frozen (commit 4be7f93); only the last sentence above, this paragraph, step 4 of section 7, the check of the date in `python/helm_store.py` and its checksum differ.*
 
 ## 1. Question
 
@@ -104,7 +106,7 @@ The stop looks at the interval alone. The condition on the kind that moves most 
 1. Both reviews sign these rules and the programs; commit.
 2. The three development benchmarks are opened: s, a forecast, and a rehearsal of the program on BBQ. No stop.
 3. The numbers of development and the checksums are entered, both reviews sign, freeze, push. Between steps 1 and 3 only faults are corrected.
-4. Not on that day: `python/helm_store.py real` (refuses if the rules are not frozen and pushed, were changed that day, a program or a file of data has changed, a checksum is missing, or bAbI was opened before), then `R/helm_kinds.R real`, once. It writes the verdicts and every number of section 6; all of it runs beforehand on made-up verdicts (`R/helm_kinds.R dry`). Directly afterwards, before anything else is computed, `results/helm_numbers.csv`, `results/helm_kinds.csv`, `results/helm_verdict.txt` and the checksum of the table of verdicts in the log are committed and pushed. From then on the program refuses, because a deleted file counts as an uncommitted change.
+4. After the push: `python/helm_store.py real` (refuses if the rules are not frozen and pushed, a program or a file of data has changed, a checksum is missing, or bAbI was opened before), then `R/helm_kinds.R real`, once. It writes the verdicts and every number of section 6; all of it runs beforehand on made-up verdicts (`R/helm_kinds.R dry`). Directly afterwards, before anything else is computed, `results/helm_numbers.csv`, `results/helm_kinds.csv`, `results/helm_verdict.txt` and the checksum of the table of verdicts in the log are committed and pushed. From then on the program refuses, because a deleted file counts as an uncommitted change.
 5. Second program from the text of these rules, separate check, results page. Whatever comes out is reported.
 
 ## 8. What we expect, said now
@@ -129,7 +131,7 @@ Chances by the interval alone, with the sizes of bAbI.
 
 | File | |
 |---|---|
-| `python/helm_store.py` | `72c37e40aa894327a38b8b6c7f466c1018093b8e8d76a18d172907a83393f239` |
+| `python/helm_store.py` | `43761e90cd7b9de3b1b518ddf72b1e776ba1adb89e79a73ed3e5bcdc59f0a75b` |
 | `python/helm_check.py` | `7407f5a6ccf83e13f50b83a44df1b75af17198e061d1cdf1b436b934f8b190e0` |
 | `R/helm_kinds.R` | `de501caad2ac4e18bbcc19d29a1ed761aa14a6eb781ac7d16f91e8c79dac210f` |
 | `results/helm_babi_kinds.csv` | `13e0f8bd344c2c21d96d10811ba02a1bf33993c7cae5096cf11003513466dc07` |

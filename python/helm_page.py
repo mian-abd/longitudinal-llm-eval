@@ -76,6 +76,8 @@ def page(at):
          "**By the rule in our plan of 29 December this test would have been stopped**, narrowly, because of the noise in one of "
          "the development benchmarks. The rule was changed and pushed before those files were opened. A reader who prefers the "
          "old rule should take the result as a description (rules, sections 5 and 9).", "",
+         "*Opened without the waiting day.* The rules first asked for one. The owner dropped it after the freeze, to save time, "
+         "before anything of bAbI had been read (rules, heading; log, D-071).", "",
          "*What it speaks for:* these 20 kinds, these three sets of examples and the average of these 38 models of 2020 to 2023. "
          "Not for single models, other sets of examples, other benchmarks, revised questions or models of 2026. We expected a "
          "pass in the first part and called it weak evidence beforehand; the second part was open.", "",
