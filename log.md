@@ -1875,11 +1875,32 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Fixed before any count of the questions:* which form the arm with other topics takes. The official split if both sides hold at least 50 effective topics; otherwise halves of the ActivityNet topics if each holds 30; otherwise no such arm, and condition 3 cannot come out as supported.
 - *Corrected:* 19 models stood in the list with size 0. Their size is now taken from the name or left empty.
 
+**D-080. The owner allowed the download of the HellaSwag files.** `30 December 2026; public files on Hugging Face, free`
+
+**A-057. The files are here and checked, without a score.** `python/hellaswag_store.py fetch, blind; results/hellaswag_questions.csv, results/hellaswag_checksums.csv; 62 MB fetched, 11 MB kept`
+- *The program had to be changed twice on the real files.* They hold their rows in 11 blocks, not one, and five older files hold 0 and 1 as text. The site also limits how often it may be asked; the program now waits when told so.
+- *Newer files carry no answer key* (296 of 360). They are checked by their packed column of questions: the same sizes in every block and the same bytes in three pieces as in one newer file, whose 10,042 texts equal those of an older file with a key.
+- *Result:* all 10,042 questions found in the public set; 359 of 360 files pass. The verdicts of `openbmb/MiniCPM-2B-dpo-bf16-llama-format` do not go with those of the others, so it is left out. 45 makers. Of every check only passed or failed was printed.
+
+**R-116. ActivityNet has too few topics for the second arm.** `counted from the public questions, no verdict read`
+- The rules asked for 30 effective topics in the poorer half of ActivityNet's activities. The count gave 23.6: 11 of the 173 activities hold 97 to 140 questions each, the median activity 11.
+- WikiHow has 19 labels, 5.2 effective ones; one label is 39% of its questions.
+
+**D-081. The second arm has no verdict, and the test can no longer support the third condition.** `both reviews`
+- *A cure was at hand:* at most 50 questions of an activity would give 48.6 effective topics. It was proposed, and one review would sign only without it: the limit had been set before the count to stop exactly such a step. Accepted.
+- *A stronger reason came out of the same round:* the first arm has the same weakness. Five effective labels in WikiHow could by themselves make a model miss by about 1.8 points (rough, from the spread between MMLU's subjects). So a miss from ActivityNet to WikiHow would not show that the source is the reason.
+- *What is left:* the test can refute the third condition here, or leave it open. Both forms of the second arm are shown beside, without a verdict.
+- *Why it is still worth opening:* it can fail, it costs nothing more, and nobody has published how far single models miss from one pool to the other beyond the noise.
+
+**A-058. Rules of the HellaSwag test frozen.** `notes/rules_hellaswag.md, with the checksums of six files`
+- Deciding number: K from ActivityNet to WikiHow, limit 1.5 points, straight line and parabola must agree. The whole program ran on the real questions and models with made-up verdicts before the freeze.
+- Neither signature is fully blind: both reviews remember averages by source of a few early models from the paper of the benchmark. The rules say so.
+
 ### Next
 
 | | Needs |
 |---|---|
-| A frozen test of the third condition on HellaSwag (D-076, D-078) | The data, then rules signed by both reviews |
+| Open the HellaSwag test (A-058) | Nothing; the same day |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

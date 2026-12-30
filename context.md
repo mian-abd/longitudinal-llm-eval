@@ -55,7 +55,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Opened, each once:** the function-calling leaderboard (28 December), bAbI and MMBench (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
-- **Next (D-076, D-078):** one frozen test of the third condition on data we have not looked at: HellaSwag, whose questions come from two sources. The forecast for a model should fail from one source to the other and hold from some topics to a broad mix of other topics of the same two sources, in one and the same run. About 10 MB have to be downloaded first.
+- **Next (A-058):** one frozen test of the third condition, on HellaSwag, whose questions come from two sources in one run: does the forecast for one model miss by more than 1.5 points from ActivityNet to WikiHow? It can refute the condition there or leave it open; it cannot support it, because the second arm has too few topics (D-081). Rules: [`notes/rules_hellaswag.md`](notes/rules_hellaswag.md).
 - **Then:** the paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.
