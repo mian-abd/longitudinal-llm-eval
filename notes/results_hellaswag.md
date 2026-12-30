@@ -58,6 +58,11 @@
 
 Between the pools the usual bar is too narrow here. Inside one pool it is wider than needed, because all models find much the same questions hard, and the textbook formula does not know that. The miss between the pools is 2.4 times its own noise. This is no fault of the formula: it was not made for questions of another pool.
 
+## What others have shown
+- Close pairs of models change order when the questions are chosen differently: Zheng and Yang 2026 ([2609.00482](https://arxiv.org/abs/2609.00482)), on five benchmarks, HellaSwag among them. They pick questions that favour no family of models. We go from one pool of questions to the other and pick nothing.
+- Error statements hold between random halves of one collection: Cormack and Lynam 2007, for search systems.
+- We found nobody who holds a single model's miss from one pool to the other against its error bar.
+
 ## What this cannot show
 - Whether the source, the subject, the length or the few topics make the difference.
 - Anything on revisions as such: HellaSwag was not revised, one run holds both pools.

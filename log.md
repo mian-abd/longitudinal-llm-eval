@@ -1921,11 +1921,20 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-082. The third condition stays a working thesis.** HellaSwag could refute it and did not; by its rules it cannot support it. MMBench did not decide, bAbI is weak evidence on averages, MMLU-Pro and MMLU are exploratory. The word "passed" is not used for HellaSwag, because it would read as support. It is written as "from another pool", never as "from another source".
 
+**R-119. The closest papers read in full, and a second search.** `30 December 2026; four papers read in full, about 40 works looked up; notes outside this repository`
+- *Error bars.* Wu, Nair and Candès ([2601.20251](https://arxiv.org/abs/2601.20251)), Ye ([2611.21266](https://arxiv.org/abs/2611.21266)), Gao, Liu and Zhou ([2612.40927](https://arxiv.org/abs/2612.40927)) and Zhou et al. ([2606.00920](https://arxiv.org/abs/2606.00920)) check their intervals on the same questions drawn again, on reruns or on simulated data. None checks them on questions of a new version or another pool, or under another prompt. "Twice too narrow" in the last one comes from counting five reruns of 99 problems as 495 problems, as we had thought.
+- *Known before us:* that error statements hold between random halves of one collection (Cormack and Lynam 2007, 110 search systems, read in full); that close pairs of models change order when questions are chosen by how they favour families of models (Zheng and Yang 2026, [2609.00482](https://arxiv.org/abs/2609.00482), HellaSwag among the sets); a line from MMLU to MMLU-Pro through six models, never checked against further models (Costa 2026, [2608.14903](https://arxiv.org/abs/2608.14903)). The last two were already in our notes.
+- *Not found:* a link between versions of a function-calling leaderboard, of MMBench 1.0 to 1.1 or of MMLU-Redux; the bar of a language model's score held against questions of another pool; a count of pairs that change order between the two pools of HellaSwag.
+- *Not used:* a search result said that a second prompt moved the average gap in GSM1k by 1% and single models by 13 points. Read at the source, no such average could be found. It is not cited.
+- *Still to read:* Cormack and Lynam 2006 (only its abstract was reached); appendix E of [2606.24020](https://arxiv.org/abs/2606.24020), which gives intervals for a benchmark left out.
+
+**D-083. What is still weak before a paper.** Of the three conditions, the second (asked and graded the same way) has no frozen test for single models. The numbers from the function-calling leaderboard (1.6 to 3.5 times the expected error) were found after opening. Either such a test is made first, on results nobody here has looked at, or the paper calls this part exploratory. The owner decides.
+
 ### Next
 
 | | Needs |
 |---|---|
-| Read the closest papers on error bars in full, second search of the literature | Time |
+| A frozen test of the second condition for single models (D-083) | The owner's word; results of the same models and questions under two prompts that nobody here has looked at |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

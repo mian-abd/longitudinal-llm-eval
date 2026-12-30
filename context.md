@@ -57,7 +57,8 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 - **Opened, each once:** the function-calling leaderboard (28 December), bAbI, MMBench and HellaSwag (30 December). **Not held, for good:** the test on reading replies again (our reader failed its blind check twice; no score from those prompts for November or December 2025 was opened).
 - **Our own runs:** a pilot for 3.17 dollars; rules frozen; nothing bought, because the condition set beforehand was not met (D-056).
 - **Closed:** METR and tau; they cannot test this.
-- **Next:** reading the closest papers on error bars in full, a second search of the literature, then the owner's word on starting the draft.
+- **Read (R-119):** the closest papers in full and a second search. None holds a single model's miss against its error bar on revised questions or another pool.
+- **Next (D-083), for the owner to decide:** a frozen test of the second condition for single models, the weakest point left, or the draft with that part marked as exploratory.
 - **Then:** the paper, built on this table, with every test that failed.
 
 **Tool.** [`R/link_versions.R`](R/link_versions.R) links two answer tables through models that took both versions and states its own error. For group averages only.

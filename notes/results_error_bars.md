@@ -83,6 +83,8 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 - That prompts move single models far more than the number of questions suggests, and that an error bar can go on shrinking while the spread does not: Messing 2026 (arXiv 2604.11581) for judges and prompts, and many others for prompts.
 - That significance on one text says little about another: Berg-Kirkpatrick et al. 2012, for older language tools.
 - That the usual formula assumes questions drawn independently from one pool is said by those who recommend it (Miller 2024, arXiv 2411.00640; NIST AI 800-3, section 6.2). **They do not claim more, and the formula is not wrong.** In MMLU-Pro the questions simply came from another pool.
+- That error statements hold between random halves of one collection: Cormack and Lynam 2007 ([paper](https://cormack.uwaterloo.ca/sigir07.pdf)), for 110 search systems on 249 topics. Our controls with random halves repeat this for language models; only the comparisons across a changed prompt or another pool go further.
+- That a fixed set of questions and the wider pool behind it need different error bars: Ye 2026 ([2611.21266](https://arxiv.org/abs/2611.21266)), Zhou et al. 2026 ([2606.00920](https://arxiv.org/abs/2606.00920)).
 - What we have not found elsewhere: the bar of a language model's score held against questions that really came with a revision.
 
 ## What may not be said
@@ -96,4 +98,4 @@ Mixing several sources in the old part helped a little (4.6 to 3.6 points on ave
 
 ## What would test it
 
-A frozen test on data we have not looked at: from questions of one source to those of another, beside a control from some topics to other topics of the same two sources. See the log, D-076 and D-078.
+Done for the third point, on HellaSwag: [`results_hellaswag.md`](results_hellaswag.md). From one pool to the other single models missed by more than the limit, narrowly; the comparison inside one source had too few topics for a verdict. What is still missing is a frozen test of the second point for single models: the same questions under a changed prompt, on results nobody here has looked at.
