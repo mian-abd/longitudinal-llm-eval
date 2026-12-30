@@ -8,7 +8,7 @@ LIMIT <- 1.5
 arms <- fread(file.path(at, "places_arms.csv")); d <- fread(file.path(at, "places_numbers.csv"))[row == "decides" & line == "straight"]
 d <- arms[, .(arm, verdict)][d, on = "arm"]; d[, `:=`(name = factor(NAMES[arm], rev(NAMES)), test = arm == "M")]
 f <- ggplot(d, aes(K, name, colour = test)) + geom_vline(xintercept = LIMIT, colour = ink, linewidth = .5, linetype = "22") + geom_linerange(aes(xmin = low, xmax = high), linewidth = .9, alpha = .45) + geom_point(size = 3.2) +
-  geom_text(aes(label = sprintf("%.1f, %s", K, verdict), hjust = ifelse(test, .25, .5)), vjust = -1, size = 3.3, colour = ink) + annotate("text", x = LIMIT, y = .5, label = " limit of the test", hjust = 0, size = 3.1, colour = soft) +
+  geom_text(aes(label = sprintf("%.1f, %s", K, verdict), hjust = ifelse(test, 0, .5)), vjust = -1, size = 3.3, colour = ink) + annotate("text", x = LIMIT, y = .5, label = " limit of the test", hjust = 0, size = 3.1, colour = soft) +
   scale_colour_manual(values = c(`FALSE` = blue, `TRUE` = orange), guide = "none") + scale_x_log10(breaks = c(.25, .5, 1, 2.5, 5, 10, 20), labels = function(v) sub("\\.?0+$", "", sprintf("%.2f", v)), expand = expansion(c(.04, .06))) +
   labs(title = "The same questions at two places: undecided on MMLU", subtitle = "Typical miss of the forecast for one model beyond the noise of the questions, in points (log scale)", x = NULL, y = NULL,
     caption = "Lines: limits over makers (lower 95%, upper 97.5%). The forecast is a line through the models of all other makers,\nso what moves all models alike is taken out first.") + base + theme(panel.grid.major.y = element_blank())
