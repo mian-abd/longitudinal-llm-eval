@@ -1,0 +1,72 @@
+kind,row,models,makers,common,target,miss,noise,K,low,high,mean_miss,spread
+decides,the test: added questions,134,41,2509,708,2.401,1.355,1.982,1.611,2.462,0,9.633
+guard,without the maker that misses most: vivo,133,40,2509,708,2.301,1.333,1.876,1.538,2.31,-0.005,9.592
+guard,without attribute reasoning,134,41,2165,643,2.508,1.424,2.065,1.616,2.653,0,9.601
+guard,"without fine perception, one object",134,41,1890,607,2.515,1.491,2.025,1.562,2.625,0.005,9.272
+guard,without logic reasoning,134,41,2308,601,2.566,1.476,2.099,1.524,2.867,0.008,9.282
+guard,"without fine perception, several objects",134,41,2153,618,2.608,1.379,2.213,1.67,2.953,0.008,9.164
+guard,without relation reasoning,134,41,2216,569,2.641,1.511,2.166,1.659,2.834,0.006,9.695
+guard,without coarse perception,134,41,1813,502,3.166,1.647,2.704,2.293,3.238,0.003,11.342
+guard,common questions weighted to the categories of the added,134,41,2509,708,2.698,1.427,2.29,1.911,2.783,0.004,9.633
+beside,"removed questions, old version",132,41,2509,439,3.471,1.298,3.219,2.687,3.953,0.029,7.238
+beside,"removed, without the school questions",132,41,2334,266,2.701,1.71,2.091,1.448,2.915,-0.001,6.272
+beside,"whole old score to whole new score, line",134,41,2948,3217,0.799,0.359,0.714,0.574,0.906,0.002,9.505
+beside,"whole old score to whole new score, no link",134,41,2948,3217,2.388,0.511,2.333,2.149,2.572,2.221,9.505
+beside,"identical to added, no link",134,41,2509,708,17.444,1.933,17.337,16.82,17.977,17.289,9.633
+beside,identical weighted to category and copies,134,41,2509,708,2.735,1.932,1.937,1.501,2.46,0,9.633
+beside,without category action_recognition,134,41,2369,653,2.546,1.381,2.139,1.68,2.748,0.004,9.589
+beside,without category attribute_comparison,134,41,2392,699,2.382,1.36,1.955,1.566,2.461,0,9.553
+beside,without category attribute_recognition,134,41,2382,686,2.383,1.373,1.948,1.574,2.431,-0.002,9.717
+beside,without category celebrity_recognition,134,41,2293,678,2.522,1.385,2.107,1.706,2.632,0.001,9.502
+beside,without category function_reasoning,134,41,2386,681,2.449,1.38,2.023,1.647,2.51,0,9.742
+beside,without category future_prediction,134,41,2449,643,2.471,1.418,2.024,1.576,2.61,0.003,9.794
+beside,without category identity_reasoning,134,41,2392,698,2.438,1.377,2.012,1.638,2.498,-0.001,9.758
+beside,without category image_emotion,134,41,2389,678,2.521,1.367,2.118,1.71,2.655,0.002,9.65
+beside,without category image_quality,134,41,2381,628,2.552,1.439,2.107,1.748,2.57,0.003,9.979
+beside,without category image_scene,134,41,2309,668,2.612,1.381,2.217,1.85,2.698,0.003,9.986
+beside,without category image_style,134,41,2375,688,2.49,1.378,2.074,1.7,2.561,0.003,9.742
+beside,without category image_topic,134,41,2395,672,2.536,1.426,2.097,1.701,2.612,-0.005,10.11
+beside,without category nature_relation,134,41,2391,672,2.442,1.414,1.992,1.613,2.479,0,9.841
+beside,without category object_localization,134,41,2343,699,2.405,1.377,1.972,1.587,2.47,0.003,9.541
+beside,without category ocr,134,41,2399,668,2.428,1.394,1.988,1.575,2.526,0.005,9.441
+beside,without category physical_property_reasoning,134,41,2405,680,2.416,1.367,1.993,1.556,2.567,0.002,9.368
+beside,without category physical_relation,134,41,2447,645,2.409,1.393,1.966,1.526,2.54,0.003,9.242
+beside,without category social_relation,134,41,2396,668,2.54,1.412,2.111,1.721,2.618,0.002,9.854
+beside,without category spatial_relationship,134,41,2410,682,2.473,1.34,2.078,1.65,2.645,0.004,9.333
+beside,without category structuralized_imagetext_understanding,134,41,2368,666,2.465,1.403,2.027,1.591,2.598,0.004,9.173
+beside,lost questions left out,134,41,2509,708,2.408,1.351,1.993,1.604,2.5,0.002,9.66
+beside,at most 1% lost,125,38,2509,708,2.331,1.358,1.894,1.458,2.464,-0.003,9.502
+beside,at most 5% lost,148,45,2509,708,2.32,1.358,1.881,1.534,2.325,-0.003,9.803
+beside,at most 10% lost,159,46,2509,708,2.657,1.368,2.278,1.783,2.948,0.006,10.167
+beside,only models that answer with a letter,97,30,2509,708,2.661,1.357,2.289,1.793,2.963,0.002,10.022
+beside,only models with all replies equal,89,32,2509,708,2.47,1.371,2.055,1.564,2.71,0,10.359
+beside,only models with some replies changed,45,19,2509,708,2.391,1.362,1.965,1.121,3.175,0.039,8.066
+beside,"one reply per question, unrotated",135,41,2509,708,2.008,1.409,1.431,0.975,1.98,0.017,7.449
+beside,letters read by the maintainers' rule,134,41,2509,708,2.395,1.339,1.986,1.619,2.463,0,9.632
+beside,near-chance models kept,135,41,2509,708,2.453,1.354,2.046,1.643,2.573,-0.039,10.672
+beside,only the split dev,134,41,950,273,3.071,2.163,2.179,1.622,2.848,0.001,9.854
+beside,only the split test,134,41,1559,435,2.657,1.688,2.052,1.551,2.688,-0.003,9.666
+beside,blocks of the same wording,134,41,2509,708,2.401,1.888,1.483,0.929,2.085,0,9.633
+beside,categories as blocks,134,41,2509,708,2.401,2.648,-1.118,-1.834,1.72,0,9.633
+beside,without maker 01.AI,132,40,2509,708,2.398,1.349,1.983,1.606,2.472,0.002,9.679
+beside,without maker Alibaba,115,40,2509,708,2.386,1.348,1.968,1.588,2.463,-0.001,9.568
+beside,without maker Allen AI,132,40,2509,708,2.398,1.353,1.98,1.597,2.48,0,9.605
+beside,without maker BAAI,131,40,2509,708,2.413,1.342,2.006,1.629,2.497,0.001,9.647
+beside,without maker DataCanvas,132,40,2509,708,2.378,1.35,1.958,1.573,2.46,0.004,9.531
+beside,without maker DeepSeek,128,40,2509,708,2.371,1.349,1.95,1.57,2.443,0.001,9.647
+beside,without maker H2O.ai,132,40,2509,708,2.431,1.348,2.024,1.658,2.499,0.001,9.555
+beside,without maker Hugging Face,127,40,2509,708,2.341,1.355,1.909,1.529,2.4,0.009,8.772
+beside,without maker LLaVA,121,40,2509,708,2.407,1.358,1.988,1.61,2.478,0,9.861
+beside,without maker Microsoft,131,40,2509,708,2.345,1.35,1.918,1.541,2.406,-0.001,9.726
+beside,without maker Moondream,132,40,2509,708,2.389,1.361,1.964,1.583,2.458,0.002,9.635
+beside,without maker NVIDIA,128,40,2509,708,2.417,1.368,1.993,1.614,2.486,0.001,9.758
+beside,without maker OpenBMB,130,40,2509,708,2.416,1.356,2,1.626,2.486,0.001,9.75
+beside,without maker Salesforce,132,40,2509,708,2.427,1.351,2.016,1.645,2.498,0.001,9.705
+beside,without maker Shanghai AI Lab,108,40,2509,708,2.414,1.342,2.007,1.633,2.494,0,9.829
+beside,without maker Tencent,128,40,2509,708,2.386,1.356,1.963,1.579,2.463,-0.001,9.626
+beside,without maker TIGER-Lab,130,40,2509,708,2.423,1.344,2.016,1.644,2.5,0.003,9.413
+beside,without maker Zhipu,132,40,2509,708,2.416,1.359,1.997,1.623,2.482,0,9.65
+beside,Chinese version,131,40,2509,708,2.067,1.389,1.531,1.166,1.981,-0.008,11.61
+signed,"stronger half of the makers, line from the weaker",71,20,2509,708,,,,-0.979,2.334,0.678,
+signed,"models up to April 2024, line from those after May",25,11,2509,708,,,,-3.786,0.037,-1.875,
+signed,"ten strongest models, own maker not in the line",10,5,2509,708,2.189,1.263,,,,-0.144,

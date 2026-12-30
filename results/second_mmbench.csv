@@ -1,0 +1,14 @@
+row,models,makers,M,N,K,low,high
+added from common,134,41,5.7610,1.8409,1.9799,1.6104,2.4589
+without the maker that misses most (vivo),133,40,5.2938,1.7956,1.8704,1.5291,2.3084
+common questions weighted to the categories of the added ones,134,41,7.2791,2.0339,2.2902,1.9152,2.7793
+without logic reasoning,134,41,6.5845,2.1509,2.1056,1.5443,2.8546
+"without fine perception, several objects",134,41,6.8022,1.9228,2.2089,1.6653,2.9478
+without coarse perception,134,41,10.0275,2.7382,2.6999,2.2910,3.2308
+"without fine perception, one object",134,41,6.3348,2.2231,2.0277,1.5636,2.6299
+without attribute reasoning,134,41,6.2921,2.0448,2.0609,1.6190,2.6389
+without relation reasoning,134,41,6.9725,2.3020,2.1611,1.6524,2.8303
+whole new score from whole old score,134,41,0.6435,0.1326,0.7148,0.5760,0.9051
+"removed from common, old version, without 2 models that chose",132,41,12.0444,1.7474,3.2089,2.6774,3.9412
+"random control, mean of 200 draws",134,41,1.6336,1.6418,-0.0905,,
+"random control, number of draws with above",134,41,,,0.0000,,

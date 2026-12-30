@@ -1805,6 +1805,20 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *The random control passed:* K squared 0.02 on average, "above" in 0 of 200 draws.
 - Nothing else had been explained or added when this was written.
 
+**A-054. MMBench checked: second program, two separate checks, and a faulty file.** `30 December 2026; python/second_mmbench.py, results/second_mmbench.csv; python/mmbench_keys.py, results/mmbench_keys.csv; python/mmbench_corrected.py, results/mmbench_corrected_*`
+- *Second program,* written from the rules alone: 1.98 (1.61 to 2.46), undecided, same guards. *Two separate checks* with their own readers, grading and code: 1.99 (1.62 to 2.47) and 1.97 (1.60 to 2.45).
+- **A fault nobody had seen before the opening:** the four files of InternVL2_5-78B have no key for the test part, so the frozen program graded those replies as wrong. Found by a review afterwards. With the key of the other files and the unchanged program: 1.98 (1.61 to 2.46), undecided. The verdict stays the one of the frozen program.
+- *What changes visibly:* the number of common questions every model gets right (168 to 428), the row for the ten strongest models (-0.6 to -0.1), the category "image topic" (2.0 to 1.2).
+- *Rule for every later set:* compare the key of every file with the others before the freeze.
+
+**R-110. What lies behind the miss on MMBench.** `exploratory, after the opening`
+- *My first reading was wrong.* I had read the result as "the miss is larger than any draw of our control, so new questions move single models". The review showed why that does not follow: the added questions share only 4 wordings with the common ones, and our controls dealt out single questions. Old questions dealt out by whole wordings are missed by 1.7 to 1.9 points, dealt out one by one by 0.2.
+- *In squares* about a third of the miss comes from the number of questions, a third from the number of wordings, a third from the categories. Nothing measurable is common to all categories.
+- *The category names stayed, the tasks inside changed* (image quality 66% right on the common questions, 14% on the added).
+- *All models together:* the added questions are 17 points harder, 15 of them within the categories; the same model gets about 2 points less on version 1.1.
+
+**D-075. What we say about MMBench.** The test did not decide. We do not say that new questions move single models, that about 2 points hold in general, or anything about training on old questions. The page shows all rows on both sides of the limit. Both reviews gave the wording.
+
 ### Next
 
 | | Needs |

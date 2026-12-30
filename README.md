@@ -10,10 +10,10 @@ cannot, and fit audits do not rescue them.
 
 > **Status, 2026-12-30.** Evidence so far: three benchmarks (MMLU, GSM8K, LiveBench) and five updates of one public leaderboard for function calling.
 > One result passed tests fixed beforehand: kept questions that changed break a link. The recipes below worked in some cases and failed in others.
-> The newest test, opened once on 28 December 2026, **did not confirm our claim** ([results](notes/results_v6.md)). The one planned after it **was not held**, because our reader of replies failed its blind check twice ([why](notes/results_format.md)). The third, on kinds of question, **passed its first part**, as expected; its second part passed by a hair and does not support more ([results](notes/results_helm.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
+> The test of our main claim, opened once on 28 December 2026, **did not confirm it** ([results](notes/results_v6.md)). The one planned after it **was not held**, because our reader of replies failed its blind check twice ([why](notes/results_format.md)). The third, on kinds of question, **passed its first part**, as expected; its second part passed by a hair and does not support more ([results](notes/results_helm.md)). The fourth, on new questions and single models, **did not decide** ([results](notes/results_mmbench.md)). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md).
 > Short version: [`context.md`](context.md). Everything done, step by step: [`log.md`](log.md).
 
-## The newest test: not confirmed
+## The test of our main claim: not confirmed
 
 *Same question, same difficulty?* Comparing two versions of a benchmark file by file shows which questions are identical. The claim we tested:
 
@@ -128,6 +128,28 @@ flowchart TD
 - **What speaks against it.** By an earlier rule of ours the test would have been stopped, because a development set was too noisy; we changed that rule before opening it. The grouping of the four kinds was found afterwards. Part of the fall is the form of the reply. The models are old. That examples like the question help is known.
 
 All numbers and limits: [`notes/results_helm.md`](notes/results_helm.md).
+
+### How far off is one model on questions that came in later? On MMBench our test did not decide
+
+A link is right on average. For one model it can still be wrong. We asked how far, on a benchmark whose version 1.1 kept 2,509 questions, dropped 439 and added 708. Rules frozen and pushed first ([`notes/rules_mmbench.md`](notes/rules_mmbench.md)), opened once, on 30 December 2026, with 134 models of 41 makers.
+
+```mermaid
+flowchart LR
+    A["One model's result on<br/>the 2,509 questions that stayed"] --> B["Line fitted on models<br/>of all other makers"]
+    B --> C["Its expected result on<br/>the 708 new questions"]
+    C --> D["Typical distance from the<br/>real one, noise taken off:<br/><b>1.98 points (1.61 to 2.46)</b>"]
+    D --> E["Limit set beforehand: 2 points<br/><b>Undecided</b>"]
+```
+
+- **We cannot say that new questions as such move a single model.** Looked at afterwards: old questions, taken away by whole wordings, are missed by about as much (1.7 to 1.9 points); taken away one by one, by almost nothing (0.2).
+- **All models together moved much more:** the new questions are 17 points harder, and the same model gets about 2 points less on version 1.1 than on 1.0. The two scores are not on one scale, though the order of the models hardly changes.
+- **One answer file was faulty.** We found it after the opening. With the right key the result is the same.
+
+All numbers, checks and limits: [`notes/results_mmbench.md`](notes/results_mmbench.md).
+
+The same measure on every revision we have opened (exploratory, apart from MMBench):
+
+![Typical distance of one model from where its other result puts it, for the exchanged questions and the whole score](figures/single_models.png)
 
 ### Our own runs: nothing bought
 

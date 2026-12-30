@@ -1,0 +1,9 @@
+verdict: undecided
+The test did not decide: 1.98 points (limits 1.61 to 2.46), limit 2.
+In the whole score, of which the added questions are 22%, that is 0.44 points.
+models 134 of 41 makers, 1 left out near chance; typical miss before the noise of the questions is taken off 2.40, noise 1.35; spread of the models on the added questions 9.6
+control random, 200 draws of 663 to 708 identical questions as the target: K2 mean 0.03, 95% of draws up to 0.81, largest 1.63; the test's K2 3.93; draws at or above it 0; verdicts below/above/undecided 199/0/1
+control mix, 200 draws of 553 to 636 identical questions as the target: K2 mean 0.29, 95% of draws up to 1.04, largest 2.35; the test's K2 3.93; draws at or above it 0; verdicts below/above/undecided 199/0/1
+identical: 2509 questions, no model right 2, every model right 428, average share right 78.0
+added: 708 questions, no model right 4, every model right 52, average share right 60.7
+removed: 439 questions, no model right 18, every model right 45, average share right 67.2
