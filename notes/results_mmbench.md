@@ -119,7 +119,7 @@ The added questions of one kind, foretold from all common questions. Few questio
 
 ## A fault in one answer file
 
-The four files of one model, InternVL2_5-78B, carry no key for the test part (6,666 of 10,995 rows of version 1.0, 7,299 of 12,175 of version 1.1, English and Chinese). The frozen program therefore graded those replies as wrong. A review found this after the opening; none of our checks before it had compared the key of every file with the others (`python/mmbench_keys.py`, list in `results/mmbench_keys.csv`). In 23 further English files and 20 Chinese ones the key differs in one question; that changes nothing visible.
+The four files of one model, InternVL2_5-78B, carry no key for the test part (6,666 of 10,995 rows of version 1.0, 7,299 of 12,175 of version 1.1, English and Chinese). The frozen program therefore graded those replies as wrong. A review found this after the opening; none of our checks before it had compared the key of every file with the others (`python/mmbench_keys.py`, list in `results/mmbench_keys.csv`). In 22 further English files and 19 Chinese ones, all of version 1.1, the key differs in one question; that changes nothing visible.
 
 With the key of the other files and the same program (`python/mmbench_corrected.py`):
 
@@ -139,7 +139,7 @@ Every other K for the whole of the added questions moves by less than 0.02. The 
 ## Checks
 
 - **Second program**, written from the rules alone (`python/second_mmbench.py`): K 1.98 (1.61 to 2.46), undecided, same guards.
-- **Two separate checks**, each with its own reader of the replies, its own grading of the raw files and its own code for K: 1.99 (1.62 to 2.47) and 1.97 (1.60 to 2.45). The readers differ from ours in 0.05% to 0.2% of the verdicts.
+- **Two separate checks**, each with its own reader of the replies, its own grading of the raw files and its own code for K: 1.99 (1.62 to 2.47) and 1.97 (1.60 to 2.45). Both had used each file's own key, so both repeated the fault; with the right key they give 2.00 and 1.97. The readers differ from ours in 0.05% to 0.2% of the verdicts.
 - One small fault of our reader: replies that start "D. A man ..." count as unread, because "A" also stands alone. This touches models that the rules had already left out.
 
 ## How far from a decision

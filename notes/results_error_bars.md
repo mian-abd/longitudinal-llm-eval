@@ -1,0 +1,97 @@
+# How far does one model move when a benchmark is revised, and does the usual error bar say so?
+
+*30 December 2026. **Exploratory: everything here was looked at after the data had been opened. It is a description and no test.** Programs: `R/error_bars.R` (83 comparisons, `results/error_bars.csv`; controls, `results/error_bars_controls.csv`), `R/floor.R` (`results/floor.csv`), charts `R/figures_error_bars.R`.*
+
+## The question
+
+A benchmark score often comes with an error bar computed from the number of questions. It is meant to say how the model would do on other questions of the same sort. When a benchmark is revised, other questions really come, or the same ones are asked in another way. So revisions let us look: how far does one model move, and does the bar say so?
+
+The forecast for a model is a line through the models of all *other* makers. What moves all models alike (harder questions, for example) is therefore already taken out. What is left is how far this one model lies from its forecast.
+
+**The number we use: the typical miss divided by what the textbook formula expects.** 1 means as large as expected, 2 means twice as large.
+
+## 1. One leaderboard, seven updates
+
+This is the fairest look we have: the models answered nearly the same questions again, three times under a changed prompt or other settings and six times without such a change.
+
+![Whole scores on the function-calling leaderboard](../figures/error_bars_updates.png)
+
+| | Comparisons | Miss over expected error | Without the maker that misses most | Models outside their 95% bar |
+|---|---|---|---|---|
+| Prompt or settings changed | 3 | 1.6, 3.1 and 3.5 | 1.3 to 2.4 | 34 of 103 |
+| Not changed | 6 | 0.3 to 1.2 | 0.2 to 0.5 | 7 of 294 |
+
+- **Two updates carry their own control.** Some models did not meet the change. Those that met it missed 3.9 times as much in December 2024 (90% limits 1.3 to 12) and 4.4 times as much in August 2025 (2.7 to 7.4), compared with the textbook error in both groups.
+- *August 2024* is weak: 3.1 (0.7 to 13), 1.3 without one maker, 5 of 34 models outside their 95% bar, and no control. In December 2024 it is 22 of 38 models, in August 2025 7 of 31.
+- *Why the unchanged updates lie below 1:* the formula counts a question asked twice as two new questions. **Held against noise that knows which questions are shared, the contrast is weaker:** 2.6 to 5.2 times for the changed updates, 1.1 to 3.4 for the unchanged ones. The 3.4 (December 2025, when nothing was changed) rests mostly on one maker. So single models move somewhat even when nothing was changed, and in general more when the prompt was.
+
+## 2. All comparisons
+
+![All 83 comparisons](../figures/error_bars.png)
+
+| What was compared | Comparisons | Miss over expected error |
+|---|---|---|
+| Control: one set of questions, dealt into two halves at random | 3 | 0.7 to 0.9 |
+| Same questions asked again, same set-up | 7 | 0.2 to 1.2 |
+| Whole score, same prompt and settings | 17 | 0.2 to 1.2 |
+| Whole score, prompt or settings changed | 5 | 1.6 to 3.6 |
+| Same questions, other prompt or examples | 25 | 0.4 to 13, middle 1.6 |
+| Only the questions that were taken out | 7 | 0.7 to 2.5 |
+| Only the questions that were added | 5 | 1.2 to 2.2 |
+| MMLU-Pro, one run: from the MMLU questions to those of other sources | 2 | 3.1 and 4.1 |
+| Only the questions that were corrected or reworded | 12 | 0.9 to 8 |
+
+**The rows on whole scores are no fair contrast by themselves.** In six of the 17 the old answers were used again or only graded again, so the shared questions could not move (open dots). In two of the five, MMLU to MMLU-Pro, nearly all questions changed as well. In points the two rows overlap: the miss beyond the noise of the questions is at most 2.1 in the 17 and 1.5 to 4.9 in the five. That is why section 1 comes first.
+
+## 3. Questions from another source
+
+In MMLU-Pro the same prompt and the same run gave the answers to the questions taken from MMLU and to 5,222 questions of other sources (a STEM website, TheoremQA, SciBench).
+
+- Textbook 95% bars around the forecast from the MMLU questions held the real result for **34%** of 134 open models and **44%** of 140 chat models, every line of base models counting the same. Counted by maker it is 38% and 43%.
+- With the same questions dealt at random it is 98 to 99%.
+
+**More questions do not repair it.**
+
+![Typical miss by number of questions](../figures/floor.png)
+
+For forecasting one model on questions of other sources, more questions *from the same sources* help only down to a floor: 2.9 and 2.1 points in MMLU-Pro. (For rankings on HELM, Perlitz et al. 2024 found something close: a fraction of the questions gives the right order of models, while another set of tasks would likely change it.) The textbook error goes on shrinking (0.7 points there, a bar of ±1.4). On CIFAR-10.1, whose pictures were collected by the recipe of the old ones, the miss goes on falling as the formula says, up to its 2,000 pictures.
+
+**It need not be another source.** Inside MMLU, one benchmark in one run, about half of the twelve pairs of its official groups of subjects forecast each other no better (`R/mmlu_groups.R`, `results/mmlu_groups.csv`; the miss beyond the noise of the questions, in points):
+
+| From, to | 134 open models | 140 chat models |
+|---|---|---|
+| Science and mathematics to humanities, and back | 3.2 and 2.9 | 2.8 and 2.8 |
+| All twelve pairs of groups | 0.9 to 4.3 | 0.5 to 2.8 |
+| The 57 subjects dealt into two halves | 1.5 | 1.3 |
+| The questions dealt into two halves | 0 | 0.2 |
+| *For comparison: MMLU-Pro, other sources* | *2.9* | *2.1* |
+
+So what counts seems to be the kind of question, and a broad mix of kinds averages much of it out. Whether the source adds anything of its own we cannot tell.
+
+Mixing several sources in the old part helped a little (4.6 to 3.6 points on average with the same number of questions), and not more than the best single source.
+
+## What a reader can do with it
+
+- **Reading a leaderboard:** the bar covers more questions of the same kind, asked in the same way. It does not cover another prompt or questions of another kind or source.
+- **Keeping a benchmark:** leave prompt and settings alone between versions, or run both. Print the score by kind of question and by source.
+
+## What is not ours
+
+- That scores on two versions of a test lie near a line: Recht et al. 2019, Miller et al. 2021.
+- That prompts move single models far more than the number of questions suggests, and that an error bar can go on shrinking while the spread does not: Messing 2026 (arXiv 2604.11581) for judges and prompts, and many others for prompts.
+- That significance on one text says little about another: Berg-Kirkpatrick et al. 2012, for older language tools.
+- That the usual formula assumes questions drawn independently from one pool is said by those who recommend it (Miller 2024, arXiv 2411.00640; NIST AI 800-3, section 6.2). **They do not claim more, and the formula is not wrong.** In MMLU-Pro the questions simply came from another pool.
+- What we have not found elsewhere: the bar of a language model's score held against questions that really came with a revision.
+
+## What may not be said
+
+- *That the bar holds whenever nothing was changed.* For whole scores it was wide enough here. For the untouched questions alone, bars that know which questions are shared did not always hold.
+- *That new questions as such move single models.* See [`results_mmbench.md`](results_mmbench.md): undecided.
+- *A share of bars that hold "in general".* The unit is the revision. Only one revision, MMLU-Pro, fails clearly for other sources, and its two pools of models answered the same questions.
+- *That the source matters more than the subject.* Without the MMLU questions this no longer shows (4 sources only), and inside MMLU a change of subject group does as much.
+- *Why the MMLU questions differ.* Calculation and wrong keys do not explain it as far as we can see. That models had seen MMLU questions before, or that the makers of MMLU-Pro filtered them with eight models, cannot be told apart here.
+- *That bars from the misses of other makers' models are a remedy.* On added questions and those of other sources they hold 94% to 100% almost by construction, they are 1.2 to 4.4 times as wide, and they need those models' answers to the new questions.
+
+## What would test it
+
+A frozen test on data we have not looked at: from questions of one source to those of another, beside a control from some topics to other topics of the same two sources. See the log, D-076 and D-078.

@@ -1806,7 +1806,7 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - Nothing else had been explained or added when this was written.
 
 **A-054. MMBench checked: second program, two separate checks, and a faulty file.** `30 December 2026; python/second_mmbench.py, results/second_mmbench.csv; python/mmbench_keys.py, results/mmbench_keys.csv; python/mmbench_corrected.py, results/mmbench_corrected_*`
-- *Second program,* written from the rules alone: 1.98 (1.61 to 2.46), undecided, same guards. *Two separate checks* with their own readers, grading and code: 1.99 (1.62 to 2.47) and 1.97 (1.60 to 2.45).
+- *Second program,* written from the rules alone: 1.98 (1.61 to 2.46), undecided, same guards. *Two separate checks* with their own readers, grading and code: 1.99 (1.62 to 2.47) and 1.97 (1.60 to 2.45). Both had used each file's own key and so repeated the fault described next; with the right key they give 2.00 and 1.97.
 - **A fault nobody had seen before the opening:** the four files of InternVL2_5-78B have no key for the test part, so the frozen program graded those replies as wrong. Found by a review afterwards. With the key of the other files and the unchanged program: 1.98 (1.61 to 2.46), undecided. The verdict stays the one of the frozen program.
 - *What changes visibly:* the number of common questions every model gets right (168 to 428), the row for the ten strongest models (-0.6 to -0.1), the category "image topic" (2.0 to 1.2).
 - *Rule for every later set:* compare the key of every file with the others before the freeze.
@@ -1819,10 +1819,56 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-075. What we say about MMBench.** The test did not decide. We do not say that new questions move single models, that about 2 points hold in general, or anything about training on old questions. The page shows all rows on both sides of the limit. Both reviews gave the wording.
 
+**R-111. Can the old answers alone foretell how far single models will be off? No.** `exploratory; opened sets`
+- *Idea:* take whole kinds of old questions away and see how far off the forecast for them is; that should foretell the miss on questions that really came in.
+- *MMLU-Pro:* whole MMLU subjects taken away give K 0.7 to 0.8 points for the size of the new part; the questions of other sources were missed by 2.9 (134 open models) and 2.1 (140 chat models). *LiveCodeBench* by months: 1.2 against 7.1. So the old questions do not show how far off one will be. Dropped.
+- *Source against subject:* the first look said that another source moves a model more than another subject. The review showed that this rests on MMLU against the rest and disappears without it (four sources). Withdrawn.
+
+**R-112. The usual error bar, held against real revisions.** `R/error_bars.R, R/floor.R, R/figures_error_bars.R; results/error_bars.csv, results/floor.csv; notes/results_error_bars.md`
+- *One number for all kinds of change:* the typical miss for one model over what the textbook formula expects, 83 comparisons. Whole score with the same prompt and settings 0.2 to 1.2 (17 comparisons), with changed ones 1.6 to 3.6 (5). Questions of other sources in MMLU-Pro 3.1 and 4.1: 95% bars held the result of 44% and 34% of the models.
+- *More questions of the same sources* lower the miss only to a floor (2.9 and 2.1 points), while the bar goes on shrinking.
+- *What two reviews took out:* a pooled share of bars that hold; "the usual bars are wrong" (they assume one pool of questions and say so); our own narrower bars as a picture of common practice; "about 1,000 questions are enough"; bars from other makers' models as a remedy.
+- *Known before:* that a bar can go on shrinking while the spread does not (Messing 2026, for judges and prompts); that significance on one text says little about another (Berg-Kirkpatrick et al. 2012). *Not found elsewhere:* the bar of a language model's score held against questions that really came with a revision.
+
+**D-076. What comes next: two frozen tests of one condition.** `draft of the rules outside this repository until the data are here`
+- Our working thesis names three conditions for a link: the questions did not change, they are asked the same way, they come from the same pool. The first passed frozen tests. The third rests on one benchmark.
+- *Same recipe:* a yearly exam, earlier years to later ones; the forecast should hold. *Other source:* one benchmark built from two sources, one run; it should fail.
+- *Deciding number:* K, limit 2 points, the program of the MMBench test unchanged.
+- *What would have ended this line:* the reviews saying that no unopened data fit. They found two sets.
+- *Not done:* a frozen test of how often bars hold. It would test K again and could hardly fail.
+
+**D-077. The front page starts with what we know.** The page had grown to 5,000 words in the order of time. It now gives the three answers, one picture of all comparisons and a table of every frozen test with its verdict. The old text is unchanged in [`notes/results_by_date.md`](notes/results_by_date.md) and [`notes/setup_and_data.md`](notes/setup_and_data.md); `context.md` is one page again.
+
+**R-113. New papers on intervals, looked through on 30 December 2026.** `search; three papers read on their web pages, a fourth followed up from a citation`
+- *Intervals for a fixed set of questions* (Wu, Nair and Candès, [2601.20251](https://arxiv.org/abs/2601.20251); Ye, [2611.21266](https://arxiv.org/abs/2611.21266); Gao, Liu and Zhou, [2612.40927](https://arxiv.org/abs/2612.40927)): none checks its interval on questions of a later version or of another source.
+- *Closest wording:* Zhou et al., [2606.00920](https://arxiv.org/abs/2606.00920), say that a pooled interval is about twice too narrow for new problems. There it comes from counting five reruns of one problem as five problems, on 99 problems, with random halves of the same set as the only check. We use one verdict per question, so this does not enter our bars. To be cited and set apart.
+- The ends of three of these papers were read through a summary only. They are read in full before a draft.
+
+**R-114. The error-bar pages after a second round of reviews.** `R/error_bars.R (four new columns), R/figures_error_bars.R, R/floor.R; results/error_bars_controls.csv`
+- *The contrast "17 comparisons without a change against 5 with one" was not fair.* In 6 of the 17 the old answers were used again or only graded again, so the shared questions could not move. In 2 of the 5 nearly all questions had changed as well. The seven updates of the function-calling leaderboard now lead: 1.6 to 3.5 times the expected error after three changes of prompt or settings, 0.3 to 1.2 times in six comparisons without one. 34 of 103 models lay outside their 95% bar, against 7 of 294.
+- *Weaker than it looked:* held against noise that knows which questions are shared, it is 2.6 to 5.2 against 1.1 to 3.4. August 2024 rests on one maker.
+- *Two formulas for the textbook error* stood side by side (0.85 in the chart of the floor, 0.72 in the table). The chart now uses the one of the table. Its other lines are unchanged.
+- *"Makers" in MMLU-Pro were lines of base models.* Merged into makers, the bars hold for 38% and 43% of the models (34% and 44% before).
+- *Taken out:* "the bar holds while prompt and settings stay" as a general sentence; "past one or two thousand questions another source tells more" (our own result on mixed sources does not support it).
+
+**D-078. One test instead of two, on HellaSwag alone.** `before any download`
+- *The bar exam is dropped.* Its board changed in 2010 and its rules in 2011, so it is not one recipe; later laws may have outdated old keys; replies that cannot be read count as wrong.
+- *HellaSwag carries both arms in one run:* from questions of one source to those of the other, and from some topics to other topics with the same mix of sources. Only the columns with the verdicts are needed, a few kilobytes for a model, so many more makers can take part.
+- *Known beforehand:* averages by source are public for some models, and we know single facts of that kind. None is about how far one model lies from its forecast. The rules will list this.
+- The limit and the deciding number are being worked out in simulations on opened data, before any download.
+
+**R-115. It need not be another source.** `R/mmlu_groups.R, python/mmlu_subjects.py; results/mmlu_groups.csv; exploratory, opened data; pointed out by a review, worked out again with our own program`
+- Inside MMLU, one benchmark in one run, science and mathematics forecast one model's result on the humanities with a miss of 3.2 (open models) and 2.8 points (chat models) beyond the noise of the questions. For the other sources in MMLU-Pro it was 2.9 and 2.1.
+- The 57 subjects dealt into two halves: 1.5 and 1.3. The questions dealt into two halves: 0 and 0.2.
+- *What follows:* "the same pool" in our table means the same mix of kinds of question. A broad mix averages much out. Whether a source adds something of its own is open, and the next test cannot separate it from content and length either; its rules will say so.
+
+**A-055. Front page, one page and error-bar page signed and pushed.** Two rounds of two reviews. Corrected in the second: the kind of question in place of the source; the row for questions alone; limits beside "four times as much"; the sentence on Perlitz et al.
+
 ### Next
 
 | | Needs |
 |---|---|
+| A frozen test of the third condition on HellaSwag (D-076, D-078) | The data, then rules signed by both reviews |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

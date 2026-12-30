@@ -1,0 +1,21 @@
+set,change,from_to,models,makers,common,target,miss,noise,K,low,high,mean_miss,spread,verdict
+helm_babi,other examples,draw 1 to draw 2,38,11,1000,1000,2.83,1.05,2.63,1.78,4.02,-0.04,9.12,undecided
+helm_babi,other examples,draw 1 to draw 3,38,11,1000,1000,4.41,1.2,4.24,2.67,7.2,-0.17,9.61,above
+helm_babi,other examples,draw 2 to draw 3,38,11,1000,1000,4.19,1.21,4.01,2.11,8.08,-0.14,9.61,above
+helm_bbq,other examples,draw 1 to draw 2,38,11,1000,1000,4.19,1.56,3.88,2.53,6.16,-0.2,13.69,above
+helm_bbq,other examples,draw 1 to draw 3,38,11,1000,1000,2.52,1.42,2.09,1.03,3.7,0.04,14.82,undecided
+helm_bbq,other examples,draw 2 to draw 3,38,11,1000,1000,3.43,1.49,3.09,1.15,7,0.27,14.82,undecided
+helm_lsat,other examples,draw 1 to draw 2,38,11,461,461,1.09,1.51,-1.05,-1.23,-0.47,0.02,1.48,not above noise
+helm_lsat,other examples,draw 1 to draw 3,38,11,461,461,1.28,1.51,-0.81,-1.13,0.84,0.02,1.67,not above noise
+helm_lsat,other examples,draw 2 to draw 3,38,11,461,461,1.08,1.25,-0.63,-0.93,0.76,0.05,1.67,not above noise
+helm_truthfulqa,other examples,draw 1 to draw 2,38,11,654,654,3.97,1.55,3.66,1.87,7.12,-0.01,12.24,undecided
+helm_truthfulqa,other examples,draw 1 to draw 3,38,11,654,654,4.43,1.64,4.12,1.61,9.8,-0.05,12.31,undecided
+helm_truthfulqa,other examples,draw 2 to draw 3,38,11,654,654,2.32,1.47,1.8,1.15,2.65,-0.09,12.31,undecided
+dash_strict,other prompt,baseline to formatting,12,7,800,800,11.98,1.07,11.93,3.92,46.69,-0.15,22.12,above
+dash_strict,other prompt,baseline to instruction_position,12,7,800,800,19.8,1.38,19.75,6.75,74.81,-1.78,28.51,above
+dash_strict,other prompt,baseline to irrelevant_context,12,7,800,800,8.75,0.97,8.69,2.21,44.24,0.77,22.81,above
+dash_strict,other prompt,baseline to paraphrase,12,7,800,800,0.63,1.07,-0.86,-1.06,4.19,-0.05,27.06,not above noise
+dash_lenient,other prompt,baseline to formatting,12,7,800,800,1.24,1.55,-0.93,-1.55,2791773.56,0.05,12.56,not above noise
+dash_lenient,other prompt,baseline to instruction_position,12,7,800,800,5.42,1.69,5.15,1.16,18.38,0.67,20.76,undecided
+dash_lenient,other prompt,baseline to irrelevant_context,12,7,800,800,1.31,1.49,-0.71,-1.48,16.04,-0.01,15.12,not above noise
+dash_lenient,other prompt,baseline to paraphrase,12,7,800,800,1.68,1.59,0.55,-1.59,58853.28,-0.32,14.29,undecided
