@@ -1945,13 +1945,15 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Chances, made-up models, the real numbers of models and makers:* MMLU gives "above" in 26% of cases if single models move by 2 points, 63% at 2.5, 92% at 3, and "below" in 22% at 1 point. It may well end undecided.
 - *Tried on made-up files in the real shape, with planted faults* (two models swapped, a copied row, a missing file, broken texts): all found. The trial showed two errors of the program: a column name that clashed, and five questions too short to be matched by their last 40 letters.
 - *Corrected in the fourth draft, after both reviews:* the frozen test on the function-calling leaderboard did not show that the second condition matters for averages, it failed in 3 of 3 cases; the third draft had this wrong. Broken runs are named in every sentence. No sentence says which part of the set-up does it. If this test ends undecided or below, the second condition rests on no frozen test.
-- Next: both reviews sign, the owner agrees to the download (about 130 MB), blind checks, freeze.
+- *Corrected in the download program, from a review:* its public list of checksums would have shown per model how many replies were in no readable form, which is a limit for the score; now only passed or failed. The key of every run is compared with ours (our own lesson from MMBench). A missing file stops everything. The rules file itself must be in the repository.
+- *Signed by both reviews:* rules (fourth draft) and `R/two_places.R`. Open: the download program after these corrections.
+- Next: the owner agrees to the download (about 160 MB; the letters for the check of the keys add some 30 MB), a trial on one run of each sort, blind checks, freeze.
 
 ### Next
 
 | | Needs |
 |---|---|
-| The test on two places (D-084, A-061) | Both reviews' signatures; the owner's yes to about 130 MB of public files |
+| The test on two places (D-084, A-061) | Both reviews' signatures; the owner's yes to about 160 MB of public files |
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft | On hold (D-034) |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |

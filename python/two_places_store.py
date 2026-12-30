@@ -7,11 +7,13 @@
 Rules: notes/rules_two_places.md. Models and runs: results/places_models.csv (from names, dates and settings, before any verdict was read).
 """
 import collections
+import io
 import concurrent.futures as cf
 import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -25,7 +27,7 @@ import pyarrow.parquet as pq
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "python"))
-from hellaswag_store import PIECE, Remote, chunks, first, flat      # reading a file on the server piece by piece
+from hellaswag_store import Remote, chunks, first, flat      # reading a file on the server piece by piece
 
 RAW, OUT, HERE = (os.path.join(ROOT, *p) for p in (("data", "ext", "places"), ("data", "derived", "places"), ("data", "runs", "mmlu")))
 MODELS, QUESTIONS, SUMS, RULES = "results/places_models.csv", "results/places_questions.csv", "results/places_checksums.csv", "notes/rules_two_places.md"
@@ -38,6 +40,7 @@ HUMANITIES = set("formal_logic high_school_european_history high_school_us_histo
 SOCIAL = set("econometrics high_school_geography high_school_government_and_politics high_school_macroeconomics high_school_microeconomics high_school_psychology human_sexuality professional_psychology public_relations security_studies sociology us_foreign_policy".split())
 STEM = set("abstract_algebra anatomy astronomy college_biology college_chemistry college_computer_science college_mathematics college_physics computer_security conceptual_physics electrical_engineering elementary_mathematics high_school_biology high_school_chemistry high_school_computer_science high_school_mathematics high_school_physics high_school_statistics machine_learning".split())
 norm = lambda s: s.replace(":", "-")
+TAIL, PIECE = 16384, 1000                                        # bytes read at the end of a file; bytes of the packed questions that go into its mark
 squeeze = lambda s: re.sub(r"\s+", "", s)
 name_of = lambda model, run: "%s__%s.parquet" % (model.replace("/", "__"), run)
 
@@ -51,6 +54,31 @@ def get(url):
                 raise
             wait = getattr(e, "headers", None) and e.headers.get("Retry-After", "")
             time.sleep(min(int(wait), 330) + 1 if wait and wait.isdigit() else 5 * (attempt + 1))
+
+
+class Ended(Remote):
+    """A file on the server whose end is read once and kept: the description of the columns stands there, and mostly the verdicts too."""
+
+    def __init__(self, url, size):
+        super().__init__(url, size)
+        self.start, self.end = size, b""
+        self.keep(min(TAIL, size))
+        need = struct.unpack("<I", self.end[-8:-4])[0] + 8
+        if need > len(self.end):
+            self.keep(min(need, size))
+        self.meta = pq.read_metadata(io.BytesIO(b"PAR1" + self.end[-need:]))
+
+    def keep(self, n):
+        self.seek(self.size - n)
+        self.start, self.end = self.size - n, super().read(n)
+
+    def read(self, n=-1):
+        n = self.size - self.at if n < 0 else min(n, self.size - self.at)
+        if self.at < self.start or not self.end:
+            return super().read(n)
+        b = self.end[self.at - self.start:self.at - self.start + n]
+        self.at += len(b)
+        return b
 
 
 def save(table, path, info):
@@ -95,18 +123,18 @@ def board_files(model, run, what):
 
 def board_one(model, run, what, part, file, size, texts):
     """One file of the leaderboard: verdicts and a mark of the packed column with the questions; with texts the questions themselves."""
-    r = Remote(SITE % (STORE % model.replace("/", "__"), urllib.parse.quote(file)), size)
-    f = pq.ParquetFile(r)
+    r = Ended(SITE % (STORE % model.replace("/", "__"), urllib.parse.quote(file)), size)
+    f = pq.ParquetFile(r, metadata=r.meta)
     there = {f.metadata.schema.column(i).path for i in range(f.metadata.num_columns)}
-    want = {"text": "example"} if texts else {"right": first(RIGHT, there)}
-    if what == "gsm8k" and not texts:
-        want["reply"] = first(("predictions", "predictions.list.item", "predictions.list.element"), there)
-    t = f.read(columns=sorted({"metrics" if v.startswith("metrics.") else v.split(".")[0] for v in want.values()}) if what == "gsm8k" else list(want.values()))
-    t = flat(t)
-    d = {k: t.column(v if v in t.column_names else v.split(".")[0]).to_pylist() for k, v in want.items()}
-    if "reply" in d:                                            # only this is kept of a reply: is it empty, does it hold the asked mark?
-        s = [json.dumps(x) if not isinstance(x, str) else x for x in d.pop("reply")]
-        d["marked"], d["blank"] = ["####" in x for x in s], [not re.sub(r'[\[\]"\s]|\\n', "", x) for x in s]
+    want = {"text": "example"} if texts else {"right": first(RIGHT, there), "said": "predictions"}
+    t = flat(f.read(columns=list(want.values())))
+    d = {k: t.column(v).to_pylist() for k, v in want.items()}
+    if "said" in d and what == "mmlu":                          # kept: the likeliest letter (0 to 3), -1 if two share the first place
+        z = [[float(v) for v in (json.loads(x) if isinstance(x, str) else x)] for x in d.pop("said")]
+        d["letter"] = [int(np.argmax(v)) if len(v) == 4 and v.count(max(v)) == 1 else -1 for v in z]
+    elif "said" in d:                                           # kept of a reply: is it empty, does it hold the asked mark?
+        z = [json.dumps(x) if not isinstance(x, str) else x for x in d.pop("said")]
+        d["marked"], d["blank"] = ["####" in x for x in z], [not re.sub(r'[\[\]"\s]|\\n', "", x) for x in z]
     c = chunks(f, "example")
     mark = hashlib.sha256()
     for at in (c[0][0], max(c[0][0], c[-1][0] + c[-1][1] - PIECE)):
@@ -115,9 +143,9 @@ def board_one(model, run, what, part, file, size, texts):
     return part, d, "%s %s" % (" ".join("%d/%d" % x[1:] for x in c), mark.hexdigest()[:16]), r.got
 
 
-def board(model, run, what, texts=False):
-    path = os.path.join(RAW, "texts" if texts else "board", name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
-    if os.path.exists(path) or (not texts and what == "mmlu" and here(model, run)):
+def board(model, run, what, texts=False, again=False):
+    path = os.path.join(RAW, "texts" if texts else "again" if again else "board", name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
+    if os.path.exists(path) or (not texts and not again and what == "mmlu" and here(model, run)):
         return model, 0, ""
     try:
         f = board_files(model, run, what)
@@ -153,7 +181,10 @@ def helm(x, subjects):
             s, p = sp
             q = listing(p)["instances.json"]
             b = get(HELM + urllib.parse.quote(p + "display_predictions.json"))
-            d = {i["instance_id"]: i for i in json.loads(b)}
+            z = json.loads(b)
+            d = {i["instance_id"]: i for i in z}
+            if len(d) != len(z):
+                raise ValueError("a question comes twice")
             size, right = len(b), {k: i["stats"].get("exact_match") for k, i in d.items()}
             if x.arm == "G":
                 b = get(HELM + urllib.parse.quote(p + "per_instance_stats.json"))
@@ -212,6 +243,10 @@ def fetch():
     got, bad = helm_texts(m, subjects), []
     with cf.ThreadPoolExecutor(4) as ex:
         done = list(ex.map(lambda r: board(*r), todo)) + list(ex.map(lambda x: helm(x, subjects), [x for x in m[(m.used == "yes") & m.arm.isin(["M", "G"])].itertuples()]))
+    kept = [r for r in runs(m) if r[2] == "mmlu" and here(*r[:2])]
+    kept = kept[::max(1, len(kept) - 1)][:2]                    # two of the runs kept from the first study are fetched anew, to compare
+    with cf.ThreadPoolExecutor(2) as ex:
+        done += list(ex.map(lambda r: board(*r, again=True), kept))
     # one run of every way the questions are packed is read with its texts
     seen = {}
     for model, run, what in todo:
@@ -263,13 +298,13 @@ def order_of(q, g):
     return out
 
 
-def board_verdicts(model, run, what, order):
+def board_verdicts(model, run, what, order, key, folder="board"):
     """0 or 1 in the order of our questions, and the state of the run."""
-    p = here(model, run) if what == "mmlu" else None
+    p = here(model, run) if what == "mmlu" and folder == "board" else None
     if p:
         d = pd.read_csv(p).sort_values("row_idx")
         return d.correct.to_numpy(), "ok" if d.row_idx.tolist() == list(range(N)) else "rows missing", p, None
-    p = os.path.join(RAW, "board", name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
+    p = os.path.join(RAW, folder, name_of(model, run) if what == "mmlu" else "gsm8k__" + name_of(model, run))
     if not os.path.exists(p):
         return None, "no file", None, None
     d, mark = pq.read_table(p).to_pandas(), info_of(p)
@@ -279,11 +314,15 @@ def board_verdicts(model, run, what, order):
         if at is None or (at < 0).any() or len(set(at)) != len(z):
             return None, "questions not found", p, None
         v[at] = pd.to_numeric(z.sort_values("row").right, errors="coerce")
+        if what == "mmlu":                                      # does the verdict follow from the likeliest letter and our key?
+            letter, right = z.sort_values("row").letter.to_numpy(), v[at]
+            if ((letter >= 0) & (right != (letter == key[at]))).any():
+                return None, "another key", p, None
     return v, "ok", p, None if what == "mmlu" else (d.marked.mean(), d.blank.mean())
 
 
 def helm_order(q, g):
-    out, other = {}, 0
+    out, other = {}, {"M": set(), "G": set()}
     h = json.load(open(os.path.join(RAW, "texts", "helm_M.json"), encoding="utf-8"))
     for s, z in h.items():
         where = collections.defaultdict(list)
@@ -297,15 +336,19 @@ def helm_order(q, g):
             if hit:
                 r = hit.pop(0)
                 out["M", s, i["id"]] = r["row_idx"]
-                other += i["right"] != [r["answer"]]
-    where = {squeeze(r["question"]): r["row_idx"] for r in g}
+                if i["right"] != [r["answer"]]:
+                    other["M"].add(r["row_idx"])
+    where, last = {squeeze(r["question"]): r["row_idx"] for r in g}, lambda x: (re.findall(r"-?\d[\d,]*(?:\.\d+)?", x) or [""])[-1].replace(",", "")
+    ours = {r["row_idx"]: last(r["answer"].split("####")[-1]) for r in g}
     for i in json.load(open(os.path.join(RAW, "texts", "helm_G.json"), encoding="utf-8"))["gsm8k"]:
         if i["split"] == "test" and squeeze(i["text"]) in where:
             out["G", "gsm8k", i["id"]] = where[squeeze(i["text"])]
+            if float(last(i["options"][0]) or "nan") != float(ours[where[squeeze(i["text"])]]):
+                other["G"].add(where[squeeze(i["text"])])
     return out, other
 
 
-def helm_verdicts(x, at, n):
+def helm_verdicts(x, at, n, good, other):
     p = os.path.join(RAW, "helm", "%s__%s.parquet" % (x.arm, x.helm_model))
     if not os.path.exists(p):
         return None, "no file", None, None, None
@@ -315,6 +358,10 @@ def helm_verdicts(x, at, n):
     if len(d) != n or d.k.nunique() != n:
         return None, "%d of the questions" % d.k.nunique(), p, None, None
     d = d.sort_values("k")
+    if x.arm == "M":                                            # a reply that is a letter must be right exactly when that option reads like the one of our key; questions with another key at HELM aside
+        letter = d.reply.str.strip().map({c: i for i, c in enumerate("ABCD")}).fillna(-1).to_numpy(int)
+        if ((letter >= 0) & ~d.k.isin(other["M"]).to_numpy() & (d.right.to_numpy(float) != good[d.k.to_numpy(), letter])).any():
+            return None, "another key", p, None, None
     return d.right.to_numpy(float), "ok", p, (0 if x.arm == "G" else (~d.reply.str.strip().isin(list("ABCD"))).mean(), d.blank.mean()), d.k.to_numpy()
 
 
@@ -325,22 +372,25 @@ def load(m):
     at, other = helm_order(q, g)
     found = collections.Counter(k[0] for k in at)
     drawn = np.array(sorted(v for k, v in at.items() if k[0] == "G"))
+    key = np.array([r["answer"] for r in q])
+    good = np.array([[o.strip() == r["choices"][r["answer"]].strip() for o in r["choices"]] for r in q])       # a few questions have the same option twice; HELM takes either
+    keep = {"M": np.array([r["row_idx"] not in other["M"] for r in q]), "G": np.array([k not in other["G"] for k in drawn])}       # a question with another key at HELM is left out at both places
     rows, state = {}, []
     for x in m[m.used == "yes"].itertuples():
         for side in ("from", "to"):
             if side == "from" and x.arm in "MG":
-                v, s, p, form, k = helm_verdicts(x, at, N if x.arm == "M" else G)
+                v, s, p, form, k = helm_verdicts(x, at, N if x.arm == "M" else G, good, other)
                 if s == "ok" and x.arm == "G" and not (k == drawn).all():
                     s = "other questions"
             else:
-                v, s, p, form = board_verdicts(x.model, x.from_run if side == "from" else x.to_run, "gsm8k" if x.arm == "G" else "mmlu", order)
+                v, s, p, form = board_verdicts(x.model, x.from_run if side == "from" else x.to_run, "gsm8k" if x.arm == "G" else "mmlu", order, key)
                 v = v[drawn] if v is not None and x.arm == "G" else v
             if s == "ok" and not np.isin(v, [0, 1]).all():
                 s = "no verdict for some questions"
             if s == "ok":
-                rows[x.arm, side, x.model] = v.astype(np.int8)
+                rows[x.arm, side, x.model] = v[keep["G" if x.arm == "G" else "M"]].astype(np.int8)
             state.append({"arm": x.arm, "side": side, "model": x.model, "state": s, "form": "" if not form else round(float(form[0]), 3), "empty": "" if not form else round(float(form[1]), 3), "sha256": hashlib.sha256(open(p, "rb").read()).hexdigest() if p else ""})
-    return q, drawn, rows, pd.DataFrame(state), order, found, other
+    return q, drawn, rows, pd.DataFrame(state), order, found, keep
 
 
 def mixed_up(rows, m, arm):
@@ -365,8 +415,8 @@ def mixed_up(rows, m, arm):
 
 def blind():
     m = models()
-    q, drawn, rows, state, order, found, other = load(m)
-    print("questions of HELM found by text among ours: MMLU %d of %d, GSM8K %d of %d; MMLU with another key %d" % (found["M"], N, found["G"], G, other))
+    q, drawn, rows, state, order, found, keep = load(m)
+    print("questions of HELM found by text among ours: MMLU %d of %d, GSM8K %d of %d; with another key there, left out at both places: MMLU %d, GSM8K %d" % (found["M"], N, found["G"], G, (~keep["M"]).sum(), (~keep["G"]).sum()))
     print("rows of the leaderboard not found: %d" % sum(int((v < 0).sum()) for v in order.values()))
     marks = collections.defaultdict(set)
     for x in m[(m.used == "yes") & m.arm.isin(["M", "G"])].itertuples():
@@ -374,26 +424,36 @@ def blind():
         if os.path.exists(p):
             marks[x.arm].add(json.dumps(info_of(p), sort_keys=True))
     print("different question files among the HELM runs (1 is right):", {k: len(v) for k, v in marks.items()})
-    out = [{"set": "mmlu", "position": r["row_idx"], "item": r["row_idx"], "subject": r["subject"], "group": "STEM" if r["subject"] in STEM else "humanities" if r["subject"] in HUMANITIES else "social sciences" if r["subject"] in SOCIAL else "other"} for r in q]
-    out += [{"set": "gsm8k", "position": i, "item": int(k), "subject": "gsm8k", "group": "all"} for i, k in enumerate(drawn)]
+    lost = state[state.state == "no file"]
+    if len(lost) or any(len(v) != 1 for v in marks.values()) or found["M"] != N or found["G"] != G:
+        raise SystemExit("stopped, nothing written: files missing for %s" % (sorted(set(lost.model)) or "none"))
+    key = np.array([r["answer"] for r in q])
+    text = pd.factorize(pd.Series([r["subject"] + squeeze(r["question"] + "|".join(r["choices"])) for r in q]))[0]     # 28 questions stand twice: which of the two is which cannot be told
+    for f in sorted(os.listdir(os.path.join(RAW, "again"))):    # two runs of the first study, fetched anew
+        model, run = f[:-8].rsplit("__", 1)
+        a, b = (board_verdicts(model.replace("__", "/", 1), run, "mmlu", order, key, folder=w) for w in ("board", "again"))
+        print("kept run fetched anew:", model, run[:10], "same" if a[1] == b[1] == "ok" and (np.bincount(text, a[0]) == np.bincount(text, b[0])).all() else "NOT THE SAME (%s)" % b[1])
+    out = [{"set": "mmlu", "position": i, "item": r["row_idx"], "subject": r["subject"], "group": "STEM" if r["subject"] in STEM else "humanities" if r["subject"] in HUMANITIES else "social sciences" if r["subject"] in SOCIAL else "other"} for i, r in enumerate([r for r, k in zip(q, keep["M"]) if k])]
+    out += [{"set": "gsm8k", "position": i, "item": int(k), "subject": "gsm8k", "group": "all"} for i, k in enumerate(drawn[keep["G"]])]
     pd.DataFrame(out).to_csv(os.path.join(ROOT, QUESTIONS), index=False)
-    # twins: two different models with the same row at the same place
-    seen, twins = {}, []
+    # twins: different models with the same row at the same place. All of them go out, in every comparison that uses that run
+    same = collections.defaultdict(set)
     for (arm, side, model), v in rows.items():
-        place = "helm" if side == "from" and arm in "MG" else "board"
-        first_one = seen.setdefault((place, "g" if arm == "G" else "m", v.tobytes()), model)
-        if first_one != model and v.any():
-            twins.append((arm, side, model, first_one))
-    print("different models with the same row at one place:", len(twins), twins)
+        if v.any():
+            same["helm" if side == "from" and arm in "MG" else "board", arm == "G", v.tobytes()].add((arm, model))
+    twins = [t for t in same.values() if len({x[1] for x in t}) > 1]
+    print("groups of different models with the same row at one place:", len(twins), [sorted({x[1] for x in t}) for t in twins])
     copies = [x.model for x in m[(m.used == "yes") & (m.arm == "R")].itertuples() if ("R", "from", x.model) in rows and ("R", "to", x.model) in rows and (rows["R", "from", x.model] == rows["R", "to", x.model]).all()]
     print("exact copies among the repeats:", len(copies))
     why = {}
     for arm in "MG":
         n, bad = mixed_up(rows, m, arm)
         print("%s: own row outside the best 20%%: %d; left out as mixed up: %d %s" % (arm, n, len(bad), bad))
+        if arm == "M" and len(bad) > 4:
+            print("NOT HELD: more than 4 models left out as mixed up")
         why.update({(arm, b): "mixed up (check 4)" for b in bad})
     for t in twins:
-        why[t[0], t[2]] = why[t[0], t[3]] = "same row as another model (check 3)"
+        why.update({x: "same row as another model (check 3)" for x in t})
     for s in state[state.state != "ok"].itertuples():
         why[s.arm, s.model] = s.state
         print("  ", s.arm, s.side, s.model, s.state)
@@ -402,7 +462,7 @@ def blind():
     for (arm, model), w in why.items():
         m.loc[(m.arm == arm) & (m.model == model), ["used", "why"]] = ["no", w]
     m.to_csv(os.path.join(ROOT, MODELS), index=False)
-    state.to_csv(os.path.join(ROOT, SUMS), index=False)
+    state[["arm", "side", "model", "state", "sha256"]].to_csv(os.path.join(ROOT, SUMS), index=False)      # no share of any reply: it would be a limit for the score
     print("replies often not in the asked form:", m[m.form_often_missing == "yes"].groupby("arm").size().to_dict(), "; HELM runs with over 5% empty replies:", int((pd.to_numeric(state["empty"]) > .05).sum()))
     print("used:", m[m.used == "yes"].groupby("arm").agg(models=("model", "size"), makers=("maker", "nunique")).to_dict("index"))
 
@@ -416,6 +476,7 @@ def ready():
     for f, h in want.items():
         if hashlib.sha256(open(os.path.join(ROOT, f), "rb").read()).hexdigest() != h:
             raise SystemExit("changed since the freeze: " + f)
+    for f in [*want, RULES]:
         if not git("ls-files", f).strip():
             raise SystemExit("not in the repository: " + f)
     if git("status", "--porcelain", "--untracked-files=no").strip():
@@ -432,7 +493,9 @@ def store(mode):
     m = m[m.used == "yes"]
     q = pd.read_csv(os.path.join(ROOT, QUESTIONS))
     if mode == "real":
-        _, _, rows, state, _, _, _ = load(m)
+        ours, drawn, rows, state, _, _, keep = load(m)
+        if q[q.set == "gsm8k"]["item"].tolist() != drawn[keep["G"]].tolist() or q[q.set == "mmlu"]["item"].tolist() != [r["row_idx"] for r, k in zip(ours, keep["M"]) if k]:
+            raise SystemExit("not the questions of the list")
         old = pd.read_csv(os.path.join(ROOT, SUMS), keep_default_na=False, dtype=str).set_index(["arm", "side", "model"]).sha256
         for s in state.itertuples():
             if s.state != "ok" or old[s.arm, s.side, s.model] != s.sha256:
@@ -447,6 +510,8 @@ def store(mode):
                 p = low + (1 - low) / (1 + np.exp(-(z - hard + rng.normal(0, .08) + rng.normal(0, .4, n))))
                 rows[x.arm, side, x.model] = (lucky < p).astype(np.int8)
     os.makedirs(OUT, exist_ok=True)
+    if mode == "real":
+        state[["arm", "side", "model", "form", "empty"]].to_csv(os.path.join(OUT, "form.csv"), index=False)
     pd.DataFrame([{"arm": a, "side": s, "model": x, "answers": "".join(map(str, v))} for (a, s, x), v in rows.items()]).to_csv(os.path.join(OUT, mode + ".csv.gz"), index=False)
     print("written: %d rows, %s" % (len(rows), mode))
 
