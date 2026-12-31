@@ -2036,12 +2036,32 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - One trap found: the frozen program compares packed files, and another computer may pack the same verdicts differently. `python/hellaswag_table.py` builds the same table and compares its content. The frozen programs are unchanged.
 - `R/plot_style.R` can also draw lower charts (`FIGURE_HIGH`), for the paper's page limit. The charts here are unchanged.
 
+**A-069. Fifth version of the paper draft: nine pages, signed by both reviews (30 December 2026).** outside this repository; `R/rerun_families.R`
+- The main text went from 11 and a third pages in the conference template to nine, 23 pages in all. Nothing was deleted: what left the main text is in the appendices.
+- *Two rounds of review.* The first asked for 43 changes, most of them where a shorter sentence had lost a caveat. The second found two more in the main text and two in the appendix. No verdict changed.
+- *A wrong sign, also in the signed fourth version:* in our own run with one prompt the 42 hosted models rose by 0.4 points on the unchanged questions (-0.5 to 1.4; 64.96% to 65.37%); the draft said they lost 0.4. `results/rev_changes.csv` counts old minus new, and our number check had the same sign built in. The check now looks at the direction too, and all other signs in that section were computed again from the stored answers: they are right. The pages here do not hold the mistake; where this log says "moved by -0.4" for these models (28 December), it counts old minus new like the table.
+- *A caveat that stood here but not in the draft:* the pass of ten reruns on the 142 chat models is not robust. See R-129.
+
+**R-129. How robust is "ten reruns keep averages within 2.5 points"?** `R/rerun_families.R`, `results/rerun_families.csv` (exploratory, 40 s)
+- R-057 named 40% from a review, without a public program. Now there is one: whole families are drawn again with replacement, 2,000 times, and the frozen recipe is measured anew.
+- *142 chat models:* the error over divisions by family is above 2.5 points in 40% of the draws if a family drawn twice stays on one side of a division (harsh: few families are left to divide), and in 12% if its copies count as two families (kind: the same models can stand on both sides). By date 2 and 1%. Without the two broken runs 19 and 1% by family. On the 42 hosted models 16 and 1%.
+- *What follows:* the verdict stays, since its rule had no such condition; the README, `context.md` and the draft now say "not robust" beside it.
+
+**A-070. A program for single models on anybody's data (30 December 2026).** `R/check_one_model.R, R/check_one_model_tests.R`
+- Why: the draft advises to predict each model that took both versions from the others and to use the errors one sees. Until now that needed our own table format. The program takes two files `model, question, correct` and one `model, developer`.
+- It prints K with its interval over developers, how many results the usual 95% interval holds (every developer alike and every model alike), the same with a curved line, a control with random halves, and the models that look broken. It gives a verdict only if a limit is named beforehand, refuses fewer than 8 developers, gaps, doubles and anything but 0 and 1, and does not judge models outside the range of the others.
+- *Tests:* `selftest` on made-up answers with a known error (0, 2 and 4 points: found 0.3, 2.0 and 4.0) and one try of every refusal: pass. `known` on the stored answers: every number for single models in our main table comes back, largest difference 0.008 points in K and 0.3 in coverage: pass. Made-up answers are used only to test the program, never as evidence.
+- *Limits, stated in its header:* with no true error it says about 0.3 and not 0; it checks a link on models that took both sets and gives no error bar for a new model.
+- The page for an outside check (A-068) was made clearer after a review: the question comes first, our answers are folded away, and there is a table of the messages with which the program refuses.
+
+**D-091. What is cut from the main text goes to the appendix, and a sentence that is shortened is checked for the caveat it had.** Both reviews read shortened text like new text, and so they did here.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-087) | Fourth version (shorter, new charts) signed by both reviews on 30 December 2026; the owner decides what follows |
+| Paper draft (D-087) | Fifth version (nine pages, conference template) signed by both reviews on 30 December 2026; the owner decides on authors, title and venue |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | An outside check of one test (A-068) | A person who has not worked on the project; the owner asks |
 | Send the results to collaborators | The owner |

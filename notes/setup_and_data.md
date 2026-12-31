@@ -18,6 +18,8 @@ After the R and Python setup below. Raw answers are not in this repository; each
 | Function-calling leaderboard | `python/bfcl_record.py`, `python/prep_bfcl.py`, `python/bfcl_sets.py`, `Rscript R/build_bfcl.R`, `Rscript R/open_bfcl.R`; see [`rules_v6_frozen.md`](rules_v6_frozen.md) |
 | All charts in one look, from the tables in `results/` | `Rscript R/points.R` (one row per model behind the main comparisons), then `Rscript R/figures_paper.R [NAME ...]`; look: `R/plot_style.R` |
 | Checks of the measures | `Rscript R/test_revision_measures.R` |
+| How robust ten reruns are when other families had come | `Rscript R/rerun_families.R` (40 s) |
+| Your own data, one model at a time | `Rscript R/check_one_model.R FROM.csv TO.csv DEVELOPERS.csv [switches]`; without arguments it prints its manual; tests: `selftest` (15 s, no data needed) and `known` (30 s, needs the stored answers) |
 | The same questions at two places (opened once; `real` refuses a second time) | `python/two_places_store.py fetch`, `blind`, `dry`, `real`; `Rscript R/two_places.R real`; `python/second_places.py`; `Rscript R/two_places_after.R`; `Rscript R/figures_places.R` |
 
 The programs with frozen rules refuse a second opening.

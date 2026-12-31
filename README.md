@@ -97,7 +97,7 @@ Rules and limits were pushed before the data were opened, and each set was opene
 | Ten options make a question harder (over 0.10 logits) | 134 open models; 42 hosted models | **Passed** twice (1.24; 1.22) |
 | The harm falls as models get better | 134 open models | **Not supported** (−0.09, −0.20 to 0.01) |
 | Some way of linking stays within 0.10 logits on both splits | 134 open models | **None did**; ten reruns came closest (0.09 and 0.12), screens for odd questions failed by far |
-| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro, 142 chat models; 42 hosted models | **Passed** on the first (1.2 and 2.3). Met on the second (0.9 and 1.5), but the rule there also asked for the next line but one, so **as a whole it failed** |
+| Ten reruns link group averages within 2.5 points | MMLU to MMLU-Pro, 142 chat models; 42 hosted models | **Passed** on the first (1.2 and 2.3), but not robust: with whole families of models drawn again the second number is above 2.5 in 12 to 40% of cases (`R/rerun_families.R`). Met on the second (0.9 and 1.5), but the rule there also asked for the next line but one, so **as a whole it failed** |
 | The same within 4 points | LiveBench, 38 models | **Failed** (5.2 and 3.5) |
 | Reruns order close pairs of models better than unchanged questions | 142 chat models; 42 hosted models | **Passed** on the first, not robust; **failed** on the second |
 | The error we stated for ten reruns is right within half to one and a half times | 142 chat models | **Yes** for averages; for single models it was twice as large as stated |
@@ -137,6 +137,14 @@ Rscript R/link_versions.R old.csv new.csv 2
 Two files with columns `model, question, correct`. Models in both files form the bridge. It prints old-version scores
 for the new models, the likely error of the group average, roughly how many more models to rerun for the target (here 2 points),
 and whether the kept questions changed, or that there are too few shared models to tell. Tested on multiple-choice data only; do not rely on its output for single models.
+
+**For single models** there is a second program. It needs one more table, `model, developer`, because models of one developer resemble each other and must not predict each other:
+
+```bash
+Rscript R/check_one_model.R first.csv second.csv developers.csv limit=1.5
+```
+
+It predicts each model's result on the second set from its result on the first, through the models of all other developers, and prints the typical error beyond the noise of the questions (K) with its interval, how many results the usual 95% interval really holds, a control with random halves, and the models that look broken. It gives back every number for single models in our main table to within 0.01 points (`Rscript R/check_one_model.R known`). It checks a link on models that took both sets; it does not give an error bar for a new model.
 
 ## Where things are
 

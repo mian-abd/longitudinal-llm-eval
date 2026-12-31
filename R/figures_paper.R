@@ -12,11 +12,11 @@ if (want("two_links")) {
 
 # one point per model: result on the second set against the first, and the distance from the forecast with the usual 95% bar
 if (want("one_model")) {
-  P <- fread("results/points.csv"); LIM <- 1.05 * P[set != "chat142c", max(abs(second - forecast))]; C <- fread("results/points_curves.csv"); S <- list(c("random halves", "open134", "(a) MMLU-Pro, random halves", "First half (%)", "Second half (%)"), c("other sources", "open134", "(b) MMLU-Pro, by source", "Questions from MMLU (%)", "Other sources (%)"), c("ActivityNet to WikiHow", "hellaswag", "(c) HellaSwag, by source", "ActivityNet (%)", "WikiHow (%)"))
+  P <- fread("results/points.csv"); LIM <- 1.05 * P[set != "chat142c", max(abs(second - forecast))]; C <- fread("results/points_curves.csv"); S <- list(c("random halves", "open134", "(a) MMLU-Pro, random halves", "First half (%)", "Second half (%)"), c("other sources", "open134", "(b) MMLU-Pro, by source", "Accuracy, MMLU questions (%)", "Other sources (%)"), c("ActivityNet to WikiHow", "hellaswag", "(c) HellaSwag, by source", "ActivityNet (%)", "WikiHow (%)"))
   col <- lapply(S, function(s) { a <- P[panel == s[1] & set == s[2]]; set.seed(1); a <- a[sample(.N)]; b <- C[panel == s[1] & set == s[2]]; share <- sprintf("coverage %.0f%%", 100 * mean(a$inside)); pts <- list(geom_point(aes(colour = inside, shape = inside), size = .8, stroke = .35), scale_colour_manual(values = c(`TRUE` = BLUE, `FALSE` = RED), guide = "none"), scale_shape_manual(values = c(`TRUE` = 1, `FALSE` = 17), guide = "none"))
     top <- ggplot(a, aes(first, second)) + geom_line(data = b, aes(first, line), linewidth = .4) + pts + labs(title = s[3], x = NULL, y = s[5]) + paper + theme(axis.text.x = element_blank())
     low <- ggplot(a, aes(first, second - forecast)) + geom_ribbon(data = b, aes(first, ymin = -half, ymax = half), inherit.aes = FALSE, fill = "grey85") + geom_hline(yintercept = 0, linewidth = .4) + pts + annotate("text", x = -Inf, y = Inf, label = share, hjust = -.1, vjust = 1.6, family = FACE, size = 7.5 * PT) +
-      scale_y_continuous(limits = c(-LIM, LIM), breaks = seq(-10, 10, 5), labels = minus) + labs(x = s[4], y = if (s[1] == "random halves") "Residual (points)" else NULL) + paper; stopifnot(all(abs(a$second - a$forecast) < LIM)); stack_rows(ggplotGrob(top), ggplotGrob(low)) })
+      scale_y_continuous(limits = c(-LIM, LIM), breaks = seq(-10, 10, 5), labels = minus) + labs(x = s[4], y = if (s[1] == "random halves") "Residual" else NULL) + paper; stopifnot(all(abs(a$second - a$forecast) < LIM)); stack_rows(ggplotGrob(top), ggplotGrob(low)) })
   put(do.call(side_by_side, col), "one_model", 3.3) }
 
 # error against the number of questions

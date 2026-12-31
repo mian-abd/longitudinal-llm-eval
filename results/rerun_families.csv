@@ -1,0 +1,13 @@
+set,models,families,copies,split,resamples,as_observed,median,low,high,share_above_limit
+chat142,142,16,together,date,2000,1.128,1.313,0.84,2.407,0.024
+chat142,142,16,together,family,1886,2.136,2.355,1.667,3.813,0.399
+chat142,142,16,apart,date,2000,1.128,1.315,0.85,2.301,0.014
+chat142,142,16,apart,family,2000,2.136,1.926,1.19,2.942,0.122
+chat140,140,16,together,date,2000,1.399,1.435,0.864,2.895,0.064
+chat140,140,16,together,family,1896,1.832,2.066,1.395,3.273,0.189
+chat140,140,16,apart,date,2000,1.399,1.403,0.867,2.755,0.044
+chat140,140,16,apart,family,2000,1.832,1.559,1.065,2.324,0.009
+hosted42,42,9,together,date,1972,0.879,1.009,0.585,2.297,0.015
+hosted42,42,9,together,family,1784,1.327,1.56,1.018,4.203,0.158
+hosted42,42,9,apart,date,1974,0.879,1.01,0.599,2.248,0.012
+hosted42,42,9,apart,family,1979,1.327,1.128,0.625,2.138,0.011
