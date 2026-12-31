@@ -2113,6 +2113,18 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - Largely answered or crowded: trust in agreement between models, number of reruns, graders on newer models, rare failures, broken questions, hosts of one model, mixed set-ups in published tables.
 - Order of preference: D, then E. Both would give findings, not a method. Nothing is decided; question A (D-095) still waits.
 
+**A-077. Question D: one public file downloaded and counted, repair results not read (30 December 2026, night; the owner said yes to the file).** `prs.csv.gz`, release 2026-12, 2,442,741 bytes, checksum as published (Hokusai 2026, AI coding agent PR rework dataset, CC BY 4.0, https://hokus.ai/rework-risk/data). Programs: `python/repair_count.py`, `python/repair_pairs.py`; both leave out the repair columns when loading. The publisher has since corrected this release (2026-12.1, more Cursor and Copilot rows); the corrected file was not downloaded.
+
+**R-134. Too little in this file for question D.** Table: `results/repair_pairs.csv`.
+- 50,054 of 296,021 eligible pull requests name a model version; all but 2 of these come from one coding agent and one maker. Five versions have more than 4,000 rows each.
+- Compared inside the same repository and size class, the best pair equals 10,218 pull requests on each side, the other pairs 1,012 to 7,370. The size written down before counting was about 11,000 (2.0 against 1.5 repairs in 100). No pair reaches it. Compared inside the same week too, the best pair equals 4,042.
+- One repository carries 9 to 31% of the weight in a pair. If this triples the variance (an assumption), the best pair finds only a fall of about 1 in 100, half of all repairs. Five steps from an older to a newer version taken together (rough sum) would find an average fall of 0.3 to 0.6 in 100, or 0.6 to 1.1 inside the same week.
+- More repositories could be collected, but the other agents do not mark the version, so a result would still be about one maker.
+
+**D-096. Question D is not taken further with this file.** `waiting for the owner`
+- What would have kept it: a pair of versions with 11,000 on each side, and versions from several makers.
+- The repair columns stay unread, so a test with rules written first remains possible. The research question (plan v5) and the finished draft are unchanged.
+
 ### Next
 
 | | Needs |
