@@ -2125,6 +2125,21 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - What would have kept it: a pair of versions with 11,000 on each side, and versions from several makers.
 - The repair columns stay unread, so a test with rules written first remains possible. The research question (plan v5) and the finished draft are unchanged.
 
+**A-078. All open questions put through the same tests** `done, 30 December 2026`
+Sixteen questions scored on novelty, free data, use outside research, method or finding, number of cases, and fit with the project. Counting of names and reading only; no scores compared. Two were left: (A) which old results may be kept after an agent benchmark is updated, and (E) from what age a benchmark stops predicting newer tests. Both reviews read the shortlist.
+
+**R-135. Neither of the two holds as written** `reading and rough arithmetic`
+- A: public trials exist for about ten same agents on Terminal-Bench 3.0 and 4.0, but every shared task changed at least in time, CPU or memory, so none is "unchanged", and one agent's shift would have to be about 6 to 13 points to be seen.
+- E: the age of a benchmark cannot be told apart from newer models being different, and ceilings lower correlations anyway. Close work: arXiv 2612.14811 (expiry of findings), 2602.15327 (a map fitted on earlier models, tested on later ones).
+- Both reviews would rather publish the finished draft first.
+
+**D-097. The next question** `chosen by the owner's preference for A, made narrower; signed by neither review`
+*After a benchmark is updated, which few new runs, of which models on which questions, give every old model an honest score on the new version?*
+- Why this form: it asks for a method, uses updates we hold, and needs no expensive agents. Earlier results on the parts are mixed: ten rerun models repaired averages on MMLU and failed on LiveBench; single models needed answers of their own (R-046, R-048).
+- It follows the question of 26 December, whose main claim was tested and not confirmed. Had T1 to T3 been confirmed, the project would have stayed with that claim.
+- First check, not yet approved: updates already opened, whole developers left out, against keeping the old score, dropping changed questions, and random questions for each model. Proposed stop rule: at least 25% fewer new answers for the same error in at least two thirds of the updates, otherwise stop. Exploratory in any case. The rule must be read by both reviews before anything runs.
+- The finished draft is held as part of the new work (owner). No paid run is approved.
+
 ### Next
 
 | | Needs |
