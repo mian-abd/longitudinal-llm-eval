@@ -2161,6 +2161,14 @@ R-136 calls the check backward in time new. For MMBench a first look exists sinc
 **D-099. The small addition goes ahead** `owner, 30 December 2026`
 Converted score with an interval, or a refusal, as planned (D-098): data already here, names and dates from public model pages, no paid runs, no downloads. Order: release dates of the base models, rules read by a review and pushed, program, one run, second program, reviews, one appendix page and one sentence. It ends at the rules if fewer than 16 developers can be judged on MMBench or HellaSwag.
 
+**A-080. Release dates of the base models, rules and program for the converted score** `done, 31 December 2026; names, dates and counts only, no error read`
+- *Dates.* Base model and release month of the 357 language models were looked up twice, separately, on public model pages and in announcements. The two lists gave the same month for 331. The other 26 were settled at the source, by rules written before any developer was counted by base date. 11 models stay without a base (pages gone, or no base named) and are left out of the split. For MMBench the release month of the vision-language model itself counts (7 of 134 have none). Table: `results/convert_dates.csv`.
+- *Cuts.* September 2024 on MMBench (23 later developers, 22 with old models), December 2023 on HellaSwag (30 and 26) and on both MMLU links (11 and 9, 11 and 5). So both deciding links have more than 16 developers with old models, and the work goes on.
+- *What counts as a base:* the last pretrained release in the chain, so SOLAR counts from December 2023 and not from its Mistral weights of September 2023. By base date both known broken runs of the chat models are later models: they help to make that interval and are not judged.
+- *Program.* `R/convert_score.R` with `R/convert_data.R`; `selftest` compares it with a slow calculation, checks that new answers of old models change nothing, and gives every refusal and every outcome once. The whole run was tried with made-up new answers. That found two faults (a link without a usable cut, missing names on the MMLU links), corrected before any real error was read.
+- *Rules.* `notes/rules_convert.md`, read by a review, which was told first what had been seen on MMBench (R-137). It signed with changes, all in: the old models are described as released some months earlier (a median of 4 months before the cut), the name of the link and both shares stand in every sentence, a row with sure dates only, a row without the broken runs at every cut. No old model is refused one by one on either deciding link; this needs old answers only and was known before the freeze.
+- *What the numbers can show* (`R/convert_power.R`, made-up errors on the real lists): with nothing wrong, under 80% on at least one link in 7% of cases, and MMBench refused for its width in 22%. The limit of 5 points stays.
+
 ### Next
 
 | | Needs |

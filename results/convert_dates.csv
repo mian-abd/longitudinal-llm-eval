@@ -1,0 +1,492 @@
+model,developer,base_model,base_date,page_date,source,sure
+0-hero/Matter-0.2-7B-DPO,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-04-13,https://huggingface.co/0-hero/Matter-0.2-7B-DPO,yes
+01-ai/Yi-1.5-34B,01.AI,01-ai/Yi-1.5-34B,2024-05-13,2024-05-11,https://github.com/01-ai/Yi,yes
+01-ai/Yi-1.5-34B-32K,01.AI,01-ai/Yi-1.5-34B-32K,2024-05-13,2024-05-15,https://github.com/01-ai/Yi,no
+01-ai/Yi-1.5-34B-Chat-16K,01.AI,01-ai/Yi-1.5-34B,2024-05-13,2024-05-15,https://huggingface.co/01-ai/Yi-1.5-34B-Chat-16K,yes
+01-ai/Yi-1.5-6B,01.AI,01-ai/Yi-1.5-6B,2024-05-13,2024-05-11,https://github.com/01-ai/Yi,yes
+01-ai/Yi-1.5-6B-Chat,01.AI,01-ai/Yi-1.5-6B,2024-05-13,2024-05-11,https://huggingface.co/01-ai/Yi-1.5-6B-Chat,yes
+01-ai/Yi-1.5-9B,01.AI,01-ai/Yi-1.5-9B,2024-05-13,2024-05-11,https://github.com/01-ai/Yi,yes
+01-ai/Yi-1.5-9B-32K,01.AI,01-ai/Yi-1.5-9B-32K,2024-05-13,2024-05-15,https://github.com/01-ai/Yi,no
+01-ai/Yi-1.5-9B-Chat,01.AI,01-ai/Yi-1.5-9B,2024-05-13,2024-05-10,https://huggingface.co/01-ai/Yi-1.5-9B-Chat,yes
+01-ai/Yi-1.5-9B-Chat-16K,01.AI,01-ai/Yi-1.5-9B,2024-05-13,2024-05-15,https://huggingface.co/01-ai/Yi-1.5-9B-Chat-16K,yes
+01-ai/Yi-34B-Chat,01.AI,01-ai/Yi-34B,2023-11-02,2023-11-22,https://huggingface.co/01-ai/Yi-34B-Chat,yes
+01-ai/Yi-9B,01.AI,01-ai/Yi-9B,2024-03-06,2024-03-01,https://github.com/01-ai/Yi,yes
+152334H/miqu-1-70b-sf,Meta,Mistral AI miqu-1-70b,2024-01-28,2024-01-30,https://venturebeat.com/business/mistral-ceo-confirms-leak-of-new-open-source-ai-model-nearing-gpt-4-performance,no
+4season/final_model_test_v2,Shanghai AI Laboratory,saltlux/luxia-21.4b,2024-03-12,2024-05-20,https://huggingface.co/4season/final_model_test_v2,no
+AbacusResearch/Jallabi-34B,01.AI,01-ai/Yi-34B,2023-11-02,2024-03-01,https://huggingface.co/AbacusResearch/Jallabi-34B,yes
+Artples/L-MChat-7b,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-04-02,https://huggingface.co/Artples/L-MChat-7b,yes
+Artples/L-MChat-Small,Microsoft,microsoft/phi-2,2023-12-12,2024-04-11,https://huggingface.co/Artples/L-MChat-Small,yes
+Azure99/blossom-v5-32b,Alibaba (Qwen),Qwen/Qwen1.5-32B,2024-04-02,2024-04-29,https://huggingface.co/Azure99/blossom-v5-32b,yes
+Azure99/blossom-v5-llama3-8b,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-20,https://huggingface.co/Azure99/blossom-v5-llama3-8b,yes
+Azure99/blossom-v5.1-34b,01.AI,01-ai/Yi-1.5-34B,2024-05-13,2024-05-19,https://huggingface.co/Azure99/blossom-v5.1-34b,yes
+BAAI/Aquila2-34B,BAAI,BAAI/Aquila2-34B,2023-10-12,2023-10-12,https://github.com/FlagAI-Open/Aquila2,yes
+BEE-spoke-data/Meta-Llama-3-8Bee,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-28,https://huggingface.co/BEE-spoke-data/Meta-Llama-3-8Bee,yes
+Ba2han/Llama-Phi-3_DoRA,Microsoft,microsoft/Phi-3-mini-4k-instruct,2024-04-23,2024-05-15,https://huggingface.co/Ba2han/Llama-Phi-3_DoRA,no
+BramVanroy/GEITje-7B-ultra,Mistral AI,Rijgersberg/GEITje-7B,2023-12-02,2024-01-27,https://huggingface.co/BramVanroy/GEITje-7B-ultra,yes
+CausalLM/34b-beta,01.AI,01-ai/Yi-34B,2023-11,2024-02-06,https://huggingface.co/CausalLM/34b-beta,no
+Changgil/K2S3-v0.1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-04-29,https://huggingface.co/Changgil/K2S3-v0.1,yes
+CohereForAI/aya-23-8B,Cohere,CohereForAI/aya-23-8B,2024-05-23,2024-05-19,https://cohere.com/blog/aya23,no
+CohereForAI/c4ai-command-r-plus,Cohere,CohereForAI/c4ai-command-r-plus,2024-04-04,2024-04-03,https://cohere.com/blog/command-r-plus-microsoft-azure,yes
+CohereForAI/c4ai-command-r-v01,Cohere,CohereForAI/c4ai-command-r-v01,2024-03-11,2024-03-11,https://huggingface.co/CohereForAI/c4ai-command-r-v01,no
+Corianas/Neural-Mistral-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-05,https://huggingface.co/Corianas/Neural-Mistral-7B,yes
+Danielbrdz/Barcenas-Llama3-8b-ORPO,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-29,https://huggingface.co/Danielbrdz/Barcenas-Llama3-8b-ORPO,yes
+Deci/DeciCoder-1b,Deci,Deci/DeciCoder-1b,2023-08,2023-08-16,https://huggingface.co/Deci/DeciCoder-1b,no
+Deci/DeciLM-7B,Deci,Deci/DeciLM-7B,2023-12,2023-12-10,https://huggingface.co/Deci/DeciLM-7B,no
+Deci/DeciLM-7B-instruct,Deci,Deci/DeciLM-7B,2023-12,2023-12-10,https://huggingface.co/Deci/DeciLM-7B-instruct,no
+DrNicefellow/GPT-2-Large-115k-steps,DrNicefellow,DrNicefellow/GPT-2-Large-115k-steps,2024-05,2024-05-07,https://huggingface.co/DrNicefellow/GPT-2-Large-115k-steps,no
+EleutherAI/gpt-j-6b,EleutherAI,EleutherAI/gpt-j-6b,2021-06-04,2022-03-02,https://arankomatsuzaki.wordpress.com/2021/06/04/gpt-j/,yes
+EleutherAI/gpt-neo-2.7B,EleutherAI,EleutherAI/gpt-neo-2.7B,2021-03-21,2022-03-02,https://zenodo.org/record/5297715,yes
+EleutherAI/gpt-neox-20b,EleutherAI,EleutherAI/gpt-neox-20b,2022-02-09,2022-04-07,https://blog.eleuther.ai/announcing-20b/,yes
+EleutherAI/pythia-1.4b,EleutherAI,EleutherAI/pythia-1.4b,2023-02,2023-02-09,https://huggingface.co/EleutherAI/pythia-1.4b,no
+EleutherAI/pythia-12b,EleutherAI,EleutherAI/pythia-12b,2023-02,2023-02-28,https://huggingface.co/EleutherAI/pythia-12b,no
+EleutherAI/pythia-6.9b-deduped,EleutherAI,EleutherAI/pythia-6.9b-deduped,2023-02,2023-02-25,https://huggingface.co/EleutherAI/pythia-6.9b-deduped,no
+Eric111/CatunaMayo,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-02-15,https://huggingface.co/Eric111/CatunaMayo,no
+Eric111/CatunaMayo-DPO,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-02-21,https://huggingface.co/Eric111/CatunaMayo-DPO,no
+Gryphe/Pantheon-RP-1.0-8b-Llama-3,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-08,https://huggingface.co/Gryphe/Pantheon-RP-1.0-8b-Llama-3,yes
+HuggingFaceFW/ablation-model-fineweb-v1,Hugging Face,HuggingFaceFW/ablation-model-fineweb-v1,2024-04,2024-04-20,https://huggingface.co/HuggingFaceFW/ablation-model-fineweb-v1,no
+HuggingFaceH4/zephyr-7b-beta,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-26,https://huggingface.co/HuggingFaceH4/zephyr-7b-beta,yes
+HuggingFaceH4/zephyr-7b-gemma-v0.1,Google,google/gemma-7b,2024-02-21,2024-03-01,https://huggingface.co/HuggingFaceH4/zephyr-7b-gemma-v0.1,yes
+HuggingFaceTB/cosmo-1b,Hugging Face,HuggingFaceTB/cosmo-1b,2024-02,2024-02-19,https://huggingface.co/HuggingFaceTB/cosmo-1b,no
+Intel/neural-chat-7b-v3,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-25,https://huggingface.co/Intel/neural-chat-7b-v3,yes
+Intel/neural-chat-7b-v3-1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-11-14,https://huggingface.co/Intel/neural-chat-7b-v3-1,yes
+Intel/neural-chat-7b-v3-2,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-11-21,https://huggingface.co/Intel/neural-chat-7b-v3-2,yes
+Intel/neural-chat-7b-v3-3,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-09,https://huggingface.co/Intel/neural-chat-7b-v3-3,yes
+Josephgflowers/Cinder-Phi-2-V1-F16-gguf,Microsoft,microsoft/phi-2,2023-12-12,2024-02-25,https://huggingface.co/Josephgflowers/Cinder-Phi-2-V1-F16-gguf,no
+Kquant03/CognitiveFusion2-4x7B-BF16,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-04-06,https://huggingface.co/Kquant03/CognitiveFusion2-4x7B-BF16,no
+Kukedlc/NeuralExperiment-7b-MagicCoder-v7.5,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-07,https://huggingface.co/Kukedlc/NeuralExperiment-7b-MagicCoder-v7.5,no
+Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-11,https://huggingface.co/Kukedlc/NeuralLLaMa-3-8b-DT-v0.1,yes
+Kukedlc/NeuralLLaMa-3-8b-ORPO-v0.3,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-14,https://huggingface.co/Kukedlc/NeuralLLaMa-3-8b-ORPO-v0.3,no
+Kukedlc/NeuralSynthesis-7B-v0.1,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-04-06,https://huggingface.co/Kukedlc/NeuralSynthesis-7B-v0.1,no
+Kukedlc/NeuralSynthesis-7B-v0.3,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-04-07,https://huggingface.co/Kukedlc/NeuralSynthesis-7B-v0.3,no
+Kukedlc/NeuralSynthesis-7b-v0.4-slerp,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-04-12,https://huggingface.co/Kukedlc/NeuralSynthesis-7b-v0.4-slerp,no
+Kunhao/pile-7b-250b-tokens,Kunhao,Kunhao/pile-7b-250b-tokens,2023-08,2023-08-17,https://huggingface.co/Kunhao/pile-7b-250b-tokens,no
+LLM360/Amber,LLM360,LLM360/Amber,2023-12-11,2023-12-07,https://arxiv.org/abs/2312.06550,yes
+LLM360/K2,LLM360,LLM360/K2,2024-05-29,2024-04-17,https://www.llm360.ai/news/several-new-releases-to-further-our-mission.html,yes
+MTSAIR/MultiVerse_70B,Alibaba (Qwen),Qwen/Qwen-72B,2023-11-30,2024-03-25,https://huggingface.co/MTSAIR/MultiVerse_70B,no
+MaziyarPanahi/Calme-4x7B-MoE-v0.1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-03-17,https://huggingface.co/MaziyarPanahi/Calme-4x7B-MoE-v0.1,yes
+MaziyarPanahi/Calme-4x7B-MoE-v0.2,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-03-17,https://huggingface.co/MaziyarPanahi/Calme-4x7B-MoE-v0.2,yes
+MaziyarPanahi/Llama-3-8B-Instruct-v0.8,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-01,https://huggingface.co/MaziyarPanahi/Llama-3-8B-Instruct-v0.8,yes
+MaziyarPanahi/Llama-3-8B-Instruct-v0.9,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-30,https://huggingface.co/MaziyarPanahi/Llama-3-8B-Instruct-v0.9,yes
+NTQAI/Nxcode-CQ-7B-orpo,Alibaba (Qwen),Qwen/CodeQwen1.5-7B,2024-04-16,2024-04-24,https://huggingface.co/NTQAI/Nxcode-CQ-7B-orpo,yes
+NYTK/PULI-LlumiX-32K,Meta,NYTK/PULI-LlumiX-32K,2024-03-12,2024-03-12,https://huggingface.co/NYTK/PULI-LlumiX-32K,yes
+Nekochu/Luminia-13B-v3,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2024-03-18,https://huggingface.co/Nekochu/Luminia-13B-v3,yes
+NousResearch/Hermes-2-Pro-Llama-3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-30,https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B,yes
+NousResearch/Hermes-2-Pro-Mistral-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-03-11,https://huggingface.co/NousResearch/Hermes-2-Pro-Mistral-7B,yes
+NousResearch/Hermes-2-Theta-Llama-3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-05,https://huggingface.co/NousResearch/Hermes-2-Theta-Llama-3-8B,yes
+NousResearch/Nous-Hermes-2-Mistral-7B-DPO,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-18,https://huggingface.co/NousResearch/Nous-Hermes-2-Mistral-7B-DPO,yes
+NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2024-01-11,https://huggingface.co/NousResearch/Nous-Hermes-2-Mixtral-8x7B-DPO,no
+NousResearch/Nous-Hermes-2-SOLAR-10.7B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-01-01,https://huggingface.co/NousResearch/Nous-Hermes-2-SOLAR-10.7B,yes
+NousResearch/Nous-Hermes-llama-2-7b,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-07-25,https://huggingface.co/NousResearch/Nous-Hermes-llama-2-7b,yes
+NucleusAI/nucleus-22B-token-500B,Nucleus.AI,NucleusAI/nucleus-22B-token-500B,2023-10,2023-10-06,https://huggingface.co/NucleusAI/nucleus-22B-token-500B,no
+Open-Orca/Mistral-7B-OpenOrca,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-09-29,https://huggingface.co/Open-Orca/Mistral-7B-OpenOrca,yes
+OpenBuddy/openbuddy-llama3-8b-v21.1-8k,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-20,https://huggingface.co/OpenBuddy/openbuddy-llama3-8b-v21.1-8k,yes
+OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2024-02-12,https://huggingface.co/OpenBuddy/openbuddy-mixtral-7bx8-v18.1-32k,no
+Qwen/Qwen1.5-0.5B,Alibaba (Qwen),Qwen/Qwen1.5-0.5B,2024-02-04,2024-01-22,https://qwenlm.github.io/blog/qwen1.5/,yes
+Qwen/Qwen1.5-1.8B,Alibaba (Qwen),Qwen/Qwen1.5-1.8B,2024-02-04,2024-01-22,https://qwenlm.github.io/blog/qwen1.5/,yes
+Qwen/Qwen1.5-1.8B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-1.8B,2024-02-04,2024-01-30,https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat,yes
+Qwen/Qwen1.5-110B,Alibaba (Qwen),Qwen/Qwen1.5-110B,2024-04-25,2024-04-25,https://qwenlm.github.io/blog/qwen1.5-110b/,yes
+Qwen/Qwen1.5-110B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-110B,2024-04-25,2024-04-25,https://huggingface.co/Qwen/Qwen1.5-110B-Chat,yes
+Qwen/Qwen1.5-14B,Alibaba (Qwen),Qwen/Qwen1.5-14B,2024-02-04,2024-01-22,https://qwenlm.github.io/blog/qwen1.5/,yes
+Qwen/Qwen1.5-14B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-14B,2024-02-04,2024-01-30,https://huggingface.co/Qwen/Qwen1.5-14B-Chat,yes
+Qwen/Qwen1.5-32B,Alibaba (Qwen),Qwen/Qwen1.5-32B,2024-04-02,2024-04-01,https://qwenlm.github.io/blog/qwen1.5-32b/,yes
+Qwen/Qwen1.5-32B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-32B,2024-04-02,2024-04-03,https://huggingface.co/Qwen/Qwen1.5-32B-Chat,yes
+Qwen/Qwen1.5-4B,Alibaba (Qwen),Qwen/Qwen1.5-4B,2024-02-04,2024-01-22,https://qwenlm.github.io/blog/qwen1.5/,yes
+Qwen/Qwen1.5-4B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-4B,2024-02-04,2024-01-30,https://huggingface.co/Qwen/Qwen1.5-4B-Chat,yes
+Qwen/Qwen1.5-7B,Alibaba (Qwen),Qwen/Qwen1.5-7B,2024-02-04,2024-01-22,https://qwenlm.github.io/blog/qwen1.5/,yes
+Qwen/Qwen1.5-7B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-7B,2024-02-04,2024-01-30,https://huggingface.co/Qwen/Qwen1.5-7B-Chat,yes
+Qwen/Qwen1.5-MoE-A2.7B,Alibaba (Qwen),Qwen/Qwen1.5-MoE-A2.7B,2024-03-28,2024-02-29,https://qwenlm.github.io/blog/qwen-moe/,yes
+Qwen/Qwen1.5-MoE-A2.7B-Chat,Alibaba (Qwen),Qwen/Qwen1.5-MoE-A2.7B,2024-03-28,2024-03-14,https://huggingface.co/Qwen/Qwen1.5-MoE-A2.7B-Chat,yes
+Qwen/Qwen2-0.5B,Alibaba (Qwen),Qwen/Qwen2-0.5B,2024-06-07,2024-05-31,https://qwenlm.github.io/blog/qwen2/,yes
+Qwen/Qwen2-1.5B,Alibaba (Qwen),Qwen/Qwen2-1.5B,2024-06-07,2024-05-31,https://qwenlm.github.io/blog/qwen2/,yes
+Qwen/Qwen2-72B,Alibaba (Qwen),Qwen/Qwen2-72B,2024-06-07,2024-05-22,https://qwenlm.github.io/blog/qwen2/,yes
+Qwen/Qwen2-7B,Alibaba (Qwen),Qwen/Qwen2-7B,2024-06-07,2024-06-04,https://qwenlm.github.io/blog/qwen2/,yes
+RWKV/rwkv-4-14b-pile,RWKV,BlinkDL/rwkv-4-pile-14b,2022-10-20,2023-05-05,https://huggingface.co/RWKV/rwkv-4-14b-pile,yes
+RWKV/rwkv-4-1b5-pile,RWKV,BlinkDL/rwkv-4-pile-1b5,2022-08-20,2023-05-04,https://huggingface.co/RWKV/rwkv-4-1b5-pile,yes
+RWKV/rwkv-4-3b-pile,RWKV,BlinkDL/rwkv-4-pile-3b,2022-09-15,2023-05-04,https://huggingface.co/RWKV/rwkv-4-3b-pile,yes
+RWKV/rwkv-4-430m-pile,RWKV,BlinkDL/rwkv-4-pile-430m,2022-08-17,2023-05-04,https://huggingface.co/RWKV/rwkv-4-430m-pile,yes
+RWKV/rwkv-4-7b-pile,RWKV,BlinkDL/rwkv-4-pile-7b,2022-09-21,2023-05-05,https://huggingface.co/RWKV/rwkv-4-7b-pile,yes
+RaoFoundation/774M-03_09_2024,RaoFoundation,RaoFoundation/774M-03_09_2024,2024-03,2024-03-10,https://huggingface.co/RaoFoundation/774M-03_09_2024,no
+RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,Mistral AI,unknown,"",2024-01-21,https://huggingface.co/RubielLabarta/LogoS-7Bx2-MoE-13B-v0.2,no
+Salesforce/codegen-16B-nl,Salesforce,Salesforce/codegen-16B-nl,2022-03-25,2022-04-13,https://arxiv.org/abs/2203.13474,no
+Salesforce/codegen-6B-multi,Salesforce,Salesforce/codegen-6B-multi,2022-03-25,2022-04-13,https://arxiv.org/abs/2203.13474,no
+Salesforce/codegen-6B-nl,Salesforce,Salesforce/codegen-6B-nl,2022-03-25,2022-04-13,https://arxiv.org/abs/2203.13474,no
+SanjiWatsuki/Kunoichi-DPO-v2-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-01-13,https://huggingface.co/SanjiWatsuki/Kunoichi-DPO-v2-7B,no
+SanjiWatsuki/Silicon-Maid-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-27,https://huggingface.co/SanjiWatsuki/Silicon-Maid-7B,no
+Sao10K/Fimbulvetr-11B-v2,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-02-06,https://huggingface.co/Sao10K/Fimbulvetr-11B-v2,no
+SeaLLMs/SeaLLM-7B-v2.5,Google,google/gemma-7b,2024-02-21,2024-04-03,https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5,yes
+Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,Google,google/gemma-2b,2024-02-21,2024-03-17,https://huggingface.co/Telugu-LLM-Labs/Indic-gemma-2b-finetuned-sft-Navarasa-2.0,yes
+Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,Google,google/gemma-7b,2024-02-21,2024-03-17,https://huggingface.co/Telugu-LLM-Labs/Indic-gemma-7b-finetuned-sft-Navarasa-2.0,yes
+TencentARC/LLaMA-Pro-8B,Meta,TencentARC/LLaMA-Pro-8B,2024-01-05,2024-01-05,https://huggingface.co/TencentARC/LLaMA-Pro-8B,yes
+TencentARC/LLaMA-Pro-8B-Instruct,Meta,TencentARC/LLaMA-Pro-8B,2024-01-05,2024-01-06,https://huggingface.co/TencentARC/LLaMA-Pro-8B-Instruct,yes
+TencentARC/Mistral_Pro_8B_v0.1,Mistral AI,TencentARC/Mistral_Pro_8B_v0.1,2024-02-22,2024-02-22,https://huggingface.co/TencentARC/Mistral_Pro_8B_v0.1,yes
+TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T,TinyLlama (SUTD),TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T,2023-12,2023-12-28,https://huggingface.co/TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T,no
+VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-19,https://huggingface.co/VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct,yes
+VAGOsolutions/SauerkrautLM-7b-LaserChat,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-05,https://huggingface.co/VAGOsolutions/SauerkrautLM-7b-LaserChat,yes
+VAGOsolutions/SauerkrautLM-Gemma-2b,Google,google/gemma-2b,2024-02-21,2024-03-06,https://huggingface.co/VAGOsolutions/SauerkrautLM-Gemma-2b,yes
+VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2023-12-15,https://huggingface.co/VAGOsolutions/SauerkrautLM-Mixtral-8x7B-Instruct,no
+VAGOsolutions/SauerkrautLM-SOLAR-Instruct,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-20,https://huggingface.co/VAGOsolutions/SauerkrautLM-SOLAR-Instruct,yes
+ValiantLabs/Llama3-70B-Fireplace,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-05-09,https://huggingface.co/ValiantLabs/Llama3-70B-Fireplace,yes
+Weyaxi/Bagel-Hermes-2x34B,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-01-12,https://huggingface.co/Weyaxi/Bagel-Hermes-2x34B,yes
+Weyaxi/Bagel-Hermes-34B-Slerp,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-01-12,https://huggingface.co/Weyaxi/Bagel-Hermes-34B-Slerp,yes
+Weyaxi/Einstein-v4-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-22,https://huggingface.co/Weyaxi/Einstein-v4-7B,yes
+Weyaxi/Einstein-v6.1-Llama3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-19,https://huggingface.co/Weyaxi/Einstein-v6.1-Llama3-8B,yes
+Weyaxi/SauerkrautLM-UNA-SOLAR-Instruct,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-21,https://huggingface.co/Weyaxi/SauerkrautLM-UNA-SOLAR-Instruct,yes
+Writer/palmyra-base,Writer,Writer/palmyra-base,2023-02,2023-02-03,https://huggingface.co/Writer/palmyra-base,no
+Writer/palmyra-large,Writer,Writer/palmyra-large,2023-01,2023-01-06,https://huggingface.co/Writer/palmyra-large,no
+Yuma42/KangalKhan-RawRuby-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-17,https://huggingface.co/Yuma42/KangalKhan-RawRuby-7B,yes
+abacusai/Liberated-Qwen1.5-14B,Alibaba (Qwen),Qwen/Qwen1.5-14B,2024-02-04,2024-03-05,https://huggingface.co/abacusai/Liberated-Qwen1.5-14B,yes
+abacusai/Llama-3-Smaug-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-19,https://huggingface.co/abacusai/Llama-3-Smaug-8B,yes
+abacusai/Smaug-34B-v0.1,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-01-25,https://huggingface.co/abacusai/Smaug-34B-v0.1,yes
+abacusai/Smaug-72B-v0.1,Alibaba (Qwen),Qwen/Qwen-72B,2023-11-30,2024-02-02,https://huggingface.co/abacusai/Smaug-72B-v0.1,yes
+abacusai/Smaug-Mixtral-v0.1,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2024-02-18,https://huggingface.co/abacusai/Smaug-Mixtral-v0.1,no
+abacusai/bigstral-12b-32k,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-06,https://huggingface.co/abacusai/bigstral-12b-32k,yes
+abacusai/bigyi-15b,01.AI,01-ai/Yi-9B,2024-03-06,2024-03-06,https://huggingface.co/abacusai/bigyi-15b,yes
+abhishek/autotrain-llama3-70b-orpo-v1,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-05-02,https://huggingface.co/abhishek/autotrain-llama3-70b-orpo-v1,no
+abhishek/autotrain-llama3-70b-orpo-v2,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-05-04,https://huggingface.co/abhishek/autotrain-llama3-70b-orpo-v2,no
+adamo1139/Yi-34B-200K-AEZAKMI-v2,01.AI,01-ai/Yi-34B-200K,2023-11-05,2023-12-13,https://huggingface.co/adamo1139/Yi-34B-200K-AEZAKMI-v2,yes
+ahxt/LiteLlama-460M-1T,ahxt (LiteLlama),ahxt/LiteLlama-460M-1T,2024-01,2024-01-07,https://huggingface.co/ahxt/LiteLlama-460M-1T,no
+ai4bharat/Airavata,Meta,sarvamai/OpenHathi-7B-Hi-v0.1-Base,2023-12-13,2024-01-13,https://ai4bharat.github.io/airavata/,yes
+allenai/OLMo-1.7-7B-hf,Allen Institute for AI,allenai/OLMo-1.7-7B-hf,2024-04-17,2024-04-17,https://huggingface.co/allenai/OLMo-1.7-7B-hf,no
+allenai/OLMo-1B-hf,Allen Institute for AI,allenai/OLMo-1B-hf,2024-02-01,2024-04-12,https://arxiv.org/abs/2402.00838,yes
+allenai/OLMo-7B-hf,Allen Institute for AI,allenai/OLMo-7B-hf,2024-02-01,2024-04-12,https://arxiv.org/abs/2402.00838,yes
+allknowingroger/LimyQstar-7B-slerp,Mistral AI,unknown,"",2024-03-23,https://huggingface.co/allknowingroger/LimyQstar-7B-slerp,no
+allknowingroger/Meme-7B-slerp,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-22,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/Meme-7B-slerp,no
+allknowingroger/MultiCalm-7B-slerp,Mistral AI,unknown,"",2024-05-19,https://huggingface.co/allknowingroger/MultiCalm-7B-slerp,no
+allknowingroger/MultiverseEx26-7B-slerp,Mistral AI,unknown,"",2024-03-30,"https://llm-explorer.com/model/allknowingroger%2FMultiverseEx26-7B-slerp,4bYiMOSFPjurZ1xqPvUoEr",no
+allknowingroger/NeuralWestSeverus-7B-slerp,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-16,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/NeuralWestSeverus-7B-slerp,no
+allknowingroger/Neuralcoven-7B-slerp,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-17,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/Neuralcoven-7B-slerp,no
+allknowingroger/Neuralmultiverse-7B-slerp,Mistral AI,unknown,"",2024-05-17,https://huggingface.co/allknowingroger/Neuralmultiverse-7B-slerp,no
+allknowingroger/ROGERphi-7B-slerp,Mistral AI,unknown,"",2024-03-20,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/ROGERphi-7B-slerp,no
+allknowingroger/Strangecoven-7B-slerp,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-16,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/Strangecoven-7B-slerp,yes
+allknowingroger/WestlakeMaziyar-7B-slerp,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-05-16,http://web.archive.org/web/2024/https://huggingface.co/allknowingroger/WestlakeMaziyar-7B-slerp,no
+allknowingroger/limyClown-7B-slerp,Mistral AI,unknown,"",2024-03-23,https://huggingface.co/allknowingroger/limyClown-7B-slerp,no
+altomek/YiSM-34B-0rn,01.AI,01-ai/Yi-1.5-34B,2024-05-13,2024-05-26,https://huggingface.co/altomek/YiSM-34B-0rn,yes
+argilla/notus-7b-v1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-11-16,https://huggingface.co/argilla/notus-7b-v1,yes
+argilla/notux-8x7b-v1,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2023-12-12,https://huggingface.co/argilla/notux-8x7b-v1,no
+automerger/YamshadowExperiment28-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-18,https://huggingface.co/automerger/YamshadowExperiment28-7B,no
+beowolx/CodeNinja-1.0-OpenChat-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-20,https://huggingface.co/beowolx/CodeNinja-1.0-OpenChat-7B,yes
+bigcode/starcoder2-15b,BigCode,bigcode/starcoder2-15b,2024-02-28,2024-02-20,https://huggingface.co/blog/starcoder2,yes
+bigcode/starcoder2-3b,BigCode,bigcode/starcoder2-3b,2024-02-28,2023-11-29,https://huggingface.co/blog/starcoder2,yes
+bigcode/starcoder2-7b,BigCode,bigcode/starcoder2-7b,2024-02-28,2024-02-20,https://huggingface.co/blog/starcoder2,yes
+bigcode/starcoderbase,BigCode,bigcode/starcoderbase,2023-05-04,2023-05-03,https://huggingface.co/blog/starcoder,yes
+bigcode/starcoderbase-1b,BigCode,bigcode/starcoderbase-1b,2023-07,2023-07-03,https://arxiv.org/abs/2305.06161,no
+bigcode/starcoderbase-7b,BigCode,bigcode/starcoderbase-7b,2023-07,2023-07-26,https://arxiv.org/abs/2305.06161,no
+bigscience/bloom,BigScience,bigscience/bloom,2022-07-12,2022-05-19,https://arxiv.org/abs/2211.05100,no
+bigscience/bloom-1b1,BigScience,bigscience/bloom-1b1,2022-07-12,2022-05-19,https://arxiv.org/abs/2211.05100,no
+bigscience/bloom-560m,BigScience,bigscience/bloom-560m,2022-07-12,2022-05-19,https://arxiv.org/abs/2211.05100,no
+bigscience/bloom-7b1,BigScience,bigscience/bloom-7b1,2022-07-12,2022-05-19,https://arxiv.org/abs/2211.05100,no
+bit-dny/MindLLM,Beijing Inst. of Technology,bit-dny/MindLLM,2023-12,2023-12-17,https://huggingface.co/bit-dny/MindLLM,no
+budecosystem/boomer-1b,Bud Ecosystem,budecosystem/boomer-1b,2023-10,2023-10-03,https://huggingface.co/budecosystem/boomer-1b,no
+cerebras/Cerebras-GPT-1.3B,Cerebras,cerebras/Cerebras-GPT-1.3B,2023-03-28,2023-03-20,https://www.cerebras.ai/blog/cerebras-gpt-a-family-of-open-compute-efficient-large-language-models,yes
+cerebras/Cerebras-GPT-13B,Cerebras,cerebras/Cerebras-GPT-13B,2023-03-28,2023-03-20,https://www.cerebras.ai/blog/cerebras-gpt-a-family-of-open-compute-efficient-large-language-models,yes
+cerebras/Cerebras-GPT-2.7B,Cerebras,cerebras/Cerebras-GPT-2.7B,2023-03-28,2023-03-20,https://www.cerebras.ai/blog/cerebras-gpt-a-family-of-open-compute-efficient-large-language-models,yes
+cerebras/Cerebras-GPT-6.7B,Cerebras,cerebras/Cerebras-GPT-6.7B,2023-03-28,2023-03-20,https://www.cerebras.ai/blog/cerebras-gpt-a-family-of-open-compute-efficient-large-language-models,yes
+chargoddard/internlm2-20b-llama,Shanghai AI Laboratory,internlm/internlm2-20b,2024-01-17,2024-01-18,https://huggingface.co/chargoddard/internlm2-20b-llama,yes
+chargoddard/internlm2-7b-llama,Shanghai AI Laboratory,internlm/internlm2-base-7b,2024-01-17,2024-01-18,https://huggingface.co/chargoddard/internlm2-7b-llama,no
+cloudyu/Mixtral_11Bx2_MoE_19B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-31,https://huggingface.co/cloudyu/Mixtral_11Bx2_MoE_19B,yes
+cloudyu/Mixtral_34Bx2_MoE_60B,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-01-05,https://huggingface.co/cloudyu/Mixtral_34Bx2_MoE_60B,yes
+cloudyu/Mixtral_7Bx2_MoE,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-22,https://huggingface.co/cloudyu/Mixtral_7Bx2_MoE,no
+cloudyu/Yi-34Bx2-MoE-60B-DPO,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-01-23,https://huggingface.co/cloudyu/Yi-34Bx2-MoE-60B-DPO,yes
+cognitivecomputations/dolphin-2.9-llama3-8b,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-20,https://huggingface.co/cognitivecomputations/dolphin-2.9-llama3-8b,yes
+cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,01.AI,01-ai/Yi-1.5-9B,2024-05-13,2024-05-18,https://huggingface.co/cognitivecomputations/dolphin-2.9.1-yi-1.5-9b,yes
+cognitivecomputations/yayi2-30b-llama,Wenge Research,wenge-research/yayi2-30b,2023-12-22,2023-12-31,https://huggingface.co/cognitivecomputations/yayi2-30b-llama,no
+croissantllm/CroissantLLMBase,CroissantLLM,croissantllm/CroissantLLMBase,2024-02-01,2024-01-09,https://arxiv.org/abs/2402.00786,no
+databricks/dbrx-base,Databricks (MosaicML),databricks/dbrx-base,2024-03-27,2024-03-26,https://www.databricks.com/blog/introducing-dbrx-new-state-art-open-llm,yes
+deepseek-ai/deepseek-coder-6.7b-base,DeepSeek,deepseek-ai/deepseek-coder-6.7b-base,2023-11-02,2023-10-23,https://arxiv.org/abs/2401.14196,no
+deepseek-ai/deepseek-llm-67b-base,DeepSeek,deepseek-ai/deepseek-llm-67b-base,2023-11-29,2023-11-29,https://arxiv.org/abs/2401.02954,no
+deepseek-ai/deepseek-llm-67b-chat,DeepSeek,deepseek-ai/deepseek-llm-67b-base,2023-11-29,2023-11-29,https://huggingface.co/deepseek-ai/deepseek-llm-67b-chat,no
+deepseek-ai/deepseek-llm-7b-chat,DeepSeek,deepseek-ai/deepseek-llm-7b-base,2023-11-29,2023-11-29,https://huggingface.co/deepseek-ai/deepseek-llm-7b-chat,no
+deepseek-ai/deepseek-moe-16b-base,DeepSeek,deepseek-ai/deepseek-moe-16b-base,2024-01-11,2024-01-08,https://arxiv.org/abs/2401.06066,yes
+devingulliver/llama-pile-350b,devingulliver,HuggingFaceFW/ablation-model-the-pile,2024-04,2024-04-22,https://huggingface.co/devingulliver/llama-pile-350b,no
+dfurman/Llama-3-70B-Orpo-v0.1,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-04-26,https://huggingface.co/dfurman/Llama-3-70B-Orpo-v0.1,yes
+dfurman/Llama-3-8B-Orpo-v0.1,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-26,https://huggingface.co/dfurman/Llama-3-8B-Orpo-v0.1,yes
+dreamgen/WizardLM-2-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-04-16,https://huggingface.co/dreamgen/WizardLM-2-7B,yes
+duoqi/Nanbeige-16B-Base-Llama,Nanbeige,Nanbeige/Nanbeige-16B-Base,2023-11-01,"",https://model.aibase.com/models/details/1915693820873957378,no
+dzakwan/dzakwan-MoE-4x7b-Beta,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-26,http://web.archive.org/web/2024/https://huggingface.co/dzakwan/dzakwan-MoE-4x7b-Beta,no
+euclaise/ReMask-3B,Stability AI,stabilityai/stablelm-3b-4e1t,2023-09-29,2024-03-28,https://huggingface.co/euclaise/ReMask-3B,no
+failspy/Llama-3-8B-Instruct-MopeyMule,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-30,https://huggingface.co/failspy/Llama-3-8B-Instruct-MopeyMule,yes
+failspy/Llama-3-8B-Instruct-abliterated,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-07,https://huggingface.co/failspy/Llama-3-8B-Instruct-abliterated,yes
+failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-20,https://huggingface.co/failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,yes
+failspy/Phi-3-medium-4k-instruct-abliterated-v3,Microsoft,microsoft/Phi-3-medium-4k-instruct,2024-05-21,2024-05-22,https://huggingface.co/failspy/Phi-3-medium-4k-instruct-abliterated-v3,yes
+failspy/llama-3-70B-Instruct-abliterated,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-05-07,https://huggingface.co/failspy/llama-3-70B-Instruct-abliterated,yes
+fblgit/UNA-SimpleSmaug-34b-v1beta,01.AI,01-ai/Yi-34B-200K,2023-11-05,2024-02-05,https://huggingface.co/fblgit/UNA-SimpleSmaug-34b-v1beta,yes
+fblgit/UNA-TheBeagle-7b-v1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-01-09,https://huggingface.co/fblgit/UNA-TheBeagle-7b-v1,no
+fblgit/UNA-ThePitbull-21.4B-v2,Shanghai AI Laboratory,saltlux/luxia-21.4b,2024-03-12,2024-05-28,https://huggingface.co/saltlux/luxia-21.4b-alignment-v1.2,no
+fblgit/una-cybertron-7b-v2-bf16,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-02,https://huggingface.co/fblgit/una-cybertron-7b-v2-bf16,no
+fhai50032/RolePlayLake-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-01-29,https://huggingface.co/fhai50032/RolePlayLake-7B,no
+flammenai/Mahou-1.2a-llama3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-25,https://huggingface.co/flammenai/Mahou-1.2a-llama3-8B,yes
+flammenai/Mahou-1.2a-mistral-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-18,https://huggingface.co/flammenai/Mahou-1.2a-mistral-7B,no
+freewheelin/free-evo-qwen72b-v0.8-re,Alibaba (Qwen),Qwen/Qwen1.5-72B,2024-02-04,2024-05-02,https://huggingface.co/freewheelin/free-evo-qwen72b-v0.8-re,no
+google/gemma-1.1-7b-it,Google,google/gemma-7b,2024-02-21,2024-03-26,https://huggingface.co/google/gemma-1.1-7b-it,yes
+google/gemma-2b,Google,google/gemma-2b,2024-02-21,2024-02-08,https://blog.google/technology/developers/gemma-open-models/,yes
+google/gemma-2b-it,Google,google/gemma-2b,2024-02-21,2024-02-08,https://huggingface.co/google/gemma-2b-it,yes
+google/gemma-7b,Google,google/gemma-7b,2024-02-21,2024-02-08,https://blog.google/technology/developers/gemma-open-models/,yes
+google/gemma-7b-it,Google,google/gemma-7b,2024-02-21,2024-02-13,https://huggingface.co/google/gemma-7b-it,yes
+google/recurrentgemma-2b,Google,google/recurrentgemma-2b,2024-04-09,2024-04-06,https://developers.googleblog.com/en/gemma-family-expands-with-models-tailored-for-developers-and-researchers/,yes
+google/recurrentgemma-2b-it,Google,google/recurrentgemma-2b,2024-04-09,2024-04-08,https://huggingface.co/google/recurrentgemma-2b-it,yes
+gpt2-xl,OpenAI,gpt2-xl,2019-11-05,2022-03-02,https://openai.com/index/gpt-2-1-5b-release/,yes
+gradientai/Llama-3-8B-Instruct-Gradient-1048k,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-29,https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k,yes
+h2oai/h2o-danube-1.8b-base,H2O.ai,h2oai/h2o-danube-1.8b-base,2024-01-30,2024-01-23,https://arxiv.org/abs/2401.16818,yes
+h2oai/h2o-danube2-1.8b-base,H2O.ai,h2oai/h2o-danube2-1.8b-base,2024-04,2024-04-05,https://huggingface.co/h2oai/h2o-danube2-1.8b-base,no
+hiyouga/Baichuan2-7B-Base-LLaMAfied,Baichuan,baichuan-inc/Baichuan2-7B-Base,2023-09-06,2023-09-08,https://huggingface.co/hiyouga/Baichuan2-7B-Base-LLaMAfied,no
+huggyllama/llama-13b,Meta,meta-llama/LLaMA-13B,2023-02-24,2023-04-03,https://huggingface.co/huggyllama/llama-13b,yes
+huggyllama/llama-65b,Meta,meta-llama/LLaMA-65B,2023-02-24,2023-04-04,https://huggingface.co/huggyllama/llama-65b,yes
+huggyllama/llama-7b,Meta,meta-llama/LLaMA-7B,2023-02-24,2023-04-03,https://huggingface.co/huggyllama/llama-7b,yes
+iRyanBell/ARC1,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-30,https://huggingface.co/iRyanBell/ARC1,yes
+ibivibiv/multimaster-7b-v6,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-24,https://huggingface.co/ibivibiv/multimaster-7b-v6,yes
+ibm/merlinite-7b,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-03-02,https://huggingface.co/ibm/merlinite-7b,yes
+invalid-coder/Sakura-SOLAR-Instruct-CarbonVillain-en-10.7B-v2-slerp,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-01-10,https://huggingface.co/invalid-coder/Sakura-SOLAR-Instruct-CarbonVillain-en-10.7B-v2-slerp,yes
+itsliupeng/openllama-7b-base,itsliupeng,itsliupeng/openllama-7b-base,2023-12,2023-12-08,https://huggingface.co/itsliupeng/openllama-7b-base,no
+jebcarter/psyonic-cetacean-20B,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-11-28,https://huggingface.co/jebcarter/psyonic-cetacean-20B,yes
+jeonsworld/CarbonVillain-en-10.7B-v4,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-30,https://huggingface.co/jeonsworld/CarbonVillain-en-10.7B-v4,yes
+jsfs11/MixtureofMerges-MoE-4x7b-v4,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-02-11,https://huggingface.co/jsfs11/MixtureofMerges-MoE-4x7b-v4,no
+jsfs11/MixtureofMerges-MoE-4x7b-v5,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-02-25,https://huggingface.co/jsfs11/MixtureofMerges-MoE-4x7b-v5,no
+kaist-ai/mistral-orpo-capybara-7k,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-03-23,https://huggingface.co/kaist-ai/mistral-orpo-capybara-7k,yes
+kekmodel/StopCarbon-10.7B-v5,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-30,https://huggingface.co/kekmodel/StopCarbon-10.7B-v5,yes
+kevin009/llamaRAGdrama,Mistral AI,unknown,"",2024-02-04,https://huggingface.co/kevin009/llamaRAGdrama,no
+lightblue/suzume-llama-3-8B-multilingual,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-23,https://huggingface.co/lightblue/suzume-llama-3-8B-multilingual,yes
+lmsys/vicuna-7b-v1.3,Meta,meta-llama/LLaMA-7B,2023-02-24,2023-06-18,https://huggingface.co/lmsys/vicuna-7b-v1.3,yes
+lmsys/vicuna-7b-v1.5,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-07-29,https://huggingface.co/lmsys/vicuna-7b-v1.5,yes
+meraGPT/mera-mix-4x7B,Mistral AI,unknown,"",2024-04-13,https://huggingface.co/meraGPT/mera-mix-4x7B,no
+meta-llama/Llama-2-70b-hf,Meta,meta-llama/Llama-2-70b-hf,2023-07-18,2023-07-11,https://huggingface.co/meta-llama/Llama-2-70b-hf,yes
+meta-llama/Meta-Llama-3-70B,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-04-17,https://ai.meta.com/blog/meta-llama-3/,yes
+meta-llama/Meta-Llama-3-70B-Instruct,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-04-17,https://huggingface.co/meta-llama/Meta-Llama-3-70B-Instruct,yes
+meta-llama/Meta-Llama-3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-17,https://ai.meta.com/blog/meta-llama-3/,yes
+meta-llama/Meta-Llama-3-8B-Instruct,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-17,https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct,yes
+microsoft/Orca-2-13b,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-11-14,https://huggingface.co/microsoft/Orca-2-13b,yes
+microsoft/Orca-2-7b,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-11-14,https://huggingface.co/microsoft/Orca-2-7b,yes
+microsoft/Phi-3-medium-128k-instruct,Microsoft,microsoft/Phi-3-medium-4k-instruct,2024-05-21,2024-05-07,https://azure.microsoft.com/en-us/blog/new-models-added-to-the-phi-3-family-available-on-microsoft-azure/,yes
+microsoft/Phi-3-medium-4k-instruct,Microsoft,microsoft/Phi-3-medium-4k-instruct,2024-05-21,2024-05-07,https://azure.microsoft.com/en-us/blog/new-models-added-to-the-phi-3-family-available-on-microsoft-azure/,yes
+microsoft/Phi-3-mini-4k-instruct,Microsoft,microsoft/Phi-3-mini-4k-instruct,2024-04-23,2024-04-22,https://azure.microsoft.com/en-us/blog/introducing-phi-3-redefining-whats-possible-with-slms/,yes
+microsoft/phi-1_5,Microsoft,microsoft/phi-1_5,2023-09-11,2023-09-10,https://arxiv.org/abs/2309.05463,yes
+microsoft/phi-2,Microsoft,microsoft/phi-2,2023-12-12,2023-12-13,https://www.microsoft.com/en-us/research/blog/phi-2-the-surprising-power-of-small-language-models/,yes
+migtissera/Llama-3-8B-Synthia-v3.5,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-17,https://huggingface.co/migtissera/Llama-3-8B-Synthia-v3.5,yes
+mistral-community/Mistral-7B-v0.2,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-23,https://huggingface.co/mistral-community/Mistral-7B-v0.2,yes
+mistralai/Mistral-7B-Instruct-v0.1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-09-27,https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1,yes
+mistralai/Mistral-7B-Instruct-v0.2,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2023-12-11,https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2,yes
+mistralai/Mistral-7B-v0.1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-09-20,https://mistral.ai/news/announcing-mistral-7b,yes
+mistralai/Mistral-7B-v0.3,Mistral AI,mistralai/Mistral-7B-v0.3,2024-05-22,2024-05-22,https://huggingface.co/mistralai/Mistral-7B-v0.3,no
+mistralai/Mixtral-8x22B-v0.1,Mistral AI,mistralai/Mixtral-8x22B-v0.1,2024-04-10,2024-04-16,https://mistral.ai/news/mixtral-8x22b,no
+mistralai/Mixtral-8x7B-v0.1,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2023-12-01,https://mistral.ai/news/mixtral-of-experts,no
+mlabonne/AlphaMonarch-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-02-14,https://huggingface.co/mlabonne/AlphaMonarch-7B,no
+mlabonne/Beyonder-4x7B-v3,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-03-21,https://huggingface.co/mlabonne/Beyonder-4x7B-v3,no
+mlabonne/ChimeraLlama-3-8B-v2,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-22,https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v2,yes
+mlabonne/ChimeraLlama-3-8B-v3,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-01,https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v3,yes
+mlabonne/Daredevil-8B-abliterated,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-26,https://huggingface.co/mlabonne/Daredevil-8B-abliterated,yes
+mlabonne/NeuralBeagle14-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-01-15,https://huggingface.co/mlabonne/NeuralBeagle14-7B,no
+mlabonne/OrpoLlama-3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-18,https://huggingface.co/mlabonne/OrpoLlama-3-8B,yes
+mmnga/Llama-3-70B-japanese-suzume-vector-v0.1,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-04-28,https://huggingface.co/mmnga/Llama-3-70B-japanese-suzume-vector-v0.1,yes
+mosaicml/mpt-30b,Databricks (MosaicML),mosaicml/mpt-30b,2023-06-22,2023-06-20,https://www.databricks.com/blog/mpt-30b,yes
+mosaicml/mpt-7b,Databricks (MosaicML),mosaicml/mpt-7b,2023-05-05,2023-05-05,https://www.databricks.com/blog/mpt-7b,yes
+mtgv/MobileLLaMA-1.4B-Base,Meituan,mtgv/MobileLLaMA-1.4B-Base,2023-12,2023-12-28,https://huggingface.co/mtgv/MobileLLaMA-1.4B-Base,no
+nbeerbower/llama-3-gutenberg-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-05,https://huggingface.co/nbeerbower/llama-3-gutenberg-8B,yes
+nlpguy/StarFusion-alpha1,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-04-13,https://huggingface.co/nlpguy/StarFusion-alpha1,yes
+oobabooga/CodeBooga-34B-v0.1,Meta,codellama/CodeLlama-34b-hf,2023-08-24,2023-10-19,https://huggingface.co/oobabooga/CodeBooga-34B-v0.1,no
+openai-community/gpt2-large,OpenAI,openai-community/gpt2-large,2019-08-20,2022-03-02,https://openai.com/index/gpt-2-6-month-follow-up/,yes
+openchat/openchat-3.5-0106,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-01-07,https://huggingface.co/openchat/openchat-3.5-0106,yes
+openchat/openchat-3.5-1210,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-12,https://huggingface.co/openchat/openchat-3.5-1210,yes
+openchat/openchat-3.6-8b-20240522,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-07,https://huggingface.co/openchat/openchat-3.6-8b-20240522,yes
+openchat/openchat_3.5,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-30,https://huggingface.co/openchat/openchat_3.5,yes
+openchat/openchat_v3.2,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-07-30,https://huggingface.co/openchat/openchat_v3.2,yes
+openchat/openchat_v3.2_super,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-09-04,https://huggingface.co/openchat/openchat_v3.2_super,yes
+opencsg/csg-wukong-1B,OpenCSG,opencsg/csg-wukong-1B,2024-04,2024-04-11,https://huggingface.co/opencsg/csg-wukong-1B,no
+openlm-research/open_llama_13b,OpenLM Research,openlm-research/open_llama_13b,2023-06-15,2023-06-15,https://github.com/openlm-research/open_llama,no
+openlm-research/open_llama_3b,OpenLM Research,openlm-research/open_llama_3b,2023-06-07,2023-06-07,https://github.com/openlm-research/open_llama,no
+openlm-research/open_llama_3b_v2,OpenLM Research,openlm-research/open_llama_3b_v2,2023-07,2023-07-16,https://github.com/openlm-research/open_llama,no
+openlm-research/open_llama_7b,OpenLM Research,openlm-research/open_llama_7b,2023-06-07,2023-06-07,https://github.com/openlm-research/open_llama,no
+openlm-research/open_llama_7b_v2,OpenLM Research,openlm-research/open_llama_7b_v2,2023-07,2023-07-06,https://github.com/openlm-research/open_llama,no
+paloalma/ECE-TW3-JRGL-V1,Meta,Mistral AI miqu-1-70b,2024-01-28,2024-04-03,https://huggingface.co/paloalma/ECE-TW3-JRGL-V1,no
+pankajmathur/orca_mini_v3_13b,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-08-09,https://huggingface.co/pankajmathur/orca_mini_v3_13b,yes
+pankajmathur/orca_mini_v3_7b,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-08-07,https://huggingface.co/pankajmathur/orca_mini_v3_7b,yes
+pankajmathur/orca_mini_v5_8b,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-26,https://huggingface.co/pankajmathur/orca_mini_v5_8b,yes
+pankajmathur/orca_mini_v5_8b_dpo,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-30,https://huggingface.co/pankajmathur/orca_mini_v5_8b_dpo,yes
+pankajmathur/orca_mini_v5_8b_orpo,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-31,https://huggingface.co/pankajmathur/orca_mini_v5_8b_orpo,yes
+pszemraj/Mistral-v0.3-6B,Mistral AI,mistralai/Mistral-7B-v0.3,2024-05-22,2024-05-25,https://huggingface.co/pszemraj/Mistral-v0.3-6B,no
+refuelai/Llama-3-Refueled,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-03,https://huggingface.co/refuelai/Llama-3-Refueled,yes
+rhysjones/phi-2-orange-v2,Microsoft,microsoft/phi-2,2023-12-12,2024-03-04,https://huggingface.co/rhysjones/phi-2-orange-v2,yes
+saishf/Fimbulvetr-Kuro-Lotus-10.7B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-02-13,https://huggingface.co/saishf/Fimbulvetr-Kuro-Lotus-10.7B,no
+saishf/Neural-SOVLish-Devil-8B-L3,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-28,https://huggingface.co/saishf/Neural-SOVLish-Devil-8B-L3,yes
+sarvamai/OpenHathi-7B-Hi-v0.1-Base,Meta,sarvamai/OpenHathi-7B-Hi-v0.1-Base,2023-12-13,2023-12-13,https://huggingface.co/sarvamai/OpenHathi-7B-Hi-v0.1-Base,yes
+senseable/WestLake-7B-v2,Mistral AI,unknown,"",2024-01-22,https://huggingface.co/senseable/WestLake-7B-v2,no
+shadowml/BeagSake-7B,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-01-31,https://huggingface.co/shadowml/BeagSake-7B,no
+shadowml/Mixolar-4x7b,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-30,https://huggingface.co/shadowml/Mixolar-4x7b,yes
+spmurrayzzz/Mistral-Syndicate-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-12-30,https://huggingface.co/spmurrayzzz/Mistral-Syndicate-7B,yes
+stabilityai/stablelm-2-12b,Stability AI,stabilityai/stablelm-2-12b,2024-04-08,2024-03-21,https://stability.ai/news/introducing-stable-lm-2-12b,yes
+stabilityai/stablelm-2-12b-chat,Stability AI,stabilityai/stablelm-2-12b,2024-04-08,2024-04-04,https://huggingface.co/stabilityai/stablelm-2-12b-chat,yes
+stabilityai/stablelm-2-1_6b,Stability AI,stabilityai/stablelm-2-1_6b,2024-01-19,2024-01-18,https://stability.ai/news/introducing-stable-lm-2,yes
+stabilityai/stablelm-2-1_6b-chat,Stability AI,stabilityai/stablelm-2-1_6b,2024-01-19,2024-04-08,https://huggingface.co/stabilityai/stablelm-2-1_6b-chat,yes
+stabilityai/stablelm-2-zephyr-1_6b,Stability AI,stabilityai/stablelm-2-1_6b,2024-01-19,2024-01-19,https://huggingface.co/stabilityai/stablelm-2-zephyr-1_6b,yes
+stabilityai/stablelm-3b-4e1t,Stability AI,stabilityai/stablelm-3b-4e1t,2023-09-29,2023-09-29,https://huggingface.co/stabilityai/stablelm-3b-4e1t,no
+stabilityai/stablelm-base-alpha-3b,Stability AI,stabilityai/stablelm-base-alpha-3b,2023-04-19,2023-04-17,https://stability.ai/news/stability-ai-launches-the-first-of-its-stablelm-suite-of-language-models,yes
+stabilityai/stablelm-base-alpha-7b,Stability AI,stabilityai/stablelm-base-alpha-7b,2023-04-19,2023-04-11,https://stability.ai/news/stability-ai-launches-the-first-of-its-stablelm-suite-of-language-models,yes
+stabilityai/stablelm-base-alpha-7b-v2,Stability AI,stabilityai/stablelm-base-alpha-7b-v2,2023-08,2023-08-04,https://huggingface.co/stabilityai/stablelm-base-alpha-7b-v2,no
+stabilityai/stablelm-zephyr-3b,Stability AI,stabilityai/stablelm-3b-4e1t,2023-09-29,2023-11-21,https://huggingface.co/stabilityai/stablelm-zephyr-3b,no
+swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-04-29,https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA,yes
+teknium/CollectiveCognition-v1.1-Mistral-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-04,https://huggingface.co/teknium/CollectiveCognition-v1.1-Mistral-7B,yes
+teknium/OpenHermes-13B,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-09-06,https://huggingface.co/teknium/OpenHermes-13B,yes
+teknium/OpenHermes-2.5-Mistral-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-29,https://huggingface.co/teknium/OpenHermes-2.5-Mistral-7B,yes
+teknium/OpenHermes-7B,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-09-14,https://huggingface.co/teknium/OpenHermes-7B,yes
+tenyx/Llama3-TenyxChat-70B,Meta,meta-llama/Meta-Llama-3-70B,2024-04-18,2024-04-26,https://huggingface.co/tenyx/Llama3-TenyxChat-70B,yes
+tiiuae/falcon-11B,TII,tiiuae/falcon-11B,2024-05-13,2024-05-09,https://huggingface.co/blog/falcon2-11b,no
+tiiuae/falcon-40b,TII,tiiuae/falcon-40b,2023-05-25,2023-05-24,https://www.tii.ae/news/uaes-technology-innovation-institute-launches-open-source-falcon-40b-large-language-model,yes
+tiiuae/falcon-7b,TII,tiiuae/falcon-7b,2023-05-25,2023-04-24,https://www.tii.ae/news/uaes-technology-innovation-institute-launches-open-source-falcon-40b-large-language-model,no
+tiiuae/falcon-rw-1b,TII,tiiuae/falcon-rw-1b,2023-04-26,2023-04-26,https://huggingface.co/tiiuae/falcon-rw-1b,no
+togethercomputer/GPT-JT-6B-v1,EleutherAI,EleutherAI/gpt-j-6b,2021-06-04,2022-11-24,https://huggingface.co/togethercomputer/GPT-JT-6B-v1,yes
+togethercomputer/LLaMA-2-7B-32K,Meta,meta-llama/Llama-2-7b-hf,2023-07-18,2023-07-26,https://huggingface.co/togethercomputer/LLaMA-2-7B-32K,yes
+togethercomputer/RedPajama-INCITE-7B-Base,Together,togethercomputer/RedPajama-INCITE-7B-Base,2023-05-05,2023-05-04,https://www.together.ai/blog/redpajama-models-v1,yes
+togethercomputer/RedPajama-INCITE-7B-Instruct,Together,togethercomputer/RedPajama-INCITE-7B-Base,2023-05-05,2023-05-05,https://huggingface.co/togethercomputer/RedPajama-INCITE-7B-Instruct,yes
+togethercomputer/RedPajama-INCITE-Base-3B-v1,Together,togethercomputer/RedPajama-INCITE-Base-3B-v1,2023-05-05,2023-05-04,https://www.together.ai/blog/redpajama-models-v1,yes
+upstage/SOLAR-10.7B-Instruct-v1.0,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-12,https://huggingface.co/upstage/SOLAR-10.7B-Instruct-v1.0,yes
+upstage/SOLAR-10.7B-v1.0,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2023-12-12,https://arxiv.org/abs/2312.15166,yes
+uukuguy/speechless-code-mistral-7b-v1.0,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-10,https://huggingface.co/uukuguy/speechless-code-mistral-7b-v1.0,yes
+uukuguy/speechless-coder-ds-6.7b,DeepSeek,deepseek-ai/deepseek-coder-6.7b-base,2023-11-02,2023-12-30,https://huggingface.co/uukuguy/speechless-coder-ds-6.7b,no
+uukuguy/speechless-instruct-mistral-7b-v0.2,Mistral AI,mistralai/Mistral-7B-v0.2,2023-12-11,2024-05-22,https://huggingface.co/uukuguy/speechless-instruct-mistral-7b-v0.2,yes
+uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,Meta,meta-llama/Llama-2-13b-hf,2023-07-18,2023-09-01,https://huggingface.co/uukuguy/speechless-llama2-hermes-orca-platypus-wizardlm-13b,yes
+uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2023-10-13,https://huggingface.co/uukuguy/speechless-mistral-dolphin-orca-platypus-samantha-7b,yes
+uukuguy/speechless-zephyr-code-functionary-7b,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-01-23,https://huggingface.co/uukuguy/speechless-zephyr-code-functionary-7b,yes
+vicgalle/CarbonBeagle-11B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-01-21,https://huggingface.co/vicgalle/CarbonBeagle-11B,no
+vicgalle/CarbonBeagle-11B-truthy,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-02-10,https://huggingface.co/vicgalle/CarbonBeagle-11B-truthy,yes
+vicgalle/Configurable-Hermes-2-Pro-Llama-3-8B,Meta,meta-llama/Meta-Llama-3-8B,2024-04-18,2024-05-02,https://huggingface.co/vicgalle/Configurable-Hermes-2-Pro-Llama-3-8B,yes
+vicgalle/Configurable-Yi-1.5-9B-Chat,01.AI,01-ai/Yi-1.5-9B,2024-05-13,2024-05-12,https://huggingface.co/vicgalle/Configurable-Yi-1.5-9B-Chat,yes
+vicgalle/ConfigurableBeagle-11B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-02-17,https://huggingface.co/vicgalle/ConfigurableBeagle-11B,yes
+vicgalle/ConfigurableHermes-7B,Mistral AI,mistralai/Mistral-7B-v0.1,2023-09-27,2024-02-17,https://huggingface.co/vicgalle/ConfigurableHermes-7B,yes
+vicgalle/ConfigurableSOLAR-10.7B,Mistral AI,upstage/SOLAR-10.7B-v1.0,2023-12-12,2024-03-10,https://huggingface.co/vicgalle/ConfigurableSOLAR-10.7B,yes
+vilm/Mixsmol-4x400M-v0.1-epoch2,Ontocord,vilm/Mixsmol-4x400M-v0.1-epoch2,2024-01,2024-01-28,https://huggingface.co/vilm/Mixsmol-4x400M-v0.1-epoch2,no
+vonjack/Phi-3-mini-4k-instruct-LLaMAfied,Microsoft,microsoft/Phi-3-mini-4k-instruct,2024-04-23,2024-04-24,https://huggingface.co/vonjack/Phi-3-mini-4k-instruct-LLaMAfied,yes
+yam-peleg/Hebrew-Mistral-7B,Mistral AI,yam-peleg/Hebrew-Mistral-7B,2024-04-26,2024-04-26,https://huggingface.co/yam-peleg/Hebrew-Mistral-7B,no
+ycros/BagelMIsteryTour-v2-8x7B,Mistral AI,mistralai/Mixtral-8x7B-v0.1,2023-12-08,2024-01-19,https://huggingface.co/ycros/BagelMIsteryTour-v2-8x7B,no
+zhengr/MixTAO-7Bx2-MoE-v8.1,Mistral AI,unknown,"",2024-02-26,https://huggingface.co/zhengr/MixTAO-7Bx2-MoE-v8.1,no
+360VL-70B,Qihoo 360,360VL-70B,2024-05,2024-05,https://huggingface.co/qihoo360/360VL-70B,no
+AKI,Sony,AKI,2025-03,2025-03,https://huggingface.co/api/models/Sony/AKI-4B-phi-3.5-mini,yes
+Aquila-VL-2B,BAAI,Aquila-VL-2B,2024-10,2024-10,https://huggingface.co/BAAI/Aquila-VL-2B-llava-qwen,yes
+Aria,Rhymes AI,Aria,2024-10,2024-10,https://arxiv.org/abs/2410.05993,yes
+BailingMM-Pro-0120,Ant Group,BailingMM-Pro-0120,2025-01,2025-01,https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+BlueLM_V,vivo,BlueLM_V,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+Bunny-llama3-8B,BAAI,Bunny-llama3-8B,2024-06,2024-06,https://github.com/BAAI-DCAI/Bunny,no
+CloudWalk,CloudWalk,CloudWalk,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+Eagle-X5-13B,NVIDIA,Eagle-X5-13B,2024-08,2024-08,https://huggingface.co/api/models/NVEagle/Eagle-X5-13B,yes
+Eagle-X5-34B-Chat,NVIDIA,Eagle-X5-34B-Chat,2024-09,2024-09,https://huggingface.co/api/models/NVEagle/Eagle-X5-34B-Chat,no
+Eagle-X5-7B,NVIDIA,Eagle-X5-7B,2024-08,2024-08,https://huggingface.co/api/models/NVEagle/Eagle-X5-7B,yes
+Falcon2-VLM-11B,TII,Falcon2-VLM-11B,2024-05,2024-05,https://huggingface.co/api/models/tiiuae/falcon-11B-vlm,yes
+GLM4V,Zhipu,GLM4V,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+HunYuan-Standard-Vision,Tencent,HunYuan-Standard-Vision,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+Idefics3-8B-Llama3,Hugging Face,Idefics3-8B-Llama3,2024-08,2024-08,https://huggingface.co/api/models/HuggingFaceM4/Idefics3-8B-Llama3,yes
+InternVL2-1B,Shanghai AI Lab,InternVL2-1B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-26B,Shanghai AI Lab,InternVL2-26B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-2B,Shanghai AI Lab,InternVL2-2B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-40B,Shanghai AI Lab,InternVL2-40B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-4B,Shanghai AI Lab,InternVL2-4B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-76B,Shanghai AI Lab,InternVL2-76B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-8B,Shanghai AI Lab,InternVL2-8B,2024-07,2024-07,https://internvl.github.io/blog/2024-07-02-InternVL-2.0/,yes
+InternVL2-8B-MPO,Shanghai AI Lab,InternVL2-8B-MPO,2024-11,2024-11,https://huggingface.co/api/models/OpenGVLab/InternVL2-8B-MPO,no
+InternVL2_5-1B-MPO,Shanghai AI Lab,InternVL2_5-1B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-1B-MPO,yes
+InternVL2_5-26B-MPO,Shanghai AI Lab,InternVL2_5-26B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-26B-MPO,yes
+InternVL2_5-2B-MPO,Shanghai AI Lab,InternVL2_5-2B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-2B-MPO,yes
+InternVL2_5-38B-MPO,Shanghai AI Lab,InternVL2_5-38B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-38B-MPO,yes
+InternVL2_5-4B-MPO,Shanghai AI Lab,InternVL2_5-4B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-4B-MPO,yes
+InternVL2_5-78B,Shanghai AI Lab,InternVL2_5-78B,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-78B,yes
+InternVL2_5-78B-MPO,Shanghai AI Lab,InternVL2_5-78B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-78B-MPO,yes
+InternVL2_5-8B-MPO,Shanghai AI Lab,InternVL2_5-8B-MPO,2024-12,2024-12,https://huggingface.co/api/models/OpenGVLab/InternVL2_5-8B-MPO,yes
+JTVL,China Mobile,JTVL,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+Janus-1.3B,DeepSeek,Janus-1.3B,2024-10,2024-10,https://arxiv.org/abs/2410.13848,yes
+Llama-3-MixSenseV1_1,Zero-Vision,Llama-3-MixSenseV1_1,2024-07,2024-07,https://huggingface.co/api/models/Zero-Vision/Llama-3-MixSenseV1_1,no
+MMAlaya,DataCanvas,MMAlaya,2024-01,2024-01,https://huggingface.co/api/models/DataCanvas/MMAlaya,no
+MMAlaya2,DataCanvas,MMAlaya2,2024-08,2024-08,https://huggingface.co/api/models/DataCanvas/MMAlaya2,no
+MUG-U-7B,Shopee,MUG-U-7B,2025-02,2025-02,https://github.com/Shopee-MUG/MUG-U,no
+Mantis-8B-Fuyu,TIGER-Lab,Mantis-8B-Fuyu,2024-05,2024-05,https://arxiv.org/abs/2405.01483,yes
+Mantis-8B-Idefics2,TIGER-Lab,Mantis-8B-Idefics2,2024-05,2024-05,https://arxiv.org/abs/2405.01483,yes
+Mantis-8B-clip-llama3,TIGER-Lab,Mantis-8B-clip-llama3,2024-05,2024-05,https://arxiv.org/abs/2405.01483,yes
+Mantis-8B-siglip-llama3,TIGER-Lab,Mantis-8B-siglip-llama3,2024-05,2024-05,https://arxiv.org/abs/2405.01483,yes
+Mini-InternVL-Chat-2B-V1-5,Shanghai AI Lab,Mini-InternVL-Chat-2B-V1-5,2024-05,2024-05,https://huggingface.co/api/models/OpenGVLab/Mini-InternVL-Chat-2B-V1-5,yes
+Mini-InternVL-Chat-4B-V1-5,Shanghai AI Lab,Mini-InternVL-Chat-4B-V1-5,2024-05,2024-05,https://huggingface.co/api/models/OpenGVLab/Mini-InternVL-Chat-4B-V1-5,yes
+MiniCPM-Llama3-V-2_5,OpenBMB,MiniCPM-Llama3-V-2_5,2024-05,2024-05,https://huggingface.co/api/models/openbmb/MiniCPM-Llama3-V-2_5,yes
+MiniCPM-V-2_6,OpenBMB,MiniCPM-V-2_6,2024-08,2024-08,https://huggingface.co/api/models/openbmb/MiniCPM-V-2_6,yes
+MiniCPM-o-2_6,OpenBMB,MiniCPM-o-2_6,2025-01,2025-01,https://huggingface.co/api/models/openbmb/MiniCPM-o-2_6,yes
+Moondream1,Moondream,Moondream1,2024-01,2024-01,https://huggingface.co/api/models/vikhyatk/moondream1,no
+Moondream2,Moondream,Moondream2,2024-03,2024-03,https://huggingface.co/api/models/vikhyatk/moondream2,no
+OmniLMM_12B,OpenBMB,OmniLMM_12B,2024-02,2024-02,https://github.com/OpenBMB/MiniCPM-V,yes
+Ovis1.5-Gemma2-9B,Alibaba,Ovis1.5-Gemma2-9B,2024-07,2024-07,https://github.com/AIDC-AI/Ovis,yes
+Ovis1.5-Llama3-8B,Alibaba,Ovis1.5-Llama3-8B,2024-07,2024-07,https://github.com/AIDC-AI/Ovis,yes
+Ovis1.6-Gemma2-27B,Alibaba,Ovis1.6-Gemma2-27B,2024-11,2024-11,https://github.com/AIDC-AI/Ovis,yes
+Ovis1.6-Gemma2-9B,Alibaba,Ovis1.6-Gemma2-9B,2024-09,2024-09,https://github.com/AIDC-AI/Ovis,yes
+Ovis1.6-Llama3.2-3B,Alibaba,Ovis1.6-Llama3.2-3B,2024-10,2024-10,https://github.com/AIDC-AI/Ovis,yes
+Ovis2-16B,Alibaba,Ovis2-16B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+Ovis2-1B,Alibaba,Ovis2-1B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+Ovis2-2B,Alibaba,Ovis2-2B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+Ovis2-34B,Alibaba,Ovis2-34B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+Ovis2-4B,Alibaba,Ovis2-4B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+Ovis2-8B,Alibaba,Ovis2-8B,2025-01,2025-01,https://github.com/AIDC-AI/Ovis,no
+POINTS-Qwen-2.5-7B-Chat,Tencent,POINTS-Qwen-2.5-7B-Chat,2024-10,2024-10,https://github.com/WePOINTS/WePOINTS,yes
+POINTS-Yi-1.5-9B-Chat,Tencent,POINTS-Yi-1.5-9B-Chat,2024-10,2024-10,https://github.com/WePOINTS/WePOINTS,yes
+POINTSV15-Qwen-2.5-7B-Chat,Tencent,POINTSV15-Qwen-2.5-7B-Chat,2024-12,2024-12,https://github.com/WePOINTS/WePOINTS,yes
+Parrot,Alibaba,Parrot,2024-08,2024-08,https://huggingface.co/api/models/AIDC-AI/Parrot-7B,no
+Phi-3-Vision,Microsoft,Phi-3-Vision,2024-05,2024-05,https://huggingface.co/api/models/microsoft/Phi-3-vision-128k-instruct,yes
+Phi-3.5-Vision,Microsoft,Phi-3.5-Vision,2024-08,2024-08,https://huggingface.co/api/models/microsoft/Phi-3.5-vision-instruct,yes
+Phi-4-Vision,Microsoft,Phi-4-Vision,2025-02,2025-02,https://huggingface.co/api/models/microsoft/Phi-4-multimodal-instruct,yes
+Qwen2-VL-2B-Instruct,Alibaba,Qwen2-VL-2B-Instruct,2024-08,2024-08,https://github.com/QwenLM/Qwen2-VL,yes
+Qwen2-VL-72B-Instruct,Alibaba,Qwen2-VL-72B-Instruct,2024-09,2024-09,https://github.com/QwenLM/Qwen2-VL,yes
+Qwen2-VL-7B-Instruct,Alibaba,Qwen2-VL-7B-Instruct,2024-08,2024-08,https://github.com/QwenLM/Qwen2-VL,yes
+Qwen2.5-VL-3B-Instruct,Alibaba,Qwen2.5-VL-3B-Instruct,2025-01,2025-01,https://github.com/QwenLM/Qwen2-VL,yes
+Qwen2.5-VL-72B-Instruct,Alibaba,Qwen2.5-VL-72B-Instruct,2025-01,2025-01,https://github.com/QwenLM/Qwen2-VL,yes
+Qwen2.5-VL-7B-Instruct,Alibaba,Qwen2.5-VL-7B-Instruct,2025-01,2025-01,https://github.com/QwenLM/Qwen2-VL,yes
+RBDash_72b,RBDash team,RBDash_72b,"","",https://huggingface.co/RBDash-Team/RBDash-v1.5,no
+RekaEdge,Reka,RekaEdge,2024-02,2024-02,https://reka.ai/news/reka-flash-efficient-and-capable-multimodal-language-models,yes
+SAIL-VL-2B,ByteDance,SAIL-VL-2B,2024-12,2024-12,https://huggingface.co/api/models/BytedanceDouyinContent/SAIL-VL-2B,no
+SmolVLM,Hugging Face,SmolVLM,2024-11,2024-11,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM-Instruct,yes
+SmolVLM-256M,Hugging Face,SmolVLM-256M,2025-01,2025-01,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM-256M-Instruct,yes
+SmolVLM-500M,Hugging Face,SmolVLM-500M,2025-01,2025-01,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM-500M-Instruct,yes
+SmolVLM-DPO,Hugging Face,SmolVLM-DPO,2024-11,2024-11,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM-Instruct-DPO,yes
+SmolVLM2,Hugging Face,SmolVLM2,2025-02,2025-02,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM2-2.2B-Instruct,yes
+SmolVLM2-500M,Hugging Face,SmolVLM2-500M,2025-02,2025-02,https://huggingface.co/api/models/HuggingFaceTB/SmolVLM2-500M-Video-Instruct,yes
+Step1o,StepFun,Step1o,2025-01,2025-01,https://www.qbitai.com/2025/01/247196.html,no
+Taiyi,Megvii,Taiyi,"","",https://github.com/open-compass/VLMEvalKit/commits/main/vlmeval/config.py,no
+VILA1.5-13b,NVIDIA,VILA1.5-13b,2024-05,2024-05,https://github.com/NVlabs/VILA,yes
+VILA1.5-3b,NVIDIA,VILA1.5-3b,2024-05,2024-05,https://github.com/NVlabs/VILA,yes
+VILA1.5-40b,NVIDIA,VILA1.5-40b,2024-05,2024-05,https://github.com/NVlabs/VILA,yes
+VXVERSE,XVERSE,VXVERSE,2024-04,2024-04,https://github.com/xverse-ai/XVERSE-V-13B,yes
+Vintern-3B-beta,5CD-AI,Vintern-3B-beta,2024-10,2024-10,https://huggingface.co/api/models/5CD-AI/Vintern-3B-beta,no
+WeMM,Tencent,WeMM,2024-06,2024-06,https://huggingface.co/api/models/feipengma/WeMM,no
+XComposer2,Shanghai AI Lab,XComposer2,2024-01,2024-01,https://github.com/InternLM/InternLM-XComposer,yes
+XComposer2d5,Shanghai AI Lab,XComposer2d5,2024-07,2024-07,https://github.com/InternLM/InternLM-XComposer,yes
+XinYuan-VL-2B-Instruct,Cylingo,XinYuan-VL-2B-Instruct,2024-09,2024-09,https://huggingface.co/api/models/Cylingo/Xinyuan-VL-2B,no
+Yi_VL_34B,01.AI,Yi_VL_34B,2024-01,2024-01,https://github.com/01-ai/Yi,yes
+Yi_VL_6B,01.AI,Yi_VL_6B,2024-01,2024-01,https://github.com/01-ai/Yi,yes
+abab7-preview,MiniMax,abab7-preview,2024-11,2024-11,https://www.minimax.io/news/abab7-preview-release,no
+cogvlm-chat,Zhipu,cogvlm-chat,2023-11,2023-11,https://github.com/THUDM/CogVLM,yes
+deepseek_vl2,DeepSeek,deepseek_vl2,2024-12,2024-12,https://github.com/deepseek-ai/DeepSeek-VL2,yes
+deepseek_vl2_small,DeepSeek,deepseek_vl2_small,2024-12,2024-12,https://github.com/deepseek-ai/DeepSeek-VL2,yes
+deepseek_vl2_tiny,DeepSeek,deepseek_vl2_tiny,2024-12,2024-12,https://github.com/deepseek-ai/DeepSeek-VL2,yes
+deepseek_vl_1.3b,DeepSeek,deepseek_vl_1.3b,2024-03,2024-03,https://arxiv.org/abs/2403.05525,yes
+deepseek_vl_7b,DeepSeek,deepseek_vl_7b,2024-03,2024-03,https://arxiv.org/abs/2403.05525,yes
+emu3_chat,BAAI,emu3_chat,2024-09,2024-09,https://huggingface.co/api/models/BAAI/Emu3-Chat,yes
+h2ovl-mississippi-1b,H2O.ai,h2ovl-mississippi-1b,2024-10,2024-10,https://huggingface.co/api/models/h2oai/h2ovl-mississippi-800m,yes
+h2ovl-mississippi-2b,H2O.ai,h2ovl-mississippi-2b,2024-10,2024-10,https://huggingface.co/api/models/h2oai/h2ovl-mississippi-2b,yes
+llava-internlm-7b,Shanghai AI Lab,llava-internlm-7b,2023-12,2023-12,https://huggingface.co/api/models/xtuner/llava-internlm-7b,no
+llava-internlm2-20b,Shanghai AI Lab,llava-internlm2-20b,2024-01,2024-01,https://huggingface.co/api/models/xtuner/llava-internlm2-20b,no
+llava-v1.5-13b-xtuner,Shanghai AI Lab,llava-v1.5-13b-xtuner,2023-12,2023-12,https://huggingface.co/api/models/xtuner/llava-v1.5-13b-xtuner,no
+llava-v1.5-7b-xtuner,Shanghai AI Lab,llava-v1.5-7b-xtuner,2023-12,2023-12,https://huggingface.co/api/models/xtuner/llava-v1.5-7b-xtuner,no
+llava_next_interleave_7b,LLaVA,llava_next_interleave_7b,2024-06,2024-06,https://huggingface.co/api/models/lmms-lab/llava-next-interleave-qwen-7b,yes
+llava_next_interleave_7b_dpo,LLaVA,llava_next_interleave_7b_dpo,2024-06,2024-06,https://huggingface.co/api/models/lmms-lab/llava-next-interleave-qwen-7b-dpo,yes
+llava_next_llama3,LLaVA,llava_next_llama3,2024-05,2024-05,https://github.com/LLaVA-VL/LLaVA-NeXT,yes
+llava_next_mistral_7b,LLaVA,llava_next_mistral_7b,2024-01,2024-01,https://huggingface.co/api/models/liuhaotian/llava-v1.6-mistral-7b,yes
+llava_next_vicuna_13b,LLaVA,llava_next_vicuna_13b,2024-01,2024-01,https://huggingface.co/api/models/liuhaotian/llava-v1.6-vicuna-7b,yes
+llava_next_vicuna_7b,LLaVA,llava_next_vicuna_7b,2024-01,2024-01,https://huggingface.co/api/models/liuhaotian/llava-v1.6-vicuna-7b,yes
+llava_next_yi_34b,LLaVA,llava_next_yi_34b,2024-01,2024-01,https://huggingface.co/api/models/liuhaotian/llava-v1.6-34b,yes
+llava_onevision_qwen2_0.5b_ov,LLaVA,llava_onevision_qwen2_0.5b_ov,2024-08,2024-08,https://llava-vl.github.io/blog/2024-08-05-llava-onevision/,yes
+llava_onevision_qwen2_72b_ov,LLaVA,llava_onevision_qwen2_72b_ov,2024-08,2024-08,https://llava-vl.github.io/blog/2024-08-05-llava-onevision/,yes
+llava_onevision_qwen2_7b_ov,LLaVA,llava_onevision_qwen2_7b_ov,2024-08,2024-08,https://llava-vl.github.io/blog/2024-08-05-llava-onevision/,yes
+llava_onevision_qwen2_7b_si,LLaVA,llava_onevision_qwen2_7b_si,2024-08,2024-08,https://llava-vl.github.io/blog/2024-08-05-llava-onevision/,yes
+llava_v1.5_13b,LLaVA,llava_v1.5_13b,2023-10,2023-10,https://huggingface.co/api/models/liuhaotian/llava-v1.5-13b,yes
+llava_v1.5_7b,LLaVA,llava_v1.5_7b,2023-10,2023-10,https://huggingface.co/api/models/liuhaotian/llava-v1.5-7b,yes
+mPLUG-Owl2,Alibaba,mPLUG-Owl2,2023-11,2023-11,https://huggingface.co/api/models/MAGAer13/mplug-owl2-llama2-7b,yes
+minimonkey,HUST,minimonkey,2024-08,2024-08,https://arxiv.org/abs/2408.02034,yes
+molmo-7B-D-0924,Allen AI,molmo-7B-D-0924,2024-09,2024-09,https://github.com/allenai/molmo,yes
+molmoE-1B-0924,Allen AI,molmoE-1B-0924,2024-09,2024-09,https://github.com/allenai/molmo,yes
+ola,Tencent,ola,2025-02,2025-02,https://arxiv.org/abs/2502.04328,no
+ross-qwen2-7b,CASIA,ross-qwen2-7b,2024-12,2024-12,https://huggingface.co/api/models/HaochenWang/ross-qwen2-7b,no
+sharegpt4v_13b,Shanghai AI Lab,sharegpt4v_13b,2023-12,2023-12,https://huggingface.co/api/models/Lin-Chen/ShareGPT4V-13B,no
+sharegpt4v_7b,Shanghai AI Lab,sharegpt4v_7b,2023-11,2023-11,https://huggingface.co/api/models/Lin-Chen/ShareGPT4V-7B,yes
+varco-vision-hf,NCSOFT,varco-vision-hf,2024-11,2024-11,https://huggingface.co/api/models/NCSOFT/VARCO-VISION-14B-HF,yes
+vita_qwen2,VITA-MLLM,vita_qwen2,2024-12,2024-12,https://huggingface.co/api/models/VITA-MLLM/VITA-1.5,no
+xgen-mm-phi3-dpo-r-v1.5,Salesforce,xgen-mm-phi3-dpo-r-v1.5,2024-08,2024-08,https://huggingface.co/api/models/Salesforce/xgen-mm-phi3-mini-instruct-dpo-r-v1.5,yes
+xgen-mm-phi3-interleave-r-v1.5,Salesforce,xgen-mm-phi3-interleave-r-v1.5,2024-08,2024-08,https://huggingface.co/api/models/Salesforce/xgen-mm-phi3-mini-instruct-interleave-r-v1.5,yes
