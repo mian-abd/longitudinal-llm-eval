@@ -2078,6 +2078,11 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - The new work should be hard, but chosen so that a part of it can be published if the whole fails. A paper comes first. What becomes of the finished draft is decided later; it stays as it is.
 - The research question (plan v5) is unchanged. It would have stayed the only one if the owner had judged the finished results to be a method rather than a warning.
 
+**A-073. Novelty of the four candidates checked; nothing was run (30 December 2026, night).** Searches, then the closest papers read at the source
+- *Which old results must be run again:* mostly taken (sequential verdicts for updates, arXiv 2609.17560; 50 published claims tested again on 20 models, 2612.14811). *One scale over time:* mostly taken. *Difficulty from the text of a question:* mostly taken, with a weak signal everywhere. *Error bar for one model on another benchmark:* partly open, but the bars are likely to be too wide to decide anything (2606.24020).
+- What came out of it: **replacing old questions by new ones that are shown to keep the score, also for models of developers that had no part in choosing them.** Partly open. Closest: a synthetic replacement of two private clinical benchmarks, checked with two models only, which held for one of the two (2612.15517). It stands or falls with one comparison: linking through a few models that take both sets may be as good and cheaper.
+- Not decided. Several papers were seen as abstracts only, and one close paper was missed by the first search.
+
 ### Next
 
 | | Needs |
