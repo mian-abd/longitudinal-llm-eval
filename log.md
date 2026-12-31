@@ -2056,6 +2056,16 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-091. What is cut from the main text goes to the appendix, and a sentence that is shortened is checked for the caveat it had.** Both reviews read shortened text like new text, and so they did here.
 
+**A-071. Back to the question of a method: two free checks (30 December 2026).** `notes/results_profile.md`, `notes/profile_check_plan.md`; exploratory
+- Why: the owner finds that the paper describes a fault and offers no remedy. Before a new direction is chosen: is it new, is it useful, can it work? The paper and all results stay as they are.
+- *Literature:* skill profiles that foretell scores on other tasks exist (Growing Pains, WILD); choosing anchor questions for transfer largely too. Not found: an interval for one model of an unseen developer on another pool of questions whose coverage was checked; a verdict "not worse" tested on another pool.
+
+**R-130. Answer patterns foretell little of the miss.** The error for one model falls by 2 to 20%. A forecast from thousands of old answers is worth about 200 to 420 new questions of the target (1,250 in one case).
+
+**R-131. "Not worse" fails on another pool.** Of pairs in which the new model is 2 to 4 points worse, a paired test on 3,000 questions says "not worse" in about 1% of cases on questions of the target and in 14 to 31% on questions of another pool; with 300 questions 2 to 3% and 6 to 13%. Exploratory, not checked separately, not in the README.
+
+**D-092. No new direction is fixed yet.** `waiting for the owner`
+
 ### Next
 
 | | Needs |

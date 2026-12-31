@@ -1,0 +1,133 @@
+set,new_questions,way,error
+hella_wa,400,"new answers alone, plain share",1.907
+hella_wa,400,new answers alone,1.263
+hella_wa,400,"old answers, line, and new answers",0.939
+hella_wa,400,"old answers, profile, and new answers",0.875
+hella_aw,400,"new answers alone, plain share",2.049
+hella_aw,400,new answers alone,1.237
+hella_aw,400,"old answers, line, and new answers",1.104
+hella_aw,400,"old answers, profile, and new answers",1.074
+sci_chat142c,400,"new answers alone, plain share",2.214
+sci_chat142c,400,new answers alone,1.908
+sci_chat142c,400,"old answers, line, and new answers",1.659
+sci_chat142c,400,"old answers, profile, and new answers",1.612
+sci_open134,400,"new answers alone, plain share",2.542
+sci_open134,400,new answers alone,1.995
+sci_open134,400,"old answers, line, and new answers",1.805
+sci_open134,400,"old answers, profile, and new answers",1.7
+pro_chat142c,400,"new answers alone, plain share",2.214
+pro_chat142c,400,new answers alone,1.649
+pro_chat142c,400,"old answers, line, and new answers",1.319
+pro_chat142c,400,"old answers, profile, and new answers",1.227
+pro_open134,400,"new answers alone, plain share",2.279
+pro_open134,400,new answers alone,1.703
+pro_open134,400,"old answers, line, and new answers",1.465
+pro_open134,400,"old answers, profile, and new answers",1.418
+hella_wa,200,"new answers alone, plain share",3.186
+hella_wa,200,new answers alone,1.96
+hella_wa,200,"old answers, line, and new answers",1.154
+hella_wa,200,"old answers, profile, and new answers",1.018
+hella_aw,200,"new answers alone, plain share",3.891
+hella_aw,200,new answers alone,1.872
+hella_aw,200,"old answers, line, and new answers",1.475
+hella_aw,200,"old answers, profile, and new answers",1.422
+sci_chat142c,200,"new answers alone, plain share",3.465
+sci_chat142c,200,new answers alone,2.336
+sci_chat142c,200,"old answers, line, and new answers",1.894
+sci_chat142c,200,"old answers, profile, and new answers",1.798
+sci_open134,200,"new answers alone, plain share",3.251
+sci_open134,200,new answers alone,2.511
+sci_open134,200,"old answers, line, and new answers",1.987
+sci_open134,200,"old answers, profile, and new answers",1.895
+pro_chat142c,200,"new answers alone, plain share",2.716
+pro_chat142c,200,new answers alone,2.289
+pro_chat142c,200,"old answers, line, and new answers",1.641
+pro_chat142c,200,"old answers, profile, and new answers",1.534
+pro_open134,200,"new answers alone, plain share",2.752
+pro_open134,200,new answers alone,2.353
+pro_open134,200,"old answers, line, and new answers",1.786
+pro_open134,200,"old answers, profile, and new answers",1.691
+hella_wa,100,"new answers alone, plain share",4.486
+hella_wa,100,new answers alone,2.533
+hella_wa,100,"old answers, line, and new answers",1.188
+hella_wa,100,"old answers, profile, and new answers",1.086
+hella_aw,100,"new answers alone, plain share",5.155
+hella_aw,100,new answers alone,2.778
+hella_aw,100,"old answers, line, and new answers",1.728
+hella_aw,100,"old answers, profile, and new answers",1.673
+sci_chat142c,100,"new answers alone, plain share",4.861
+sci_chat142c,100,new answers alone,3.537
+sci_chat142c,100,"old answers, line, and new answers",2.38
+sci_chat142c,100,"old answers, profile, and new answers",2.263
+sci_open134,100,"new answers alone, plain share",4.734
+sci_open134,100,new answers alone,3.98
+sci_open134,100,"old answers, line, and new answers",2.623
+sci_open134,100,"old answers, profile, and new answers",2.396
+pro_chat142c,100,"new answers alone, plain share",4.028
+pro_chat142c,100,new answers alone,3.057
+pro_chat142c,100,"old answers, line, and new answers",1.839
+pro_chat142c,100,"old answers, profile, and new answers",1.737
+pro_open134,100,"new answers alone, plain share",3.948
+pro_open134,100,new answers alone,3.036
+pro_open134,100,"old answers, line, and new answers",2.289
+pro_open134,100,"old answers, profile, and new answers",2.245
+hella_wa,50,"new answers alone, plain share",7.032
+hella_wa,50,new answers alone,3.898
+hella_wa,50,"old answers, line, and new answers",1.311
+hella_wa,50,"old answers, profile, and new answers",1.08
+hella_aw,50,"new answers alone, plain share",6.932
+hella_aw,50,new answers alone,3.67
+hella_aw,50,"old answers, line, and new answers",1.853
+hella_aw,50,"old answers, profile, and new answers",1.745
+sci_chat142c,50,"new answers alone, plain share",7.047
+sci_chat142c,50,new answers alone,4.609
+sci_chat142c,50,"old answers, line, and new answers",2.48
+sci_chat142c,50,"old answers, profile, and new answers",2.289
+sci_open134,50,"new answers alone, plain share",7.493
+sci_open134,50,new answers alone,5.125
+sci_open134,50,"old answers, line, and new answers",2.794
+sci_open134,50,"old answers, profile, and new answers",2.536
+pro_chat142c,50,"new answers alone, plain share",5.641
+pro_chat142c,50,new answers alone,4.216
+pro_chat142c,50,"old answers, line, and new answers",2.106
+pro_chat142c,50,"old answers, profile, and new answers",1.938
+pro_open134,50,"new answers alone, plain share",5.895
+pro_open134,50,new answers alone,4.942
+pro_open134,50,"old answers, line, and new answers",2.829
+pro_open134,50,"old answers, profile, and new answers",2.787
+hella_wa,25,"new answers alone, plain share",12.225
+hella_wa,25,new answers alone,4.739
+hella_wa,25,"old answers, line, and new answers",1.335
+hella_wa,25,"old answers, profile, and new answers",1.107
+hella_aw,25,"new answers alone, plain share",8.866
+hella_aw,25,new answers alone,5.237
+hella_aw,25,"old answers, line, and new answers",2.006
+hella_aw,25,"old answers, profile, and new answers",1.9
+sci_chat142c,25,"new answers alone, plain share",9.284
+sci_chat142c,25,new answers alone,6.341
+sci_chat142c,25,"old answers, line, and new answers",2.723
+sci_chat142c,25,"old answers, profile, and new answers",2.467
+sci_open134,25,"new answers alone, plain share",9.936
+sci_open134,25,new answers alone,7.068
+sci_open134,25,"old answers, line, and new answers",3.116
+sci_open134,25,"old answers, profile, and new answers",2.723
+pro_chat142c,25,"new answers alone, plain share",9.137
+pro_chat142c,25,new answers alone,5.159
+pro_chat142c,25,"old answers, line, and new answers",2.24
+pro_chat142c,25,"old answers, profile, and new answers",2.048
+pro_open134,25,"new answers alone, plain share",9.359
+pro_open134,25,new answers alone,5.634
+pro_open134,25,"old answers, line, and new answers",2.949
+pro_open134,25,"old answers, profile, and new answers",2.864
+hella_wa,0,"old answers, line, and new answers",1.354
+hella_wa,0,"old answers, profile, and new answers",1.089
+hella_aw,0,"old answers, line, and new answers",2.097
+hella_aw,0,"old answers, profile, and new answers",1.983
+sci_chat142c,0,"old answers, line, and new answers",2.939
+sci_chat142c,0,"old answers, profile, and new answers",2.576
+sci_open134,0,"old answers, line, and new answers",3.312
+sci_open134,0,"old answers, profile, and new answers",2.76
+pro_chat142c,0,"old answers, line, and new answers",2.303
+pro_chat142c,0,"old answers, profile, and new answers",2.111
+pro_open134,0,"old answers, line, and new answers",3.058
+pro_open134,0,"old answers, profile, and new answers",3.013
