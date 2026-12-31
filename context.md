@@ -3,6 +3,8 @@
 *One page. Everything done, step by step: [`log.md`](log.md). All results by date: [`notes/results_by_date.md`](notes/results_by_date.md). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). The longer page that stood here until 30 December 2026 is in the history of this file.*
 Last updated: 2026-12-30.
 
+**Now:** a new direction is being chosen (D-093); no test runs until then. Four candidates are checked for novelty and value. The finished draft stays as it is.
+
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change allow a link between old and new scores to do?
 
 **Why it matters.** Versions get compared as if their scores meant the same thing. If the questions meant to connect them have shifted, the comparison is wrong and nobody can tell.

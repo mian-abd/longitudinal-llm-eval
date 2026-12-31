@@ -1,0 +1,6 @@
+benchmark,updates,developers,median_size,move,low,high,move_same_developer,move_any,typical_se,said_safe,of_these_worse,of_these_clearly_worse,worse_on_target
+MMLU-Pro,31,17,1.01,3.31,1.95,4.43,3.63,4.01,0.71,30,0,0,0
+MMLU,31,17,1.78,1.56,0.99,2.05,2.73,3.11,0.94,29,0,0,0
+HellaSwag,43,25,1.48,4.23,2.01,6.01,4.83,4.65,0.59,40,0,0,3
+function calling,25,5,7.5,4.32,2.89,5.32,8.95,10.61,1.9,12,1,0,11
+coding problems,7,3,4.95,5.09,0.89,7.14,4.22,3.84,2.18,7,1,0,1

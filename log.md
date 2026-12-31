@@ -2066,6 +2066,18 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-092. No new direction is fixed yet.** `waiting for the owner`
 
+**A-072. Real updates instead of any two models (30 December 2026, evening).** `notes/results_profile.md`, last part; `notes/update_pairs.md`, `R/export_updates.R`, `python/update_check.py`; exploratory
+- The list of old and new models was written from their names, before a score of a pair was looked at. Three entries were changed before the first result: two did not follow the rule, one model is not in the MMLU sets.
+- Read at the source, for the choice of a direction: the open problems named in a roadmap for the measurement of AI (April 2026), in NIST AI 800-3 (February 2026) and in "Open Problems in AI Evaluation" (December 2026); the 61 reports of a competition on forecasting answers.
+
+**R-132. Between two pools of questions the size of an improvement moves by 1.6 to 5.1 points beyond the draw of questions, but the verdict "not worse by more than 2 points" hardly suffers.** 137 comparisons, 75 different updates: 118 were called safe, 2 of them wrongly. In 15 the new model was 2 or more points worse on the second pool; the first pool had refused 13 of these.
+- So the 14 to 31 in a hundred of R-131 hold for pairs that really are 2 to 4 points worse, and real updates are seldom such pairs. This speaks against a method whose only purpose is to repair that verdict.
+- Limits: public benchmarks, not the work of a company; three and five developers for coding problems and function calling; no second program.
+
+**D-093. No more tests until a direction is chosen; four candidates are checked for novelty and value first** (owner, 30 December 2026): which old results must be run again after a change; an error bar for one model on another benchmark; new questions of known difficulty; one scale over time.
+- The new work should be hard, but chosen so that a part of it can be published if the whole fails. A paper comes first. What becomes of the finished draft is decided later; it stays as it is.
+- The research question (plan v5) is unchanged. It would have stayed the only one if the owner had judged the finished results to be a method rather than a warning.
+
 ### Next
 
 | | Needs |
