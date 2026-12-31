@@ -3,7 +3,7 @@
 *One page. Everything done, step by step: [`log.md`](log.md). All results by date: [`notes/results_by_date.md`](notes/results_by_date.md). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). The longer page that stood here until 30 December 2026 is in the history of this file.*
 Last updated: 2026-12-30.
 
-**Now:** the next question is chosen (D-097), signed by neither review: *after a benchmark is updated, which few new runs, of which models on which questions, give every old model an honest score on the new version?* Its first check uses updates already opened and waits for the owner's yes; its rules are not written yet. No paid run is approved. Sixteen questions were compared (A-078, R-135). The finished draft is held as part of the new work.
+**Now:** there is no next question. The one chosen on 30 December (D-097) is withdrawn (D-098): our own study of 26 December and two published methods stand against it. A replacement on changed grading code was refused as well (R-136). Both reviews sign one small addition to the finished draft: a converted score with an interval, or a refusal, checked backward in time. Its plan waits for the owner. Nothing was run and no paid run is approved. The finished draft is unchanged; the reviews advise not to hold it any longer.
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change allow a link between old and new scores to do?
 

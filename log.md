@@ -2140,6 +2140,21 @@ Sixteen questions scored on novelty, free data, use outside research, method or 
 - First check, not yet approved: updates already opened, whole developers left out, against keeping the old score, dropping changed questions, and random questions for each model. Proposed stop rule: at least 25% fewer new answers for the same error in at least two thirds of the updates, otherwise stop. Exploratory in any case. The rule must be read by both reviews before anything runs.
 - The finished draft is held as part of the new work (owner). No paid run is approved.
 
+**A-079. The chosen question put to both reviews again, then a replacement** `done, 30 December 2026; reading and counting only`
+The question of D-097 was held against our own earlier work and the closest papers. A replacement on changes of grading code was written, counted and reviewed. The plan of a small addition to the paper was written and reviewed. No model was run, no error of a held-out model was looked at.
+
+**R-136. No new question stands** `reading and counts`
+- *D-097 (few new runs after an update):* refused by both reviews. Our own study of 26 December (R-067, R-068) had already tried its mirror image and missed its gate: intervals for single models were too narrow in 9 of 27 cases. The method exists: CollabEval (arXiv 2607.05046) and FAQ (2601.20251). It should have been held against both before it was named.
+- *Changed grading or prompt code (do a few models tell whether other developers' old results still count?):* refused by both. The public change log of one large evaluation library (February to November 2026) names 185 changes that break comparability in 116 evaluations. By eye about 14 independent ones change the grading of an ordinary run; 29 without a miss would be needed to say that "safe" is wrong at most one time in ten. The stronger reason is logical: where replies are stored, grading them again is exact; where they are gone, a forecast cannot be checked; a small sample of fresh replies settles the rest.
+- *What both reviews sign, with changes:* a converted score with an interval built from the errors of other developers, or a refusal, as a small addition to the finished paper. The interval already stands in `results/error_bars.csv` (column `holds_neighbours`), where it holds almost by construction. New is only the check backward in time: newer models make the interval, older ones of other developers are judged. By page date there are 23 and 22 developers on MMBench, 15 and 16 on HellaSwag; MMLU to MMLU-Pro has too few to decide (11 and 7, 10 and 10).
+
+**D-098. The question of D-097 is withdrawn** `both reviews`
+- What would have kept it: a method that is not published, or a passed gate in the study of 26 December.
+- There is no next question at the moment. The question of 26 December (plan v5) and the finished draft stand unchanged.
+- The addition above has a plan that waits for the owner. All of it would be exploratory, with one sentence in the main text whichever way it comes out.
+- Both reviews advise not to hold the finished draft for a part that does not exist, and to have one of its tests run again by a person outside the project.
+- New rule before a question is named: read our own log and result columns first, and say who has the problem and cannot solve it by doing the computation again.
+
 ### Next
 
 | | Needs |
