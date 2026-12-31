@@ -2083,6 +2083,17 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - What came out of it: **replacing old questions by new ones that are shown to keep the score, also for models of developers that had no part in choosing them.** Partly open. Closest: a synthetic replacement of two private clinical benchmarks, checked with two models only, which held for one of the two (2612.15517). It stands or falls with one comparison: linking through a few models that take both sets may be as good and cheaper.
 - Not decided. Several papers were seen as abstracts only, and one close paper was missed by the first search.
 
+**A-074. Replacement questions looked at more closely; nothing was run (30 December 2026, night).** Searches with a second search tool, the closest papers read at the source, two rounds of both reviews
+- *Known already, each part by itself:* how much of a planted leak comes through to reworded or rebuilt questions (arXiv 2609.27176, 2612.13256, 2609.22183); versions at growing distance from the original (2606.25450); changes chosen because they keep the task and expose the memory (BenchFactory, under review); choosing questions by models' answers so that a model left out gets its score back (2607.02032). Our first draft had listed the first two as open: wrong.
+- *Not found:* all of it together, for models of developers that had no part, with a limit named beforehand. That is a combination and would count only with a large effect.
+- *Our own numbers speak against it.* A chosen set followed by a line is a restricted forecast from the same answers, and the unrestricted one cut the error by only 2 to 20% (R-130).
+- *Clean old questions* (published after the release of every model used) are in sight for mathematics and, with work, for contest code. No other field has 1,000 that are ready.
+- Neither review signs the plan. Both would sign one free check on answers we already hold, with a rule written first. One of them expects it to fail (about 1 in 20 to pass, a judgement).
+
+**D-094. Recommendation: do not follow this direction.** `waiting for the owner`
+- What would have spoken for it: no earlier work on choosing questions for unseen models, or a clear gain in R-130.
+- The research question (plan v5) and the finished draft are unchanged.
+
 ### Next
 
 | | Needs |
