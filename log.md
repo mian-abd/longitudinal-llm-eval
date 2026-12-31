@@ -2029,6 +2029,13 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - *Length:* the main text takes 11 and a third pages; the template and the usual conferences allow nine. Next step: cut the main text to nine pages and move, not delete, what the tests need for their caveats.
 - *Charts:* typeface and folder can now be set from outside (`FIGURE_FACE`, `FIGURE_FOLDER`), so that the charts in the paper have the typeface of its text. The charts on the public pages keep theirs.
 
+**A-068. A page for somebody outside the project who wants to check a test (30 December 2026).** `notes/check_it_yourself.md, python/hellaswag_table.py`
+- Why: nobody outside the project has rerun any of our tests, and both reviews name this as the weakest point that can be mended. HellaSwag is used because one number decides it and its data are public.
+- The page has two ways: run our program on files one fetches oneself, or write an own program from the rules alone. It says beforehand what counts as the same result (K and both limits within 0.05 points, same verdict) and asks for a report whatever comes out.
+- Tried by us in a fresh copy of the public repository: one model's file fetched again is the same byte for byte; the test and the second program give all five result files again, byte for byte (100 and 30 seconds). The other files were copied from our disk, not fetched again. This is our own rerun of our own program and **not** the outside check.
+- One trap found: the frozen program compares packed files, and another computer may pack the same verdicts differently. `python/hellaswag_table.py` builds the same table and compares its content. The frozen programs are unchanged.
+- `R/plot_style.R` can also draw lower charts (`FIGURE_HIGH`), for the paper's page limit. The charts here are unchanged.
+
 ### Next
 
 | | Needs |
@@ -2036,4 +2043,5 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
 | Paper draft (D-087) | Fourth version (shorter, new charts) signed by both reviews on 30 December 2026; the owner decides what follows |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
+| An outside check of one test (A-068) | A person who has not worked on the project; the owner asks |
 | Send the results to collaborators | The owner |

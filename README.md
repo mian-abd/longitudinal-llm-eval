@@ -147,5 +147,6 @@ and whether the kept questions changed, or that there are too few shared models 
 | Results | [by date](notes/results_by_date.md), [error bars](notes/results_error_bars.md), [two places](notes/results_two_places.md), [HellaSwag](notes/results_hellaswag.md), [MMBench](notes/results_mmbench.md), [bAbI](notes/results_helm.md), [function calls](notes/results_v6.md), [replies read again](notes/results_format.md), [grades of another study](notes/results_dash.md), [predict, then correct](notes/results_s0.md), [first two pairs](notes/results_v2.md) |
 | Frozen rules | [MMLU-Pro](notes/analysis_rules_v3.md), [function calls](notes/rules_v6_frozen.md), [replies](notes/rules_format_frozen.md), [bAbI](notes/rules_helm.md), [MMBench](notes/rules_mmbench.md), [HellaSwag](notes/rules_hellaswag.md), [two places](notes/rules_two_places.md), [our own runs, not bought](notes/rules_own_frozen.md) |
 | Plan and design | [`notes/research_plan_v5.md`](notes/research_plan_v5.md), [`notes/design_v6.md`](notes/design_v6.md) |
+| **Check one of our tests yourself** (nobody outside the project has yet) | [`notes/check_it_yourself.md`](notes/check_it_yourself.md) |
 | Setup, data, how to run everything again | [`notes/setup_and_data.md`](notes/setup_and_data.md) |
 | Question text and replies | Never stored here; tables hold IDs and counts only |

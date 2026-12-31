@@ -14,6 +14,7 @@ After the R and Python setup below. Raw answers are not in this repository; each
 | One model between groups of MMLU's subjects | `python -I python/mmlu_subjects.py`, then `Rscript R/mmlu_groups.R` |
 | MMBench | `python -I python/mmbench_blind.py`, `python/mmbench_store.py`, `Rscript R/mmbench.R`; checks: `python/second_mmbench.py`, `python/mmbench_keys.py`, `python/mmbench_corrected.py` |
 | bAbI | `Rscript R/helm_kinds.R`; see [`rules_helm.md`](rules_helm.md) |
+| HellaSwag, step by step for somebody outside the project | [`check_it_yourself.md`](check_it_yourself.md) |
 | Function-calling leaderboard | `python/bfcl_record.py`, `python/prep_bfcl.py`, `python/bfcl_sets.py`, `Rscript R/build_bfcl.R`, `Rscript R/open_bfcl.R`; see [`rules_v6_frozen.md`](rules_v6_frozen.md) |
 | All charts in one look, from the tables in `results/` | `Rscript R/points.R` (one row per model behind the main comparisons), then `Rscript R/figures_paper.R [NAME ...]`; look: `R/plot_style.R` |
 | Checks of the measures | `Rscript R/test_revision_measures.R` |
