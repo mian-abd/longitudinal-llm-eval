@@ -3,7 +3,7 @@
 *One page. Everything done, step by step: [`log.md`](log.md). All results by date: [`notes/results_by_date.md`](notes/results_by_date.md). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). The longer page that stood here until 30 December 2026 is in the history of this file.*
 Last updated: 2026-12-31.
 
-**Now:** one small addition to the finished draft (D-099): a converted score with an interval built from the errors of other developers, or a refusal, checked backward in time. Release dates are in and the rules are fixed ([`notes/rules_convert.md`](notes/rules_convert.md), A-080); next the one run, a second program, reviews, one appendix page and one sentence. All of it is exploratory, and for MMBench part of it was seen before (R-137). There is no next question: the one chosen on 30 December is withdrawn (D-098). No paid run is approved. The finished draft is unchanged; the reviews advise not to hold it any longer.
+**Now:** the small addition to the finished draft is done (D-099, D-100): a converted score with an interval built from the errors of newer models of other developers, or a refusal, checked backward in time. On two pools inside one run the 90% intervals contained 94% (MMBench, plus or minus 4.8 points) and 91% (HellaSwag, 3.6) of models released some months earlier; the old models lie off the line all the same, by 1.6 and 1.0 points. Exploratory, no change of version, part of MMBench seen before: [`notes/results_convert.md`](notes/results_convert.md), R-138. The draft with this addition is signed by both reviews and waits for the owner. There is no next question: the one chosen on 30 December is withdrawn (D-098). No paid run is approved. The reviews advise not to hold the draft any longer.
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change allow a link between old and new scores to do?
 
@@ -60,6 +60,7 @@ Numbers and limits: [`notes/results_error_bars.md`](notes/results_error_bars.md)
 | Of two models 1 to 2 points apart on one pool, about one pair in four stands the other way round on the other (random parts: 1 to 3 in a hundred) | Exploratory, HellaSwag, found afterwards |
 | One family of questions (where is a person?) carries the movement: −19.0 points against +0.4 for the other 16 kinds | Exploratory, found afterwards |
 | A model's new-version score predicts its old-version score within 2 to 8 points; a plain line does as well as our method | Exploratory; the line is a known result |
+| Intervals from the errors of newer models of other developers contain models released some months earlier about as often as announced (90%): 94% on MMBench at plus or minus 4.8 points, 91% on HellaSwag at 3.6. The old models still lie 1.6 points above and 1.0 below the line | Exploratory; two pools inside one run, no change of version; part of MMBench seen before ([page](notes/results_convert.md)) |
 | Whole scores with an unchanged set-up: the usual error bar was wide enough for single models. It was too narrow in two of three updates of the leaderboard that changed prompt or settings, and on the questions of other sources in MMLU-Pro | Exploratory (83 comparisons, [`notes/results_error_bars.md`](notes/results_error_bars.md)) |
 
 ## Where things stand

@@ -1,0 +1,11 @@
+# The two programs for the converted score, row by row. Rscript R/compare_convert.R   Writes results/convert_second.csv
+library(data.table); options(width = 200)
+a <- fread("results/convert_links.csv"); b <- fread("data/derived/second/convert/second_links.csv"); a <- a[line != "straight, sure dates only"]
+a[, variant := fcase(line == "straight", "straight", grepl("broken", line), "without broken", line == "parabola", "parabola")]; b[, variant := fcase(variant == "straight", "straight", grepl("broken", variant), "without broken", variant == "parabola", "parabola")]
+stopifnot(!anyNA(a$variant), !anyNA(b$variant)); by <- c("link", "date", "which", "variant"); z <- merge(a, b, by = by, all = TRUE, suffixes = c("", ".2")); cat(nrow(a), "rows and", nrow(b), "rows,", nrow(merge(a, b, by = by)), "in both\n")
+num <- c("later_models", "later_developers", "old_models", "old_developers", "judged_models", "judged_developers", "refused", "refused_by_model", "half", "inside", "inside_by_model", "inside_refused", "neighbours", "binomial", "mean_error", "low", "high")
+gap <- function(x, y) { x <- as.numeric(x); y <- as.numeric(y); both <- is.finite(x) & is.finite(y); c(compared = sum(both), one_only = sum(is.finite(x) != is.finite(y)), largest = if (any(both)) max(abs(x - y)[both]) else NA) }
+r <- rbindlist(lapply(num, function(k) data.table(column = k, t(gap(z[[k]], z[[paste0(k, ".2")]]))))); r[, largest := round(largest, 4)]; print(r); cat("cuts the same:", all(z$cut == z$cut.2), "  wide the same:", all(as.logical(z$wide) == as.logical(z$wide.2)), "\n")
+m <- fread("results/convert_models.csv"); n <- fread("data/derived/second/convert/second_models.csv"); y <- merge(m, n, by = c("link", "date", "model"), all = TRUE, suffixes = c("", ".2")); fin <- y[is.finite(half) & is.finite(half.2)]
+cat(nrow(m), "and", nrow(n), "old models,", nrow(merge(m, n, by = c("link", "date", "model"))), "in both; largest gap of the middle", signif(max(abs(fin$middle - fin$middle.2)), 2), "and of the half width", signif(max(abs(fin$half - fin$half.2)), 2), "points; refused the same:", all((fin$reason == "") == (is.na(fin$reason.2) | fin$reason.2 == "")), "; inside the same:", all(fin[reason == "", as.logical(inside) == as.logical(inside.2)]), "\n")
+fwrite(r, "results/convert_second.csv")

@@ -1,0 +1,13 @@
+link,what,value
+mmbench,"mean error, real split",1.635
+mmbench,random deals,500
+mmbench,"random deals with a mean error as large, either direction",2
+mmbench,old models outside,5
+mmbench,of these above the interval,5
+hellaswag,"mean error, real split",-0.954
+hellaswag,random deals,500
+hellaswag,"random deals with a mean error as large, either direction",11
+hellaswag,old models outside,12
+hellaswag,of these above the interval,3
+chat142,half width,9.15
+chat142,half width without the two broken runs,8.275

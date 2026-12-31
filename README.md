@@ -146,13 +146,15 @@ Rscript R/check_one_model.R first.csv second.csv developers.csv limit=1.5
 
 It predicts each model's result on the second set from its result on the first, through the models of all other developers, and prints the typical error beyond the noise of the questions (K) with its interval, how many results the usual 95% interval really holds, a control with random halves, and the models that look broken. It gives back every number for single models in our main table to within 0.01 points (`Rscript R/check_one_model.R known`). It checks a link on models that took both sets; it does not give an error bar for a new model.
 
+**For a model that can no longer be run**, `Rscript R/convert_score.R old.csv new.csv developers.csv guess=25` turns its old score into a new one with an interval, or refuses. Exploratory: on two pools inside one run, not on a change of version, the 90% intervals contained 94% (MMBench, plus or minus 4.8 points) and 91% (HellaSwag, 3.6) of models released some months earlier. That does not show that it holds in general: [limits](notes/results_convert.md).
+
 ## Where things are
 
 | | |
 |---|---|
 | One page, claims and their status | [`context.md`](context.md) |
 | Everything done, with every decision | [`log.md`](log.md) |
-| Results | [by date](notes/results_by_date.md), [error bars](notes/results_error_bars.md), [two places](notes/results_two_places.md), [HellaSwag](notes/results_hellaswag.md), [MMBench](notes/results_mmbench.md), [bAbI](notes/results_helm.md), [function calls](notes/results_v6.md), [replies read again](notes/results_format.md), [grades of another study](notes/results_dash.md), [predict, then correct](notes/results_s0.md), [first two pairs](notes/results_v2.md) |
+| Results | [by date](notes/results_by_date.md), [error bars](notes/results_error_bars.md), [two places](notes/results_two_places.md), [HellaSwag](notes/results_hellaswag.md), [MMBench](notes/results_mmbench.md), [bAbI](notes/results_helm.md), [function calls](notes/results_v6.md), [replies read again](notes/results_format.md), [grades of another study](notes/results_dash.md), [predict, then correct](notes/results_s0.md), [converted scores](notes/results_convert.md), [first two pairs](notes/results_v2.md) |
 | Frozen rules | [MMLU-Pro](notes/analysis_rules_v3.md), [function calls](notes/rules_v6_frozen.md), [replies](notes/rules_format_frozen.md), [bAbI](notes/rules_helm.md), [MMBench](notes/rules_mmbench.md), [HellaSwag](notes/rules_hellaswag.md), [two places](notes/rules_two_places.md), [our own runs, not bought](notes/rules_own_frozen.md) |
 | Plan and design | [`notes/research_plan_v5.md`](notes/research_plan_v5.md), [`notes/design_v6.md`](notes/design_v6.md) |
 | **Check one of our tests yourself** (nobody outside the project has yet) | [`notes/check_it_yourself.md`](notes/check_it_yourself.md) |

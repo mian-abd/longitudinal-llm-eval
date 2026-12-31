@@ -20,6 +20,7 @@ After the R and Python setup below. Raw answers are not in this repository; each
 | Checks of the measures | `Rscript R/test_revision_measures.R` |
 | How robust ten reruns are when other families had come | `Rscript R/rerun_families.R` (40 s) |
 | Your own data, one model at a time | `Rscript R/check_one_model.R FROM.csv TO.csv DEVELOPERS.csv [switches]`; without arguments it prints its manual; tests: `selftest` (15 s, no data needed) and `known` (30 s, needs the stored answers) |
+| An old score turned into a new one with an interval, or a refusal | `Rscript R/convert_score.R OLD.csv NEW.csv DEVELOPERS.csv [guess=25] [out=FILE]`; tests: `selftest` (8 s, no data needed); our four links: `links`, then `Rscript R/convert_after.R`; second program: `Rscript R/convert_score.R export`, `python/second_convert.py`, `Rscript R/compare_convert.R`; what the numbers can show: `Rscript R/convert_power.R` |
 | The same questions at two places (opened once; `real` refuses a second time) | `python/two_places_store.py fetch`, `blind`, `dry`, `real`; `Rscript R/two_places.R real`; `python/second_places.py`; `Rscript R/two_places_after.R`; `Rscript R/figures_places.R` |
 
 The programs with frozen rules refuse a second opening.

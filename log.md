@@ -2169,12 +2169,30 @@ Converted score with an interval, or a refusal, as planned (D-098): data already
 - *Rules.* `notes/rules_convert.md`, read by a review, which was told first what had been seen on MMBench (R-137). It signed with changes, all in: the old models are described as released some months earlier (a median of 4 months before the cut), the name of the link and both shares stand in every sentence, a row with sure dates only, a row without the broken runs at every cut. No old model is refused one by one on either deciding link; this needs old answers only and was known before the freeze.
 - *What the numbers can show* (`R/convert_power.R`, made-up errors on the real lists): with nothing wrong, under 80% on at least one link in 7% of cases, and MMBench refused for its width in 22%. The limit of 5 points stays.
 
+**A-081. The converted score was run once, a second program agrees** `done, 31 December 2026, after the push of the rules (d3ed569)`
+- *Run.* `Rscript R/convert_score.R links`, once. Tables: `results/convert_links.csv`, `convert_models.csv`, `convert_random.csv`.
+- *Second program.* `python/second_convert.py`, written from the page of rules alone. All 29 rows it shares with the first have the same models, developers and shares, half widths differ by less than 0.001 points, and all 473 old models have the same answer (`R/compare_convert.R`, `results/convert_second.csv`).
+- *The command for anybody's data* was tried on two answer files made from the MMBench tables: the same 70 intervals.
+- *Reviews.* Both read the results and the changed draft twice and signed with changes, all in. The statistics review found what the first text had hidden: the old models lie off the line further than random deals do (R-138). Also from the reviews: the half widths stand beside the shares in the main text, "this does not show that they do in general" as well, and the rule for offering the command and the limits in C.10 are named as what they are, fixed on answers already read. `R/convert_after.R` and `results/convert_after.csv` hold the two things looked at afterwards.
+- *Draft.* Sixth version: Appendix C.10 with Table C4, and one sentence in section 7 on the check. To keep nine pages, the sentence on the power of the test with two evaluators moved from section 6 to Appendix C.1, and three sentences of section 6 were shortened. The signed fifth version is kept.
+
+**R-138. Errors of newer models covered models released some months earlier about as often as announced, on two pools inside one run** `exploratory; opened data; row 4 of the outcome table`
+- MMBench, common to added questions: 94% inside (89 to 99) at plus or minus 4.8 points, 70 old models of 22 developers. HellaSwag, ActivityNet to WikiHow: 91% (84 to 98) at 3.6 points, 135 models of 26 developers. Announced: 90%. No old model was refused.
+- MMLU to MMLU-Pro, the only real change of version, decides nothing (9 and 5 developers with old models). For the chat models the link is refused as too wide (9.2 points).
+- Weak points: MMBench is close to its own refusal (limit 5 points; 5.1 with sure dates only), and 25 of its 70 old models had been looked at before. With sure dates only neither link would qualify (HellaSwag then has 14 judged developers, under the minimum of 16). Of the 20 old models of Meta on HellaSwag 14 are inside. The neighbours interval used before does about as well.
+- **The old models do lie off the line:** 1.6 points above the forecast on MMBench, 1.0 below it on HellaSwag. A mean error that large came up in only 2 and 11 of 500 random deals of developers (looked at afterwards). By the share inside, the split by time does no worse than random deals (93% and 92% on average); the interval covers the shift because it is wide.
+- 80% or more does not show that it holds.
+- Page: [`notes/results_convert.md`](notes/results_convert.md).
+
+**D-100. The command is offered, with its limits beside it** `by the outcome table of the rules`
+`R/convert_score.R` goes into the README with one line. It is no new method and no finding of its own. Nothing further is planned on it: another run on these links would be exploratory again, and a real test needs a benchmark whose old and new version were both taken by models of at least ten developers on each side of a date, with answers nobody here has read.
+
 ### Next
 
 | | Needs |
 |---|---|
 | Reading again on another benchmark (question 1 of the plan) | New data nobody has scored, hard-to-read models among the development models, a reader that passes its check, new rules |
-| Paper draft (D-087) | Fifth version (nine pages, conference template) signed by both reviews on 30 December 2026; the owner decides on authors, title and venue |
+| Paper draft (D-087) | Sixth version (nine pages, conference template; the fifth with Appendix C.10 and one sentence more) signed by both reviews on 31 December 2026; the owner decides on authors, title, venue and date |
 | Test a Mistral 7B model under both prompts (R-036) | A machine with more memory, or a smaller-precision version |
 | An outside check of one test (A-068) | A person who has not worked on the project; the owner asks |
 | Send the results to collaborators | The owner |
