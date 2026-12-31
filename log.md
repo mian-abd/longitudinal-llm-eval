@@ -2155,6 +2155,12 @@ The question of D-097 was held against our own earlier work and the closest pape
 - Both reviews advise not to hold the finished draft for a part that does not exist, and to have one of its tests run again by a person outside the project.
 - New rule before a question is named: read our own log and result columns first, and say who has the problem and cannot solve it by doing the computation again.
 
+**R-137. Part of the check backward in time had been seen before** `correction to R-136`
+R-136 calls the check backward in time new. For MMBench a first look exists since 30 December (`notes/results_mmbench.md`, signed misses): the 25 models released up to April 2024 scored on average 1.9 points higher than the line of the later models foretold (90% limits 0.0 to 3.8). Both reviews signed the plan without knowing it. The limits of the plan (80% inside, 16 developers, 5 points) were set before the line was read and stay as they are. For HellaSwag there is no such look, so that half tells more. Also found: by the date of their pages both known broken runs of the chat models are later models, so they would help to make the interval and would not be judged.
+
+**D-099. The small addition goes ahead** `owner, 30 December 2026`
+Converted score with an interval, or a refusal, as planned (D-098): data already here, names and dates from public model pages, no paid runs, no downloads. Order: release dates of the base models, rules read by a review and pushed, program, one run, second program, reviews, one appendix page and one sentence. It ends at the rules if fewer than 16 developers can be judged on MMBench or HellaSwag.
+
 ### Next
 
 | | Needs |
