@@ -2107,6 +2107,12 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - What would have spoken for B or C: a pair of expensive benchmarks with many shared models; 30 updates from 10 makers.
 - Replacement questions (D-094) are taken as dropped, since the owner asked for the next question. The research question (plan v5) and the finished draft are unchanged.
 
+**A-076. A wider list of questions, a little beyond benchmark versions; reading only (30 December 2026, night).** Nine questions, each with its closest work. Nothing was downloaded or run, and no review has seen the list.
+- *D. When a coding model's score goes up, does its merged code need less repair later?* One study found no rise in merged work after gains of 5 to 18 points (arXiv 2611.23216) and could not see later repairs other than reverts. We found no study of later repair by model version. A public file exists (hokus.ai, release 2026-12: 334,081 merged pull requests); how often it names the model version is unknown.
+- *E. From what age does a benchmark score stop telling how a model does on newer tests?* Saturation is studied (2602.16763); the loss of predictive power with age we did not find tested.
+- Largely answered or crowded: trust in agreement between models, number of reruns, graders on newer models, rare failures, broken questions, hosts of one model, mixed set-ups in published tables.
+- Order of preference: D, then E. Both would give findings, not a method. Nothing is decided; question A (D-095) still waits.
+
 ### Next
 
 | | Needs |
