@@ -2094,6 +2094,19 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 - What would have spoken for it: no earlier work on choosing questions for unseen models, or a clear gain in R-130.
 - The research question (plan v5) and the finished draft are unchanged.
 
+**A-075. Three more questions looked at after replacement questions; nothing was run (30 December 2026, night).** Searches, the closest papers read, counts by name only, both reviews
+- *A. An agent benchmark is updated: which old results may be kept, and how few tasks must be run again?* Costly in practice, and the rule in use keeps results on unchanged tasks. We found no check of that rule with fresh runs, and no interval for an old agent on a new version. The estimator itself is known (used when the agent changes and the tasks stay: Zenodo 24118728). By name we can match one agent between the public list for Terminal-Bench 2.0 and the official table for 2.1; one paper ran 19 agents on both (arXiv 2611.08417) and links no trials in its text.
+- *B. A benchmark is replaced: how many new questions is an old score worth?* The formula is textbook, the unit is already used (2611.40090), and it matters only where questions are expensive; there one review found no pair of benchmarks with 30 shared models.
+- *C. Does a model's miss pass to its successor?* Described already for 34 models (2605.18840). Updates of a maker's own base in our sets: 23 from 12 makers (HellaSwag), 13 from 6 (MMLU); one review asks for 30 from 10.
+- *Exposure of a held-out set:* the search results showed headline changes of scores between versions of tau-bench. They were not used and are not repeated here.
+
+**R-133. The "worth" column of `results/profile_gain.csv` is too kind.** It sets the old score against plain new answers. Against new answers corrected with the other models, the old score is worth roughly 100 to 200 new questions on MMLU-Pro and MMLU and 165 to 360 on HellaSwag, not 200 to 1,250. Rough values, read between the points of `results/profile_few.csv` (8 draws); exploratory. This replaces the numbers in R-130, not its conclusion.
+
+**D-095. Recommendation: question A, only if results per task for the same agents on both versions can be had.** `waiting for the owner`
+- Neither review signs any of the three as it stands. A is the best of weak candidates, not a safe one.
+- What would have spoken for B or C: a pair of expensive benchmarks with many shared models; 30 updates from 10 makers.
+- Replacement questions (D-094) are taken as dropped, since the owner asked for the next question. The research question (plan v5) and the finished draft are unchanged.
+
 ### Next
 
 | | Needs |

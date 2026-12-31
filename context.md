@@ -3,7 +3,7 @@
 *One page. Everything done, step by step: [`log.md`](log.md). All results by date: [`notes/results_by_date.md`](notes/results_by_date.md). Plan: [`notes/research_plan_v5.md`](notes/research_plan_v5.md). The longer page that stood here until 30 December 2026 is in the history of this file.*
 Last updated: 2026-12-30.
 
-**Now:** a new direction is being looked for (D-093); no test runs until one is chosen. The most promising of four candidates, replacement questions that keep the score, was looked at more closely: most of it is known, and we recommend not to follow it (A-074, D-094, waiting for the owner). The finished draft stays as it is.
+**Now:** a new direction is being looked for (D-093); no test runs until one is chosen. Replacement questions were looked at and not recommended (D-094). Three more were looked at (A-075); recommended is one: when an agent benchmark is updated, which old results may be kept, and how few tasks must be run again? It needs results per task for the same agents on both versions, which we do not have (D-095, waiting for the owner). The finished draft stays as it is.
 
 **Question** (fixed 2026-12-26). When a benchmark is revised, what changes in the scores: for all models together, question by question, and model by model? And what does each change allow a link between old and new scores to do?
 

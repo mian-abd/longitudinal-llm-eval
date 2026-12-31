@@ -7,7 +7,7 @@ All data were opened before. Nothing here is a test with a rule fixed in advance
 
 - *A little.* With all answers used (ridge regression, developers left out) the error for one model falls by 2 to 20%: MMLU-Pro 1.5 and 8%, MMLU 17 and 12%, HellaSwag 5 and 20%. Shares by category gain 8 to 23% where there are categories, with wide limits.
 - *Against the mark set beforehand* (a quarter off K on two of three benchmarks: go on; under a tenth on all: stop) the result lies between. Categories reach it for K in some sets, but only because the noise they add themselves is taken off again; HellaSwag has no categories here.
-- *What thousands of old answers are worth:* the forecast from the line is as good as asking the model about 200 to 420 new questions of the target (1,250 from WikiHow to ActivityNet). Where new questions are cheap, a conversion saves little.
+- *What thousands of old answers are worth:* the forecast from the line is as good as asking the model about 200 to 420 new questions of the target (1,250 from WikiHow to ActivityNet). These are plain answers; set against new answers corrected with the other models, the old score is worth only about 100 to 360 (rough, R-133). Where new questions are cheap, a conversion saves little.
 - *Both together are best:* with 100 new answers added, the error on MMLU-Pro falls from 3.1 to 2.3 points; 100 new answers alone give 3.0.
 
 ## 2. "The new model is not worse": how often is that wrong on another pool?
