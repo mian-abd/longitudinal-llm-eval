@@ -2024,6 +2024,11 @@ Any reader that misses fewer calls does this. It is one more reason why only the
 
 **D-090. Rules for charts and for restyling a text.** (1) Every chart comes from one style file and shows single models where there are any. (2) A change of style is reviewed like a change of content: the two reviews of the restyled draft found no wrong number, but asked for 19 corrections, most of them where a smoother sentence said more than the tests allow or had lost a caveat ("9 to 15 points" without saying through which questions; "everything without a dagger is exploratory", which was not so in the appendix; a caption that said all models but two agree). All are corrected.
 
+**A-067. The paper draft set in a conference template (30 December 2026).** `R/plot_style.R, R/figures_paper.R`
+- The fourth version of the draft (outside this repository) is now also typeset with LaTeX in the public template of COLM 2026. All 1,121 numbers of the draft were found again in the typeset file; no number or verdict changed, some labels of the main table are shorter.
+- *Length:* the main text takes 11 and a third pages; the template and the usual conferences allow nine. Next step: cut the main text to nine pages and move, not delete, what the tests need for their caveats.
+- *Charts:* typeface and folder can now be set from outside (`FIGURE_FACE`, `FIGURE_FOLDER`), so that the charts in the paper have the typeface of its text. The charts on the public pages keep theirs.
+
 ### Next
 
 | | Needs |

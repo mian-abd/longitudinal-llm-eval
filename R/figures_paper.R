@@ -8,7 +8,7 @@ if (want("two_links")) {
   p <- ggplot(B) + geom_rect(aes(xmin = x0, xmax = x1, ymin = y0, ymax = y1, fill = kind, linetype = kind), colour = "black", linewidth = .35) + scale_fill_manual(values = c(other = "grey92", link = "grey65", none = "white"), guide = "none") + scale_linetype_manual(values = c(other = "solid", link = "solid", none = "32"), guide = "none") +
     geom_text(data = L, aes(x, y, label = t, fontface = face), family = FACE, size = 7.5 * PT, vjust = 0) + annotate("segment", x = c(0, 2.3), xend = c(2.05, 4.35), y = 2.42, yend = 2.42, linewidth = .3) + note(c(1.025, 3.325), 2.5, c("old version", "new version"), vjust = 0) +
     note(-.12, c(1.43, .43), c("old models", "new models"), hjust = 1) + note(5.48, c(1.43, .43), c("took both", "new models"), hjust = 1) + note(c(1.025, 6.3), .43, "?", fontface = "bold") + note(c(1.6, 6.75), -.33, c("(a) Link through questions", "(b) Link through models"), vjust = 1) +
-    coord_cartesian(xlim = c(-1, 8.6), ylim = c(-.62, 2.85), expand = FALSE) + theme_void(base_family = FACE) + theme(plot.margin = margin(1, 1, 1, 1)); put(p, "two_links", 1.45) }
+    coord_cartesian(xlim = c(-1.2, 8.6), ylim = c(-.62, 2.85), expand = FALSE) + theme_void(base_family = FACE) + theme(plot.margin = margin(1, 1, 1, 1)); put(p, "two_links", 1.45) }
 
 # one point per model: result on the second set against the first, and the distance from the forecast with the usual 95% bar
 if (want("one_model")) {
